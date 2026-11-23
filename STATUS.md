@@ -42,7 +42,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   at 7 bits); rounding also raises E_gap and with it λ_eff (49.3 to 62.4
   at 7 bits). Next: the refit with the
   two-body rows frozen (Kaggle run "fit 1", waiting for a GPU since
-  12:02 UTC)
+  12:02 UTC; its CPU version, one shape, running since 15:10 UTC)
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact

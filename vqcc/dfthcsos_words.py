@@ -90,7 +90,9 @@ def optimize_one_body(h1p: np.ndarray, tree: np.ndarray, brot: int, sweeps: int 
                       words: np.ndarray | None = None) -> tuple[np.ndarray, list[float]]:
     """Words for the N one-body rows with a small error_1, and its history
     (the error under the eigenvector pairing fixed at the start; `error_1`
-    gives the verifier's figure)."""
+    gives the verifier's figure). Row j is paired with the j-th eigenvector
+    of np.linalg.eigh(h1p) throughout, so `words`, if given, must be in that
+    order (as `encode` of eigh's eigenvectors gives them)."""
     lam, V = np.linalg.eigh(h1p)
     n = len(lam)
     W = encode(V.T, tree, brot) if words is None else np.array(words, dtype=np.int64)

@@ -92,3 +92,20 @@ def test_inverse_is_exact_clean_and_costs_220(gf, outcomes):
         assert _word(q, a) == va and _word(q, out) == vo ^ expect
         assert not any(q[24:]) and phase % 2 == 0 and tof == 220
     print("peak qubits", b.num_qubits)
+
+
+def test_open_inverse_closes_clean(gf):
+    from vqcc.gf_circuits import OpenInverse
+    b = Builder()
+    a, out, c = b.alloc(12), b.alloc(12), b.alloc(12)
+    inv = OpenInverse(b, a, out)
+    for i in range(12):                      # use the inverse while open: c ^= out
+        b.cx(out[i], c[i])
+    inv.close()
+    ops = parse_lines(b.to_kmx().splitlines())
+    rng = random.Random(3)
+    for va in rng.sample(range(4096), 400) + [0, 1]:
+        q, phase, tof = run(ops, b.num_qubits, va, width=36, outcomes="random", rng=random.Random(va))
+        assert _word(q, c) == (gf.inv(va) if va else 0)
+        assert _word(q, out) == 0 and _word(q, a) == va
+        assert not any(q[36:]) and phase % 2 == 0 and tof == 220

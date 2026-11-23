@@ -300,7 +300,7 @@ def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int
     `positions` (default: all 4095, in order). s holds s_1..s_35, omega
     holds omega_0..omega_34, and masks[j] holds M_j's 12 bits. The words
     end as they began, on the same wires."""
-    positions = range(POSITIONS) if positions is None else sorted(positions)
+    positions = range(POSITIONS) if positions is None else sorted(set(positions))
     r: list[list[int] | None] = [None] + [list(x) for x in s]
     w = [list(x) for x in omega]
     h = [b.bit() for _ in range(H_BITS)]

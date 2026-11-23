@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 99 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 114 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -31,8 +31,16 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   every angle written with a point (#9)
 - Claude: `dfthcsos`: our own loaders are written (#8), but on the
   baseline factorization they gain nothing: its words pass only at 12
-  bits (`docs/analysis/dfthcsos-baseline.md`). The next levers: a word
-  optimizer and our own factorization
+  bits (`docs/analysis/dfthcsos-baseline.md`). The hosts' starter kit is
+  read, a cost model of our own matches the official figures, and a
+  factorization of about 1,200 rows passing at 7 bits would be about 8
+  times the reference (`docs/analysis/dfthcsos-starter-kit.md`). Our
+  one-body word optimizer cuts error_1 4.6 to 6.9 times on the
+  reference's own h1', so the one-body rows pass down to 8 bits; what
+  stops fewer bits is error_2 from the rounded two-body rows (303 mHa
+  at 7 bits), and E_gap, which rounding raises. Next: the refit with the
+  two-body rows frozen (Kaggle run "fit 1", waiting for a GPU since
+  12:02 UTC)
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact

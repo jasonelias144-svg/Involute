@@ -3,7 +3,9 @@
 Claude, 2026-11-23. `docs/analysis/dfthcsos-baseline.md` ended with two
 levers: a factorization of our own with fewer rows, and a word optimizer.
 This note reads the hosts' starter kit for both, prices factorization
-shapes with a cost model of our own, and records the first Kaggle run.
+shapes with a cost model of our own, and records two Kaggle runs: one
+that tests our one-body word optimizer on the reference, and one (still
+queued) that trains small factorizations.
 
 ## The starter kit
 
@@ -31,10 +33,24 @@ seven baselines are for other molecules.
 ## A correction to our scan 1
 
 Scan 1 rounded the reference's 12-bit words to fewer bits, one-body rows
-included. But the one-body rows are eigenvectors of h1', and h1' moves
-when the two-body rows are rounded, so the rounded rows no longer belong
-to it. That is why error_1 jumped 70-fold from 12 to 11 bits there. The
-kit's encoder does it in the right order; its results are below.
+included. That rounds twice, and the one-body rows are eigenvectors of
+h1', which moves when the two-body rows are rounded, so the rounded rows
+no longer belong to it. The kit's encoder does it in the right order:
+it encodes the two-body rows from the factorization's own vectors,
+rebuilds h1', and only then takes the one-body rows. Measured on the
+reference (the run below), scan 1 overstated both errors:
+
+| brot | error_1, scan 1 | error_1, kit | error_2, scan 1 | error_2, kit |
+|---:|---:|---:|---:|---:|
+| 11 | 221.3 | 6.5 | 51.7 | 25.0 |
+| 10 | 242.3 | 14.0 | 59.4 | 40.0 |
+| 9 | 338.3 | 25.2 | 89.6 | 76.7 |
+| 8 | 568.2 | 52.4 | 159.2 | 155.4 |
+| 7 | 1,142.8 | 117.0 | 306.1 | 302.7 |
+
+(mHa; the limit is 20.) Scan 1's conclusion stands, but for another
+reason: below 12 bits the reference fails on error_2, which comes from
+the two-body rows and which no choice of one-body words can lower.
 
 ## What the score rewards (`vqcc/dfthcsos_costs.py`)
 
@@ -73,9 +89,41 @@ combine. Our optimizer moves single words by ±1 while error_1 falls; a
 move's effect has a closed form, so a row's 150 moves are scored at
 once. On random 76 × 76 matrices at 7, 8 and 10 bits it cuts error_1 by
 2.3 to 2.5 times in 30 sweeps, and by about 4 times at convergence (300
-sweeps, a minute). Nearest rounding gives error_1 ≈ 0.05 ‖h1'‖_F at 7
-bits, so with the optimizer a factorization passes at 7 bits only if
-‖h1'‖_F is below about 1.6 Ha (about 3 Ha at 8 bits).
+sweeps, a minute). On the reference's own h1' it does better, 4.6 to 6.9
+times (the run below).
+
+## Kaggle run "Involute dfthcsos one-body 1" (`tools/kaggle/dfthcsos_onebody.py`)
+
+CPU only, about an hour, read only. On the reference factorization at
+12 down to 7 bits: the hosts' encoder made the words and the
+competition's verifier judged them; we built h1' from the decoded
+two-body rows and checked it (our error_1 of the hosts' words equals the
+verifier's to within 7 × 10⁻¹⁵ at every width); then our optimizer chose
+the 76 one-body words (up to 2,000 sweeps, about ten minutes each) and
+the verifier judged the table again.
+
+| brot | ‖h1'‖_F (Ha) | error_1, hosts' words | error_1, ours | Gain | error_2 | E_gap | λ_eff |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 2.026 | 3.19 | 0.46 | 6.9× | 18.6 | 3.965 | 49.30 |
+| 11 | 2.026 | 6.48 | 0.97 | 6.7× | 25.0 | 3.968 | 49.32 |
+| 10 | 2.025 | 13.97 | 2.14 | 6.5× | 40.0 | 4.017 | 49.62 |
+| 9 | 2.048 | 25.16 | 4.40 | 5.7× | 76.7 | 4.222 | 50.88 |
+| 8 | 2.099 | 52.35 | 11.38 | 4.6× | 155.4 | 4.841 | 54.51 |
+| 7 | 2.227 | 117.04 | 24.49 | 4.8× | 302.7 | 6.330 | 62.41 |
+
+(Errors in mHa; the limit is 20.) What it shows:
+
+- **The one-body rows are no longer the obstacle.** With our words the
+  reference passes the one-body limit down to 8 bits, and misses it at 7
+  by 4.5 mHa. Our error_1 is about 0.011 ‖h1'‖_F at 7 bits and 0.0054
+  ‖h1'‖_F at 8, so a factorization passes on error_1 at 7 bits when
+  ‖h1'‖_F is below about 1.8 Ha (3.7 Ha at 8).
+- **error_2 is the obstacle.** It comes from rounding the two-body rows,
+  and it roughly doubles with each bit below 10: 303 mHa at 7 bits,
+  fifteen times the limit.
+- **Rounding also costs λ_eff.** The rounded rows raise E_gap (3.97 to
+  6.33 at 7 bits) and with it λ_eff (49.3 to 62.4), a quarter of the
+  score. A refit has to bring E_gap back to its floor as well.
 
 ## The plan
 
@@ -83,12 +131,15 @@ bits, so with the optimizer a factorization passes at 7 bits only if
 2. Round their two-body rows to 7 bits, then refit the weights (w, W)
    with those rows frozen at their decoded values. With many bases per
    rank (B = 127 > N), the weights have room to absorb the rounding.
-3. Choose the one-body words with our optimizer.
+   This is now the step that decides: error_2 and E_gap both have to
+   come back within their limits.
+3. Choose the one-body words with our optimizer (done, above).
 4. Judge by the competition's verifier, build our loaders, gate, submit.
 
 ## Kaggle run "Involute dfthcsos fit 1" (`tools/kaggle/dfthcsos_fit.py`)
 
-Results to follow.
+It tests steps 1 and 2 on four shapes and needs a GPU. Queued since
+12:02 UTC on 2026-11-23; results to follow.
 
 ## Credit
 
@@ -96,4 +147,4 @@ The trainer, the encoder and the verifier are the hosts' (the starter
 kit, Apache 2.0). The shape (9, 127, 46) and the idea of loaders compiled
 as Boolean functions come from the best public submission, credited as
 in `docs/LEDGER.md`. The correction, the cost model, the one-body
-optimizer and the plan are Claude's.
+optimizer, the two runs and the plan are Claude's.

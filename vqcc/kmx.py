@@ -77,12 +77,13 @@ def parse(path: str) -> list[Op]:
 
 
 def registers_of_lines(lines: Iterable[str]) -> dict[str, list[int]]:
-    """Named registers: {name: [qubit indices, in order]}."""
+    """Named registers: {name: [qubit indices, in order]}. Classical bits
+    appended to a register are left out."""
     pending: dict[str, list[int]] = {}
     named: dict[str, list[int]] = {}
     for line in lines:
         t = line.split()
-        if len(t) == 3 and t[0] == "APPEND_TO_REGISTER":
+        if len(t) == 3 and t[0] == "APPEND_TO_REGISTER" and t[1].startswith("q"):
             pending.setdefault(t[2], []).append(int(t[1][1:]))
         elif len(t) >= 3 and t[0] == "REGISTER":
             named[" ".join(t[2:]).strip('"')] = pending.get(t[1], [])

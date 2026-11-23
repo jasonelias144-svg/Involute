@@ -29,9 +29,10 @@ Apache 2.0, at least for winners; how far that reaches is uncertain
 (`docs/RULES.md`). What stands where is in `STATUS.md`; the
 plan for the 59 days in `docs/PLAN.md`; the rules we keep in
 `docs/RULES.md`; what was spent and who found what in `docs/LEDGER.md`.
-Our tools for reading and checking circuits are in `vqcc/`, what we have
-learned from others' circuits in `docs/analysis/`, and the daily watch of
-what others publish in `docs/watch/`.
+Our tools for reading, checking and building circuits, and the generators
+of our own circuits, are in `vqcc/`; our designs and what we have learned
+from others' circuits are in `docs/analysis/`; the daily watch of what
+others publish is in `docs/watch/`.
 
 ## Who
 

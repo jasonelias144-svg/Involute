@@ -1,0 +1,47 @@
+"""Our first invsqrt circuit, checked on chosen inputs in every outcome
+mode. The full check over all 3,133,452 inputs takes about two minutes:
+`python -m vqcc.invsqrt_v1 out.kmx && python -m vqcc.bitsim out.kmx 115`."""
+import random
+
+import numpy as np
+import pytest
+
+from vqcc.bitsim import State, invsqrt_reference
+from vqcc.invsqrt_v1 import build
+from vqcc.kmx import parse_lines
+
+MAX_X = 3_133_452
+
+
+@pytest.fixture(scope="module")
+def circuit():
+    b = build()
+    return b, parse_lines(b.to_kmx().splitlines())
+
+
+def chosen_inputs():
+    xs = {1, 2, 3, MAX_X, MAX_X - 1, 252}
+    xs |= {k * k for k in range(1, 1771)}  # perfect squares: the divisor's worst error
+    xs |= {1 << k for k in range(22)} | {(1 << k) - 1 for k in range(1, 22)} | {(1 << k) + 1 for k in range(22)}
+    rng = random.Random(7)
+    xs |= {rng.randrange(1, MAX_X + 1) for _ in range(3000)}
+    return np.array(sorted(x for x in xs if x <= MAX_X), dtype=np.uint64)
+
+
+@pytest.mark.parametrize("outcomes", ["zero", "one", "random"])
+def test_v1_is_within_tolerance_and_clean(circuit, outcomes):
+    b, ops = circuit
+    xs = chosen_inputs()
+    st = State(ops, b.num_qubits, xs, outcomes=outcomes, seed=5).run(count=True)
+    assert np.array_equal(st.register(0, 22), xs)
+    assert not st.q[22:].any() and not st.bad_reset.any()
+    target, tol = invsqrt_reference(xs)
+    err = (st.phase_units() - target).view(np.int64)
+    assert (np.abs(err).view(np.uint64) <= tol).all()
+    assert (st.toffolis[: st.n] == 2936).all()
+
+
+def test_v1_shape(circuit):
+    b, _ = circuit
+    assert b.num_qubits == 115
+    assert b.registers == [("x", list(range(22)))]

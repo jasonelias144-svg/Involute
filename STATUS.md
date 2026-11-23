@@ -24,9 +24,12 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Claude: the first submission made: the competition's own sample, after
   our gate on Kaggle passed it (73 of 73 file checks, 6 of 6 verifier
   runs); its score is pending
-- Claude: the three days to a working entry, 2026-11-23 to 2026-11-25:
-  our own `invsqrt` circuit and `dfthcsos` loaders, from our own
-  generator code
+- Claude: the three days to a working entry, 2026-11-23 to 2026-11-25.
+  Our own `invsqrt` circuit, v1, passes our checker on every input:
+  115 qubits, 2,936 Toffolis, score 364,975, 5.69 times better than the
+  reference (`docs/analysis/invsqrt-v1.md`; this pull request). Next: the
+  official verifiers on Kaggle, then a submission; our own `dfthcsos`
+  loaders
 
 ## Next
 
@@ -154,11 +157,6 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Things seen in passing, not yet acted on. -->
 
-- 2026-11-23: carried from the review of #5 to the next code change:
-  `invsqrt_cost` must flag a zero minimum margin rather than leave the
-  rotations out; eps and the cost should come from one full count; tests
-  for R's phase flip under outcomes "one" and "random"; classical bits
-  kept out of `registers_of_lines`.
 - 2026-11-23, corrected the same day: we first noted that the
   factorization lever of `dfthcsos` looked unused in public (λ_eff 46.9
   against the baseline's 49.3). It is not. The public entry sits at both
@@ -182,6 +180,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: our own `invsqrt` circuit v1 and its generator, the circuit
+  builder, and the fixes carried from #5's review (#7).
 - 2026-11-23: the founder's decisions, what others share, the daily
   watch and its first digest (#6).
 - 2026-11-23: the public `invsqrt` circuit taken apart, and the tools

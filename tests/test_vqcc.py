@@ -6,8 +6,8 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from vqcc.bitsim import (State, invsqrt_errors, invsqrt_reference, live_counts, rotation_count,
-                         summarize)
+from vqcc.bitsim import (State, invsqrt_cost, invsqrt_errors, invsqrt_reference, live_counts,
+                         rotation_count, summarize)
 from vqcc.kmx import check_invsqrt, parse_lines, registers_of_lines, run, z_pow_class
 
 # x on q0..q2 (width 3); q3 holds x0 AND x1, gets a rotation, and is then
@@ -200,3 +200,29 @@ def test_random_outcomes_expose_a_missing_fixup_in_bit_parallel_runs():
     got = State(bad, 4, xs, width=3, outcomes="random", seed=2).run().phase_units()
     wrong = got != ref
     assert wrong.any() and not wrong[(xs & 3) != 3].any()
+
+
+def test_a_bad_reset_flips_the_phase_under_outcomes_one_and_random():
+    ops = parse_lines(["CX q0 q1", "R q1"])
+    assert run(ops, 2, 1, width=1, outcomes="zero")[1] % 2 == 0
+    assert run(ops, 2, 1, width=1, outcomes="one")[1] % 2 == 1
+    seen = {run(ops, 2, 1, width=1, outcomes="random", rng=random.Random(s))[1] % 2 for s in range(40)}
+    assert seen == {0, 1}
+    xs = np.ones(128, dtype=np.uint64)
+    assert (State(ops, 2, xs, width=1, outcomes="one").run().phase_units() == np.uint64(1 << 63)).all()
+    units = State(ops, 2, xs, width=1, outcomes="random", seed=3).run().phase_units()
+    assert set(units.tolist()) == {0, 1 << 63}
+
+
+def test_registers_leave_out_classical_bits():
+    lines = ["APPEND_TO_REGISTER q0 r0", "APPEND_TO_REGISTER b0 r0", "APPEND_TO_REGISTER q1 r0", 'REGISTER r0 "x"']
+    assert registers_of_lines(lines) == {"x": [0, 1]}
+
+
+def test_a_cost_without_margin_is_refused():
+    counts = {"qubits": 3, "toffolis": 10.0, "t_gates": 1.0, "rotations": 2.0}
+    with pytest.raises(ValueError):
+        invsqrt_cost(counts, {"t_per_rotation": None})
+    got = invsqrt_cost(counts, {"t_per_rotation": 20.0})
+    assert got["C"] == 10.0 + (1.0 + 2 * 20.0) / 4 and got["score"] == 3 * got["C"]
+    assert invsqrt_cost({**counts, "rotations": 0.0}, {"t_per_rotation": None})["C"] == 10.25

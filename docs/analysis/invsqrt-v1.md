@@ -1,0 +1,108 @@
+# Our first `invsqrt` circuit (v1)
+
+Claude, 2026-11-23. The circuit is ours: built by `vqcc/invsqrt_v1.py` on
+`vqcc/build.py`, both in this repository. It is the first step of the
+three days (`STATUS.md`): a working entry of our own, to be improved.
+
+## Result (our checker; the official run is still to come)
+
+`python -m vqcc.invsqrt_v1 out.kmx && python -m vqcc.bitsim out.kmx 115`,
+on all 3,133,452 inputs, in the verifier's integer arithmetic:
+
+| | v1 | Reference | Best public (not ours) |
+|---|---:|---:|---:|
+| Qubits | 115 | 260 | 37 |
+| Toffolis | 2,936 (every input, every outcome) | 7,735 | 1,406.3 (mean) |
+| T gates | 1 | 1 | 8.5 |
+| Rotations | 35 | 37 | 33 |
+| T per rotation | 27.14 | 27.28 | 28.97 |
+| C | 3,173.7 | 7,987.6 | 1,647.4 |
+| Score Q × C | 364,975 | 2,076,774 | 60,955 |
+| Ratio to the reference | 5.69 | 1 | 34.07 |
+
+- No input fails. The worst error is 56.2% of the tolerance (x = 1,048,577).
+  The smallest margin is 2.04 × 10⁻¹¹ turn (x = 3,127,790).
+- The input is restored and every workspace qubit is 0 on every input,
+  with every measurement outcome 0, and with outcomes drawn at random
+  (the same phase on every input).
+- The generated file's SHA-256, from this commit: 08f6fc58… (39,560
+  instructions).
+
+## How it works
+
+1. **Normalise.** m = x · 4ˢ, with s the number of leading pairs of zero
+   bits (s = 0 to 10). Four zero tests (15, 7, 3 and 1 Toffolis) set the
+   flags s₃ to s₀, and each flag shifts x by 16, 8, 4 or 2 places with
+   controlled swaps (6, 14, 18 and 20 of them). So m ≥ 2²⁰.
+2. **Square root in place.** The 22 bits of m, with 2j zero bits
+   appended below (j = 14), become the root Q = ⌊√(m · 4ʲ)⌋ (25 bits) and
+   a signed remainder (27 bits), in a signed-digit (non-restoring)
+   square root: one adder per step, whose operand 4Q + 1 or 4Q + 3 is
+   chosen by the root bit before. Then D = 2Q + 1, which is odd and needs
+   no gate: a qubit holding 1 is D's lowest bit. |D − 2^(j+1)√m| ≤ 1.
+3. **Divide, and turn the digits into phase.** 1/√x = 2ˢ/√m ≈ R₀/D with
+   R₀ = 2^(s+j+1). The flags move a single 1 into place (10 controlled
+   swaps). Then 37 steps of signed-digit division: R ← 2R − D if R ≥ 0,
+   else 2R + D, one adder each (27 Toffolis). The digits σₖ = ±1 give
+   R₀/D = Σ σₖ 2^−(k+1) + (a remainder below 2⁻³⁸). Where σₖ = −1 the
+   circuit adds −2⁻ᵏ turn by a rotation on a copy of R's sign bit, and
+   one more rotation centres the truncation error. The digits are never
+   stored.
+4. **Undo** steps 3, 2 and 1.
+
+**Why no digit is stored.** With D odd, every remainder after the first
+step is odd, since 2R ± D is odd. Of the two remainders a step could have
+started from, (R_new + D)/2 and (R_new − D)/2, which differ by D, only
+one is odd. So the step's sign is R_new's bit 1 XOR D's bit 1, two CNOTs.
+The copy of the sign each step makes is cleared this way, and each step
+undoes itself from its result alone. We checked this identity numerically
+before building it (20,000 random cases), and `tests/test_build.py`
+checks the circuit on every input of small sizes.
+
+## Where the cost is
+
+| Stage | Toffolis, forward + back |
+|---|---:|
+| Normalise and undo | 84 + 84 |
+| Place 2^(s+j+1) and remove it | 10 + 10 |
+| Square root and undo (25 steps) | 375 + 375 |
+| Division and undo (37 steps of 27) | 999 + 999 |
+| **Total** | **2,936** |
+
+Qubits (115):
+- the input and its root region: 22 + 28 + 2;
+- the flags and constants: 4 + 2 + 2;
+- the division's remainder: 28;
+- the adder's temporary carries: 27 at most.
+
+## What limits it, and what comes next
+
+**Our reading.**
+
+- **The divisor is wide.** For a relative error of 2⁻²⁵, D needs 26 bits,
+  so every one of the 74 division steps costs 27 Toffolis, and the root
+  region holds 52 qubits throughout. That is two thirds of the Toffolis
+  and half the qubits.
+- **v2:** a short divisor (the 12-bit root) with a correction for the
+  rest. 1/√(4m) = (1/D)(1 + u)^(−1/2) with u = (4m − D²)/D², |u| ≤ 2⁻¹⁰,
+  so a correction term of about 15 bits restores the precision. This
+  brings the divider down to about 13 Toffolis a step and the root
+  region to 23 qubits. The design notes in the public dataset "VQCC
+  Own-Circuit Portfolio" describe a chain of this shape: normalisation
+  with flags, a 12-bit root in place, a small table, a product, and a
+  signed-digit divider that "computes phase". We read those notes as
+  ideas only (`docs/analysis/public-approaches.md`). v1's construction,
+  including the decoding of the signs, is our own.
+- **Smaller levers in v1:**
+  - fewer adder carries (a blocked adder);
+  - the flags kept in qubits that the shift frees;
+  - the angles fitted to spread the error;
+  - fewer division steps.
+
+## Sources
+
+- The adder: C. Gidney, "Halving the cost of quantum addition", Quantum
+  2, 74 (2018): n − 1 Toffolis, with the carries erased by measurement.
+- Non-restoring division and square root are standard computer
+  arithmetic. The decoding of the signs from bit 1 of the result, for an
+  odd divisor, is ours as far as we know.

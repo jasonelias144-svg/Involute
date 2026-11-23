@@ -42,7 +42,7 @@ inverses on all 4,096 inputs, and Berlekamp–Massey with the stages on
   Its peak, 1,864 qubits, is reached in the reverse round's counter
   decrement, while the inverse is held open (the independent review of
   #22 traced it). Undoing the counter and the stack before the inverse
-  opens should save about 14 qubits; not yet tried.
+  opens saves 14 qubits: done in A1.1, below.
 
 ## Ψ = 1/σ′ at the roots: the open decision
 
@@ -231,17 +231,57 @@ A1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
 fewer instructions than A0 mostly through CNOTs, 62.1 million → 37.6
 million. CZs fall from 9.9 million to 5.0 million.
 
+## Design A1.1: the peak lowered
+
+Two changes, with the same circuits otherwise (#27):
+- **The counter and the stack are undone before the inverse opens.** In
+  the reverse round, `_decrement`, the counter's update and `_pop` used
+  to run after the open inverse's phase fixes. They read only rep, ret,
+  Δ and the round number. Nothing between the two places changes those,
+  and the phase fixes there are Z gates on qubits that these steps use
+  only as controls, so moving them is exact. Their 8-qubit constant and
+  carries then never coexist with the inverse's intermediates. The
+  locator stage's peak falls by 14 qubits (1,864 → 1,850 with
+  Itoh–Tsujii, 1,843 → 1,829 with the tower), with the same Toffolis.
+- **Normalisation uses the layout's inverse.** With the tower in the
+  locator stage, normalisation's two Itoh–Tsujii inverses (61 ancillas)
+  would set the peak at 1,835. Through the tower they cost 284 fewer
+  Toffolis (166,760 → 166,476), and the peak stays at 1,829.
+
+| | A1 (submitted) | A1.1 |
+|---|---|---|
+| Toffolis | 866,918 | 866,634 |
+| Qubits | 1,843 | 1,829 |
+| Classical bits | 503,366 | 503,022 |
+| Instructions | 47,225,175 | 47,210,135 |
+| R · Q² · T at zero failures | 3.508 × 10¹² | 3.454 × 10¹² (1.6% better) |
+| Against the reference | 6.97 times | 7.08 times |
+
+A1.1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
+0988e07aaabdba8573109bf8d6a82c7dd0a6766d7d570c77aa9afb69be2c319e.
+
+A0 built from the same code now has 1,850 qubits; its normalisation is
+unchanged. The A0 and A1 files that were submitted are those of commits
+8228622 and b819eb7 (`docs/LEDGER.md`).
+
 **Not yet tried:** better product formulas. GF(64)'s product is known to
 need 15 products, not our Karatsuba's 18. At that, a position would cost
 83 Toffolis, and the inverses in the locator stage 69.
 
 ## Next
 
-1. The official verifier on Kaggle (the gate), then a submission with our
-   `invsqrt` v1.1.
-2. Ψ by the Euclid above, in the zero words. It would replace A1's
+1. A0 and A1 passed the official verifier and were submitted: 2.84051
+   and 3.45271 (`docs/LEDGER.md`). A0's score implies one failed shot in
+   the hidden evaluation (R = 1.1967); A1's implies none. Find out why:
+   first an exhaustive check of A0's scan position over every D, as the
+   review of #24 did for A1's.
+2. A1.1 through the gate, then a submission.
+3. Design B: the decoder inside the syndrome registers (the briefs in
+   `docs/briefs/`). At the public decoders' 900 qubits, the same
+   Toffolis would be worth about 4.2 times again.
+4. Ψ by the Euclid above, in the zero words. It would replace A1's
    tower inverse at each position (78 Toffolis) with linear maps, for about
    23 Toffolis a position, at the cost of the Euclid and its degenerate
    shots. A1 already takes most of that gain.
-3. Fewer CNOTs in the scan, if the file's size or the verifier's time
+5. Fewer CNOTs in the scan, if the file's size or the verifier's time
    needs it.

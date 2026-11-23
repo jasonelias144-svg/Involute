@@ -61,7 +61,8 @@ class Builder:
     def bit(self) -> int:
         """A classical bit: a recycled one if any (see `release_bits`), else
         a new one. While `bit_log` is a list, every bit handed out is
-        appended to it."""
+        appended to it. A recycled bit holds a stale value, not 0: write it
+        (HMR, BIT_STORE0/1) before anything reads it."""
         if self.free_bits:
             k = self.free_bits.pop()
         else:

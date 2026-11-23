@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 155 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 155 tests pass and 1 is skipped (`python -m pytest -q`, about 6 minutes)
 
 ## Now
 
@@ -68,7 +68,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   `claude/dqi-scan`. It inverts σ′(β) at every position, 243 Toffolis
   each, and applies the mask's phase as CZs conditioned on classical bits.
   Measured: 1,864 qubits, 1,515,083 Toffolis and 79.6 million
-  instructions, about 3.9 times the reference if no shot fails
+  instructions, about 3.9 times better than the reference if no shot fails
   (`docs/analysis/dqi-design-a.md`). Next: the official verifier on
   Kaggle, then Ψ = 1/σ′ at the roots, which would cut the scan's 220-Toffoli
   inverse. In parallel, a decoder inside the syndrome registers (design B),

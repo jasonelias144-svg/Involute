@@ -8,12 +8,48 @@ Parts marked **[ours, private]** are our own unpublished results. Please do
 not publish them. Everything else is public mathematics or public
 information about the competition.
 
+## What held from your earlier work
+
+Your earlier turns found real structure. Some of it has now been checked:
+- **Correlated coefficient rounding** (your T₃ compensation of the slope
+  error, generalised).
+  - ChatGPT proved it for every degree and built a complete 24-bin cubic
+    table with precisions (31, 27, 22, 17).
+  - We ran that arithmetic exactly on all 3,133,452 inputs. The worst
+    error is 0.633 of the tolerance, and no input fails.
+  - Your idea is now part of a verified model.
+- **Cyclic-wrap routing:** your identity is sound. After a cyclic shift by
+  k, slot m carries weight θ_(m+1) if m ≥ k and θ_(m+26) otherwise. That
+  holds even with independently fitted angles.
+- **Phasing local carries directly** is an exact identity for dyadic
+  weights.
+
+## What a specification must settle
+
+An independent audit of your record (ChatGPT's) found these gaps. Please
+address each one explicitly:
+1. **Signed terms.** A small negative two's-complement value does not
+   have zero upper bits: −1/16 in 4 bits is 1111. Declare each term's
+   representation (two's complement, offset or sign-magnitude) and phase
+   it accordingly.
+2. **Carry counters.** Three digits of 31 sum to 93, which is 29 plus two
+   carries of 32. Count the carry bits for each accumulation, not "one per
+   addition".
+3. **Borrowed input wires** must be restored as quantum data, correlations
+   and phases included. CX, Z, CX on a dirty wire leaves Z on both wires.
+   An HMR of a borrowed wire destroys it.
+4. **Wrap predicates cost gates.** w_m = [m < k] is not affine in the bits
+   of k. Count the gates that make and unmake the predicates and the
+   variable cyclic shift itself, not only the ANDs after them.
+5. **Angles fitted by linear programming** must be fitted to the circuit's
+   actual predicates, including carry events. For example, with carries
+   phased directly, θ₂ ≡ 2θ₁ must hold.
+
 ## What we ask, and how to answer
 
-Your earlier turns found real structure: cyclic-wrap phase placement,
-disjoint slots, carries handled in the phase. They also showed something
-else. A cost ledger written before the design is fully specified moved by
-about 10% a round, as leaks were found.
+Your last ledgers moved by about 10% a round, as leaks were found. That
+is what happens when costs are written before the design is fully
+specified.
 
 So this time we ask for **specifications, not ledgers.** A specification
 gives every register with its width, every stage in order (forward and

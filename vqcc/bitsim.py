@@ -2,11 +2,15 @@
 
 Written by Claude for Involute. Same semantics as `vqcc.kmx`. Used for:
 - `invsqrt_errors`: the exact phase error of an `invsqrt` circuit on every
-  input, with every measurement outcome 0 (so phase fix-up blocks are not
-  exercised: the official verifier checks those);
+  input, in the verifier's own integer arithmetic (units of 2^-64 turns),
+  with every measurement outcome 0, 1 or drawn at random once per input;
+- `invsqrt_cost`: the mean Toffolis, T gates and rotations that run, and
+  from them the verifier's cost C and score Q * C;
 - `live_counts`: how many qubits are nonzero, in some input, after each
-  instruction (with random measurement outcomes per input), to see whether
-  qubits could be shared.
+  instruction, to see whether qubits could be shared.
+
+Limits: one draw of the measurement outcomes per input, where the official
+verifier draws 64, so this is a fast screen, not a substitute for it.
 
 Usage: python -m vqcc.bitsim circuit.kmx NUM_QUBITS
 """
@@ -17,10 +21,13 @@ import sys
 
 import numpy as np
 
-from .kmx import Op, parse
+from .kmx import OUTCOMES, Op, parse, registers, z_pow_class
 
 U1 = np.uint64(1)
 SHIFTS = np.arange(64, dtype=np.uint64)
+MASK64 = (1 << 64) - 1
+INVSQRT_MAX_X = 3133452
+PRECISION_BITS = 24
 
 
 def pack(values: np.ndarray, nbits: int) -> tuple[np.ndarray, np.ndarray]:
@@ -47,23 +54,35 @@ def unpack(plane: np.ndarray) -> np.ndarray:
 class State:
     def __init__(self, ops: list[Op], nq: int, xs: np.ndarray, width: int = 22,
                  outcomes: str = "zero", seed: int = 0):
+        if outcomes not in OUTCOMES:
+            raise ValueError(f"outcomes must be one of {OUTCOMES}")
         planes, self.mask = pack(xs, width)
         self.n = len(xs)
         self.w = planes.shape[1]
         self.q = np.zeros((nq, self.w), dtype=np.uint64)
         self.q[:width] = planes
-        self.sign = np.zeros(self.w, dtype=np.uint64)   # half turns
-        self.acc = np.zeros(self.w * 64, dtype=np.uint64)  # Z_POW, in 2^-64 turns
-        self.toffolis = np.zeros(self.w * 64, dtype=np.int64)
+        self.sign = np.zeros(self.w, dtype=np.uint64)       # half turns
+        self.acc = np.zeros(self.w * 64, dtype=np.uint64)   # Z_POW, in 2^-64 turns
+        self.bad_reset = np.zeros(self.w, dtype=np.uint64)  # lanes where R reset a 1
+        lanes = self.w * 64
+        self.toffolis = np.zeros(lanes, dtype=np.int64)
+        self.t_gates = np.zeros(lanes, dtype=np.int64)
+        self.rotations = np.zeros(lanes, dtype=np.int64)
         self.ops, self.outcomes = ops, outcomes
         self.rng = np.random.default_rng(seed)
 
-    def _random_plane(self) -> np.ndarray:
+    def _outcome_plane(self) -> np.ndarray:
+        if self.outcomes == "zero":
+            return np.zeros(self.w, dtype=np.uint64)
+        if self.outcomes == "one":
+            return np.full(self.w, MASK64, dtype=np.uint64)
         hi = self.rng.integers(0, 2**32, size=self.w, dtype=np.uint64)
         lo = self.rng.integers(0, 2**32, size=self.w, dtype=np.uint64)
         return (hi << np.uint64(32)) | lo
 
-    def run(self, hook=None, count_toffolis: bool = False):
+    def run(self, hook=None, count: bool = False):
+        """Run the circuit. With count, tally per input the Toffolis, T gates
+        and rotations that run (a conditioned gate counts only when it runs)."""
         q, zero = self.q, np.zeros(self.w, dtype=np.uint64)
         bits: dict[int, np.ndarray] = {}
         stack = [self.mask]
@@ -96,20 +115,31 @@ class State:
                     units = round(ang * (1 << 63)) % (1 << 64)  # half turns -> 2^-64 turns
                     on = unpack(m & q[a[0]]).astype(bool)
                     self.acc[on] += np.uint64(units)
+                    if count:
+                        kind = z_pow_class(ang)
+                        if kind != "clifford":
+                            tally = self.t_gates if kind == "t" else self.rotations
+                            tally += unpack(m).astype(np.int64)
                 elif name == "HMR":
-                    b = zero if self.outcomes == "zero" else self._random_plane()
+                    b = self._outcome_plane()
                     self.sign ^= m & b & q[a[0]]
                     q[a[0]] &= ~m
                     bits[a[1]] = (bits.get(a[1], zero) & ~m) | (b & m)
                 elif name == "R":
+                    hit = m & q[a[0]]
+                    self.bad_reset |= hit
+                    if self.outcomes != "zero":
+                        self.sign ^= hit & self._outcome_plane()
                     q[a[0]] &= ~m
                 elif name == "BIT_STORE0":
                     bits[a[0]] = bits.get(a[0], zero) & ~m
+                elif name == "BIT_STORE1":
+                    bits[a[0]] = bits.get(a[0], zero) | m
                 elif name == "BIT_INVERT":
                     bits[a[0]] = bits.get(a[0], zero) ^ m
                 else:
                     raise ValueError(f"unknown instruction {name}")
-                if count_toffolis and name in ("CCX", "CCZ", "CSWAP"):
+                if count and name in ("CCX", "CCZ", "CSWAP"):
                     self.toffolis += unpack(m).astype(np.int64)
             if hook is not None:
                 hook(k, name, a, q)
@@ -126,49 +156,74 @@ class State:
         return out[: self.n]
 
 
-def invsqrt_errors(ops: list[Op], nq: int, hi: int = 3133452, chunk: int = 1 << 18,
-                   outcomes: str = "zero", seed: int = 0):
-    """Exact phase error, in turns, of an `invsqrt` circuit on x = 1..hi.
+def invsqrt_reference(xs) -> tuple[np.ndarray, np.ndarray]:
+    """The verifier's target (mod 1 turn) and tolerance, in 2^-64 turns:
+    r = isqrt(2^130 // x); target = (r + 1) >> 1; tol = min(r >> 25, 2^63)."""
+    rs = [math.isqrt((1 << 130) // int(x)) for x in xs]
+    target = np.array([((r + 1) >> 1) & MASK64 for r in rs], dtype=np.uint64)
+    tol = np.array([min(r >> (PRECISION_BITS + 1), 1 << 63) for r in rs], dtype=np.uint64)
+    return target, tol
 
-    Returns (errors as float64, clean: x restored and workspace 0 on every
-    input). With outcomes "zero" the fix-up blocks are not exercised; with
-    "random" each input gets one random draw of every outcome, so a wrong
-    fix-up shows as a half-turn error on about half the inputs it touches.
+
+def invsqrt_errors(ops: list[Op], nq: int, hi: int = INVSQRT_MAX_X, chunk: int = 1 << 18,
+                   outcomes: str = "zero", seed: int = 0):
+    """Exact phase error of an `invsqrt` circuit on x = 1..hi.
+
+    Returns (error, tolerance, clean): error as int64 and tolerance as
+    uint64, both in 2^-64 turns, and clean = x restored, workspace 0 and
+    no bad reset, on every input. With "random" outcomes each input gets
+    one draw, so a wrong fix-up shows as a half-turn error on about half
+    the inputs it touches.
     """
-    errs, clean = [], True
+    errs, tols, clean = [], [], True
     for lo in range(1, hi + 1, chunk):
         xs = np.arange(lo, min(hi, lo + chunk - 1) + 1, dtype=np.uint64)
         st = State(ops, nq, xs, outcomes=outcomes, seed=seed + lo).run()
-        clean &= bool(np.array_equal(st.register(0, 22), xs)) and not st.q[22:].any()
-        ph = st.phase_units()
-        # Target 2^64 / sqrt(x) mod 2^64, exactly: floor(sqrt(2^128 / x)).
-        target = np.array([math.isqrt((1 << 128) // int(x)) & ((1 << 64) - 1) for x in xs],
-                          dtype=np.uint64)
-        d = (ph - target).astype(np.int64)  # wraps mod 2^64 to a signed difference
-        errs.append(d.astype(np.float64) / 2.0**64)
-    return np.concatenate(errs), clean
+        clean &= (bool(np.array_equal(st.register(0, 22), xs)) and not st.q[22:].any()
+                  and not st.bad_reset.any())
+        target, tol = invsqrt_reference(xs)
+        errs.append((st.phase_units() - target).view(np.int64))  # in [-1/2, 1/2) turns
+        tols.append(tol)
+    return np.concatenate(errs), np.concatenate(tols), clean
 
 
-def summarize(err: np.ndarray, n_rot: int) -> dict:
-    """The verifier's precision figures from the errors of x = 1..len(err)."""
-    x = np.arange(1, len(err) + 1, dtype=np.float64)
-    tol = 2.0**-24 / np.sqrt(x)
-    ratio = np.abs(err) / tol
-    margin = tol - np.abs(err)
+def summarize(err: np.ndarray, tol: np.ndarray, n_rot: float) -> dict:
+    """The verifier's precision figures, from errors and tolerances in
+    2^-64 turns of x = 1..len(err)."""
+    used = np.abs(err).view(np.uint64)
+    failing = int((used > tol).sum())
+    ratio = used / tol.astype(np.float64)
+    margin = tol.astype(np.int64) - used.astype(np.int64)
     i, j = int(np.argmax(ratio)), int(np.argmin(margin))
-    eps = math.pi * float(margin[j]) / n_rot if n_rot else None
+    min_margin = int(margin[j])
+    eps = math.pi * min_margin / 2**64 / n_rot if n_rot and min_margin > 0 else None
     return {
+        "failing_inputs": failing,
         "worst_ratio": float(ratio[i]), "worst_x": i + 1,
-        "min_margin_turns": float(margin[j]), "min_margin_x": j + 1,
+        "min_margin_turns": min_margin / 2**64, "min_margin_x": j + 1,
         "eps": eps,
-        "t_per_rotation": 0.56 * math.log2(1 / eps) + 5.3 if eps and eps > 0 else None,
+        "t_per_rotation": 0.56 * math.log2(1 / eps) + 5.3 if eps else None,
     }
+
+
+def invsqrt_cost(ops: list[Op], nq: int, s: dict, step: int = 1, seed: int = 1) -> dict:
+    """Mean Toffolis, T gates and rotations that run (random outcomes, one
+    draw per input, every `step`-th x), and the verifier's C and score."""
+    xs = np.arange(1, INVSQRT_MAX_X + 1, step, dtype=np.uint64)
+    st = State(ops, nq, xs, outcomes="random", seed=seed).run(count=True)
+    tof = float(st.toffolis[: st.n].mean())
+    t_gates = float(st.t_gates[: st.n].mean())
+    n_rot = float(st.rotations[: st.n].mean())
+    t_total = t_gates + (n_rot * s["t_per_rotation"] if n_rot and s["t_per_rotation"] else 0.0)
+    c = tof + t_total / 4
+    return {"qubits": nq, "toffolis": tof, "t_gates": t_gates, "rotations": n_rot,
+            "C": c, "score": nq * c}
 
 
 def live_counts(ops: list[Op], nq: int, xs: np.ndarray, width: int = 22, first: int | None = None,
                 seed: int = 0) -> np.ndarray:
     """Qubits first..nq-1 (by default the workspace, width..nq-1) that are
-    nonzero in some input, after each instruction."""
+    nonzero in some input, after each instruction (random outcomes)."""
     first = width if first is None else first
     st = State(ops, nq, xs, width=width, outcomes="random", seed=seed)
     cur = np.array([bool(st.q[i].any()) for i in range(nq)])
@@ -185,27 +240,28 @@ def live_counts(ops: list[Op], nq: int, xs: np.ndarray, width: int = 22, first: 
 
 
 def rotation_count(ops: list[Op]) -> int:
-    """Z_POW instructions that are neither Clifford nor T: angles (in half
-    turns) that are not a multiple of 1/4. These are the ones the verifier
-    prices as synthesized rotations."""
-    n = 0
-    for op in ops:
-        if op.name == "Z_POW" and (op.angle * 4).denominator != 1:
-            n += 1
-    return n
+    """Z_POW instructions that are neither Clifford nor T, in the circuit
+    (not the number that run; see `invsqrt_cost` for that)."""
+    return sum(1 for op in ops if op.name == "Z_POW" and z_pow_class(op.angle) == "rotation")
 
 
 def main(argv: list[str]) -> None:
-    ops = parse(argv[1])
-    nq = int(argv[2])
-    err, clean = invsqrt_errors(ops, nq)
-    s = summarize(err, rotation_count(ops))
+    path, nq = argv[1], int(argv[2])
+    regs = registers(path)
+    if list(regs) != ["x"] or regs["x"] != list(range(22)):
+        raise SystemExit(f"expected one register x on q0..q21, found {regs}")
+    ops = parse(path)
+    err, tol, clean = invsqrt_errors(ops, nq)
+    err_r, tol_r, clean_r = invsqrt_errors(ops, nq, outcomes="random", seed=1)
+    cost0 = invsqrt_cost(ops, nq, {"t_per_rotation": None}, step=97)
+    s = summarize(err, tol, cost0["rotations"])
     print(f"clean on every input: {clean}")
+    print(f"with random outcomes: clean {clean_r}, same phase on every input {bool(np.array_equal(err, err_r))}")
     for k, v in s.items():
         print(f"{k}: {v}")
-    err_r, clean_r = invsqrt_errors(ops, nq, outcomes="random", seed=1)
-    same = bool(np.array_equal(err, err_r))
-    print(f"with random measurement outcomes: clean {clean_r}, same phase on every input {same}")
+    if s["failing_inputs"] == 0 and clean:
+        for k, v in invsqrt_cost(ops, nq, s).items():
+            print(f"{k}: {v}")
 
 
 if __name__ == "__main__":

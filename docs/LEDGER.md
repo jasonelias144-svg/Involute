@@ -39,5 +39,5 @@ Every idea tried, kept even when it failed.
 
 | Date | Idea | From | Task | Outcome |
 |---|---|---|---|---|
-| 2026-11-23 | Save a qubit in the public `invsqrt` circuit by relabelling its workspace (37 to 36) | Claude | `invsqrt` | Fails: all 15 workspace qubits are in use at once during 18,621 of 60,767 instructions |
+| 2026-11-23 | Save a qubit in the public `invsqrt` circuit by relabelling its workspace (37 to 36) | Claude | `invsqrt` | Fails: all 37 qubits are in use at once during 10,262 of 60,767 instructions (all 15 workspace qubits during 18,621) |
 | 2026-11-23 | Cheaper rotations through a wider precision margin | Claude | `invsqrt` | Small: at most about 0.9% of C for a ten-fold margin, and the public circuit's margin is already evened out across x; not pursued |

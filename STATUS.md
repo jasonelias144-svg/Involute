@@ -13,7 +13,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 - Where: nothing live. Nothing has been submitted to the competition yet.
 - Version: none
-- Last check: 2026-11-23, the 18 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 29 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -121,11 +121,13 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
   against the baseline's 49.3). It is not. The public entry sits at both
   accuracy limits (error_1 and error_2 at 0.0199999 Ha, the limit 0.020)
   and 1.2 × 10⁻⁹ Ha above the gap floor (E_gap = 3.9148980012), with
-  Λ = 283.1 at (R, B, C) = (9, 127, 46), b_rot = 7, J = 5. What is left
+  Λ = 283.1 at (R, B, C) = (9, 127, 46), b_rot = 7, J = 5 (the shape
+  from the entry's `submission.npz`, the rest from the verifier's output;
+  the gap is 1.2 × 10⁻⁹ Ha above the floor of 3.914898). What is left
   there is a lower Λ at the same accuracy, which is hard.
-- 2026-11-23: the public `invsqrt` circuit has no polish left: no qubit
-  can be shared, and its precision margin is evened out across x
-  (`docs/analysis/invsqrt-public-best.md`).
+- 2026-11-23: in the public `invsqrt` circuit, the two levers we checked
+  are spent: no qubit can be shared by relabelling, and its precision
+  margin is evened out across x (`docs/analysis/invsqrt-public-best.md`).
 - 2026-11-23: the public best's `invsqrt` circuit runs at 99.95% of the
   error tolerance (worst at x = 252), so it has no precision margin left
   to trade.

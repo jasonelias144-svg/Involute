@@ -4,6 +4,8 @@ kickmix.so
 *.fcidump
 verifiers/
 sample_submission/
+*.kmx
+*.kmb
 
 # Python
 __pycache__/

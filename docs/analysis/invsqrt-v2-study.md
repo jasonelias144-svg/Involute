@@ -87,13 +87,31 @@ a truncation bias did not rescue a higher cut.
 | Started flag or numerator placement | about 180 |
 | **Total** | **about 2,700** |
 
-Qubits at the peak, during the division: about 24 (the input region, root
-and residual), 4 flags, 1 constant, 13 for the window of the remainder, 16
-for the numerator's correction bits, 12 carries and 2 more: about 72 to 80.
+Qubits at the peak, during the division:
+- about 24 for the input region (root and residual);
+- 4 flags and 1 constant;
+- 14 for the remainder;
+- 13 for the adder's carries, and 2 more;
+- the numerator's correction, which streams into the remainder one bit per
+  step, and so has to be held, moved by s, all through the division: G's 17
+  to 21 bits, plus 10 qubits of room for the shift.
 
-So about 75 × (2,700 + 33 rotations × 27.7 / 4) ≈ 220,000, against v1.1's
-351,532. The public board's score would go from 1.808 to about 2.11. Most
-of the gain is qubits; the Toffolis stay near v1.1's.
+That makes about 85 to 95. Built plainly, then: about 90 × (2,700 + 33
+rotations × 27.7 / 4) ≈ 260,000 to 290,000, against v1.1's 351,532. That
+would take the public board's score from 1.808 to about 1.93 to 2.0.
+
+**Corrected on 2026-11-23,** the day the note was written. Its first version
+counted the correction as 16 qubits with no room for the shift, and gave
+about 75 qubits and 220,000. Reaching 75 would take keeping registers in
+one another's places: the room for the shift used as the adder's carries,
+or the shift done by conditioned steps instead of moved data (10 steps at
+about 26 Toffolis each way, a wash at this size).
+
+**What that means for the order of work.** A plain v2 is a modest step:
+about 7 to 11% on the overall score, for two or three days of building.
+The public best's 37 qubits show that a different layout exists. Its gain
+is in keeping the whole division inside the input region, and that is what
+to study before building.
 
 **The public best is much further on** (37 qubits, 1,406 Toffolis). The
 design notes of "VQCC Own-Circuit Portfolio" describe the same chain (a

@@ -29,8 +29,10 @@ not depend on them):
 - The input is restored and every workspace qubit is 0 on every input,
   with every measurement outcome 0, and with outcomes drawn at random
   (the same phase on every input).
-- The generated file's SHA-256, from this commit: 08f6fc58… (39,560
-  instructions).
+- The generated file's SHA-256: d09e097b… (39,560 instructions). The
+  first build, 08f6fc58…, wrote its half-turn angle as "1", which
+  kickmix refuses (it wants "1.0"); the circuit is otherwise the same
+  (#9).
 
 ## How it works
 

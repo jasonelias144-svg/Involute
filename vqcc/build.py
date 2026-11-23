@@ -301,11 +301,15 @@ class Builder:
 
 
 def _decimal(t: Fraction) -> str:
-    """An exact decimal for a dyadic fraction (as kickmix writes angles)."""
+    """An exact decimal for a dyadic fraction, always with a point and at
+    least one digit after it: kickmix's parser requires an angle to match
+    [-+]?[0-9]+\\.[0-9]+, so a half turn is written 1.0, not 1."""
     num, den = t.numerator, t.denominator
     assert den & (den - 1) == 0, "angles must be dyadic"
     k = den.bit_length() - 1
-    digits = num * 5**k
-    s = str(digits).rjust(k + 1, "0")
-    out = s[:-k] + "." + s[-k:] if k else s
-    return out.rstrip("0").rstrip(".") if "." in out else out
+    if k == 0:
+        return f"{num}.0"
+    digits = str(abs(num) * 5**k).rjust(k + 1, "0")
+    out = ("-" if num < 0 else "") + digits[:-k] + "." + digits[-k:]
+    out = out.rstrip("0")
+    return out + "0" if out.endswith(".") else out

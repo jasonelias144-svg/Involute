@@ -29,7 +29,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   Our own `invsqrt` circuit, v1, passes our checker on every input:
   115 qubits, 2,936 Toffolis, score 364,975, 5.69 times better than the
   reference (`docs/analysis/invsqrt-v1.md`; this pull request). Next: the
-  official verifiers on Kaggle, then a submission; our own `dfthcsos`
+  official verifiers on Kaggle, then a submission. The first official
+  run stopped at reading the file: kickmix wants every angle written
+  with a point ("1.0", not "1"); fixed in #9. Our own `dfthcsos`
   loaders
 
 ## Next
@@ -182,6 +184,7 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: angles written as kickmix reads them, with a point (#9).
 - 2026-11-23: our own `invsqrt` circuit v1 and its generator, the circuit
   builder, and the fixes carried from #5's review (#7).
 - 2026-11-23: the founder's decisions, what others share, the daily

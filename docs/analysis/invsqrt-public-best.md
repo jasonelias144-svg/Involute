@@ -64,7 +64,11 @@ Instruction numbers are 0-based and leave out the 23 register lines.
   positive; the rest negative), all fall between instructions 13,675 and
   17,658, and so does one T gate (−¼ half turn). The bits the rotations
   act on add up to (1/√x mod ⅛) − ⅛ turns; with that T gate, to
-  (1/√x mod ¼) − ¼; Clifford gates supply the top two bits. So the
+  (1/√x mod ¼) − ¼; Clifford gates supply the top two bits. The
+  independent review of #5 found this holds, with every outcome 0, on all
+  but 2 of 64,323 sampled inputs, and that the other 12 T gates add
+  multiples of a quarter turn, mostly in fix-ups; we have not re-run
+  that check. So the
   circuit applies 36 bits of 1/√x, 33 of them by rotation, and never
   holds them all at once:
   - the rotations act on 8 qubits: q36 twelve times, q0 and q35 six
@@ -82,7 +86,8 @@ Instruction numbers are 0-based and leave out the 23 register lines.
   x we looked at (x below 256, to 4,095, to 65,535, to 2²⁰, and above), so
   the angles were evidently tuned to even it out.
 - **Qubits:** all 37 qubits are in use (nonzero for some input) at the
-  same time during 10,262 instructions, from instruction 344 to 59,820;
+  same time during 10,262 instructions, between instructions 344 and
+  59,820;
   all 15 workspace qubits are, during 18,621. No qubit can be saved by
   relabelling.
 

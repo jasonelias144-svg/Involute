@@ -9,7 +9,9 @@ handbook; they never loosen it.
 
 1. Read `STATUS.md` and the open pull requests (handbook P1).
 2. Work on a branch; never push to `main` (P3).
-3. End by pushing, updating `STATUS.md` on your branch, and opening or
+3. Read the newest digest in `docs/watch/`: what the other participants
+   and the hosts published since.
+4. End by pushing, updating `STATUS.md` on your branch, and opening or
    updating the pull request (P1).
 
 ## Who decides
@@ -30,27 +32,42 @@ to the founder (P5).
 - **Data:** none kept here. The competition's data stays on Kaggle or
   in a session's scratch space (below).
 - **Checking circuits:** the competition's own verifiers, run on Kaggle's
-  machines (`docs/PLAN.md`, "How circuits are checked").
+  machines (`docs/PLAN.md`, "How circuits are checked"); our own fast
+  screens in `vqcc/` first.
 - **Merge method:** squash
-- **Release:** none. Competition submissions go to Kaggle, never without
-  the founder's go-ahead.
+- **Release:** none. Competition submissions go to Kaggle from the
+  founder's account, made by the technical lead under the founder's
+  standing go-ahead (2026-11-23), after the gate in `docs/RULES.md` ("Our
+  submissions"), each reported to the founder the same day.
 
 ## Rules specific to this repository
 
 - **Private until 2027-01-20.** The competition forbids sharing code
-  outside the team before it ends. Nothing from here is posted, published
+  outside the team before it ends, and the founder keeps the details of
+  our solutions private until then (`docs/RULES.md`, "Ours stays
+  private"). Nothing from here is posted, published
   or pasted anywhere public before then, except what the founder decides
-  to publish as a public Kaggle notebook (`docs/RULES.md`), and the
-  handbook registry's one-line entry naming this repository as private.
+  to publish as a public Kaggle notebook (`docs/RULES.md`), the handbook
+  registry's one-line entry naming this repository as private, and the
+  handbook's decision 0009 (the Kaggle account handed to the technical
+  lead, and the safeguards on it; no methods and no results).
 - **No competition data in the repository.** The verifiers, `kickmix.so`,
   the sample submissions and the FCIDUMP file stay on Kaggle or in a
   session's scratch space; our own circuits and code are kept here.
 - **One Kaggle account.** Only the founder's account that accepted the
-  rules enters or submits.
+  rules enters or submits. The technical lead manages it for this
+  project, alongside the project's GitHub repositories (the founder,
+  2026-11-23): notebooks, datasets and submissions, private unless the
+  founder decides otherwise. Its token lives only in the session
+  environment's network secrets: never printed, written, or asked for in
+  a conversation. Every session in that environment can use it, not only
+  this project's; the limit to this project is kept by practice.
 - **Nothing counts until it passes the official verifier,** under more
   than one salt, with its cost recorded.
-- **Every idea is credited** in `docs/LEDGER.md`, whoever it came from,
-  and every attempt is kept, failures included.
+- **Credit, as the handbook's decision 0008 says:** who wrote each part
+  is said, and the published work we learn from (papers, public
+  notebooks, discussions) is cited by title in `docs/LEDGER.md`. Every
+  attempt is kept there, failures included.
 - **No personal data:** no account names (the GitHub owner's name in the
   handbook links aside, which the handbook requires), no personal
   circumstances.

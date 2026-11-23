@@ -13,14 +13,17 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 - Where: nothing live. Nothing has been submitted to the competition yet.
 - Version: none
-- Last check: 2026-11-23, the 8 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 18 tests pass (`python -m pytest -q`)
 
 ## Now
 
-- Claude: notes on the parallel study (arXiv:2610.22367) as paper 6
-  (this pull request)
-- Claude: taking apart the public best `invsqrt` circuit (37 qubits) on
-  Kaggle's machines
+- Claude: the public best `invsqrt` circuit taken apart
+  (`docs/analysis/invsqrt-public-best.md`), and our first tools, which
+  check an `invsqrt` circuit on every input in seconds (`vqcc/`; this
+  pull request)
+- Claude: a three-day sprint, 2026-11-23 to 2026-11-25, if the founder
+  confirms (open question below); next, designing our own `invsqrt`
+  circuit with these tools
 
 ## Next
 
@@ -44,6 +47,12 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
+- For the founder: "Yes, let's start with a three-day competition
+  attempt" (2026-11-23), after "A three-day attempt seems unnecessarily
+  short" earlier the same day. Asked which is meant: three days to start,
+  with a checkpoint on 2026-11-25 and the founder's decision whether to go
+  on, or three days in all. Recommendation: the first, which keeps the
+  59-day plan.
 - For the founder: a standing go-ahead for verified submissions that the
   technical lead reports, or a go-ahead for each one (asked 2026-11-23).
   Recommendation: a standing go-ahead for any submission that passes all
@@ -107,10 +116,16 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Things seen in passing, not yet acted on. -->
 
-- 2026-11-23: the public best's `dfthcsos` entry has λ_eff = 46.9, barely
-  below the baseline's 49.3: its 13.3× comes from the circuits and from
-  b_rot = 7, not from the factorization. The factorization lever (λ_eff
-  toward the floor's 19.2) looks unused in public.
+- 2026-11-23, corrected the same day: we first noted that the
+  factorization lever of `dfthcsos` looked unused in public (λ_eff 46.9
+  against the baseline's 49.3). It is not. The public entry sits at both
+  accuracy limits (error_1 and error_2 at 0.0199999 Ha, the limit 0.020)
+  and 1.2 × 10⁻⁹ Ha above the gap floor (E_gap = 3.9148980012), with
+  Λ = 283.1 at (R, B, C) = (9, 127, 46), b_rot = 7, J = 5. What is left
+  there is a lower Λ at the same accuracy, which is hard.
+- 2026-11-23: the public `invsqrt` circuit has no polish left: no qubit
+  can be shared, and its precision margin is evened out across x
+  (`docs/analysis/invsqrt-public-best.md`).
 - 2026-11-23: the public best's `invsqrt` circuit runs at 99.95% of the
   error tolerance (worst at x = 252), so it has no precision margin left
   to trade.
@@ -122,6 +137,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the public `invsqrt` circuit taken apart, and the tools
+  `vqcc/` (#5).
 - 2026-11-23: the parallel study (#4): notes on arXiv:2610.22367 as
   paper 6 in `docs/references/`.
 - 2026-11-23: the founder's decisions (#3): CC0 and Apache 2.0, settings,

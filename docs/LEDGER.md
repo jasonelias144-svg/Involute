@@ -16,7 +16,7 @@ the final account is honest whatever the result.
 
 | Week | Founder's hours | Submissions | Kaggle CPU hours | Notes |
 |---|---|---|---|---|
-| 2026-11-23 | | 0 | about 1 | Rules accepted; repository set up; the reference and the public best verified |
+| 2026-11-23 | | 0 | about 1.1 | Rules accepted; repository set up; the reference and the public best verified; the public circuits written out as text for analysis |
 
 ## Verified results, by task
 
@@ -39,3 +39,5 @@ Every idea tried, kept even when it failed.
 
 | Date | Idea | From | Task | Outcome |
 |---|---|---|---|---|
+| 2026-11-23 | Save a qubit in the public `invsqrt` circuit by relabelling its workspace (37 to 36) | Claude | `invsqrt` | Fails: all 15 workspace qubits are in use at once during 18,621 of 60,767 instructions |
+| 2026-11-23 | Cheaper rotations through a wider precision margin | Claude | `invsqrt` | Small: at most about 0.9% of C for a ten-fold margin, and the public circuit's margin is already evened out across x; not pursued |

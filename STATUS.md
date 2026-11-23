@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 141 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 155 tests pass (`python -m pytest -q`)
 
 ## Now
 

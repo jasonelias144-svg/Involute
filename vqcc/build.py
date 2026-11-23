@@ -35,6 +35,9 @@ class Builder:
         self.free: list[int] = []
         self.num_bits = 0
         self.live: set[int] = set()
+        self.bit_registers: list[tuple[str, list[int]]] = []
+        self.free_bits: list[int] = []
+        self.bit_log: list[int] | None = None
 
     # Allocation. Freed qubits must be 0. The simulators see only the end
     # state, so a qubit freed while set shows only if it ends set.
@@ -56,11 +59,34 @@ class Builder:
             self.free.append(q)
 
     def bit(self) -> int:
-        self.num_bits += 1
-        return self.num_bits - 1
+        """A classical bit: a recycled one if any (see `release_bits`), else
+        a new one. While `bit_log` is a list, every bit handed out is
+        appended to it."""
+        if self.free_bits:
+            k = self.free_bits.pop()
+        else:
+            k = self.num_bits
+            self.num_bits += 1
+        if self.bit_log is not None:
+            self.bit_log.append(k)
+        return k
+
+    def release_bits(self, bits) -> None:
+        """Hand bits back for reuse. Only bits no later instruction reads
+        may be released: a reused bit is overwritten (HMR writes its
+        outcome), so a stale value is never read."""
+        self.free_bits.extend(bits)
 
     def register(self, name: str, qs: list[int]) -> None:
         self.registers.append((name, list(qs)))
+
+    def classical_register(self, name: str, n: int) -> list[int]:
+        """n fresh classical bits, declared as a named register (bit i
+        first). Never recycled."""
+        bits = [self.num_bits + i for i in range(n)]
+        self.num_bits += n
+        self.bit_registers.append((name, bits))
+        return bits
 
     # Gates.
     def _emit(self, s: str, cond: int | None = None) -> None:
@@ -86,6 +112,9 @@ class Builder:
         b = self.bit()
         self._emit(f"HMR q{a} b{b}")
         return b
+
+    def bit_store0(self, k): self._emit(f"BIT_STORE0 b{k}")
+    def bit_invert(self, k, cond=None): self._emit(f"BIT_INVERT b{k}", cond)
 
     def push(self, b): self._emit(f"PUSH_CONDITION if b{b}")
     def pop(self): self._emit("POP_CONDITION")
@@ -340,12 +369,41 @@ class Builder:
         self.x(top)
         rec(top, 1, half)
 
-    def to_kmx(self) -> str:
+    def kmx_pieces(self):
+        """The text of `to_kmx` in pieces, for circuits too large to hold
+        twice in memory: ''.join(kmx_pieces()) == to_kmx()."""
+        head = self._head_lines()
+        if not head and not self.lines:
+            yield "\n"
+        for piece in [head] + [self.lines[i:i + (1 << 20)] for i in range(0, len(self.lines), 1 << 20)]:
+            if piece:
+                yield "\n".join(piece) + "\n"
+
+    def write_kmx(self, path: str) -> None:
+        with open(path, "w") as f:
+            for piece in self.kmx_pieces():
+                f.write(piece)
+
+    def kmx_sha256(self) -> str:
+        """SHA-256 of the kmx text, computed without writing it."""
+        import hashlib
+        h = hashlib.sha256()
+        for piece in self.kmx_pieces():
+            h.update(piece.encode())
+        return h.hexdigest()
+
+    def _head_lines(self) -> list[str]:
         head = []
         for k, (name, qs) in enumerate(self.registers):
             head += [f"APPEND_TO_REGISTER q{q} r{k}" for q in qs]
             head.append(f'REGISTER r{k} "{name}"')
-        return "\n".join(head + self.lines) + "\n"
+        for k, (name, bs) in enumerate(self.bit_registers, start=len(self.registers)):
+            head += [f"APPEND_TO_REGISTER b{c} r{k}" for c in bs]
+            head.append(f'REGISTER r{k} "{name}"')
+        return head
+
+    def to_kmx(self) -> str:
+        return "\n".join(self._head_lines() + self.lines) + "\n"
 
 
 def _decimal(t: Fraction) -> str:

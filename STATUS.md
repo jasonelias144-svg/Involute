@@ -38,9 +38,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   12-bit divisor and carries the correction in the numerator; an exact
   model over every input fixes its arithmetic (worst 0.877 of the
   tolerance: 128-bin table, 18-bit coefficient, product cut at 2¹¹,
-  35 steps). A first version should come to about 75 qubits and 2,700
-  Toffolis, about 220k (public board about 2.11). Next: build it stage by
-  stage against the model
+  35 steps). Built plainly it comes to about 85 to 95 qubits and 2,700
+  Toffolis, about 260k to 290k: a modest step (the first estimate, 75
+  qubits and 220k, left out the room the streamed correction needs; the
+  note says so). Next: weigh it against the other tasks before building
 
 ## Next
 
@@ -194,6 +195,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the v2 estimate corrected: about 85 to 95 qubits built
+  plainly, not 75 (#13).
 - 2026-11-23: `invsqrt` v2 studied: v1's levers priced, and an exact
   model of v2 that fixes its arithmetic (#12).
 - 2026-11-23: our second and third submissions, with our own `invsqrt`

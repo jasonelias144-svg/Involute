@@ -77,6 +77,14 @@ stays the authority.
   Hence every circuit we enter for a prize is built by code in this
   repository; the competition's own sample, submitted only as a test, is
   the one exception ("Our submissions", item 2).
+- **No public circuit files as inputs** (topic 756131; a host's reply
+  dated "4 days ago" on the page, read 2026-11-23): "As mentioned before,
+  to be eligible for prizes, the submission must contain the logic that
+  generates the entire kmb / kmx submission file. Submissions which take a
+  public kmx / kmb file as input and perform further optimizations on top
+  of it would not be eligible." Follow-up questions (topic 761020: stored
+  fit outputs, byte-for-byte reproduction, public non-circuit data, public
+  code, the single-task prize, generation time) have no answer yet.
 - **Open, without a host answer yet** (read 2026-11-23): whether the
   final evaluation adds checks beyond the published verifiers (topic
   755427, posted 2026-11-03), and whether R may clear workspace that

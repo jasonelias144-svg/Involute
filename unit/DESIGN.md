@@ -293,7 +293,7 @@ How close each match is:
 - In `dfthcsos`, the Givens rotations act on the orbitals' amplitudes;
   they are not kickmix circuits, and the task prices them by formula.
 
-**Our proposal.** The chemistry task loads a molecule's coefficients into
+**Our proposal.** `dfthcsos` loads a molecule's coefficients into
 rotations; a quantum unit could load its weights the same way. A lookup
 table pays only when a quantum register chooses the weight; fixed
 classical weights can be compiled in as constants. So techniques the
@@ -365,7 +365,8 @@ review, 2026-11-23, before any circuit was built.)
 
 1. A 1/√x phase with a 12-bit input and relative error 2⁻¹², built with
    the competition's techniques, costs at most a fifth of the qubits ×
-   (Toffolis + T/4) of the best public `invsqrt` circuit (37 qubits;
+   (Toffolis + T/4) of the `invsqrt` circuit in the day-1 public best
+   (2026-11-23: 37 qubits, 34.07 times better than the reference;
    22-bit input, error 2⁻²⁴). (Fairly confident: qubits × Toffolis grows
    about as the cube of the bit width, which alone gives about 1/8.)
 2. A binary memory with d_k = d_v = 8 that keeps its last w = 4 writes
@@ -375,10 +376,14 @@ review, 2026-11-23, before any circuit was built.)
    into a 12-bit sum costs at least four times fewer Toffolis with a
    weight of −1, 0 or +1 (2 qubits) than with a 4-bit weight. (About
    even chances: a schoolbook count gives three to four times.)
-4. A whole unit (8 inputs of 8 bits, the memory of prediction 2, a
-   12-bit normalization, a phase output) fits in at most 128 qubits, the
-   chemistry task's width limit, when built with the competition's
-   techniques. (About even chances.)
+4. A whole unit that keeps no write history (w = 0), with 4 inputs of
+   8 bits, an 8 × 8-bit memory, a 12-bit normalization and a phase
+   output, fits in at most 128 qubits, the width limit of `dfthcsos`'s
+   circuits, when built with the competition's techniques. (About even
+   chances: the registers alone take 108 qubits, leaving 20 for
+   scratch.) If prediction 2 holds, a unit that keeps 4 writes does not
+   fit: its memory would need more than 64 qubits, and its 8 inputs
+   another 64.
 
 ### Order of work for the quantum form
 
@@ -422,6 +427,8 @@ form comes first.
 - Dauphin, Y. N., Fan, A., Auli, M., & Grangier, D. (2017). Language
   modeling with gated convolutional networks. *ICML 2017*.
   arXiv:1612.08083.
+- Gidney, C. (2018). Halving the cost of quantum addition. *Quantum*, 2,
+  74. arXiv:1709.06648.
 - Hooker, S. (2021). The hardware lottery. *Communications of the ACM*,
   64(12), 58–65. arXiv:2009.06489.
 - Larkum, M. (2013). A cellular mechanism for cortical associations: an

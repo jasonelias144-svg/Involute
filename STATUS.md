@@ -53,10 +53,14 @@ in the handbook's registry (P9), naming it private.
   as the rules ask.
 - For the founder: the repository's settings. The handbook (P9) asks for
   squash merges only and branches deleted after merging; now all three
-  merge methods are allowed and branches are kept.
+  merge methods are allowed and branches are kept. Recommendation: set
+  them as P9 asks (Settings, General: allow squash merging only; turn on
+  "Automatically delete head branches").
 - For the founder: the repository's first commit carries an email
   address; before the repository becomes public, decide whether that
-  matters.
+  matters. Recommendation: leave it, as in the founder's other public
+  repositories, unless the founder wants it gone; removing it means
+  rewriting the history of `main`.
 
 ## Decided
 

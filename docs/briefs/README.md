@@ -21,6 +21,6 @@ themselves stay outside this repository.
 
 | File | For | Questions |
 |---|---|---|
-| `2026-11-23-1-brief-for-ChatGPT.md` | ChatGPT | `dqi` in place (proofs, a solver, exhaustive checks); a correction to their `invsqrt` table |
+| `2026-11-23-1-brief-for-ChatGPT.md` | ChatGPT | `dqi` in place (proofs, a solver, exhaustive checks); their `invsqrt` packets checked on every input, and tapered widths asked for |
 | `2026-11-23-2-brief-for-Gemini.md` | Gemini | Specifications: the in-place `dqi` solver; an `invsqrt` design using phase additivity |
 | `2026-11-23-3-brief-for-DeepSeek.md` | DeepSeek | Six claims to attack (5.7 KB, for their file limit) |

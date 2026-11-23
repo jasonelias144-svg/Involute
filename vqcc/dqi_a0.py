@@ -39,7 +39,7 @@ def build(positions=None, method: str = "itoh-tsujii") -> Builder:
     for i, reg in enumerate(S):
         b.register(f"S{i}", reg)
     masks = {j: b.classical_register(f"E{j}", W) for j in range(POSITIONS)}
-    L = Layout.alloc(b, S)
+    L = Layout.alloc(b, S, inverse="tower" if method == "tower" else "itoh-tsujii")
     deferred = forward(b, L)
     s_regs = normalise(b, L.sigma)
     omega(b, s_regs, S)

@@ -180,10 +180,10 @@ class Bilinear:
                 if (m >> i) & 1:
                     b.cx(A[i], out[k])
 
-    def erase(self, b: Builder, A: list[int], B: list[int], out: list[int]) -> None:
+    def erase(self, b: Builder, A: list[int], B: list[int], out: list[int], release: bool = True) -> None:
         """Clear out = the map of (A, B), with A and B unchanged since `acc`:
         each bit measured, its phase undone by CZs (and Zs for the linear
-        terms). No Toffoli; out is released."""
+        terms). No Toffoli; out is released unless release=False."""
         for k in range(self.no):
             m = b.hmr(out[k])
             b.push(m)
@@ -194,7 +194,8 @@ class Bilinear:
                     if (self.lin[k] >> i) & 1:
                         b.z(A[i])
             b.pop()
-        b.release(out)
+        if release:
+            b.release(out)
 
 
 def _par(x: int) -> int:
@@ -409,3 +410,79 @@ def sq3_inv_cols() -> list[int]:
     """Columns of the inverse of squaring on GF(8): d -> d^4 (d^8 = d)."""
     T = tower()
     return [T.L_of[pw(L_val(1 << i), 4)] for i in range(3)]
+
+
+@lru_cache(maxsize=1)
+def conj_f_mul() -> Bilinear:
+    """a^64 W in the polynomial basis; A = a (12 bits, polynomial basis),
+    B = W (6-bit K-coordinates). Products: two K-products."""
+    T = tower()
+    def target(a, b):
+        return mul(pw(a, 64), K_val(b))
+    def cu(x):          # K-coordinates of conj(x)'s u part: u + t v
+        f = _Fc(x)
+        return T.K_of[K_val(f & 63) ^ mul(T.t, K_val(f >> 6))]
+    pu = _pull(lambda x: cu(x) & 7, 12); qu = _pull(lambda x: cu(x) >> 3, 12)
+    pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
+    bp, bq = (lambda m: m), (lambda m: m << 3)
+    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+
+
+def _copy(b: Builder, src: list[int]) -> list[int]:
+    out = b.alloc(len(src))
+    for x, y in zip(src, out):
+        b.cx(x, y)
+    return out
+
+
+def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
+    for x, y in zip(src, out):
+        b.cx(x, y)
+    b.release(out)
+
+
+class TowerInverse:
+    """out ^= a^-1 (0 for a = 0) through the tower, kept open, with the
+    interface of `gf_circuits.OpenInverse`: 78 Toffolis, and `close` erases
+    out and every intermediate by measurement (no Toffolis). out must start
+    at 0, and a and out must be as they were when `close` is called. Holds
+    39 ancillas while open (OpenInverse holds 60)."""
+
+    def __init__(self, b: Builder, a: list[int], out: list[int] | None):
+        from vqcc.gf_circuits import linear_in_place
+        self.b, self.a, self.out = b, a, out
+        self.ac = _copy(b, a)
+        self.N = b.alloc(6)
+        norm_f().acc(b, a, self.ac, self.N)          # N = a^65
+        self.Nc = _copy(b, self.N)
+        self.N2 = b.alloc(3)
+        norm_k().acc(b, self.N, self.Nc, self.N2)    # N2 = N^9
+        self.N2c = _copy(b, self.N2)
+        self.C3 = b.alloc(3)
+        cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
+        linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
+        self.Wr = b.alloc(6)
+        conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
+        if out is not None:
+            conj_f_mul().acc(b, a, self.Wr, out)     # out = a^64 N^-1 = a^-1
+
+    def close(self, keep_out: bool = False) -> None:
+        """Erase the intermediates, and out too unless keep_out."""
+        from vqcc.gf_circuits import linear_in_place
+        b = self.b
+        if self.out is not None and not keep_out:
+            conj_f_mul().erase(b, self.a, self.Wr, self.out, release=False)
+        conj_mul().erase(b, self.N, self.C3, self.Wr)
+        linear_in_place(b, sq3_inv_cols(), self.C3)
+        cube_l().erase(b, self.N2c, self.N2, self.C3)
+        _uncopy(b, self.N2, self.N2c)
+        norm_k().erase(b, self.N, self.Nc, self.N2)
+        _uncopy(b, self.N, self.Nc)
+        norm_f().erase(b, self.a, self.ac, self.N)
+        _uncopy(b, self.a, self.ac)
+
+
+def tower_inverse_acc(b: Builder, a: list[int], out: list[int]) -> None:
+    """out ^= a^-1 (out starting at 0), intermediates erased: 78 Toffolis,
+    against `gf_circuits.inverse_acc`'s 220."""
+    TowerInverse(b, a, out).close(keep_out=True)

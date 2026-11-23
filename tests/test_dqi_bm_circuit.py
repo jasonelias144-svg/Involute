@@ -36,13 +36,16 @@ def reference(gf, s, rounds=70):
     return sigma, tau, d, stack
 
 
-@pytest.fixture(scope="module")
-def circuit():
+COSTS = {"itoh-tsujii": (163_844, 353_238, 1_864), "tower": (153_904, 323_418, 1_843)}
+
+
+@pytest.fixture(scope="module", params=sorted(COSTS))
+def circuit(request):
     b = Builder()
     S = [b.alloc(12) for _ in range(70)]
-    L = Layout.alloc(b, S)
+    L = Layout.alloc(b, S, inverse=request.param)
     forward(b, L)
-    return b, L, parse_lines(b.to_kmx().splitlines())
+    return b, L, parse_lines(b.to_kmx().splitlines()), request.param
 
 
 def _word(q, reg):
@@ -63,7 +66,7 @@ def _shots(gf):
 
 def test_forward_matches_the_rescaled_algorithm(circuit):
     gf = GF()
-    b, L, ops = circuit
+    b, L, ops, inverse = circuit
     shots = _shots(gf)
     assert len(shots) == 5
     for s in shots:
@@ -87,15 +90,16 @@ def test_forward_matches_the_rescaled_algorithm(circuit):
         live = set(q_ for reg in L.S + L.sigma + L.tau for q_ in reg) | set(L.d)
         live |= {q_ for dd, rr in L.stack for q_ in dd + rr}
         assert not any(q[k] for k in range(b.num_qubits) if k not in live)
-    assert tof == 163_844                  # the forward pass, every shot
+    assert tof == COSTS[inverse][0]        # the forward pass, every shot
 
 
-def test_forward_then_reverse_restores_everything():
+@pytest.mark.parametrize("inverse", sorted(COSTS))
+def test_forward_then_reverse_restores_everything(inverse):
     from vqcc.dqi_bm_circuit import reverse
     gf = GF()
     b = Builder()
     S = [b.alloc(12) for _ in range(70)]
-    L = Layout.alloc(b, S)
+    L = Layout.alloc(b, S, inverse=inverse)
     deferred = forward(b, L)
     t_forward = None
     reverse(b, L, deferred)
@@ -113,4 +117,4 @@ def test_forward_then_reverse_restores_everything():
             assert [_word(q, reg) for reg in S] == [int(v) for v in s]
             assert not any(q[840:]), "an ancilla is left set"
             assert phase % 2 == 0
-    assert tof == 353_238 and b.num_qubits == 1_864
+    assert tof == COSTS[inverse][1] and b.num_qubits == COSTS[inverse][2]

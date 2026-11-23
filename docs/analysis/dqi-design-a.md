@@ -203,13 +203,29 @@ checked on 20,000 random pairs. The inverse identity holds on all 4,095
 nonzero D. The scan gives the model's phase on shots of weight 0, 1, 7,
 30 and 35 under all three measurement outcomes, at 92 Toffolis a position.
 
-**The whole circuit:** 353,238 + 166,760 + 4,095 × 92 = 896,738
-Toffolis, on 1,864 qubits. At zero failures that is about 6.6 times better
-than the reference, against A0's 3.9.
+**The locator stage uses the tower too.** `gf_tower.TowerInverse` and
+`tower_inverse_acc` have the interfaces of `OpenInverse` and
+`inverse_acc`: 78 Toffolis and 40 ancillas, against 220 and 61. Both are
+exact and clean on all 4,096 inputs. Berlekamp–Massey's three inverses a
+round then cost 29,820 fewer Toffolis (353,238 → 323,418). The stage's
+qubit peak, set while an inverse is held open in the reverse pass, falls
+from 1,864 to 1,843. Normalisation keeps its two Itoh–Tsujii inverses
+(440 Toffolis).
+
+**The whole circuit:**
+
+| | A0 | A1 |
+|---|---|---|
+| Locator (forward and back) | 353,238 | 323,418 |
+| Normalisation and ω | 166,760 | 166,760 |
+| Scan | 4,095 × 243 | 4,095 × 92 |
+| **Toffolis** | **1,515,083** | **866,918** |
+| **Qubits** | **1,864** | **1,843** |
+| Against the reference, at zero failures | about 3.9 times | about 7.0 times |
 
 **Not yet tried:** better product formulas. GF(64)'s product is known to
-need 15 products, not 18. At that, a position would cost 83 Toffolis and
-the whole circuit about 860,000 (about 6.9 times the reference).
+need 15 products, not our Karatsuba's 18. At that, a position would cost
+83 Toffolis, and the inverses in the locator stage 69.
 
 ## Next
 

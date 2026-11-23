@@ -45,3 +45,31 @@ def test_v1_shape(circuit):
     b, _ = circuit
     assert b.num_qubits == 115
     assert b.registers == [("x", list(range(22)))]
+
+
+def model_phase_units(x: int, j: int = 14, steps: int = 37) -> int:
+    """The phase v1 should apply, in 2^-64 turn, from its arithmetic alone:
+    -2^-k turn for each negative remainder R_k (k = 1 .. steps), and
+    -2^-(steps+1) turn to centre the error."""
+    import math
+    s, m = 0, x
+    while m < 1 << 20:
+        m, s = m << 2, s + 1
+    d = 2 * math.isqrt(m << (2 * j)) + 1
+    r, units = 1 << (s + j + 1), 0
+    for k in range(steps + 1):
+        if k >= 1 and r < 0:
+            units -= 1 << (64 - k)
+        if k < steps:
+            r = 2 * r + d if r < 0 else 2 * r - d
+    units -= 1 << (64 - steps - 1)
+    return units % (1 << 64)
+
+
+def test_v1_phase_is_exactly_the_digit_model(circuit):
+    """Pins every angle, the last digit's and the centring one included."""
+    b, ops = circuit
+    xs = chosen_inputs()
+    st = State(ops, b.num_qubits, xs, outcomes="random", seed=9).run()
+    got = st.phase_units()
+    assert all(int(g) == model_phase_units(int(x)) for g, x in zip(got, xs))

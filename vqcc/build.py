@@ -34,7 +34,8 @@ class Builder:
         self.num_bits = 0
         self.live: set[int] = set()
 
-    # Allocation. Freed qubits must be 0; the simulators check that.
+    # Allocation. Freed qubits must be 0. The simulators see only the end
+    # state, so a qubit freed while set shows only if it ends set.
     def alloc(self, n: int = 1) -> list[int]:
         out = []
         for _ in range(n):
@@ -196,7 +197,10 @@ class Builder:
                  angle: Fraction | None = None) -> list[int]:
         """R <- 2R - D if R >= 0, else 2R + D, for odd R. If `angle` is
         given, that many half turns are applied where R < 0 (the step's
-        signed digit is -1). Returns R's new order."""
+        signed digit is -1). Returns R's new order.
+
+        D must be odd (in v1 its lowest qubit holds the constant 1): with D
+        even the sign is decoded wrongly in about half the cases."""
         w = len(d)
         assert len(r) == w + 2 and len(pads) == 2
         [c] = self.alloc(1)
@@ -218,7 +222,7 @@ class Builder:
         return r
 
     def undiv_step(self, r: list[int], d: list[int], pads: list[int]) -> list[int]:
-        """The inverse of `div_step` (rotations aside)."""
+        """The inverse of `div_step` (rotations aside). D must be odd."""
         w = len(d)
         assert len(r) == w + 2 and len(pads) == 2
         [c] = self.alloc(1)

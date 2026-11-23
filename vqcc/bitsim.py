@@ -250,7 +250,7 @@ def live_counts(ops: list[Op], nq: int, xs: np.ndarray, width: int = 22, first: 
 
 def rotation_count(ops: list[Op]) -> int:
     """Z_POW instructions that are neither Clifford nor T, in the circuit
-    (not the number that run; see `invsqrt_cost` for that)."""
+    (not the number that run; see `invsqrt_counts` for that)."""
     return sum(1 for op in ops if op.name == "Z_POW" and z_pow_class(op.angle) == "rotation")
 
 
@@ -268,7 +268,7 @@ def main(argv: list[str]) -> None:
     print(f"with random outcomes: clean {clean_r}, same phase on every input {bool(np.array_equal(err, err_r))}")
     for k, v in s.items():
         print(f"{k}: {v}")
-    if s["failing_inputs"] == 0 and clean:
+    if s["failing_inputs"] == 0 and clean and clean_r and np.array_equal(err, err_r):
         for k, v in invsqrt_cost(counts, s).items():
             print(f"{k}: {v}")
 

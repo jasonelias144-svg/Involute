@@ -8,15 +8,21 @@ from vqcc.build import Builder, _decimal
 from vqcc.kmx import parse_lines, run
 
 
-def trace(b: Builder, x: int, width: int, outcomes: str):
+OUTCOMES = ("zero", "one", "random")
+
+
+def trace(b: Builder, x: int, width: int, outcomes: str, seed: int = 0):
+    """Trace one input; "random" draws each outcome from a seeded generator."""
+    import random
     ops = parse_lines(b.to_kmx().splitlines())
     stats = {}
-    q, phase, tof = run(ops, b.num_qubits, x, width=width, outcomes=outcomes, stats=stats)
+    q, phase, tof = run(ops, b.num_qubits, x, width=width, outcomes=outcomes, stats=stats,
+                        rng=random.Random(seed * 7919 + x))
     return q, phase, tof, stats
 
 
 @pytest.mark.parametrize("n", [1, 2, 3, 4, 5])
-@pytest.mark.parametrize("outcomes", ["zero", "one"])
+@pytest.mark.parametrize("outcomes", OUTCOMES)
 def test_add_is_exact_clean_and_costs_n_minus_1(n, outcomes):
     b = Builder()
     xa, xb = b.alloc(n), b.alloc(n)
@@ -40,8 +46,9 @@ def test_sub(n):
     b.sub(xa, xb)
     for va in range(1 << n):
         for vb in range(1 << n):
-            q, phase, _, _ = trace(b, va | (vb << n), 2 * n, "one")
-            assert sum(q[xb[i]] << i for i in range(n)) == (vb - va) % (1 << n)
+            for outcomes in OUTCOMES:
+                q, phase, _, _ = trace(b, va | (vb << n), 2 * n, outcomes)
+                assert sum(q[xb[i]] << i for i in range(n)) == (vb - va) % (1 << n)
             assert phase % 2 == 0 and not any(q[2 * n:])
 
 
@@ -52,7 +59,7 @@ def test_and_and_unand_leave_no_phase():
     b.z_pow(t, Fraction(1, 4))
     b.unand(t, x[0], x[1])
     for v in range(4):
-        for outcomes in ("zero", "one"):
+        for outcomes in OUTCOMES:
             q, phase, tof, _ = trace(b, v, 2, outcomes)
             assert tof == 1 and not q[2]
             assert phase % 2 == (Fraction(1, 4) if v == 3 else 0)
@@ -93,7 +100,7 @@ def test_cadd_and_csub(n):
             for va in range(1 << n):
                 for vb in range(1 << n):
                     x = cv | (va << 1) | (vb << (n + 1))
-                    for outcomes in ("zero", "one"):
+                    for outcomes in OUTCOMES:
                         q, phase, _, _ = trace(b, x, 2 * n + 1, outcomes)
                         want = vb + (va if kind == "cadd" else -va) * cv
                         assert sum(q[xb[i]] << i for i in range(n)) == want % (1 << n)
@@ -112,7 +119,7 @@ def test_zero_flag(k):
     xs, [t] = b.alloc(k), b.alloc(1)
     b.zero_flag(xs, t)
     for v in range(1 << k):
-        for outcomes in ("zero", "one"):
+        for outcomes in OUTCOMES:
             q, phase, tof, _ = trace(b, v, k, outcomes)
             assert q[t] == (v == 0) and sum(q[i] << i for i in range(k)) == v
             assert phase % 2 == 0 and not any(q[k + 1:]) and tof == k - 1
@@ -149,11 +156,11 @@ def test_signed_digit_division_and_its_inverse(w):
                     want += angles[k]
                 R = 2 * R + dv if neg else 2 * R - dv
             x = dv | (r0 << w)
-            for outcomes in ("zero", "one"):
+            for outcomes in OUTCOMES:
                 q, phase, _, _ = trace(b, x, width, outcomes)
                 assert signed(sum(q[mid[i]] << i for i in range(w + 2)), w + 2) == R
                 assert sum(q[d[i]] << i for i in range(w)) == dv
-                assert phase % 2 == want % 2 and not any(q[width + 2:])
+                assert phase % 2 == want % 2 and not any(q[width:])
                 q, phase, _, _ = trace(b2, x, width, outcomes)
                 assert sum(q[rr[i]] << i for i in range(w + 2)) == r0
                 assert phase % 2 == want % 2 and not any(q[width:])
@@ -182,7 +189,7 @@ def test_square_root_in_place(n):
             pair = (v >> (2 * i)) & 3
             R = 4 * R + pair - (4 * Q + 1) if R >= 0 else 4 * R + pair + (4 * Q + 3)
             Q = 2 * Q + (R >= 0)
-        for outcomes in ("zero", "one"):
+        for outcomes in OUTCOMES:
             q, phase, _, _ = trace(b, v, 2 * n, outcomes)
             assert sum(q[keep[1][i]] << i for i in range(n)) == Q == math.isqrt(v)
             assert signed(sum(q[keep[0][i]] << i for i in range(n + 2)), n + 2) == R
@@ -190,3 +197,15 @@ def test_square_root_in_place(n):
             q, phase, _, _ = trace(b2, v, 2 * n, outcomes)
             assert sum(q[i] << i for i in range(2 * n)) == v
             assert phase % 2 == 0 and not any(q[2 * n:])
+
+
+@pytest.mark.parametrize("w", range(2, 9))
+def test_the_sign_decoding_identity(w):
+    """For odd D and odd R with -D <= R < D, the step's sign is bit 1 of
+    its result XOR bit 1 of D, in two's complement (only R mod 4 counts)."""
+    for d in range(1, 1 << w, 2):
+        for r in range(-d, d, 2):  # the odd remainders in [-D, D)
+            neg = r < 0
+            new = 2 * r + d if neg else 2 * r - d
+            assert -d <= new < d and new % 2 == 1
+            assert (((new >> 1) & 1) ^ ((d >> 1) & 1)) == neg

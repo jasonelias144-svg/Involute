@@ -1,13 +1,17 @@
 # Our first `invsqrt` circuit (v1)
 
 Claude, 2026-11-23. The circuit is ours: built by `vqcc/invsqrt_v1.py` on
-`vqcc/build.py`, both in this repository. It is the first step of the
-three days (`STATUS.md`): a working entry of our own, to be improved.
+`vqcc/build.py`, both written by Claude for this repository. Its outline
+follows the design notes of the public dataset "VQCC Own-Circuit
+Portfolio" (see Sources). It is the first step of the three days
+(`STATUS.md`): a working entry of our own, to be improved.
 
 ## Result (our checker; the official run is still to come)
 
 `python -m vqcc.invsqrt_v1 out.kmx && python -m vqcc.bitsim out.kmx 115`,
-on all 3,133,452 inputs, in the verifier's integer arithmetic:
+on all 3,133,452 inputs, in the verifier's integer arithmetic (Python
+3.13.17, numpy 2.5.3, Linux; the arithmetic is exact, so the result does
+not depend on them):
 
 | | v1 | Reference | Best public (not ours) |
 |---|---:|---:|---:|
@@ -55,9 +59,11 @@ step is odd, since 2R ± D is odd. Of the two remainders a step could have
 started from, (R_new + D)/2 and (R_new − D)/2, which differ by D, only
 one is odd. So the step's sign is R_new's bit 1 XOR D's bit 1, two CNOTs.
 The copy of the sign each step makes is cleared this way, and each step
-undoes itself from its result alone. We checked this identity numerically
-before building it (20,000 random cases), and `tests/test_build.py`
-checks the circuit on every input of small sizes.
+undoes itself from its result alone. The identity needs D odd and R odd.
+The first step's R₀ = 2^(s+j+1) is even, so that step decodes nothing:
+its sign is known to be +. `tests/test_build.py` checks the identity on
+every odd D and every odd R for widths 2 to 8, and the circuits on every
+input of small sizes.
 
 ## Where the cost is
 
@@ -69,11 +75,14 @@ checks the circuit on every input of small sizes.
 | Division and undo (37 steps of 27) | 999 + 999 |
 | **Total** | **2,936** |
 
-Qubits (115):
+Qubits (115, at the peak, during a division step):
 - the input and its root region: 22 + 28 + 2;
-- the flags and constants: 4 + 2 + 2;
-- the division's remainder: 28;
-- the adder's temporary carries: 27 at most.
+- the four flags;
+- the constant 1 (D's lowest bit) and the two zero pads: 3;
+- the division's remainder: 28 (one of them is the square root's
+  temporary, freed after the root);
+- the copy of the remainder's sign: 1;
+- the adder's temporary carries: 27.
 
 ## What limits it, and what comes next
 
@@ -82,17 +91,17 @@ Qubits (115):
 - **The divisor is wide.** For a relative error of 2⁻²⁵, D needs 26 bits,
   so every one of the 74 division steps costs 27 Toffolis, and the root
   region holds 52 qubits throughout. That is two thirds of the Toffolis
-  and half the qubits.
-- **v2:** a short divisor (the 12-bit root) with a correction for the
-  rest. 1/√(4m) = (1/D)(1 + u)^(−1/2) with u = (4m − D²)/D², |u| ≤ 2⁻¹⁰,
-  so a correction term of about 15 bits restores the precision. This
-  brings the divider down to about 13 Toffolis a step and the root
-  region to 23 qubits. The design notes in the public dataset "VQCC
-  Own-Circuit Portfolio" describe a chain of this shape: normalisation
+  (1,998 of 2,936) and 45% of the qubits (52 of 115).
+- **v2:** a short divisor with a correction for the rest. The root of m
+  has 11 bits, so D = 2Q + 1 has 12, and
+  1/√(4m) = (1/D)(1 + u)^(−1/2) with u = (4m − D²)/D², |u| ≤ 2⁻¹⁰. A
+  correction term of about 15 bits restores the precision. This brings
+  the divider down to about 13 Toffolis a step and the root region, laid
+  out as in v1 with j = 0, to 24 qubits. The design notes of "VQCC
+  Own-Circuit Portfolio" describe a chain of this shape (normalisation
   with flags, a 12-bit root in place, a small table, a product, and a
-  signed-digit divider that "computes phase". We read those notes as
-  ideas only (`docs/analysis/public-approaches.md`). v1's construction,
-  including the decoding of the signs, is our own.
+  signed-digit divider that "computes phase"); v2 would take more of its
+  outline from them than v1 does.
 - **Smaller levers in v1:**
   - fewer adder carries (a blocked adder);
   - the flags kept in qubits that the shift frees;
@@ -101,8 +110,21 @@ Qubits (115):
 
 ## Sources
 
-- The adder: C. Gidney, "Halving the cost of quantum addition", Quantum
-  2, 74 (2018): n − 1 Toffolis, with the carries erased by measurement.
+- **The outline:** the design notes of the public dataset "VQCC
+  Own-Circuit Portfolio" (Apache 2.0; read 2026-11-23, summarised in
+  `docs/analysis/public-approaches.md`). v1 shares their chain:
+  - normalisation by pairs, with four flags and controlled swaps;
+  - a square root taken in place;
+  - a signed-digit divider whose digits are rotated as they appear;
+  - its signs decoded rather than stored.
+
+  We read the notes, not the code. v1's code is Claude's, and so are the
+  choice of a wide divisor in place of their table and product, and the
+  rule that decodes each sign from bit 1 of the result and of D (ours as
+  far as we know; the notes say only that the signs are decoded from the
+  root bits).
+- **The adder:** C. Gidney, "Halving the cost of quantum addition",
+  Quantum 2, 74 (2018): n − 1 Toffolis, with the carries erased by
+  measurement.
 - Non-restoring division and square root are standard computer
-  arithmetic. The decoding of the signs from bit 1 of the result, for an
-  odd divisor, is ours as far as we know.
+  arithmetic.

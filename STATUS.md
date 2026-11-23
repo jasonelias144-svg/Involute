@@ -14,9 +14,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Where: three submissions (`docs/LEDGER.md`). The third, 2026-11-23
   10:59 UTC, carries our own `invsqrt` v1.1 (the official verifier:
   351,531.65, 5.91 times better than the reference) with the reference
-  `dqi` and `dfthcsos`; its score is pending (expected about 1.807). The
-  second, v1, scored 1.78529, the cube root of its ratio 5.69, as
-  expected; the first, the sample, 1.00000
+  `dqi` and `dfthcsos`; public score 1.80776, our best. Each score is the
+  cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
+  sample, 1.00000
 - Version: none
 - Last check: 2026-11-23, the 96 tests pass (`python -m pytest -q`)
 
@@ -26,7 +26,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   the official verifiers under two salts (364,974.73, equal to our
   checker's figure) and scored 1.78529 on the public board. v1.1, the
   same circuit with 35 division steps instead of 37 (#10), passed them
-  too (351,531.65, again equal to ours) and was submitted at 10:59 UTC.
+  too (351,531.65, again equal to ours) and scored 1.80776.
   The first official run had stopped at reading the file: kickmix wants
   every angle written with a point (#9)
 - Claude: `dfthcsos`: our own loaders are written (#8), but on the

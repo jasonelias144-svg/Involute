@@ -38,7 +38,7 @@ def test_v1_is_within_tolerance_and_clean(circuit, outcomes):
     target, tol = invsqrt_reference(xs)
     err = (st.phase_units() - target).view(np.int64)
     assert (np.abs(err).view(np.uint64) <= tol).all()
-    assert (st.toffolis[: st.n] == 2936).all()
+    assert (st.toffolis[: st.n] == 2828).all()
 
 
 def test_v1_shape(circuit):
@@ -47,7 +47,7 @@ def test_v1_shape(circuit):
     assert b.registers == [("x", list(range(22)))]
 
 
-def model_phase_units(x: int, j: int = 14, steps: int = 37) -> int:
+def model_phase_units(x: int, j: int = 14, steps: int = 35) -> int:
     """The phase v1 should apply, in 2^-64 turn, from its arithmetic alone:
     -2^-k turn for each negative remainder R_k (k = 1 .. steps), and
     -2^-(steps+1) turn to centre the error."""
@@ -79,5 +79,5 @@ def test_v1_angles_are_written_as_kickmix_reads_them(circuit):
     import re
     b, _ = circuit
     angles = [line.split()[2] for line in b.lines if line.startswith("Z_POW")]
-    assert len(angles) == 38  # 36 digits (Z, S, T among them) and the centring
+    assert len(angles) == 36  # 35 digits (Z, S, T among them) and the centring
     assert all(re.fullmatch(r"[-+]?[0-9]+\.[0-9]+", a) for a in angles)

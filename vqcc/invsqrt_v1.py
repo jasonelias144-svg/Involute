@@ -72,7 +72,7 @@ def place_power(b: Builder, r: list[int], p0: int, s: list[int], undo: bool = Fa
             b.cswap(c, r[a], r[z])
 
 
-def build(j: int = 14, steps: int = 37) -> Builder:
+def build(j: int = 14, steps: int = 35) -> Builder:
     """j: extra pairs of root precision (D has 12 + j bits).
     steps: division steps; the digits run to weight 2^-(steps + 1) turn."""
     b = Builder()
@@ -118,7 +118,7 @@ def build(j: int = 14, steps: int = 37) -> Builder:
 def main(argv: list[str]) -> None:
     out = argv[1]
     j = int(argv[2]) if len(argv) > 2 else 14
-    steps = int(argv[3]) if len(argv) > 3 else 37
+    steps = int(argv[3]) if len(argv) > 3 else 35
     b = build(j, steps)
     with open(out, "w") as f:
         f.write(b.to_kmx())

@@ -34,6 +34,26 @@ not depend on them):
   kickmix refuses (it wants "1.0"); the circuit is otherwise the same
   (#9).
 
+## v1.1: 35 division steps
+
+The generator's default is now 35 division steps instead of 37
+(`python -m vqcc.invsqrt_v1 out.kmx` builds it; `... out.kmx 14 37`
+builds v1). Each step dropped saves 54 Toffolis and a rotation; the
+truncation error doubles each time, and the rotations get dearer as the
+margin shrinks. Our checker, on every input:
+
+| Steps | Worst error / tolerance | Rotations | T per rotation | Toffolis | C | Score |
+|---:|---:|---:|---:|---:|---:|---:|
+| 37 (v1) | 0.562 | 35 | 27.14 | 2,936 | 3,173.7 | 364,975 |
+| 36 | 0.625 | 34 | 27.27 | 2,882 | 3,114.0 | 358,113 |
+| 35 (v1.1) | 0.750 | 33 | 27.70 | 2,828 | 3,056.8 | 351,532 |
+
+At 34 steps the truncation error alone would reach about 0.38 of the
+tolerance on top of the divisor's 0.5, too close to the limit at the
+perfect squares to be worth it. v1.1's file has SHA-256 0e2d3084…
+(38,022 instructions). Everything below describes v1; v1.1 differs only
+in the number of steps.
+
 ## How it works
 
 1. **Normalise.** m = x · 4ˢ, with s the number of leading pairs of zero

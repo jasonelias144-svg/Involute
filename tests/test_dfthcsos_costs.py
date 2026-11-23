@@ -43,3 +43,13 @@ def test_the_widest_batch_fits_the_cap():
     assert c.J == 15 and sel + c.J * 7 + sel - 1 <= 128
     with pytest.raises(ValueError):
         cost(9, 127, 46, 7, J=16)
+
+
+def test_small_b_counts_temporary_qubits_at_the_searched_block():
+    # With B = 16 the search picks a block of 2^5 = 32, larger than B. The
+    # verifier lowers the block to fit B for its Toffolis only; its qubit
+    # count keeps 32: 12 + 31 x 15 = 477 for the lookup, plus 3. Read from
+    # the verifier's cost code (inner_state_prep_qubit_cost), not yet an
+    # official figure from a run.
+    m = model(65, 16, 60, 7)
+    assert m.temporary_qubits == 480

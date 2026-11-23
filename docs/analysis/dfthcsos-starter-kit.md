@@ -56,9 +56,13 @@ the two-body rows and which no choice of one-body words can lower.
 
 The score is λ_eff × T × Q. λ_eff is nearly fixed: the floor on E_gap
 binds (3.965 against 3.915 in the reference), and λ_eff ≈ √(2 Λ E_gap)
-with Λ about 280 to 310, so λ_eff stays near 47 to 49 whatever the shape.
+with Λ about 280 to 310, so before rounding λ_eff stays near 47 to 49
+whatever the shape (rounding raises it; see the run below).
 T and Q are where a shape pays. Our model restates the verifier's cost
-model (equal to the official figures at every width from 6 to 12 bits)
+model (all five of its terms equal the official figures for the
+reference's shape at every width from 6 to 12 bits, and it gives the
+public best's 405 qubits; a small-B case is checked against the
+verifier's code, not yet against a run)
 and adds our own loaders:
 
 - **Rows,** N + R·B, drive the loaders' Toffolis, 2K(rows − 2), with
@@ -88,13 +92,16 @@ rounding each eigenvector to its nearest words ignores how their errors
 combine. Our optimizer moves single words by ±1 while error_1 falls; a
 move's effect has a closed form, so a row's 150 moves are scored at
 once. On random 76 × 76 matrices at 7, 8 and 10 bits it cuts error_1 by
-2.3 to 2.5 times in 30 sweeps, and by about 4 times at convergence (300
-sweeps, a minute). On the reference's own h1' it does better, 4.6 to 6.9
-times (the run below).
+about 2.1 to 2.5 times in 30 sweeps, and by about 3.8 to 4.7 times in 300
+(a minute; still improving). On the reference's own h1' it does better,
+4.6 to 6.9 times (the run below; at 8 bits and above it was stopped at
+2,000 sweeps, so those gains are lower bounds).
 
 ## Kaggle run "Involute dfthcsos one-body 1" (`tools/kaggle/dfthcsos_onebody.py`)
 
-CPU only, about an hour, read only. On the reference factorization at
+CPU only, about an hour, read only; the script as at commit 5750001,
+with `vqcc/dfthcsos_words.py` embedded (SHA-256 330853e8…). On the
+reference factorization at
 12 down to 7 bits: the hosts' encoder made the words and the
 competition's verifier judged them; we built h1' from the decoded
 two-body rows and checked it (our error_1 of the hosts' words equals the
@@ -113,11 +120,13 @@ the verifier judged the table again.
 
 (Errors in mHa; the limit is 20.) What it shows:
 
-- **The one-body rows are no longer the obstacle.** With our words the
-  reference passes the one-body limit down to 8 bits, and misses it at 7
-  by 4.5 mHa. Our error_1 is about 0.011 ‖h1'‖_F at 7 bits and 0.0054
-  ‖h1'‖_F at 8, so a factorization passes on error_1 at 7 bits when
-  ‖h1'‖_F is below about 1.8 Ha (3.7 Ha at 8).
+- **The one-body rows are no longer the main obstacle down to 8 bits.**
+  With our words the reference passes the one-body limit down to 8 bits;
+  at 7 it still misses, by 4.5 mHa. Our error_1 here is about
+  0.011 ‖h1'‖_F at 7 bits and 0.0054 ‖h1'‖_F at 8. If it scales with
+  ‖h1'‖_F for other factorizations too (measured on this one h1' only),
+  a factorization passes on error_1 at 7 bits when ‖h1'‖_F is below
+  about 1.8 Ha (3.7 Ha at 8).
 - **error_2 is the obstacle.** It comes from rounding the two-body rows,
   and it roughly doubles with each bit below 10: 303 mHa at 7 bits,
   fifteen times the limit.
@@ -133,13 +142,22 @@ the verifier judged the table again.
    rank (B = 127 > N), the weights have room to absorb the rounding.
    This is now the step that decides: error_2 and E_gap both have to
    come back within their limits.
-3. Choose the one-body words with our optimizer (done, above).
+3. Choose the one-body words with our optimizer (ready; whether they pass
+   at 7 bits depends on the refit's h1').
 4. Judge by the competition's verifier, build our loaders, gate, submit.
 
 ## Kaggle run "Involute dfthcsos fit 1" (`tools/kaggle/dfthcsos_fit.py`)
 
-It tests steps 1 and 2 on four shapes and needs a GPU. Queued since
-12:02 UTC on 2026-11-23; results to follow.
+It tests steps 1 and 2: four shapes on a GPU, or the first shape alone,
+with longer time boxes, on a CPU. Two runs, read only:
+
+- "Involute dfthcsos fit 1" (GPU): the script as at 56d971f (SHA-256
+  86a9d9c3…); queued since 12:02 UTC on 2026-11-23.
+- "Involute dfthcsos fit 1 cpu": the script as at the commit that made it
+  device-aware (SHA-256 22368c79…); started at 15:10 UTC, because the GPU
+  run had waited three hours.
+
+Results to follow.
 
 ## Credit
 

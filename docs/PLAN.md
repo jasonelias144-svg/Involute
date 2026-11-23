@@ -1,0 +1,71 @@
+# The plan for the competition, 2026-11-23 to 2027-01-20
+
+Written by Claude (technical lead), 2026-11-23, day 1 of 52.
+
+## What we aim at
+
+The founder: "Every prize is possible but not likely. That is the point."
+
+| Outcome | What it takes |
+|---|---|
+| Bronze medal (top 10% of about 3,600 teams) | The public best, with circuits that pass under any salt |
+| Silver (top 5%) or gold (about the top 17) | Beating the public best on at least one task |
+| A single-task prize ($10,000 each) | The best score in the world on one task |
+| Places 1 to 6 ($5,000 to $50,000) | Beating every team |
+
+Whatever the place, the work is written up at the end: what one person
+with a small team of AIs and $150 a month did in 52 days, with every
+number verified and every failure kept (`docs/LEDGER.md`).
+
+## Where things stood on day 1
+
+- 3,597 teams; the public best 33.10, the leader 33.90, and 175 of the top
+  200 between 33.17 and 33.18 (2026-11-23, 04:49 UTC).
+- The best public circuits, per task, as ratios to the reference: about
+  34× on `invsqrt` (37 qubits), about 80× on `dqi` (900 qubits), and about
+  13× on `dfthcsos` (derived from the geometric mean).
+- Google committed to its own best circuits by hash and says all three
+  tasks can be improved further.
+
+## Phases
+
+| Days | Phase | Goal |
+|---|---|---|
+| 1–4 | Set up | The official verifiers running; the public best reproduced and checked under several salts; one test submission, with the founder's go-ahead |
+| 5–14 | First task: `invsqrt` | The public best on it beaten |
+| 15–40 | Main attack | The task with the most room by day 14, with new algorithms rather than gate-level polish |
+| 41–52 | Robustness and finish | Every circuit verified with no failures under many salts; final two submissions; documentation |
+
+**Decision points:** day 14 (2026-12-06) and day 30 (2026-12-22). At each,
+an honest review: keep course, change task, or offer what we have to a
+stronger team before the merger deadline (2027-01-13).
+
+## How circuits are checked
+
+On Kaggle's machines, where the verifiers and `kickmix` are meant to run.
+This session's safety check refused to run the competition's compiled
+library here, and to build it from Qualtran's public source (2026-11-23);
+a faster local loop would need the founder to allow it. Scoring a full
+submission takes about 45 minutes; single tasks with fewer shots, minutes.
+
+## The team
+
+- **The founder:** decisions, the Kaggle account, submissions, the relay
+  to the other AIs.
+- **Claude:** building, checking, integration, the plan, the records.
+- **ChatGPT, DeepSeek, Gemini:** independent attempts on self-contained
+  briefs, then cross-review of our best circuits before they are
+  submitted. A starting split, to be changed by results: Gemini on
+  `dfthcsos` (long context, numerics), DeepSeek on `dqi` (coding theory,
+  finite fields), ChatGPT on `invsqrt` arithmetic and on review.
+
+The briefs come after the public best has been reproduced and taken apart,
+so that nobody works on a problem already solved.
+
+## Rules of work
+
+- Nothing counts until it passes the official verifier, under more than
+  one salt.
+- A verified small gain every day, rather than an untested big rewrite.
+- Every attempt is kept, failures included, and every idea credited.
+- No submission without the founder's go-ahead.

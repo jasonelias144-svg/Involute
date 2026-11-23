@@ -164,9 +164,9 @@ ten seeds), training then refitting the weights beat rounding then
 refitting:
 - **soft:** on all ten seeds, by 18% on average (on seed 4, the one the
   tests use: 0.912 against 1.174, and 1.016 before the refit);
-- **straight-through:** on nine of the ten, by 19% on average. It beat
-  soft on four seeds, so neither mode is the clear choice, and fit 2
-  tries both.
+- **straight-through:** on nine of the ten (seed 3 tied), by 18% on
+  average over all ten. It beat soft on four seeds, so neither mode is
+  the clear choice, and fit 2 tries both.
 
 The stand-in has far less freedom than the real fit, so this shows the
 machinery works, not what it will gain there.

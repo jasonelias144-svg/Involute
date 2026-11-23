@@ -20,7 +20,8 @@ the grid) and trained towards the grid. Two ways:
 On a small stand-in problem (8 orbitals, 12 rows, 4 bits; seeds 0 to 9),
 either mode followed by a refit of the weights beats rounding and then
 refitting: soft (mu_max 3) on all ten seeds, by 18% on average; ste on
-nine, by 19% on average, and better than soft on four. The best point is
+nine (one tied), by 18% on average over all ten, and better than soft on
+four. The best point is
 always judged on the rounded table. The cost is supplied by the caller (on
 Kaggle, the hosts' DF-THC cost); this module holds only our own pieces.
 """

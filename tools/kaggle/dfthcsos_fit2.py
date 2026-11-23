@@ -232,8 +232,12 @@ for p in sorted(glob.glob("/kaggle/input/**/fit1_*.npz", recursive=True)):
     if "_refit" not in p:
         found.setdefault(pathlib.Path(p).name, p)
 inputs = list(found.values())
-if not ON_GPU:
-    inputs = inputs[:1]
+# Each input costs at least two judges plus, per arm, a 300 s training floor,
+# a 120 s refit floor and two judges: about 1.6 h for five arms. Two inputs
+# fit a GPU's 5-hour budget, one a CPU's 10.5 hours with its longer arms.
+if len(inputs) > (2 if ON_GPU else 1):
+    LOG["notes"].append(f"{len(inputs)} inputs attached; judging the first {2 if ON_GPU else 1}")
+inputs = inputs[:2] if ON_GPU else inputs[:1]
 LOG["inputs"] = inputs
 if not inputs:
     LOG["notes"].append("no fit1_*.npz attached; nothing to do")

@@ -78,6 +78,10 @@ def model(R: int, B: int, C: int, brot: int) -> Model:
             break
     else:
         raise ValueError("no inner lookup block fits")
+    # the verifier counts the temporary qubits at this block size, and only
+    # its Toffoli count lowers the block to fit B (inner_state_prep against
+    # inner_state_prep_qubit_cost)
+    k2_qubits = k2
     while B < 2 ** k2:
         k2 -= 1
     RC = R * C
@@ -88,7 +92,7 @@ def model(R: int, B: int, C: int, brot: int) -> Model:
     outer_p = b1 + CHI + _lg(Xo) + 2
     outer_tmp = _lg(Xo / 2 ** k) + 2 ** k * b1 + max(0, _lg(Xo) - 2)
     inner_p = b2 + CHI + _lg(R) + 2 + _lg(B + 1) + 2
-    inner_tmp = max(0, _lg(B + 1) - 2) + _lg(RC * math.ceil((B + 1) / 2 ** k2)) + (2 ** k2 - 1) * b2
+    inner_tmp = max(0, _lg(B + 1) - 2) + _lg(RC * math.ceil((B + 1) / 2 ** k2_qubits)) + (2 ** k2_qubits - 1) * b2
     return Model(outer_t, inner_t, givens_t, outer_p + inner_p, max(outer_tmp, inner_tmp))
 
 

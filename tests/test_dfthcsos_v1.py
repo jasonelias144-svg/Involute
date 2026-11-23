@@ -33,6 +33,15 @@ def test_family_loads_the_batches_in_order_and_clears_them():
         st.run()
         got = st.register(nsel, nsel + J * brot)
         assert [int(v) for v in got] == bs[k]
+        # The same, from the rows directly: word j of batch k at bits j*brot.
+        for a in range(rows):
+            for j in range(J):
+                t = k * J + j
+                want = words[a][t] if t < 75 else 0
+                assert (int(got[a]) >> (j * brot)) & ((1 << brot) - 1) == want
         assert not st.q[nsel + J * brot:].any() and not st.sign.any()
+        assert [name for name, _ in b.registers] == ["selection"] + [f"word_{j}" for j in range(J)]
         assert b.registers[0] == ("selection", list(range(nsel)))
+        assert all(len(qs) == brot for _, qs in b.registers[1:])
+        assert not any(line.startswith("Z_POW") for line in b.lines)
         state = [st.q[i].copy() for i in range(b.num_qubits)]

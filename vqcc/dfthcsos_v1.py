@@ -41,7 +41,9 @@ def batches(words: list[list[int]], brot: int, J: int) -> list[list[int]]:
             for j in range(J):
                 t = k * J + j
                 if t < WORDS_PER_ROW:
-                    v |= int(row[t]) << (j * brot)
+                    w = int(row[t])
+                    assert 0 <= w < 1 << brot, f"word {w} does not fit {brot} bits"
+                    v |= w << (j * brot)
             col.append(v)
         out.append(col)
     return out

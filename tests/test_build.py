@@ -78,6 +78,25 @@ def test_decimal_angles_are_exact():
     assert _decimal(Fraction(7, 4)) == "1.75"
     assert _decimal(Fraction(1, 1 << 20)) == "0.00000095367431640625"
     assert Fraction(_decimal(Fraction(3, 1 << 30))) == Fraction(3, 1 << 30)
+    # kickmix requires a point and a digit after it (found on Kaggle: "1"
+    # was refused as an angle).
+    assert _decimal(Fraction(1)) == "1.0" and _decimal(Fraction(3, 2)) == "1.5"
+    assert _decimal(Fraction(-3, 4)) == "-0.75"
+
+
+KICKMIX_ANGLE = __import__("re").compile(r"[-+]?[0-9]+\.[0-9]+")
+
+
+def test_every_angle_is_written_as_kickmix_reads_it():
+    b = Builder()
+    [q] = b.alloc(1)
+    wanted = [Fraction(1)] + [Fraction(-1, 2 ** (k - 1)) for k in range(1, 40)]
+    for angle in wanted:
+        b.z_pow(q, angle)
+    angles = [line.split()[2] for line in b.lines if line.startswith("Z_POW")]
+    assert len(angles) == len(wanted)
+    assert all(KICKMIX_ANGLE.fullmatch(a) for a in angles)
+    assert [Fraction(a) for a in angles] == [w % 2 for w in wanted]
 
 
 def test_registers_are_written():
@@ -211,7 +230,8 @@ def test_the_sign_decoding_identity(w):
             assert (((new >> 1) & 1) ^ ((d >> 1) & 1)) == neg
 
 
-@pytest.mark.parametrize("n,size,width", [(0, 1, 3), (1, 1, 2), (1, 2, 3), (2, 3, 4), (3, 5, 3), (3, 8, 5), (4, 11, 4), (5, 32, 3)])
+@pytest.mark.parametrize("n,size,width", [(0, 1, 3), (1, 1, 2), (1, 2, 3), (2, 3, 4), (3, 5, 3), (3, 8, 5), (4, 11, 4), (5, 32, 3),
+                                            (2, 2, 3), (3, 4, 3), (4, 5, 2), (5, 3, 2)])  # the last four leave the top half empty
 def test_qrom_xors_the_table_entry(n, size, width):
     import random
     rng = random.Random(n * 100 + size)
@@ -227,3 +247,4 @@ def test_qrom_xors_the_table_entry(n, size, width):
                 assert sum(q[outs[j]] << j for j in range(width)) == z ^ table[a]
                 assert phase % 2 == 0 and not any(q[n + width:])
                 assert tof <= max(size - 2, 0)
+    assert b.num_qubits <= n + width + max(n - 1, 0)

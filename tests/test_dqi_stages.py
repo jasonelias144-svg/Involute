@@ -3,6 +3,7 @@ place agree with the classical model, and everything undoes cleanly."""
 import random
 
 import numpy as np
+import pytest
 
 from vqcc.build import Builder
 from vqcc.dqi_bm import batch_syndromes
@@ -24,17 +25,22 @@ def _x(S, s):
     return x
 
 
-def test_normalise_and_omega_then_undo():
+# inverse gadget: (locator Toffolis, stage Toffolis, qubits)
+COSTS = {"itoh-tsujii": (353_238, 166_760, 1_850), "tower": (323_418, 166_476, 1_829)}
+
+
+@pytest.mark.parametrize("inverse", ["itoh-tsujii", "tower"])
+def test_normalise_and_omega_then_undo(inverse):
     gf = GF()
     b = Builder()
     S = [b.alloc(12) for _ in range(70)]
-    L = Layout.alloc(b, S)
+    L = Layout.alloc(b, S, inverse=inverse)
     deferred = forward(b, L)
-    s_regs = normalise(b, L.sigma)
+    s_regs = normalise(b, L.sigma, L.open_inverse)
     omega(b, s_regs, S)
     mid = len(b.lines)
     unomega(b, s_regs, S)
-    L.sigma = unnormalise(b, s_regs)
+    L.sigma = unnormalise(b, s_regs, L.open_inverse)
     reverse(b, L, deferred)
     b.x(L.sigma[0][0])
     b.x(L.tau[0][0])
@@ -58,4 +64,5 @@ def test_normalise_and_omega_then_undo():
                                 rng=random.Random(w + 1))
             assert [_word(q, reg) for reg in S] == [int(v) for v in s]
             assert not any(q[840:]) and phase % 2 == 0
-    assert tof == 353_238 + 166_760 and b.num_qubits == 1_864
+    locator, stages, qubits = COSTS[inverse]
+    assert tof == locator + stages and b.num_qubits == qubits

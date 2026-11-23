@@ -82,9 +82,15 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   failures, and are submitted (2.84051 and 3.45271). Next: a decoder
   inside the syndrome registers (design B), where the public decoders'
   900 qubits are worth about 4.2 times again; put to ChatGPT, Gemini and
-  DeepSeek as precise questions (`docs/briefs/`). A small step first:
-  undoing the counter and the stack earlier should take the peak from
-  1,843 to about 1,829 qubits (#22's review, N3)
+  DeepSeek as precise questions (`docs/briefs/`). A small step first,
+  design A1.1 (#27): the counter and the stack undone earlier, and
+  normalisation through the tower, take A1 to 1,829 qubits and 866,634
+  Toffolis, 1.6% better (7.08 times the reference if no shot fails).
+  Its gate run ("Involute submit 7") is running; it goes in on
+  2026-11-24 if it passes. A0's hidden failure: its scan position checked
+  over every D at five positions (40,960 lanes), with no failure, so the
+  cause is probably a rare event in the stages A0 and A1 share, under a
+  different salt; not yet known
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact
@@ -249,6 +255,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: `dqi` design A1.1: the locator stage's counter and stack
+  undone before the inverse opens, and normalisation through the tower:
+  1,829 qubits, 866,634 Toffolis (#27).
 - 2026-11-23: our fourth and fifth submissions, with our own `dqi`
   designs A0 and A1, recorded; the Log's missing lines (#14 to #24) added.
 - 2026-11-23: `dqi` design A1: every inverse through GF(8) < GF(64) <

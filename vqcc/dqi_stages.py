@@ -21,10 +21,12 @@ from vqcc.gf_circuits import OpenInverse, mul_acc
 W = 12
 
 
-def normalise(b: Builder, sigma: list[list[int]]) -> list[list[int]]:
-    """Return the new sigma register list (sigma_0 unchanged as the scale)."""
+def normalise(b: Builder, sigma: list[list[int]], open_inverse=OpenInverse) -> list[list[int]]:
+    """Return the new sigma register list (sigma_0 unchanged as the scale).
+    `open_inverse` is the inverse gadget: `OpenInverse` (Itoh-Tsujii) or
+    `gf_tower.TowerInverse`, which share an interface."""
     c = b.alloc(W)
-    oi = OpenInverse(b, sigma[0], c)
+    oi = open_inverse(b, sigma[0], c)
     out = [sigma[0]]
     for reg in sigma[1:]:
         y = b.alloc(W)
@@ -37,9 +39,9 @@ def normalise(b: Builder, sigma: list[list[int]]) -> list[list[int]]:
     return out
 
 
-def unnormalise(b: Builder, sigma: list[list[int]]) -> list[list[int]]:
+def unnormalise(b: Builder, sigma: list[list[int]], open_inverse=OpenInverse) -> list[list[int]]:
     c = b.alloc(W)
-    oi = OpenInverse(b, sigma[0], c)
+    oi = open_inverse(b, sigma[0], c)
     out = [sigma[0]]
     for reg in sigma[1:]:
         x = b.alloc(W)

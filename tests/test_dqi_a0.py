@@ -13,9 +13,10 @@ from vqcc.dqi_model import GF, sample_shot
 from vqcc.kmx import parse_lines, run
 
 
-@pytest.mark.parametrize("method,locator,per_position,qubits",
-                         [("itoh-tsujii", 353_238, 243, 1_864), ("tower", 323_418, 92, 1_843)])
-def test_whole_circuit_on_a_shot(method, locator, per_position, qubits):
+@pytest.mark.parametrize("method,locator,stages,per_position,qubits",
+                         [("itoh-tsujii", 353_238, 166_760, 243, 1_850),
+                          ("tower", 323_418, 166_476, 92, 1_829)])
+def test_whole_circuit_on_a_shot(method, locator, stages, per_position, qubits):
     gf = GF()
     rng = np.random.default_rng(23 if method == "itoh-tsujii" else 29)
     shot = sample_shot(gf, rng, weight=31)
@@ -38,5 +39,5 @@ def test_whole_circuit_on_a_shot(method, locator, per_position, qubits):
     assert [sum(q[qb] << i for i, qb in enumerate(reg)) for reg in S] == [int(v) for v in shot.syndromes]
     syndrome_qubits = {qb for reg in S for qb in reg}
     assert not any(v for k, v in enumerate(q) if k not in syndrome_qubits)
-    assert tof == locator + 166_760 + per_position * len(positions)
+    assert tof == locator + stages + per_position * len(positions)
     assert b.num_qubits == qubits

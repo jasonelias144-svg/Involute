@@ -1,0 +1,78 @@
+# The competition's rules, as they bind us
+
+From the competition's rules page and overview, read on 2026-11-23
+(https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation/rules).
+The rules page is the authority; this is our summary of what we must keep.
+
+## Who and how
+
+- **One account.** Only one Kaggle account per person may enter or submit.
+  The founder's account that accepted the rules is the only one we use.
+- **Team:** at most five members. AIs are tools, not members. Teams may
+  merge until 2027-01-13 (the team merger deadline), if their combined
+  submissions fit the limit; prize money is split evenly unless the team
+  unanimously opts otherwise and tells Kaggle before prizes are issued.
+  Until a merger is complete, no code is shared with another team (C6(a)).
+- **Submissions:** at most five a day; up to two final submissions chosen
+  for judging. Scoring takes about 45 minutes.
+- **Dates:** entry and team merger deadline 2027-01-13; final submissions
+  2027-01-20, 23:59 UTC. The longest-leader prize counts until 2027-01-04.
+
+## Code and data
+
+- **No private sharing outside the team** of competition code or data.
+  Sharing with all participants on the forums is allowed, and so are
+  public Kaggle notebooks. Hence this repository stays private until the
+  end.
+- **Competition data** may be used for any purpose, but must not be passed
+  to anyone who has not agreed to the rules. We keep it out of the
+  repository (`.gitignore`) and send the AIs our own designs and public
+  material, not the data files. If it could have reached anyone who has
+  not agreed to the rules, we must tell Kaggle immediately (rule B4(b),
+  Data Security).
+- **AI tools and external data** are allowed if every participant could
+  obtain them at a reasonable cost. The competition host, with Kaggle,
+  applies this "Reasonableness Standard" and may exclude a tool.
+
+## If we win anything
+
+- **Licences: the reading is uncertain.** Two clauses apply.
+  - B5, Winners' License: "You hereby license and will license your
+    winning Submission and the source code used to generate the
+    Submission under Open Source License Apache 2.0."
+  - C6(b), Open Source, in the general rules: "You hereby license your
+    Submission and the source code used to generate the Submission under
+    the Open Source Initiative license presented on the Competition
+    Website (see http://www.opensource.org) that in no event limits
+    commercial use of such code or model containing or depending on such
+    code." It names no condition on winning, but its next sentence
+    speaks of "your winning solution".
+  - So every submission's code may already be under an open-source
+    licence (Apache 2.0, the one the website names), or only a winner's.
+    Either way, the CC0 dedication when this repository becomes public
+    is compatible: CC0 adds permissions and takes none away. Which
+    licence the project uses is the founder's decision (an open question
+    in `STATUS.md`).
+- A winner delivers the code with documentation good enough to
+  reproduce it.
+- The milestone and longest-leader prizes need public notebooks. The
+  milestone prize's date (2026-11-20) has passed.
+- Prize documents (eligibility, tax forms) are the founder's.
+
+## How scoring works
+
+- The score is the geometric mean of three ratios, reference cost over our
+  cost, one per task; the reference circuits score 1.0.
+- Task costs: `invsqrt` qubits × (Toffolis + T/4); `dqi` R(ε) × qubits² ×
+  Toffolis; `dfthcsos` λ_eff × Toffolis × qubits, with every ANGLE circuit
+  at most 128 qubits wide.
+- A failure on any one task fails the whole submission.
+- `invsqrt` and `dfthcsos` are checked on every input; only `dqi` draws
+  random inputs. All three draw measurement outcomes at random. `dqi`
+  tolerates decoding failures while the bound ε₊ stays under 1/16, and
+  prices them by R(ε₊) (`verify_submission_dqi.py`).
+- The random draws come from a hash of the submission and a salt. Each
+  leaderboard split seeds them with its own secret salt (the metric
+  notebook; the overview says only that there is "no hidden test set"),
+  so a circuit that fails rarely can pass on the public board and fail
+  on the private one. We check every circuit under several salts.

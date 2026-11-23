@@ -1,0 +1,11 @@
+# Competition data stays out of the repository (docs/RULES.md)
+data/
+kickmix.so
+*.fcidump
+verifiers/
+sample_submission/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

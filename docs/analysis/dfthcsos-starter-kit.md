@@ -140,11 +140,46 @@ the verifier judged the table again.
 2. Round their two-body rows to 7 bits, then refit the weights (w, W)
    with those rows frozen at their decoded values. With many bases per
    rank (B = 127 > N), the weights have room to absorb the rounding.
-   This is now the step that decides: error_2 and E_gap both have to
-   come back within their limits.
+   This is now the step that decides: error_2 has to come back under its
+   limit, and E_gap back down towards its floor, for λ_eff's sake.
 3. Choose the one-body words with our optimizer (ready; whether they pass
    at 7 bits depends on the refit's h1').
 4. Judge by the competition's verifier, build our loaders, gate, submit.
+
+## Training the rows on the word grid (`vqcc/dfthcsos_qat.py`)
+
+A refit with the rows frozen can move only the weights. If that is not
+enough, the rows themselves have to move, on the 7-bit grid. Our module
+keeps each row's angles as continuous numbers in word units, t, and
+trains them towards the grid with the hosts' cost as the fit term:
+
+- **soft:** the rows are decoded from t as it is, with a penalty
+  μ · mean(sin²(πt)), which is zero on the grid; μ rises during training;
+- **straight-through:** t is rounded in the forward pass and the gradient
+  passes through the rounding unchanged.
+
+The best point is always judged on the rounded table, which is what the
+verifier sees. On a small stand-in problem (8 orbitals, 12 rows, 4 bits,
+ten seeds), training then refitting the weights beat rounding then
+refitting:
+- **soft:** on all ten seeds, by 18% on average (on seed 4, the one the
+  tests use: 0.912 against 1.174, and 1.016 before the refit);
+- **straight-through:** on nine of the ten (seed 3 tied), by 18% on
+  average over all ten. It beat soft on four seeds, so neither mode is
+  the clear choice, and fit 2 tries both.
+
+The stand-in has far less freedom than the real fit, so this shows the
+machinery works, not what it will gain there.
+
+**Kaggle run "fit 2"** (`tools/kaggle/dfthcsos_fit2.py`, not yet run)
+takes fit 1's trained factorizations and judges, at 7 bits:
+- the nearest words;
+- fit 1's own refit;
+- the trained rows with the weights refit: soft training for a few
+  values of μ (four on a GPU, two on a CPU), and straight-through.
+
+The one-body words come from our optimizer each time. It was dry-run end
+to end here, with stand-ins for the kit and the verifier.
 
 ## Kaggle run "Involute dfthcsos fit 1" (`tools/kaggle/dfthcsos_fit.py`)
 

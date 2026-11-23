@@ -73,11 +73,11 @@ def judge(fact, words, b, label):
     h = vf.heuristic_costs(vin.num_orbitals, R, B, C, b)
     rows = int(words.shape[0])
     sel = math.ceil(math.log2(rows))
-    J = (vf.QUBIT_CAP - 2 * sel) // b
+    J = (vf.QUBIT_CAP - sel - (sel - 1)) // b
     K = math.ceil(75 / J)
     angle_t = 2 * K * (rows - 2)
     T = angle_t + h["toffoli"]
-    Q = h["persistent_qubits"] + J * b + max(h["temporary_qubits"], sel)
+    Q = h["persistent_qubits"] + J * b + max(h["temporary_qubits"], sel - 1)  # as vqcc/dfthcsos_costs.py prices our lookup
     ok = bool(vf.passes_accuracy(m))
     score = float(m["lambda_eff"]) * T * Q if ok else None
     rec = {"label": label, "brot": b, "R_B_C": [R, B, C], "rows": rows, "J": J, "K": K, "T": T, "Q": Q,

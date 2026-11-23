@@ -42,7 +42,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   at 7 bits); rounding also raises E_gap and with it λ_eff (49.3 to 62.4
   at 7 bits). Next: the refit with the
   two-body rows frozen (Kaggle run "fit 1", waiting for a GPU since
-  12:02 UTC)
+  12:02 UTC; its CPU version, one shape, running since 15:10 UTC)
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome

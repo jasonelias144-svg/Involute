@@ -60,6 +60,78 @@ The rules page is the authority; this is our summary of what we must keep.
   milestone prize's date (2026-11-20) has passed.
 - Prize documents (eligibility, tax forms) are the founder's.
 
+## What the hosts have ruled
+
+From the competition's discussion board (`docs/watch/`); the rules page
+stays the authority.
+
+- **A generator for every circuit** (topic 752010). A host: "For prize
+  eligibility, a circuit generator that produces the exact circuits must
+  be provided. The requirement applies for all benchmarks and all
+  prizes." Kaggle staff added that "prize-winning submissions are
+  expected to include the complete code and generators needed to
+  reproduce the submitted circuits and verify their open-source license
+  lineage". Hence every circuit we submit is built by code in this
+  repository.
+- **Open, without a host answer yet:** whether the final evaluation adds
+  checks beyond the published verifiers (topic 755427), and whether R
+  may clear workspace that depends on the input (topic 755302; the
+  verifier already fails it, since R on a 1 flips the phase at random).
+
+## What the metric checks before the verifiers
+
+From the published metric notebook ("Google Quantum AI Metric"). Any one
+failing rejects the whole submission, even when every verifier passes:
+
+- the archive holds exactly one `invsqrt.kmx` or `.kmb`, one `dqi.kmx` or
+  `.kmb`, and one `dfthcsos/` folder, searched through every folder;
+- `dfthcsos/` holds `angle_k_0` … `angle_k_<n-1>`, each once, with no
+  gaps, and one `submission.npz`;
+- only kickmix's listed instructions; every qubit and bit id below
+  699,050; at most 1 register (`invsqrt`), 4,165 (`dqi`) or 128 (each
+  ANGLE circuit); every register named;
+- the `.npz` arrays are plain numbers in the `.npy` 1.0 format, floats
+  (the Givens tree integers), little-endian, of the expected shapes, and
+  at most 2²⁶ bytes in all;
+- every file is a regular file, not a link.
+
+Each task is verified once per leaderboard split, each split with its own
+secret salt of at least 32 characters.
+
+## Our submissions
+
+The founder's standing go-ahead (2026-11-23, `STATUS.md`): the technical
+lead submits from the founder's Kaggle account, and manages that account
+for the project alongside its GitHub repositories. Every submission:
+
+1. passes our gate first: the metric's file checks above, then all three
+   official verifiers under two salts, the empty one and one of ours,
+   with every result kept;
+2. is built from code in this repository (the generator rule above),
+   or is the competition's own sample, said so;
+3. is reported to the founder the same day, and recorded in
+   `docs/LEDGER.md` with its archive's SHA-256 and its scores.
+
+At most five a day. The two final submissions are the founder's choice
+unless the founder says otherwise.
+
+## Ours stays private
+
+The founder (2026-11-23): "we will keep the details of our solutions
+private until after the competition." So, until 2027-01-20:
+
+- this repository, our Kaggle notebooks and any Kaggle datasets of ours
+  stay private;
+- nothing about our methods or circuits is posted on the forums or
+  anywhere public; a question to the hosts or a report of a verifier
+  fault may be posted only if the founder agrees and it reveals nothing
+  of our methods;
+- before our designs or code go into ChatGPT, DeepSeek or Gemini, the
+  app's setting that lets it train on our conversations is switched off;
+  every brief marks what is ours and private;
+- what we learn from public work is credited, by title, in
+  `docs/LEDGER.md` and in the write-up when this repository opens.
+
 ## How scoring works
 
 - The score is the geometric mean of three ratios, reference cost over our

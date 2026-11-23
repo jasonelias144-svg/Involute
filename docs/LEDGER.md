@@ -16,7 +16,7 @@ the final account is honest whatever the result.
 
 | Week | Founder's hours | Submissions | Kaggle CPU hours | Notes |
 |---|---|---|---|---|
-| 2026-11-23 | | 0 | about 1.1 | Rules accepted; repository set up; the reference and the public best verified; the public circuits written out as text for analysis |
+| 2026-11-23 | | 0 | about 1.5 | Rules accepted; repository set up; the reference and the public best verified; the public circuits written out as text for analysis; the submission gate run on the sample submission |
 
 ## Verified results, by task
 

@@ -34,6 +34,15 @@ higher in each row (93,257 at 12 bits). The table here is corrected.
   rounding in view, and re-rounding them undoes that. If so, choosing
   the words at fewer bits with the error as the target (a word optimizer)
   might pass where plain rounding does not.
+
+  **Corrected the same day** (`docs/analysis/dfthcsos-starter-kit.md`):
+  the guess was wrong. The jump came from how this scan rounded: it
+  rounded the 12-bit words again and kept one-body rows made for an h1'
+  that rounding had moved. Encoded freshly from the factorization, as the
+  hosts' encoder does, the baseline gives error_1 = 0.0065 and
+  error_2 = 0.0250 at 11 bits. So it still fails below 12 bits, but on
+  error_2, which no choice of one-body words can lower. The table above
+  stands as a record of this scan.
 - **The state preparation's workspace,** 544 of the 730 qubits, falls to
   370 at 7 bits or fewer. That is why fewer bits are worth more than the
   Toffolis alone suggest, although the inner state preparation's Toffolis

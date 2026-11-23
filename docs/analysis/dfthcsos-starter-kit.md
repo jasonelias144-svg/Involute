@@ -1,0 +1,168 @@
+# `dfthcsos`: the hosts' starter kit, and a route to a small factorization
+
+Claude, 2026-11-23. `docs/analysis/dfthcsos-baseline.md` ended with two
+levers: a factorization of our own with fewer rows, and a word optimizer.
+This note reads the hosts' starter kit for both, prices factorization
+shapes with a cost model of our own, and records two Kaggle runs: one
+that tests our one-body word optimizer on the reference, and one (still
+queued) that trains small factorizations.
+
+## The starter kit
+
+The hosts publish a starter kit as a Kaggle dataset, offered to every
+entrant like the sample submission (Apache 2.0). Read, not run here:
+
+- **Part 1, factorization:** a trainer (JAX and optax) that minimises
+  λ_eff subject to the 20 mHa two-body error, with the competition's fixed
+  symmetry shift frozen and the verifier's floors as penalties. It can
+  start from random values or from a given factorization, and it can hold
+  any parameter fixed.
+- **Part 2, angles:** an encoder. It rounds the two-body rows to `brot`
+  bits on the log-depth tree, rebuilds X and h1' from the *decoded* rows,
+  and only then takes the one-body rows as the eigenvectors of that h1'.
+  A `brot` sweep comes with it.
+- **Part 3, circuits:** one ordinary lookup per batch, verified by
+  simulation, written as `submission.npz` and `.kmx` files.
+- **A copy of the verifier** and its cost model, and eight research systems
+  with a baseline factorization each. Only FeMoCo76o113e is the
+  competition's system; its baseline is the reference.
+
+So the kit gives a working trainer, not better factorizations: the other
+seven baselines are for other molecules.
+
+## A correction to our scan 1
+
+Scan 1 rounded the reference's 12-bit words to fewer bits, one-body rows
+included. That rounds twice, and the one-body rows are eigenvectors of
+h1', which moves when the two-body rows are rounded, so the rounded rows
+no longer belong to it. The kit's encoder does it in the right order:
+it encodes the two-body rows from the factorization's own vectors,
+rebuilds h1', and only then takes the one-body rows. Measured on the
+reference (the run below), scan 1 overstated both errors:
+
+| brot | error_1, scan 1 | error_1, kit | error_2, scan 1 | error_2, kit |
+|---:|---:|---:|---:|---:|
+| 11 | 221.3 | 6.5 | 51.7 | 25.0 |
+| 10 | 242.3 | 14.0 | 59.4 | 40.0 |
+| 9 | 338.3 | 25.2 | 89.6 | 76.7 |
+| 8 | 568.2 | 52.4 | 159.2 | 155.4 |
+| 7 | 1,142.8 | 117.0 | 306.1 | 302.7 |
+
+(mHa; the limit is 20.) Scan 1's conclusion stands, but for another
+reason: below 12 bits the reference fails on error_2, which comes from
+the two-body rows and which no choice of one-body words can lower.
+
+## What the score rewards (`vqcc/dfthcsos_costs.py`)
+
+The score is λ_eff × T × Q. λ_eff is nearly fixed: the floor on E_gap
+binds (3.965 against 3.915 in the reference), and λ_eff ≈ √(2 Λ E_gap)
+with Λ about 280 to 310, so before rounding λ_eff stays near 47 to 49
+whatever the shape (rounding raises it; see the run below).
+T and Q are where a shape pays. Our model restates the verifier's cost
+model (all five of its terms equal the official figures for the
+reference's shape at every width from 6 to 12 bits, and it gives the
+public best's 405 qubits; a small-B case is checked against the
+verifier's code, not yet against a run)
+and adds our own loaders:
+
+- **Rows,** N + R·B, drive the loaders' Toffolis, 2K(rows − 2), with
+  K = ⌈75/J⌉ lookups.
+- **brot** drives the qubits. The inner state preparation's lookup
+  workspace may not exceed the rotations' own brot × 75 qubits, so at 7
+  bits it halves: Q falls from about 760 to about 475.
+
+| (R, B, C) | rows | brot | J | T | Q | Ratio at λ_eff 47 |
+|---|---:|---:|---:|---:|---:|---:|
+| (65, 60, 60), the reference | 3,976 | 12 | 8 | 93,237 | 730 | 1.05 |
+| (65, 60, 60) | 3,976 | 7 | 15 | 59,525 | 565 | 2.12 |
+| (9, 127, 46) | 1,219 | 12 | 8 | 30,972 | 753 | 3.06 |
+| (9, 127, 46) | 1,219 | 7 | 15 | 18,670 | 475 | 8.05 |
+| (8, 127, 52) | 1,092 | 7 | 15 | 17,417 | 474 | 8.65 |
+| (9, 63, 60) | 643 | 7 | 15 | 11,710 | 459 | 13.28 |
+
+Ratios against the reference's 3.356 × 10⁹, with our plain loaders; a
+factorization must also pass the accuracy limits at that `brot`. The
+public best, (9, 127, 46) at 7 bits, is 13.3× with loaders compiled as
+Boolean functions of the address (`docs/analysis/public-approaches.md`).
+
+## The one-body rows (`vqcc/dfthcsos_words.py`)
+
+Once h1' is fixed, error_1 depends only on the 76 one-body rows, and
+rounding each eigenvector to its nearest words ignores how their errors
+combine. Our optimizer moves single words by ±1 while error_1 falls; a
+move's effect has a closed form, so a row's 150 moves are scored at
+once. On random 76 × 76 matrices at 7, 8 and 10 bits it cuts error_1 by
+about 2.1 to 2.5 times in 30 sweeps, and by about 3.8 to 4.7 times in 300
+(a minute; still improving). On the reference's own h1' it does better,
+4.6 to 6.9 times (the run below; at 8 bits and above it was stopped at
+2,000 sweeps, so those gains are lower bounds).
+
+## Kaggle run "Involute dfthcsos one-body 1" (`tools/kaggle/dfthcsos_onebody.py`)
+
+CPU only, about an hour, read only; the script as at commit 5750001,
+with `vqcc/dfthcsos_words.py` embedded (SHA-256 330853e8…). On the
+reference factorization at
+12 down to 7 bits: the hosts' encoder made the words and the
+competition's verifier judged them; we built h1' from the decoded
+two-body rows and checked it (our error_1 of the hosts' words equals the
+verifier's to within 7 × 10⁻¹⁵ at every width); then our optimizer chose
+the 76 one-body words (up to 2,000 sweeps, about ten minutes each) and
+the verifier judged the table again.
+
+| brot | ‖h1'‖_F (Ha) | error_1, hosts' words | error_1, ours | Gain | error_2 | E_gap | λ_eff |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 2.026 | 3.19 | 0.46 | 6.9× | 18.6 | 3.965 | 49.30 |
+| 11 | 2.026 | 6.48 | 0.97 | 6.7× | 25.0 | 3.968 | 49.32 |
+| 10 | 2.025 | 13.97 | 2.14 | 6.5× | 40.0 | 4.017 | 49.62 |
+| 9 | 2.048 | 25.16 | 4.40 | 5.7× | 76.7 | 4.222 | 50.88 |
+| 8 | 2.099 | 52.35 | 11.38 | 4.6× | 155.4 | 4.841 | 54.51 |
+| 7 | 2.227 | 117.04 | 24.49 | 4.8× | 302.7 | 6.330 | 62.41 |
+
+(Errors in mHa; the limit is 20.) What it shows:
+
+- **The one-body rows are no longer the main obstacle down to 8 bits.**
+  With our words the reference passes the one-body limit down to 8 bits;
+  at 7 it still misses, by 4.5 mHa. Our error_1 here is about
+  0.011 ‖h1'‖_F at 7 bits and 0.0054 ‖h1'‖_F at 8. If it scales with
+  ‖h1'‖_F for other factorizations too (measured on this one h1' only),
+  a factorization passes on error_1 at 7 bits when ‖h1'‖_F is below
+  about 1.8 Ha (3.7 Ha at 8).
+- **error_2 is the obstacle.** It comes from rounding the two-body rows,
+  and it roughly doubles with each bit below 10: 303 mHa at 7 bits,
+  fifteen times the limit.
+- **Rounding also costs λ_eff.** The rounded rows raise E_gap (3.97 to
+  6.33 at 7 bits) and with it λ_eff (49.3 to 62.4), a quarter of the
+  score. A refit has to bring E_gap back to its floor as well.
+
+## The plan
+
+1. Train small shapes with the hosts' trainer.
+2. Round their two-body rows to 7 bits, then refit the weights (w, W)
+   with those rows frozen at their decoded values. With many bases per
+   rank (B = 127 > N), the weights have room to absorb the rounding.
+   This is now the step that decides: error_2 and E_gap both have to
+   come back within their limits.
+3. Choose the one-body words with our optimizer (ready; whether they pass
+   at 7 bits depends on the refit's h1').
+4. Judge by the competition's verifier, build our loaders, gate, submit.
+
+## Kaggle run "Involute dfthcsos fit 1" (`tools/kaggle/dfthcsos_fit.py`)
+
+It tests steps 1 and 2: four shapes on a GPU, or the first shape alone,
+with longer time boxes, on a CPU. Two runs, read only:
+
+- "Involute dfthcsos fit 1" (GPU): the script as at 56d971f (SHA-256
+  86a9d9c3…); queued since 12:02 UTC on 2026-11-23.
+- "Involute dfthcsos fit 1 cpu": the script as at the commit that made it
+  device-aware (SHA-256 22368c79…); started at 15:10 UTC, because the GPU
+  run had waited three hours.
+
+Results to follow.
+
+## Credit
+
+The trainer, the encoder and the verifier are the hosts' (the starter
+kit, Apache 2.0). The shape (9, 127, 46) and the idea of loaders compiled
+as Boolean functions come from the best public submission, credited as
+in `docs/LEDGER.md`. The correction, the cost model, the one-body
+optimizer, the two runs and the plan are Claude's.

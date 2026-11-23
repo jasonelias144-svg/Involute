@@ -77,7 +77,9 @@ def test_retain_rounds_agree_in_every_version(gf):
 
 def test_schedule_failures_counts_and_weights():
     import importlib.util
-    spec = importlib.util.spec_from_file_location("dqi_bm_stats", "tools/dqi_bm_stats.py")
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "tools" / "dqi_bm_stats.py"
+    spec = importlib.util.spec_from_file_location("dqi_bm_stats", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     need = np.ones((2, 70), dtype=np.int8)

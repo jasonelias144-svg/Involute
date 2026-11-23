@@ -148,7 +148,7 @@ What sets a circuit's size:
 |---|---:|---:|---:|---:|
 | ⌈r/2⌉ | 2 | 11,620 | 7.4 × 10⁻³ | about 760 |
 | ⌈r/2⌉ + 1 | 1 | 112 | 6.8 × 10⁻⁵ | 7.0 |
-| ⌈r/2⌉ + 1 | 2 | 0 | below 1.6 × 10⁻⁶ (see below) | below 0.16 |
+| ⌈r/2⌉ + 1 | 2 | 0 | below 1.5 × 10⁻⁶ (see below) | below 0.16 |
 
 **What these numbers support.** They come from random shots, as the
 verifier draws them, and not from every input.
@@ -168,9 +168,12 @@ verifier draws them, and not from every input.
 - **The cost of a failure.** One failure in 102,400 shots raises R from
   1.1913 to 1.1967 (0.46%), and ten raise it to 1.2290 (3.2%). This uses
   the verifier's own R(ε) = ln 2 / −ln(½ + 2√ε) and its Clopper–Pearson
-  bound, read on Kaggle in "Involute dqi probe 2". So a second stack
-  entry (19 qubits, about 2% on Q²) pays for itself against the 7
-  expected failures of one entry.
+  bound, read on Kaggle in "Involute dqi probe 2". A second stack entry
+  costs about 2.4% (19 qubits on Q², and about 2,100 Toffolis). One entry's
+  expected failures cost about as much: 7 failures in this run (6.8 × 10⁻⁵)
+  raise R by about 2.4%, so it is close to break-even. At the earlier
+  run's rate (1.1 × 10⁻⁴, 11 failures; the paper reports 1.0 × 10⁻⁴) the
+  second entry is about 1% ahead. We keep it for now.
 
 ## Design A, priced (`vqcc/dqi_costs.py`)
 
@@ -204,11 +207,12 @@ Design A is the paper's structure with our own choices and prices:
 
 So about **8.5 times the reference**, or 9.2 times if the inverses can be
 erased without running them backwards. That would take our board from
-1.81 to about 3.7 (3.8). These are estimates, not measurements. Prices
-like these are what the build will test. They are about 1.6 times the
-paper's own count for the same structure (440,000), mostly in ω (164k)
-and the reverse pass of Berlekamp–Massey (153k), where our estimate pays
-for work the paper avoids.
+1.81 to about 3.7 (3.8 if the inverses are erased without running them
+backwards). These are estimates, not measurements. Prices like these are
+what the build will test. They are about 1.6 times the paper's own count
+for the same structure (440,000), mostly in ω (164k) and the reverse pass
+of Berlekamp–Massey (153k), where our prices are higher than the paper's
+count.
 
 **What the model shows.** Q is the larger lever. The same Toffolis at 900
 qubits would be 4.2 times better again, and that is where the public

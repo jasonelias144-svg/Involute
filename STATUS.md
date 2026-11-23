@@ -55,7 +55,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   equations and run on 1.98 million of the verifier's random shots
   (`vqcc/dqi_bm.py`), it needs only ⌈r/2⌉ + 1 coefficients in round r and
   a two-entry stack (no failure seen; below about 1.5 × 10⁻⁶ at 95%
-  confidence). Structured inputs do break it. Design A, priced (`vqcc/dqi_costs.py`): about 711k
+  confidence for a rate the same at every weight, 5.5 × 10⁻⁶ if
+  concentrated at the likeliest weight). Structured inputs do break it. Design A, priced (`vqcc/dqi_costs.py`): about 711k
   Toffolis and 1,838 qubits, about 8.5 times the reference (the board
   from 1.81 to about 3.7), estimates. The larger lever is qubits: the public
   decoders work at 900. Next: design A's gadgets, starting with the

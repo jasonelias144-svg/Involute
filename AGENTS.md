@@ -61,8 +61,10 @@ to the founder (P5).
   a conversation.
 - **Nothing counts until it passes the official verifier,** under more
   than one salt, with its cost recorded.
-- **Every idea is credited** in `docs/LEDGER.md`, whoever it came from,
-  and every attempt is kept, failures included.
+- **Credit, as the handbook's decision 0008 says:** who wrote each part
+  is said, and the published work we learn from (papers, public
+  notebooks, discussions) is cited by title in `docs/LEDGER.md`. Every
+  attempt is kept there, failures included.
 - **No personal data:** no account names (the GitHub owner's name in the
   handbook links aside, which the handbook requires), no personal
   circumstances.

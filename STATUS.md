@@ -21,16 +21,18 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 - Claude: the founder's decisions of 2026-11-23 recorded; what other
   participants share (`docs/analysis/public-approaches.md`); the daily
-  watch (`docs/watch/`) with its first digest (this pull request)
+  watch (`docs/watch/`) with its first digest (#6)
 - Claude: the first submission made and scored: the competition's own
   sample, after our gate on Kaggle passed it (73 of 73 file checks, 6 of
   6 verifier runs); public score 1.00000. The pipeline works end to end
 - Claude: the three days to a working entry, 2026-11-23 to 2026-11-25.
   Our own `invsqrt` circuit, v1, passes our checker on every input:
   115 qubits, 2,936 Toffolis, score 364,975, 5.69 times better than the
-  reference (`docs/analysis/invsqrt-v1.md`; this pull request). Next: the
-  official verifiers on Kaggle, then a submission; our own `dfthcsos`
-  loaders
+  reference (`docs/analysis/invsqrt-v1.md`; #7). Next: the
+  official verifiers on Kaggle (running), then a submission. Our own
+  `dfthcsos` loaders are written, but on the baseline factorization they
+  gain nothing: its words pass only at 12 bits
+  (`docs/analysis/dfthcsos-baseline.md`; this pull request)
 
 ## Next
 
@@ -182,6 +184,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: our own `dfthcsos` loaders, and what the baseline
+  factorization leaves (#8).
 - 2026-11-23: our own `invsqrt` circuit v1 and its generator, the circuit
   builder, and the fixes carried from #5's review (#7).
 - 2026-11-23: the founder's decisions, what others share, the daily

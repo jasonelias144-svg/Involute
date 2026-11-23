@@ -35,6 +35,9 @@ def _refit(rows, target):
 def test_training_on_the_grid_beats_round_then_refit():
     # A small stand-in for the two-body fit: C target matrices, each a weighted
     # sum of B rank-one terms u_b u_b^T with rows that are not on the grid.
+    # Seed 4: soft then refit gives 0.912 against 1.174 for round then refit.
+    # The 0.9 margin is for this seed; over seeds 0 to 9 soft wins on all ten,
+    # by 3% to 44%.
     rng = np.random.default_rng(4)
     n, B, C, brot = 8, 12, 3, 4
     tree = log_depth_tree(n)
@@ -59,3 +62,10 @@ def test_training_on_the_grid_beats_round_then_refit():
     # the returned cost is the rounded table's
     assert abs(err(rows_q, others["W"].astype(np.float64)) ** 2 - best) < 1e-3 * max(1.0, best)
     assert err(rows_q, _refit(rows_q, target)) < 0.9 * e_refit
+
+
+def test_words_round_exactly_as_the_forward_pass():
+    # just below a half-integer in float32, the two roundings must agree
+    tree, brot = log_depth_tree(4), 5
+    t = np.array([[np.nextafter(np.float32(2.5), np.float32(0)), 3.5, -0.5]], dtype=np.float32)
+    assert np.allclose(decode_q(jnp.asarray(t), tree, brot), decode_np(words(t, brot), tree, brot), atol=1e-6)

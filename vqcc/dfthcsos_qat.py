@@ -17,11 +17,12 @@ the grid) and trained towards the grid. Two ways:
 - "ste": round in the forward pass and pass the gradient straight through,
   t_q = t + stop_gradient(round(t) - t).
 
-On a small stand-in problem (tests/test_dfthcsos_qat.py) "soft", followed
-by a refit of the weights, beats rounding and refitting; "ste" gains
-little. The best point is always judged on the rounded table. The cost is
-supplied by the caller (on Kaggle, the hosts' DF-THC cost); this module
-holds only our own pieces.
+On a small stand-in problem (8 orbitals, 12 rows, 4 bits; seeds 0 to 9),
+either mode followed by a refit of the weights beats rounding and then
+refitting: soft (mu_max 3) on all ten seeds, by 18% on average; ste on
+nine, by 19% on average, and better than soft on four. The best point is
+always judged on the rounded table. The cost is supplied by the caller (on
+Kaggle, the hosts' DF-THC cost); this module holds only our own pieces.
 """
 from __future__ import annotations
 
@@ -58,8 +59,12 @@ def decode(t, tree: np.ndarray, brot: int):
 
 
 def words(t, brot: int) -> np.ndarray:
-    """The words a trained t stands for: round(t) mod 2^brot, as decode_q uses them."""
-    return np.mod(np.floor(np.asarray(t, dtype=np.float64) + 0.5), 1 << brot).astype(np.int64)
+    """The words a trained t stands for: round(t) mod 2^brot, rounded in t's
+    own precision, exactly as decode_q rounds it."""
+    t = np.asarray(t)
+    if not np.issubdtype(t.dtype, np.floating):
+        t = t.astype(np.float64)
+    return np.mod(np.floor(t + t.dtype.type(0.5)), 1 << brot).astype(np.int64)
 
 
 def decode_q(t, tree: np.ndarray, brot: int):
@@ -116,9 +121,18 @@ def train(cost: Callable[[dict], jax.Array], t0, others: dict, tree: np.ndarray,
     best = (params, float(rounded_jit(params)))
     start = time.time()
     for i in range(0, epochs, chunk):
-        mu = mu_max * (i / epochs) ** 2
+        # the penalty rises with the epoch or the time box, whichever is further
+        # on, so a run stopped by the clock still reaches mu_max
+        progress = i / epochs
+        if seconds is not None:
+            progress = max(progress, (time.time() - start) / seconds)
+        mu = mu_max * min(1.0, progress) ** 2
         params, state = steps(params, state, mu)
         value = float(rounded_jit(params))
+        if not np.isfinite(value):
+            if log:
+                log(f"epoch {i + chunk}: the cost is not finite; stopping")
+            break
         if value < best[1]:
             best = (params, value)
         if log and (i // chunk) % max(1, epochs // chunk // 20) == 0:

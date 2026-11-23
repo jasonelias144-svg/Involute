@@ -37,6 +37,16 @@ def load_module(name, src, sha):
     return mod
 
 
+# dfthcsos_qat imports jax and optax, so they come first; optax is installed
+# only if missing, which needs the internet on
+import jax  # noqa: E402
+import jax.numpy as jnp  # noqa: E402
+
+try:
+    import optax  # noqa: E402,F401
+except ImportError:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "optax"], check=True)
+
 words_mod = load_module("vqcc.dfthcsos_words", r'''@@SRC:vqcc/dfthcsos_words.py@@''',
                         "@@SHA256:vqcc/dfthcsos_words.py@@")
 qat = load_module("vqcc.dfthcsos_qat", r'''@@SRC:vqcc/dfthcsos_qat.py@@''',
@@ -64,23 +74,17 @@ ROOT = pathlib.Path(comp[0]).parents[2]
 KIT = pathlib.Path(glob.glob("/kaggle/input/**/starter_kit/pyproject.toml", recursive=True)[0]).parent
 sys.path[:0] = [str(KIT), str(ROOT / "kickmix"), str(ROOT / "verifiers")]
 from dfthcsos import verify as vf  # noqa: E402  the judge
-
-import jax  # noqa: E402
-import jax.numpy as jnp  # noqa: E402
-
-try:
-    import optax  # noqa: E402,F401
-except ImportError:  # only with the internet on
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "optax"], check=True)
 from dfthc import df_thc_sga  # noqa: E402
 from dfthc.train_df_thc_sga import Initialize, Train  # noqa: E402
 from starter.task1_factorization import train_df_thc_qaggle as tq  # noqa: E402
 
 ON_GPU = jax.default_backend() != "cpu"
 BUDGET = (5.0 if ON_GPU else 10.5) * 3600
-MUS = (0.003, 0.01, 0.03, 0.1) if ON_GPU else (0.01, 0.03)
+# the arms: soft training at a few penalty strengths, and straight-through
+ARMS = ([("soft", 0.003), ("soft", 0.01), ("soft", 0.03), ("soft", 0.1), ("ste", None)] if ON_GPU
+        else [("soft", 0.01), ("soft", 0.03), ("ste", None)])
 LOG["setup"] = {"jax": jax.__version__, "devices": [str(d) for d in jax.devices()], "on_gpu": ON_GPU,
-                "budget_s": BUDGET, "mus": MUS, "brot": BROT}
+                "budget_s": BUDGET, "arms": ARMS, "brot": BROT}
 say(LOG["setup"])
 
 KEYS = ("U", "W", "H2_I", "H1_I", "Hsym_lower")
@@ -160,7 +164,9 @@ def refit(fact, rows, epochs):
     return out
 
 
-def run_one(path):
+def run_one(path, budget):
+    """Everything for one input, within `budget` seconds."""
+    t_start = time.time()
     stem = pathlib.Path(path).stem
     with np.load(path, allow_pickle=False) as z:
         fact = {k: np.asarray(z[k], dtype=np.float64) for k in KEYS}
@@ -179,7 +185,6 @@ def run_one(path):
                                   f"{stem} fit 1 refit", f"fit2_{stem}_fit1refit")
         save()
     # time per epoch of the cost, to size the arms
-    t = time.time()
     g = jax.jit(jax.grad(lambda tt: cost({"W": jnp.asarray(fact["W"], DT), "H2_I": jnp.asarray(fact["H2_I"], DT),
                                           "U": qat.decode(tt, TREE, BROT)})))
     tt0 = jnp.asarray(t_exact.reshape(R, B, N - 1), dtype=DT)
@@ -189,27 +194,30 @@ def run_one(path):
         g(tt0).block_until_ready()
     per_epoch = (time.time() - t) / 5
     rec["seconds_per_epoch"] = per_epoch
-    left = BUDGET - (time.time() - T0) - 20 * 60 - 2 * len(MUS) * 360  # each arm judges twice
-    arm_seconds = max(300.0, left / len(MUS) * 0.8)
-    refit_seconds = max(120.0, left / len(MUS) * 0.2)
+    # each arm judges twice (about 6 minutes each); the rest is training and refit
+    left = budget - (time.time() - t_start) - 2 * len(ARMS) * 360
+    arm_seconds = max(300.0, left / len(ARMS) * 0.8)
+    refit_seconds = max(120.0, left / len(ARMS) * 0.2)
     say(f"{stem}: {per_epoch:.4f} s per epoch; {arm_seconds:.0f} s per arm, {refit_seconds:.0f} s per refit")
-    for mu in MUS:
-        arm = {"mu_max": mu}
+    for mode, mu in ARMS:
+        name = f"soft{mu}" if mode == "soft" else "ste"
+        arm = {"mode": mode, "mu_max": mu}
         try:
             epochs = int(min(200_000, arm_seconds / per_epoch) // 10 * 10)
+            kwargs = {"mu_max": mu, "lr_t": 3e-3} if mode == "soft" else {"lr_t": 5e-3}
             tq_, others, best = qat.train(cost, t_exact.reshape(R, B, N - 1).astype(np.float32),
                                           {"W": fact["W"].astype(np.float32), "H2_I": fact["H2_I"].astype(np.float32)},
-                                          TREE, BROT, epochs=epochs, mode="soft", mu_max=mu, lr_t=3e-3,
-                                          seconds=arm_seconds, log=lambda s: say(f"mu {mu}:", s))
+                                          TREE, BROT, epochs=epochs, mode=mode, seconds=arm_seconds,
+                                          log=lambda s: say(f"{name}:", s), **kwargs)
             w2 = qat.words(tq_.reshape(-1, N - 1), BROT)
             rows = words_mod.decode(w2, TREE, BROT).reshape(R, B, N)
             arm.update(epochs=epochs, best_rounded_cost=best,
                        words_moved=int(np.sum(w2 != w_near)), words_total=int(w2.size))
             fq = {**fact, "W": others["W"].astype(np.float64), "H2_I": others["H2_I"].astype(np.float64),
                   "U": rows}
-            arm["trained"] = judge(fq, w2, f"{stem} soft mu {mu}", f"fit2_{stem}_soft{mu}")
+            arm["trained"] = judge(fq, w2, f"{stem} {name}", f"fit2_{stem}_{name}")
             fr = refit(fq, rows, int(min(30_000, max(1000, refit_seconds / per_epoch)) // 10 * 10))
-            arm["refit"] = judge(fr, w2, f"{stem} soft mu {mu} refit", f"fit2_{stem}_soft{mu}_refit")
+            arm["refit"] = judge(fr, w2, f"{stem} {name} refit", f"fit2_{stem}_{name}_refit")
         except Exception:
             arm["error"] = traceback.format_exc()
             say("arm failed", arm["error"])
@@ -218,13 +226,21 @@ def run_one(path):
     return rec
 
 
-inputs = sorted(p for p in glob.glob("/kaggle/input/**/fit1_*.npz", recursive=True) if "_refit" not in p)
-LOG["inputs"] = [pathlib.Path(p).name for p in inputs]
+# one input per file name (two attached runs may carry the same shape; the first wins)
+found = {}
+for p in sorted(glob.glob("/kaggle/input/**/fit1_*.npz", recursive=True)):
+    if "_refit" not in p:
+        found.setdefault(pathlib.Path(p).name, p)
+inputs = list(found.values())
+if not ON_GPU:
+    inputs = inputs[:1]
+LOG["inputs"] = inputs
 if not inputs:
     LOG["notes"].append("no fit1_*.npz attached; nothing to do")
-for p in inputs[:1] if not ON_GPU else inputs:
+for k, p in enumerate(inputs):
     try:
-        LOG["runs"].append(run_one(p))
+        share = (BUDGET - (time.time() - T0) - 10 * 60) / (len(inputs) - k)
+        LOG["runs"].append(run_one(p, share))
     except Exception:
         LOG["notes"].append(traceback.format_exc())
         say("FAILED", traceback.format_exc())

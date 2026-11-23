@@ -4,6 +4,9 @@ Claude).
 
     python3 tools/kaggle/embed.py SCRIPT MODULE [MODULE ...] > run.py
 
+Run it from the repository's root, with the modules' paths relative to it,
+as the markers name them.
+
 With one module, the markers are @@MODULE_SRC@@ and @@MODULE_SHA256@@.
 With any number, @@SRC:<path>@@ and @@SHA256:<path>@@, where <path> is the
 module's path as given on the command line (e.g. vqcc/dfthcsos_words.py).

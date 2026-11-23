@@ -199,11 +199,15 @@ class OpenInverse:
     """out ^= a^-1 kept open: the Itoh-Tsujii intermediates stay live, so
     `close` erases out with CNOTs (out = (a^(2^11 - 1))^2, linear in the last
     intermediate) and the intermediates by measurement. 220 Toffolis for
-    both; 61 ancillas while open. a must not change in between."""
+    both; 61 ancillas while open. a must not change in between.
+
+    With out=None no output is written: `last` holds a^(2^11 - 1), whose
+    square is a^-1 (0 for a = 0), for a caller that can use it as it is
+    (the dqi scan's phase, which is bilinear in it)."""
 
     PLAN = [(2, 1, 1, 1), (3, 2, 1, 1), (5, 3, 2, 2), (10, 5, 5, 5), (11, 10, 1, 1)]
 
-    def __init__(self, b: Builder, a: list[int], out: list[int]):
+    def __init__(self, b: Builder, a: list[int], out: list[int] | None):
         self.b, self.a, self.out = b, a, out
         self.beta = {1: a}
         self.regs = []
@@ -213,10 +217,13 @@ class OpenInverse:
             _with_power(b, x, s, y, lambda xx, yy, r=r: mul_acc(b, xx, yy, r))
             self.beta[k] = r
             self.regs.append((r, x, s, y))
-        linear_acc(b, frobenius(1), self.beta[11], out)
+        self.last = self.beta[11]
+        if out is not None:
+            linear_acc(b, frobenius(1), self.beta[11], out)
 
     def close(self) -> None:
         b = self.b
-        linear_acc(b, frobenius(1), self.beta[11], self.out)
+        if self.out is not None:
+            linear_acc(b, frobenius(1), self.beta[11], self.out)
         for r, x, s, y in reversed(self.regs):
             _with_power(b, x, s, y, lambda xx, yy, r=r: unmul(b, xx, yy, r))

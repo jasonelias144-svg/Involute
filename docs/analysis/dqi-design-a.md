@@ -86,13 +86,80 @@ so that design A runs end to end and is judged on Kaggle (about 7 times
 the reference instead of 8.5). Then make each step absorb one degenerate
 drop, which should leave only double degeneracies, of the order of 10⁻⁵.
 
+**Revised (Claude, 2026-11-23, later the same day).** Design A0 comes
+first: it inverts σ′(β) at every position instead of building Ψ. It has
+no degenerate case, so it cannot fail the way a fixed-schedule Euclid does
+on 0.27% of shots, and it reuses gadgets already built and traced. It
+costs about twice the Toffolis of the Ψ route, so Ψ stays the next step.
+
+## Design A0: the scan by inversion at every position (built)
+
+`vqcc/dqi_scan.py`, traced in `tests/test_dqi_scan.py`; the whole circuit
+is `vqcc/dqi_a0.py`, traced in `tests/test_dqi_a0.py`.
+
+- **Chien's search in place.** The words are kept rotated:
+  r_k = s_k β^k and w_k = ω_k β^k, with β = α^(−j) at position j.
+  - Moving one position multiplies word k by α^(−k): k steps of x⁻¹, each
+    three CNOTs and a relabelling of the wires. Above a few steps, one
+    elimination circuit is used instead, whichever has fewer CNOTs.
+  - After the last position, one more move returns every word to β = 1,
+    since α^(−4095k) = 1, and SWAPs undo the relabelling.
+- **Three sums, by CNOTs, in place:**
+  - A = Σ r_k, so σ(β) = 1 + A;
+  - D = Σ over odd k of r_k, which is β σ′(β);
+  - Ω = Σ w_k, which is ω(β).
+- **Per position, 243 Toffolis:**
+  - f = [A = 1] by a chain of 11 ANDs, kept open: 11 Toffolis;
+  - D's inverse, kept open: 220;
+  - G = f AND Ω: 12.
+- **The phase costs no Toffolis.** At a root, e_j = Ω/σ′(β) = β·G·B²,
+  with B = D^(2¹¹−1) the inverse's last intermediate.
+  - The mask parity Σ_t M_t·(e_j)_t is a bilinear form in G and B:
+    Σ over (a, b) of G_a B_b h_(a+2b), with h_n = parity(M_j AND βxⁿ).
+  - The 34 bits h_n are computed from the mask bits by classical
+    instructions (BIT_STORE0, BIT_INVERT if a mask bit).
+  - The form is applied as 144 CZs conditioned on them.
+  - kickmix's own `gf2_phase_by_product` does the same for a plain
+    product (found in "Involute dqi probe 2"). Here the scale β and the
+    square are folded into the classical coefficients.
+- **Clean-up.** G and the chain are erased by measurement with CZ
+  fix-ups, and the inverse is closed with no Toffolis.
+- **Workspace: 83 qubits.** The chain holds 11 throughout, and the open
+  inverse 60 (61 while it is built), with G's 12 on top. After ω is
+  written in place, 1,750 qubits are live, so the scan stays under the
+  locator stage's peak of 1,864.
+- **Measurement bits are recycled** per position (`Builder.release_bits`).
+  Without that, the scan alone would need about 1.2 million bits, over
+  the metric's cap of 699,050 ids.
+
+**The whole circuit, measured** (`python3 -m vqcc.dqi_a0 --sha256`):
+
+| | |
+|---|---|
+| Qubits | 1,864 |
+| Toffolis | 1,515,083 (353,238 locator + 166,760 stages + 4,095 × 243 scan) |
+| Classical bits | 540,326 |
+| Instructions | 79,626,491 |
+| Text SHA-256 | d92c7cda6df5679a3b3d9019d1e6500b3eaf2cfb0aec7d766cd6b134449aca2b |
+
+**What the traces show:**
+- On shots of weight 0, 1, 7, 30 and 35, the scan gives the model's
+  phase under random, all-zero and all-one measurement outcomes, restores
+  every word and leaves its workspace at 0.
+- The whole circuit gives the model's phase on a weight-31 shot,
+  restores S0..S69 and leaves every other qubit at 0. To keep that trace
+  short, its scan covers only the error positions and four others.
+
+**Expected score.** At zero failures, R = 1.1913, so the cost is about
+1.1913 × 1,864² × 1,515,083 ≈ 6.27 × 10¹². That is about 3.9 times better
+than the reference. The official verifier on Kaggle is the judge.
+
 ## Next
 
-1. Ψ by the Euclid above, in the zero words.
-2. The scan: a zero test of σ(β) (11 Toffolis) and the phase bit at each
-   position. The masks arrive as classical bits (registers E0..E4094,
-   read on Kaggle in "Involute dqi probe 2"), so each position's
-   constants are applied by gates conditioned on those bits.
-3. The whole circuit in the verifier's layout (S0..S69 quantum, E0..E4094
-   classical, every other qubit returned to 0), traced against the
-   model's phase. Then the official verifier on Kaggle.
+1. The official verifier on Kaggle (the gate), then a submission with our
+   `invsqrt` v1.1.
+2. Ψ by the Euclid above, in the zero words. It replaces the 220-Toffoli
+   inverse at each position with linear maps, for about 23 Toffolis per
+   position.
+3. Fewer CNOTs in the scan, if the file's size or the verifier's time
+   needs it.

@@ -98,20 +98,21 @@ def registers(path: str) -> dict[str, list[int]]:
 def run(ops: list[Op], nq: int, x: int, width: int = 22, outcomes: str = "zero",
         rng: random.Random | None = None,
         watch: Callable[[int, list[int], Fraction], None] | None = None,
-        stats: dict | None = None):
+        stats: dict | None = None, bits_in: dict[int, int] | None = None):
     """Trace one input. Returns (qubits, phase in half turns, Toffolis run).
 
     outcomes: "zero", "one" or "random" for every HMR. `watch(k, q, phase)`
     is called after every instruction, executed or skipped. If `stats` is
     a dict, it receives the counts of T gates and rotations that ran and of
-    bad resets (R on a 1).
+    bad resets (R on a 1). `bits_in` gives classical bits their starting
+    values (the rest start at 0), as the verifier writes `dqi`'s masks.
     """
     if outcomes not in OUTCOMES:
         raise ValueError(f"outcomes must be one of {OUTCOMES}")
     q = [0] * nq
     for i in range(width):
         q[i] = (x >> i) & 1
-    bits: dict[int, int] = {}
+    bits: dict[int, int] = dict(bits_in or {})
     phase = Fraction(0)
     tof = t_gates = rotations = bad_resets = 0
     stack: list[bool] = []

@@ -25,7 +25,9 @@ no phase left, whether each measurement gives 0, 1 or a random bit.
   polynomials of degree 2 to 4, then pruned (`vqcc/gf_bilinear.py`). Each
   product is one temporary AND, erased by measurement; its two linear
   forms are gathered on one qubit of each input by CNOTs. Three levels of
-  Karatsuba would need 54 products, and the schoolbook method 144.
+  Karatsuba would need 54 products, and the schoolbook method 144. The
+  paper behind the reference circuit counts 51 for GF(2¹²) (its Appendix C;
+  `docs/references/dqi-circuits-2025.md`).
 - **Kickmix agrees.** In "Involute dqi gadget check 1", the product and
   the inverse ran in kickmix's own simulator against kickmix's own field.
   Neither gave a wrong output, a dirty ancilla or a phase flip, at 44 and

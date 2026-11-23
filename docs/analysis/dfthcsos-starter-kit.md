@@ -159,17 +159,24 @@ trains them towards the grid with the hosts' cost as the fit term:
   passes through the rounding unchanged.
 
 The best point is always judged on the rounded table, which is what the
-verifier sees. On a small stand-in problem (8 orbitals, 12 rows, 4 bits),
-soft training followed by a weight refit beat rounding then refitting
-on three seeds out of three (0.97 against 1.17 on the tested one);
-straight-through gained little. The stand-in has far less freedom than
-the real fit, so this shows the machinery works, not what it will gain.
+verifier sees. On a small stand-in problem (8 orbitals, 12 rows, 4 bits,
+ten seeds), training then refitting the weights beat rounding then
+refitting:
+- **soft:** on all ten seeds, by 18% on average (on seed 4, the one the
+  tests use: 0.912 against 1.174, and 1.016 before the refit);
+- **straight-through:** on nine of the ten, by 19% on average. It beat
+  soft on four seeds, so neither mode is the clear choice, and fit 2
+  tries both.
+
+The stand-in has far less freedom than the real fit, so this shows the
+machinery works, not what it will gain there.
 
 **Kaggle run "fit 2"** (`tools/kaggle/dfthcsos_fit2.py`, not yet run)
 takes fit 1's trained factorizations and judges, at 7 bits:
 - the nearest words;
 - fit 1's own refit;
-- for a few values of μ, the soft-trained rows with the weights refit.
+- the trained rows with the weights refit: soft training for a few
+  values of μ (four on a GPU, two on a CPU), and straight-through.
 
 The one-body words come from our optimizer each time. It was dry-run end
 to end here, with stand-ins for the kit and the verifier.

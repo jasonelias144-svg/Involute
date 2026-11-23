@@ -10,9 +10,9 @@ same day for the founder's three days and their Kaggle go-ahead
 
 The founder: "Every prize is possible but not likely. That is the point."
 
-"The public best" is the best public notebook's score (33.10 on
-2026-11-23). The right-hand column is **our estimate on day 1**; the bar
-will rise as other teams improve.
+"The public best" is the best public notebook's score (33.17 on
+2026-11-23; 33.10 two days earlier). The right-hand column is **our
+estimate on day 1**; the bar will rise as other teams improve.
 
 | Outcome | What it takes (day-1 estimate) |
 |---|---|
@@ -27,8 +27,10 @@ number verified and every failure kept (`docs/LEDGER.md`).
 
 ## Where things stood on day 1
 
-- 3,597 teams; the public best 33.10, the leader 33.90, and 175 of the top
-  200 between 33.17 and 33.18 (2026-11-23, 04:49 UTC).
+- 3,597 teams; the leader 33.90, and 175 of the top 200 between 33.17 and
+  33.18 (2026-11-23, 04:49 UTC). The public best was 33.17, a notebook
+  that ran at 01:52 UTC; we first wrote 33.10, its value two days
+  earlier.
 - The best public circuits, per task, as ratios to the reference: about
   34× on `invsqrt` (37 qubits), about 80× on `dqi` (900 qubits), and about
   13× on `dfthcsos` (derived from the geometric mean).

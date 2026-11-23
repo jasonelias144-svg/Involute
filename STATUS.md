@@ -22,7 +22,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   participants share (`docs/analysis/public-approaches.md`); the daily
   watch (`docs/watch/`) with its first digest (this pull request)
 - Claude: the first submission made: the competition's own sample, after
-  our gate on Kaggle passed it (73 of 73 checks); its score is pending
+  our gate on Kaggle passed it (73 of 73 file checks, 6 of 6 verifier
+  runs); its score is pending
 - Claude: the three days to a working entry, 2026-11-23 to 2026-11-25:
   our own `invsqrt` circuit and `dfthcsos` loaders, from our own
   generator code

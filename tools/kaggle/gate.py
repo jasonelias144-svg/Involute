@@ -67,9 +67,12 @@ def one(name, is_dir=False):
     hits = [p for p in U.rglob(name) if p.is_dir() == is_dir and "__MACOSX" not in p.relative_to(U).parts]
     note("checks", f"exactly one {name}", len(hits) == 1, [str(h.relative_to(U)) for h in hits])
     return hits[0]
-def circuit(path, max_regs):
+def regular(path):
     st = path.lstat()
-    note("checks", f"{path.name} is a regular file", stat.S_ISREG(st.st_mode) and st.st_nlink == 1)
+    ok = stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and path.resolve().is_relative_to(U.resolve())
+    note("checks", f"{path.name} is a regular file", ok)
+def circuit(path, max_regs):
+    regular(path)
     c = km.Circuit.from_file(str(path), format=path.suffix[1:])
     bad = set(c.operation_statistics()) - ALLOWED
     note("checks", f"{path.name}: only allowed instructions", not bad, sorted(bad))
@@ -89,16 +92,26 @@ note("checks", "angle_k_0 .. angle_k_<n-1>, each once", stems and sorted(p.stem 
 paths = {p.stem: p for p in angle_files}
 angles = [circuit(paths[s], vf.QUBIT_CAP) for s in stems]
 npz_path = one("submission.npz")
-spec = {'U': 'f', 'W': 'f', 'H2_I': 'f', 'H1_I': 'f', 'Hsym_lower': 'f', 'tree_edges': 'iu'}
+regular(npz_path)
+# The metric's npz_spec: kinds and shapes, the named sizes agreeing across arrays.
+N = ORBITALS
+spec = {'U': ('f', ('R', 'B', N)), 'W': ('f', ('R', 'B', 'C')), 'H2_I': ('f', ('R', 'C')), 'H1_I': ('f', ()),
+        'Hsym_lower': ('f', (N * (N + 1) // 2,)), 'tree_edges': ('iu', (N - 1, 2))}
 note("checks", "npz keys are the verifier's", set(spec) == {*FACTORIZATION_KEYS, 'tree_edges'})
-total = 0
+total, dims = 0, {}
 with zipfile.ZipFile(npz_path) as a:
-    for key, kinds in spec.items():
-        with a.open(key + ".npy") as m:
+    members = {name.removesuffix(".npy"): name for name in a.namelist()}
+    note("checks", "npz holds every array", all(k in members for k in spec), sorted(members))
+    for key, (kinds, want) in spec.items():
+        if key not in members:
+            continue
+        with a.open(members[key]) as m:
             ver = np.lib.format.read_magic(m)
             shape, _, dt = np.lib.format.read_array_header_1_0(m)
         ok = ver == (1, 0) and dt.kind in kinds and dt.names is None and dt.subdtype is None and dt.byteorder != '>'
-        note("checks", f"npz {key}: format 1.0, kind {dt.kind}, little-endian, shape {shape}", ok)
+        ok_shape = len(shape) == len(want) and all(
+            size > 0 and size == (dims.setdefault(e, size) if isinstance(e, str) else e) for size, e in zip(shape, want))
+        note("checks", f"npz {key}: format 1.0, kind {dt.kind}, little-endian, shape {shape} as {want}", ok and ok_shape)
         total += math.prod(shape) * dt.itemsize
 note("checks", f"npz arrays total {total} bytes <= {2**26}", total <= 2**26)
 with np.load(npz_path, allow_pickle=False) as z:

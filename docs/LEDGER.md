@@ -38,11 +38,12 @@ circuits too, and agrees (2.444 × 10¹³ and 3.356 × 10⁹).
 
 Every submission to the competition, in order. Scores are the public
 leaderboard's; the gate's results are from `tools/kaggle/gate.py` on
-Kaggle.
+Kaggle, in the version named in each row. Our own circuits are built
+from a commit on `main`, named in the row.
 
 | Date (UTC) | Kaggle ref | What | Archive SHA-256 | Gate | Public score |
 |---|---|---|---|---|---|
-| 2026-11-23 08:57 | 58769931 | The competition's own sample submission (the hosts' reference circuits), as the pipeline's test; not ours | 41abcd81e291477fefcc99cbd56c2bb6661029569e32299ee9f2bea074c23107 | 73 of 73 checks passed: the metric's file checks, then each verifier under the empty salt and `involute-gate-2026-11-23-second-salt` (`invsqrt` 2,076,774.23 both; `dfthcsos` 3,355,599,588.3 both; `dqi` 2.4439 × 10¹³ both, R = 1.191, 0 failures). The notebook "Involute submit 1", about 34 minutes | pending |
+| 2026-11-23 08:57 | 58769931 | The competition's own sample submission (the hosts' reference circuits), as the pipeline's test; not ours | 41abcd81e291477fefcc99cbd56c2bb6661029569e32299ee9f2bea074c23107 | 73 of 73 file checks and 6 of 6 verifier runs passed: each verifier under the empty salt and `involute-gate-2026-11-23-second-salt` (`invsqrt` 2,076,774.23 both; `dfthcsos` 3,355,599,588.3 both; `dqi` 2.4439 × 10¹³ both, R = 1.191, 0 failures). The notebook "Involute submit 1", about 34 minutes, ran an earlier version of the gate: no candidate overlay, no `.npz` shape checks, and a verifier passed on a score above 0 rather than on its PASS status (all six reported PASS) | pending |
 
 ## Ideas and their outcomes
 

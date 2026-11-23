@@ -148,8 +148,16 @@ the verifier judged the table again.
 
 ## Kaggle run "Involute dfthcsos fit 1" (`tools/kaggle/dfthcsos_fit.py`)
 
-It tests steps 1 and 2 on four shapes and needs a GPU. Queued since
-12:02 UTC on 2026-11-23; results to follow.
+It tests steps 1 and 2: four shapes on a GPU, or the first shape alone,
+with longer time boxes, on a CPU. Two runs, read only:
+
+- "Involute dfthcsos fit 1" (GPU): the script as at 56d971f (SHA-256
+  86a9d9c3…); queued since 12:02 UTC on 2026-11-23.
+- "Involute dfthcsos fit 1 cpu": the script as at the commit that made it
+  device-aware (SHA-256 22368c79…); started at 15:10 UTC, because the GPU
+  run had waited three hours.
+
+Results to follow.
 
 ## Credit
 

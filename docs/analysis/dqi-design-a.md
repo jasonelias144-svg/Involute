@@ -13,8 +13,8 @@ The first gadgets were also run through kickmix's own simulator on Kaggle.
 | Product in GF(2¹²), c ^= a·b | `gf_circuits.mul_acc` | 44 | 36 + 1 | traced: 144 basis pairs and 300 random, under three kinds of measurement outcome; kickmix: 2,048 random shots |
 | Inverse, out ^= 1/a | `gf_circuits.inverse_acc` | 220 | 24 + 61 | traced: all 4,096 inputs; kickmix: 2,048 random shots |
 | Inverse kept open, erased by CNOTs | `gf_circuits.OpenInverse` | 220 to open, 0 to close | 24 + 61 | traced: 402 inputs, under three kinds of measurement outcome |
-| Berlekamp–Massey, forward and reverse | `dqi_bm_circuit` | 353,238 (163,844 forward) | 1,864 | traced on five shots (weights 0, 5, 30, 35 and one with a retain round) |
-| σ normalised, ω in place, both undone | `dqi_stages` | 166,760 | 1,864 | traced on three shots (weights 3, 30, 35); all three kinds of outcome at weight 30, random at the others |
+| Berlekamp–Massey, forward and reverse | `dqi_bm_circuit` | 353,238 (163,844 forward) | 1,864 (1,850 since A1.1) | traced on five shots (weights 0, 5, 30, 35 and one with a retain round) |
+| σ normalised, ω in place, both undone | `dqi_stages` | 166,760 | 1,864 (1,850 since A1.1) | traced on three shots (weights 3, 30, 35); all three kinds of outcome at weight 30, random at the others |
 
 Every check above compares with the classical model (`vqcc/dqi_model.py`,
 `vqcc/dqi_bm.py`): outputs exact, inputs unchanged, every ancilla 0 and
@@ -127,12 +127,14 @@ is `vqcc/dqi_a0.py`, traced in `tests/test_dqi_a0.py`.
 - **Workspace: 83 qubits.** The chain holds 11 throughout, and the open
   inverse 60 (61 while it is built), with G's 12 on top. After ω is
   written in place, 1,750 qubits are live, so the scan stays under the
-  locator stage's peak of 1,864.
+  locator stage's peak of 1,864 (1,850 since A1.1).
 - **Measurement bits are recycled** per position (`Builder.release_bits`).
   Without that, the scan alone would need about 1.2 million bits, over
   the metric's cap of 699,050 ids.
 
-**The whole circuit, measured** (`python3 -m vqcc.dqi_a0 --sha256`):
+**The whole circuit, measured, as submitted** (`python3 -m vqcc.dqi_a0
+--sha256` at commit 8228622; since A1.1 the same command gives 1,850
+qubits and b7ecbb18…):
 
 | | |
 |---|---|
@@ -226,7 +228,8 @@ from 1,864 to 1,843. Normalisation keeps its two Itoh–Tsujii inverses
 | Instructions | 79,626,491 | 47,225,175 |
 | Against the reference, at zero failures | about 3.9 times | about 7.0 times |
 
-A1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
+A1's text SHA-256, as submitted (`python3 -m vqcc.dqi_a1 --sha256` at
+commit b819eb7), is
 2c14c2008fef0a66a6c5ffbf48119a597eb4629ac74186eda025527a5883b794. It has
 fewer instructions than A0 mostly through CNOTs, 62.1 million → 37.6
 million. CZs fall from 9.9 million to 5.0 million.
@@ -260,9 +263,16 @@ Two changes, with the same circuits otherwise (#27):
 A1.1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
 0988e07aaabdba8573109bf8d6a82c7dd0a6766d7d570c77aa9afb69be2c319e.
 
-A0 built from the same code now has 1,850 qubits; its normalisation is
-unchanged. The A0 and A1 files that were submitted are those of commits
-8228622 and b819eb7 (`docs/LEDGER.md`).
+A0 built from the same code now has 1,850 qubits (text SHA-256
+b7ecbb18ea0f33f95d84b6ac8fd6b8fb41aee4c4cdadd4b6011a3232fbd0ba2b); its
+normalisation is unchanged. The A0 and A1 files that were submitted are
+those of commits 8228622 and b819eb7 (`docs/LEDGER.md`).
+
+**Where the peak is now.** A1.1's 1,829 qubits are reached in three
+kinds of place: the forward round's tower inverse, the reverse round's
+open inverse, and the products that follow while it is open (the review
+of #27). The reverse round no longer sets the peak alone, so the next
+saving has to address both passes.
 
 **Not yet tried:** better product formulas. GF(64)'s product is known to
 need 15 products, not our Karatsuba's 18. At that, a position would cost
@@ -278,7 +288,7 @@ need 15 products, not our Karatsuba's 18. At that, a position would cost
 2. A1.1 through the gate, then a submission.
 3. Design B: the decoder inside the syndrome registers (the briefs in
    `docs/briefs/`). At the public decoders' 900 qubits, the same
-   Toffolis would be worth about 4.2 times again.
+   Toffolis would be worth about 4.1 times again ((1,829 / 900)²).
 4. Ψ by the Euclid above, in the zero words. It would replace A1's
    tower inverse at each position (78 Toffolis) with linear maps, for about
    23 Toffolis a position, at the cost of the Euclid and its degenerate

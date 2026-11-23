@@ -303,10 +303,12 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     for i in range(W):
         b.cswap(rep, L.sigma[0][i], L.tau[0][i])
     # Undo the counter and the stack before the inverse opens, so their
-    # temporaries never coexist with its intermediates (the peak). They read
-    # only rep, ret, Delta and r, which nothing below changes before the
-    # phase fixes; those are Z gates on rep, ret and Delta, used here only
-    # as controls, so the order does not matter.
+    # temporaries never coexist with its intermediates (the peak). They write
+    # only d, the stack and their own temporaries, and read rep, ret, Delta
+    # and r, only as controls. Between here and the old place come the open
+    # inverse (reads alpha, writes inv), cswap(rep, alpha, inv) and the phase
+    # fixes, Z gates on inv, alpha, Delta, rep, ret and nz: none touches d
+    # or the stack, and Z on a control commutes, so the order does not matter.
     _decrement(b, L.d)
     for q_ in L.d:
         b.cx(rep, q_)

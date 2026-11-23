@@ -112,9 +112,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
   feature." This answers the open question on the setting that lets each
   AI app train on the founder's conversations. Our designs may now go
   into the briefs for ChatGPT, DeepSeek and Gemini, marked as ours and
-  private (`docs/RULES.md`). The technical lead asked the founder to say
-  if the setting is still on in any of the three apps. The first three
-  briefs, on decoding `dqi` inside the syndrome registers and on
+  private (`docs/RULES.md`). Asked whether that covers all three apps:
+  "Yes, each app data sharing was switched off individually." The first
+  three briefs, on decoding `dqi` inside the syndrome registers and on
   `invsqrt`, are kept in `docs/briefs/`.
 - 2026-11-23, founder: "We do not have resources, but we have
   strategy." The technical lead's way of working from it: every idea is

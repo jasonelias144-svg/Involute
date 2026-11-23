@@ -11,30 +11,32 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: one submission so far, the competition's own sample, as the
-  pipeline's test (2026-11-23 08:57 UTC): public score 1.00000, as the
-  reference circuits score by definition (`docs/LEDGER.md`)
+- Where: three submissions (`docs/LEDGER.md`). The third, 2026-11-23
+  10:59 UTC, carries our own `invsqrt` v1.1 (the official verifier:
+  351,531.65, 5.91 times better than the reference) with the reference
+  `dqi` and `dfthcsos`; its score is pending (expected about 1.807). The
+  second, v1, scored 1.78529, the cube root of its ratio 5.69, as
+  expected; the first, the sample, 1.00000
 - Version: none
 - Last check: 2026-11-23, the 96 tests pass (`python -m pytest -q`)
 
 ## Now
 
-- Claude: the founder's decisions of 2026-11-23 recorded; what other
-  participants share (`docs/analysis/public-approaches.md`); the daily
-  watch (`docs/watch/`) with its first digest (#6)
-- Claude: the first submission made and scored: the competition's own
-  sample, after our gate on Kaggle passed it (73 of 73 file checks, 6 of
-  6 verifier runs); public score 1.00000. The pipeline works end to end
-- Claude: the three days to a working entry, 2026-11-23 to 2026-11-25.
-  Our own `invsqrt` circuit, v1, passes our checker on every input:
-  115 qubits, 2,936 Toffolis, score 364,975, 5.69 times better than the
-  reference (`docs/analysis/invsqrt-v1.md`; #7). Next: the
-  official verifiers on Kaggle (running), then a submission. The first
-  official run stopped at reading the file: kickmix wants every angle
-  written with a point ("1.0", not "1"); fixed in #9, and the run
-  restarted. Our own `dfthcsos` loaders are written, but on the baseline
-  factorization they gain nothing: its words pass only at 12 bits
-  (`docs/analysis/dfthcsos-baseline.md`; this pull request)
+- Claude: a working entry of our own on day 1. Our `invsqrt` v1 passed
+  the official verifiers under two salts (364,974.73, equal to our
+  checker's figure) and scored 1.78529 on the public board. v1.1, the
+  same circuit with 35 division steps instead of 37 (#10), passed them
+  too (351,531.65, again equal to ours) and was submitted at 10:59 UTC.
+  The first official run had stopped at reading the file: kickmix wants
+  every angle written with a point (#9)
+- Claude: `dfthcsos`: our own loaders are written (#8), but on the
+  baseline factorization they gain nothing: its words pass only at 12
+  bits (`docs/analysis/dfthcsos-baseline.md`). The next levers: a word
+  optimizer and our own factorization
+- Claude: `invsqrt` v2, being studied before it is built. v1's own
+  levers are nearly spent (about 340k at best); a 12-bit divisor whose
+  correction is carried in the numerator might reach about 140k to 160k,
+  if one product is cheap enough. The study goes in with v2
 
 ## Next
 
@@ -42,10 +44,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
    something up and running in three-days and then spend the rest of the
    time improving upon it."). Done: the official verifiers on Kaggle, the
    public best checked under two salts, our checking tools, the test
-   submission (scored 1.00000), our own `invsqrt` circuit, v1, on our
-   checker, and our own `dfthcsos` loaders (no gain on the baseline
-   factorization). Left: v1's official run and its submission; `dqi`
-   and `dfthcsos` stay the reference circuits for now.
+   submission (scored 1.00000), our own `invsqrt` circuit, v1 and
+   v1.1, passed by the official verifiers and submitted (1.78529 for
+   v1), and our own `dfthcsos` loaders (no gain on the baseline
+   factorization). `dqi` and `dfthcsos` stay the reference circuits for
+   now. Done on day 1.
 2. **Days 4 to 14: improve, starting with `invsqrt` (phasing by 1/√x),**
    the smallest and fastest to check, and where a qubit is worth most.
    Target: the public best on it beaten. The first briefs for ChatGPT,
@@ -187,6 +190,10 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: our second and third submissions, with our own `invsqrt`
+  v1 and v1.1, recorded (#11).
+- 2026-11-23: `invsqrt` v1.1, 35 division steps: 351,532, 3.7% better
+  (#10).
 - 2026-11-23: our own `dfthcsos` loaders, and what the baseline
   factorization leaves (#8).
 - 2026-11-23: angles written as kickmix reads them, with a point (#9).

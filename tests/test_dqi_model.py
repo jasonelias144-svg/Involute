@@ -44,3 +44,14 @@ def test_syndromes_are_linear(gf):
     if set(e1) & set(e2):
         pytest.skip("overlapping positions")
     assert np.array_equal(syndromes(gf, {**e1, **e2}), syndromes(gf, e1) ^ syndromes(gf, e2))
+
+
+def test_the_field_is_kickmixs():
+    # Read from kickmix on Kaggle ("Involute dqi probe 1"): modulus 4179,
+    # primitive element 2, these powers of it and these products.
+    gf = GF()
+    assert gf.modulus == 4179 and gf.primitive == 2
+    assert [gf.pow(2, k) for k in range(20)] == [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 83, 166,
+                                                332, 664, 1328, 2656, 1171, 2342]
+    for a, b, ab in [(3, 5, 15), (4095, 4095, 3978), (2048, 2, 83), (1234, 3210, 285), (2, 2, 4), (77, 2049, 967)]:
+        assert gf.mul(a, b) == ab

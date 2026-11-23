@@ -15,9 +15,8 @@ distinct positions, nonzero values and masks uniformly.
 Here: the field (log and antilog tables for a given modulus), the shot
 distribution, the syndromes as the verifier computes them, a classical
 decoder (Berlekamp-Massey for the error locator, Chien search for its
-roots, Forney's formula for the values) and the phase. The field's modulus
-must be kickmix's own for the model to be bit-exact; MODULUS records the one
-read from kickmix (see its comment).
+roots, Forney's formula for the values) and the phase. The field is
+kickmix's own (MODULUS), so the model is bit-exact with the verifier's.
 """
 from __future__ import annotations
 
@@ -28,8 +27,9 @@ import numpy as np
 
 M_DEFAULT, N_DEFAULT, DEGREE_DEFAULT = 4095, 70, 12
 
-# GF(2^12) modulus, x^12 + x^6 + x^4 + x + 1. A stand-in, primitive, until
-# kickmix's own is read from a Kaggle run; then this line records it.
+# GF(2^12) modulus, x^12 + x^6 + x^4 + x + 1 = 4179: kickmix's own
+# (km.GF2Field(12).modulus, primitive element 2), read on Kaggle in the run
+# "Involute dqi probe 1", 2026-11-23.
 MODULUS = 0b1_0000_0101_0011
 
 

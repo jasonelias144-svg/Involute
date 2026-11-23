@@ -11,14 +11,19 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: three submissions (`docs/LEDGER.md`). The third, 2026-11-23
-  10:59 UTC, carries our own `invsqrt` v1.1 (the official verifier:
-  351,531.65, 5.91 times better than the reference) with the reference
-  `dqi` and `dfthcsos`; public score 1.80776, our best. Each score is the
-  cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
-  sample, 1.00000
+- Where: five submissions (`docs/LEDGER.md`). The fifth, 2026-11-23
+  22:07 UTC, carries our own `dqi` design A1 (the official verifier:
+  3.508 × 10¹², 6.97 times better than the reference, 0 failures) and
+  `invsqrt` v1.1 (351,531.65, 5.91 times), with the sample's `dfthcsos`;
+  public score 3.45271, our best. The fourth, with design A0 in place of
+  A1, scored 2.84051. Each score is the cube root of the product of our
+  three ratios: v1.1 alone scored 1.80776; v1, 1.78529; the sample,
+  1.00000. A0's score is 0.15% below that: it implies R = 1.1967, one
+  failed shot in 102,400 in the hidden evaluation, though our gate saw
+  none under two salts. A1's implies no failure. The cause is not yet
+  known
 - Version: none
-- Last check: 2026-11-23, the 155 tests pass and 1 is skipped (`python -m pytest -q`, about 6 minutes)
+- Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
 
@@ -72,9 +77,14 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   (`docs/analysis/dqi-design-a.md`). Design A1 (branch
   `claude/dqi-tower`) takes every inverse through GF(8) < GF(64) <
   GF(2¹²): 92 Toffolis a position, 866,918 Toffolis on 1,843 qubits,
-  about 7.0 times better than the reference if no shot fails. Next: the
-  official verifier on Kaggle for both, then submissions. In parallel, a decoder inside the syndrome registers (design B),
-  put to ChatGPT and Gemini as precise questions (`docs/briefs/`)
+  about 7.0 times better than the reference if no shot fails. Both are
+  merged (#23, #24), passed the official verifier under two salts with 0
+  failures, and are submitted (2.84051 and 3.45271). Next: a decoder
+  inside the syndrome registers (design B), where the public decoders'
+  900 qubits are worth about 4.2 times again; put to ChatGPT, Gemini and
+  DeepSeek as precise questions (`docs/briefs/`). A small step first:
+  undoing the counter and the stack earlier should take the peak from
+  1,843 to about 1,829 qubits (#22's review, N3)
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact
@@ -239,9 +249,30 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: our fourth and fifth submissions, with our own `dqi`
+  designs A0 and A1, recorded; the Log's missing lines (#14 to #24) added.
+- 2026-11-23: `dqi` design A1: every inverse through GF(8) < GF(64) <
+  GF(2¹²), 866,918 Toffolis on 1,843 qubits (#24).
+- 2026-11-23: `dqi` design A0: the scan and the whole circuit in the
+  verifier's layout, 1,515,083 Toffolis on 1,864 qubits (#23).
 - 2026-11-23: the evening watch: the top at 34.15; a host ruling (no
   public kmx/kmb as input) recorded in `docs/RULES.md`; four notebooks
-  and two papers noted (`docs/watch/2026-11-23.md`).
+  and two papers noted (`docs/watch/2026-11-23.md`) (#25).
+- 2026-11-23: `dqi`: the GF(2¹²) product in 44 Toffolis, the inverse,
+  and Berlekamp–Massey with the stages, built and traced (#22).
+- 2026-11-23: the founder's answer on the training setting, and the
+  first three briefs kept (#20); a mistaken correction withdrawn and
+  ChatGPT's `invsqrt` arithmetic checked on every input (#21).
+- 2026-11-23: `dqi`: Berlekamp–Massey measured on the verifier's shots,
+  and design A priced (#19).
+- 2026-11-23: `dfthcsos`: training the rows on the 7-bit word grid, and
+  the fit 2 run (#15).
+- 2026-11-23: CI installs scipy, jax and optax, which the tests need (#18).
+- 2026-11-23: `dqi`: a bit-exact classical model of the task (#17).
+- 2026-11-23: `dqi` scoped: the reference measured, the public route, the
+  risks, a plan (#16).
+- 2026-11-23: `dfthcsos`: a cost model, a one-body word optimizer, and two
+  Kaggle runs (#14).
 - 2026-11-23: the v2 estimate corrected: about 85 to 95 qubits built
   plainly, not 75 (#13).
 - 2026-11-23: `invsqrt` v2 studied: v1's levers priced, and an exact

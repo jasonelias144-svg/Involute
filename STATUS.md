@@ -239,6 +239,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the evening watch: the top at 34.15; a host ruling (no
+  public kmx/kmb as input) recorded in `docs/RULES.md`; four notebooks
+  and two papers noted (`docs/watch/2026-11-23.md`).
 - 2026-11-23: the v2 estimate corrected: about 85 to 95 qubits built
   plainly, not 75 (#13).
 - 2026-11-23: `invsqrt` v2 studied: v1's levers priced, and an exact

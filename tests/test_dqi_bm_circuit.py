@@ -87,7 +87,7 @@ def test_forward_matches_the_rescaled_algorithm(circuit):
         live = set(q_ for reg in L.S + L.sigma + L.tau for q_ in reg) | set(L.d)
         live |= {q_ for dd, rr in L.stack for q_ in dd + rr}
         assert not any(q[k] for k in range(b.num_qubits) if k not in live)
-    print("qubits", b.num_qubits, "toffolis", tof)
+    assert tof == 163_844                  # the forward pass, every shot
 
 
 def test_forward_then_reverse_restores_everything():
@@ -113,4 +113,4 @@ def test_forward_then_reverse_restores_everything():
             assert [_word(q, reg) for reg in S] == [int(v) for v in s]
             assert not any(q[840:]), "an ancilla is left set"
             assert phase % 2 == 0
-    print("qubits", b.num_qubits, "toffolis", tof)
+    assert tof == 353_238 and b.num_qubits == 1_864

@@ -53,8 +53,9 @@ def test_normalise_and_omega_then_undo():
         assert [_word(q, reg) for reg in s_regs[1:]] == loc[1:36]
         assert [_word(q, reg) for reg in S] == om
         assert all(v == 0 for v in om[35:])
-        q, phase, tof = run(ops, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes="random",
-                            rng=random.Random(w + 1))
-        assert [_word(q, reg) for reg in S] == [int(v) for v in s]
-        assert not any(q[840:]) and phase % 2 == 0
-    print("qubits", b.num_qubits, "toffolis", tof)
+        for outcomes in (("random", "zero", "one") if w == 30 else ("random",)):
+            q, phase, tof = run(ops, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes=outcomes,
+                                rng=random.Random(w + 1))
+            assert [_word(q, reg) for reg in S] == [int(v) for v in s]
+            assert not any(q[840:]) and phase % 2 == 0
+    assert tof == 353_238 + 166_760 and b.num_qubits == 1_864

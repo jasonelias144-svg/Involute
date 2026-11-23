@@ -181,16 +181,3 @@ def prune(pairs: list[tuple[int, int]], modulus: int = MODULUS, seed: int = 0) -
     kept = [pairs[i] for i in sorted(keep)]
     w = _solve([_outer(u, v) for u, v in kept], targets)
     return Formula([u for u, _ in kept], [v for _, v in kept], w)
-
-
-PARTS_45 = [("x", 4), ("x+1", 4), ("inf", 3), ("irr", 0b111), ("irr", 0b1011),
-            ("irr", 0b1101), ("irr", 0b10011)]
-
-
-def best_formula(parts=PARTS_45, tries: int = 50, modulus: int = MODULUS) -> Formula:
-    best = None
-    for s in range(tries):
-        f = prune(candidates(parts), modulus, seed=s)
-        if best is None or len(f.u) < len(best.u):
-            best = f
-    return best

@@ -20,7 +20,7 @@ from functools import lru_cache
 
 from vqcc.build import Builder
 from vqcc.dqi_model import GF, MODULUS
-from vqcc.gf_bilinear import Formula, best_formula, candidates, prune
+from vqcc.gf_bilinear import Formula, candidates, prune
 
 N = 12
 
@@ -179,8 +179,7 @@ def inverse_acc(b: Builder, a: list[int], out: list[int]) -> None:
     """out ^= a^-1 (and 0 for a = 0), by Itoh-Tsujii: a^-1 = (a^(2^11 - 1))^2
     through a^3, a^7, a^31, a^1023, a^2047. Five products (220 Toffolis);
     the intermediates are erased by measurement in reverse order. Peak
-    ancillas: 61 (five intermediates, one copy for the squares of a single
-    register, one AND)."""
+    ancillas: 61, measured (85 qubits with a and out; see the tests)."""
     regs = []                                   # (r, x, s, y) for each product
     beta = {1: a}
     # beta_k = a^(2^k - 1) = beta_i^(2^s) * beta_l, for k = 2, 3, 5, 10, 11

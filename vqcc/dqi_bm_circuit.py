@@ -1,5 +1,5 @@
 """The rescaled Berlekamp-Massey as a reversible circuit (design A, forward
-pass). Written by Claude for Involute; the algorithm is that of
+and reverse passes). Written by Claude for Involute; the algorithm is that of
 `vqcc.dqi_bm` (from arXiv:2610.22367's equations), and each round is
 checked against it by tracing (tests/test_dqi_bm_circuit.py).
 
@@ -18,7 +18,7 @@ Round r over coefficients 0..k_r:
     if rep: swap sigma and tau~                  (controlled swaps)
     sigma ^= mult * tau                          (k+1 products)
     if ret: push (Delta, r)
-    d = rep ? -d + ... : d + 1                   (flip under rep, then +1)
+    d = (rep ? ~d : d) + 1                       (-d under rep, two's complement; else d + 1)
 The round's temporaries (Delta, alpha, inv, the flags) are then measured
 out. Each measurement leaves a phase that depends on the measured value;
 the reverse pass recomputes the same values and removes those phases
@@ -93,14 +93,12 @@ def _increment(b: Builder, reg: list[int]) -> None:
 
 def _eq_const(b: Builder, reg: list[int], value: int, target: int) -> None:
     """target ^= [reg == value]."""
-    flips = [q for i, q in enumerate(reg) if not (value >> i) & 1]
     ones = [q for i, q in enumerate(reg) if (value >> i) & 1]
     for q in ones:
         b.x(q)
     b.zero_flag(reg, target)
     for q in ones:
         b.x(q)
-    del flips
 
 
 def _push(b: Builder, L: Layout, ret: int, delta: list[int], r: int) -> None:

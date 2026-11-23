@@ -12,13 +12,19 @@ The first gadgets were also run through kickmix's own simulator on Kaggle.
 |---|---|---:|---:|---|
 | Product in GF(2¹²), c ^= a·b | `gf_circuits.mul_acc` | 44 | 36 + 1 | traced: 144 basis pairs and 300 random, under three kinds of measurement outcome; kickmix: 2,048 random shots |
 | Inverse, out ^= 1/a | `gf_circuits.inverse_acc` | 220 | 24 + 61 | traced: all 4,096 inputs; kickmix: 2,048 random shots |
-| Inverse kept open, erased by CNOTs | `gf_circuits.OpenInverse` | 220 (both ways) | 24 + 61 | traced: 400 inputs |
+| Inverse kept open, erased by CNOTs | `gf_circuits.OpenInverse` | 220 to open, 0 to close | 24 + 61 | traced: 402 inputs, under three kinds of measurement outcome |
 | Berlekamp–Massey, forward and reverse | `dqi_bm_circuit` | 353,238 (163,844 forward) | 1,864 | traced on five shots (weights 0, 5, 30, 35 and one with a retain round) |
-| σ normalised, ω in place, both undone | `dqi_stages` | 166,760 | 1,864 | traced on three shots (weights 3, 30, 35) |
+| σ normalised, ω in place, both undone | `dqi_stages` | 166,760 | 1,864 | traced on three shots (weights 3, 30, 35); all three kinds of outcome at weight 30, random at the others |
 
 Every check above compares with the classical model (`vqcc/dqi_model.py`,
 `vqcc/dqi_bm.py`): outputs exact, inputs unchanged, every ancilla 0 and
-no phase left, whether each measurement gives 0, 1 or a random bit.
+no phase left, with each measurement giving 0, 1 or a random bit (for the
+stages, all three only at weight 30, as the table says). The Toffoli and
+qubit counts in the table are asserted by the tests. The independent
+review of #22 also checked, with a phase tracker split by measurement,
+that no outcome pattern leaves a phase: the product on all 2²⁴ pairs, the
+inverses on all 4,096 inputs, and Berlekamp–Massey with the stages on
+9,280 shots.
 
 - **The product.** A bilinear formula of 44 products, built from residues
   modulo x³, (x+1)³, the top three coefficients and the six irreducible
@@ -33,16 +39,20 @@ no phase left, whether each measurement gives 0, 1 or a random bit.
   Neither gave a wrong output, a dirty ancilla or a phase flip, at 44 and
   220 Toffolis per shot, on 37 and 85 qubits.
 - **The locator stage costs 353k Toffolis,** against the model's 335k.
-  Its peak, 1,864 qubits, is set by the inverse's 61 temporaries during a
-  round.
+  Its peak, 1,864 qubits, is reached in the reverse round's counter
+  decrement, while the inverse is held open (the independent review of
+  #22 traced it). Undoing the counter and the stack before the inverse
+  opens should save about 14 qubits; not yet tried.
 
 ## Ψ = 1/σ′ at the roots: the open decision
 
 The scan needs, at each root β of σ, the value 1/σ′(β). The paper
 computes once a polynomial Ψ with Ψσ′ ≡ 1 (mod σ), from Bezout
 cofactors of the half-degree pair (E, O), σ = E² + zO², σ′ = O², by an
-extended Euclid with a fixed schedule. Two measurements here bear on how
-we build it:
+extended Euclid with a fixed schedule. The measurements below bear on how
+we build it. They were run with exploratory scripts that are not in this
+repository; they will be rerun with kept scripts when Ψ is built, so treat
+their figures as provisional.
 
 - **A plain Euclid with a fixed schedule degenerates on 0.27% of shots.**
   On 36,000 of the verifier's random shots (2,000 at each weight from 18
@@ -56,7 +66,7 @@ we build it:
   fixed power of β. (Run classically, the determinant of its convergents
   starts at z³⁶ on every shot tried.) But it needs F, the locator and the
   template at once: about 74 words, against the 35 that ω in place frees.
-  The 40 extra words, about 470 qubits, would cost about 56% through Q².
+  The 39 extra words, about 470 qubits, would cost about 56% through Q².
 
 - **Divsteps fix the power of z but not the space.** Euclid from the
   constant terms (Bernstein and Yang's divsteps, E₀ = 1 on every shot) is

@@ -48,9 +48,10 @@ margin shrinks. Our checker, on every input:
 | 36 | 0.625 | 34 | 27.27 | 2,882 | 3,114.0 | 358,113 |
 | 35 (v1.1) | 0.750 | 33 | 27.70 | 2,828 | 3,056.8 | 351,532 |
 
-At 34 steps the truncation error alone would reach about 0.38 of the
-tolerance on top of the divisor's 0.5, too close to the limit at the
-perfect squares to be worth it. v1.1's file has SHA-256 0e2d3084…
+The worst input is x = 1,048,577, just above 2²⁰, where the divisor's
+error takes half the tolerance and the truncation, ±2^−(steps+1) turn,
+takes 1/16, 1/8 and 1/4 of it at 37, 36 and 35 steps. At 34 steps it
+would take the other half, and those inputs would fail. v1.1's file has SHA-256 0e2d3084…
 (38,022 instructions). Everything below describes v1; v1.1 differs only
 in the number of steps.
 

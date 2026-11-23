@@ -25,6 +25,7 @@ named.
 
 | Date | Task | Cost | Ratio to the reference | Salts | Circuit | Idea from |
 |---|---|---|---|---|---|---|
+| 2026-11-23 | `invsqrt` | 2,076,774 (260 qubits × 7,987.6 Toffoli-equivalents: 7,735 Toffolis, 1 T, 37 rotations) | 1.00 | the empty default and `involute-check-1`, both at the official 64 shots per input (200,540,928 shots) | the competition's reference circuit (SHA-256 e2bf8eb6…) | Google (the reference); a check of our verifier, which matches the companion paper's numbers exactly |
 
 ## Ideas and their outcomes
 

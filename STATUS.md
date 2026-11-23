@@ -17,9 +17,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Claude: the repository set up (this pull request)
-- Claude: the competition's verifiers on Kaggle's machines, first on the
-  reference circuit of `invsqrt` (`docs/PLAN.md`, days 1 to 4)
+- Claude: the reading list, notes on all six papers (this pull request,
+  `docs/references/`)
+- Claude: the public best `invsqrt` circuit under two salts, on Kaggle's
+  machines (running); then taking it apart. The verifier itself is shown
+  to work: the reference `invsqrt` circuit passes under two salts at the
+  official shot count, with the companion paper's exact numbers
+  (`docs/LEDGER.md`).
 
 ## Next
 
@@ -108,6 +112,8 @@ in the handbook's registry (P9), naming it private.
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the reading list (#2): notes on the six papers in
+  `docs/references/`; the reference `invsqrt` cost in the ledger.
 - 2026-11-23: the repository set up (#1): governance, the plan, the
   rules we keep, the ledger, the unit's design with its quantum form,
   the GF(2) delta rule and its tests.

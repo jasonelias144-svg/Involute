@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 96 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 99 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -33,10 +33,14 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   baseline factorization they gain nothing: its words pass only at 12
   bits (`docs/analysis/dfthcsos-baseline.md`). The next levers: a word
   optimizer and our own factorization
-- Claude: `invsqrt` v2, being studied before it is built. v1's own
-  levers are nearly spent (about 340k at best); a 12-bit divisor whose
-  correction is carried in the numerator might reach about 140k to 160k,
-  if one product is cheap enough. The study goes in with v2
+- Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
+  v1's own levers are nearly spent (about 340k at best). v2 divides by a
+  12-bit divisor and carries the correction in the numerator; an exact
+  model over every input fixes its arithmetic (worst 0.877 of the
+  tolerance: 128-bin table, 18-bit coefficient, product cut at 2¹¹,
+  35 steps). A first version should come to about 75 qubits and 2,700
+  Toffolis, about 220k (public board about 2.11). Next: build it stage by
+  stage against the model
 
 ## Next
 
@@ -190,6 +194,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: `invsqrt` v2 studied: v1's levers priced, and an exact
+  model of v2 that fixes its arithmetic (#12).
 - 2026-11-23: our second and third submissions, with our own `invsqrt`
   v1 and v1.1, recorded (#11).
 - 2026-11-23: `invsqrt` v1.1, 35 division steps: 351,532, 3.7% better

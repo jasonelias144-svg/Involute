@@ -56,6 +56,19 @@ we build it:
   template at once: about 74 words, against the 35 that ω in place frees.
   The 40 extra words, about 470 qubits, would cost about 56% through Q².
 
+- **Divsteps fix the power of z but not the space.** Euclid from the
+  constant terms (Bernstein and Yang's divsteps, E₀ = 1 on every shot) is
+  constant-time and handles every case. Run classically for 35 steps,
+  it gave A·E + B·O = c·z³⁵ with a single term on every shot tried, so
+  the per-position factor β⁻³⁵ is classical. But its cofactors reach
+  degree 17 to 27 (27 at weight 18), about 45 to 55 words.
+- **The space we have.** During this stage the 35 freed words are free,
+  plus about 9 more before the stage would raise the peak (1,864 qubits,
+  set by Berlekamp–Massey). A Euclid from the top packs remainders and one
+  cofactor side into about 38 words, but it needs its degrees normalised
+  first (they depend on the weight). One cofactor alone does not give
+  1/O(β); both, or a Euclid on (σ, O), do not fit as they stand.
+
 **Decision.** First a Euclid with a fixed schedule in the 35 free words,
 so that design A runs end to end and is judged on Kaggle (about 7 times
 the reference instead of 8.5). Then make each step absorb one degenerate

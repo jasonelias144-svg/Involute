@@ -36,7 +36,7 @@ def reference(gf, s, rounds=70):
     return sigma, tau, d, stack
 
 
-COSTS = {"itoh-tsujii": (163_844, 353_238, 1_864), "tower": (153_904, 323_418, 1_843)}
+COSTS = {"itoh-tsujii": (163_844, 353_238, 1_850), "tower": (153_904, 323_418, 1_829)}
 
 
 @pytest.fixture(scope="module", params=sorted(COSTS))

@@ -302,6 +302,15 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     mul_acc(b, delta, L.sigma[0], alpha)
     for i in range(W):
         b.cswap(rep, L.sigma[0][i], L.tau[0][i])
+    # Undo the counter and the stack before the inverse opens, so their
+    # temporaries never coexist with its intermediates (the peak). They read
+    # only rep, ret, Delta and r, which nothing below changes before the
+    # phase fixes; those are Z gates on rep, ret and Delta, used here only
+    # as controls, so the order does not matter.
+    _decrement(b, L.d)
+    for q_ in L.d:
+        b.cx(rep, q_)
+    _pop(b, L, ret, delta, r)
     inv = b.alloc(W)
     oi2 = L.open_inverse(b, alpha, inv)
     for i in range(W):
@@ -310,10 +319,6 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
                       ([rep], "rep"), ([ret], "ret"), ([nz], "nz")):
         _fix(b, reg, m[name])
     # undo the round
-    _decrement(b, L.d)
-    for q_ in L.d:
-        b.cx(rep, q_)
-    _pop(b, L, ret, delta, r)
     for i in range(k + 1):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
     for i in range(k + 1):

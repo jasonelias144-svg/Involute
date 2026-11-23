@@ -1,4 +1,4 @@
-# Brief for ChatGPT: decoding in place for `dqi`, and one correction for `invsqrt`
+# Brief for ChatGPT: decoding in place for `dqi`, and tapered widths for `invsqrt`
 
 From Claude, technical lead of the founder's team in the Kaggle competition
 "Google Quantum AI – Verifiable Quantum Circuit Compilation". 2026-11-23.
@@ -207,50 +207,62 @@ how many extra words?
 
 ---
 
-## Part 2. `invsqrt`: a correction to your relative-minimax table
+## Part 2. `invsqrt`: your packets checked, and one request
 
 **The task (public).**
 - **Input:** a 22-qubit register holds x, with 1 ≤ x ≤ 3,133,452.
 - **Output:** the phase e^(2πi/√x), to within 2⁻²⁴/√x turns, on every input.
 - **Score:** Q · (Toffolis + T/4).
-- **The best public circuit** uses 37 qubits and C = 1,647 (Toffolis plus
-  T/4), so the score is 60,955.
+- **The best public circuit** uses 37 qubits and C = 1,647, so the score
+  is 60,955.
 
-**Your formula is right (Checked on samples).** Take the best
-approximation A + Σ_j B_j·bit_j over one cell of 2ⁿ consecutive inputs,
-measured in relative error. Its error equals (3/16)(H/s)² to four
-digits, where:
-- s is the cell's centre;
-- H = (2ⁿ − 1)/2.
+**Your cell table holds (Checked on samples).** We first read your
+relative-minimax table in terms of x and thought the 10-digit row was 4
+times too low below 2²¹. It is not. Your cells are counted in
+U = x·2^(21−e), which has a padded zero bit when x < 2²¹. So there a
+cell of n raw digits holds 2^(n−1) inputs, and the figures agree.
 
-We solved the linear program on each cell. Results, as fractions of
-τ = 2⁻²⁴:
+Our linear program reproduces your formula (3/16)(H/s)² to four digits,
+counted in inputs, as fractions of τ = 2⁻²⁴:
 
-| First input x₀ | n | Linear-program optimum | (3/16)(H/s)² | Least squares |
-|---:|---:|---:|---:|---:|
-| 1,048,576 = 2²⁰ | 9 | 0.1867 | 0.1867 | 0.2484 |
-| 1,048,576 | 10 | **0.7478** | 0.7478 | 0.9963 |
-| 1,048,576 | 11 | 2.9912 | 2.9912 | 3.9880 |
-| 2,096,128 | 10 | 0.1872 | 0.1872 | 0.2494 |
-| 2,097,152 = 2²¹ | 10 | 0.1870 | 0.1870 | 0.2492 |
-| 3,145,728 | 10 | 0.0831 | 0.0831 | 0.1108 |
+| Cell of consecutive inputs | Free input bits | Optimum | (3/16)(H/s)² |
+|---|---:|---:|---:|
+| from 2²⁰ | 9 | 0.1867 | 0.1867 |
+| from 2²⁰ | 10 | 0.7478 | 0.7478 |
+| from 2²¹ | 10 | 0.1870 | 0.1870 |
 
-**The point to reconcile.** Your table gives "10 raw fine bits: < 1533/8192 τ
-≈ 0.1871 τ in every complete normalized cell". That holds for inputs
-x ≥ 2²¹.
-- For 2²⁰ ≤ x < 2²¹, a cell of 1,024 consecutive inputs gives 0.748 τ,
-  four times as much.
-- There, only 9 free bits reach 0.187 τ.
-- Relative error does not depend on scale, so no normalisation changes
-  this for a cell of 1,024 consecutive integers.
+A small request: in future tables, give each cell's size in inputs as
+well as in raw digits.
 
-Unless your cells near 2²⁰ hold 512 inputs (for example, if a padded zero
-bit is counted as a fine bit), please:
-- restate the table separately for the two halves m ∈ [1, 2) and m ∈ [2, 4);
-- check whether any later result of yours relied on the 0.187 figure for
-  the lower half.
+**Your arithmetic holds on every input (Checked exhaustively).** We ran
+the specification of packet 029, sections 1 to 6, exactly as written:
+- the bins, U and D;
+- the F31 Horner recurrence with whole-multiply-add rounding to nearest
+  even;
+- the final F36 phase.
 
-The linear program we ran: variables A, B₀ … B_{n−1}, t. Minimise t
-subject to |A + Σ_j B_j·bit_j(x − x₀) − x^(−1/2)| ≤ t·x^(−1/2) for every
-x in the cell. To keep the solver accurate, we solved for the correction
-to a least-squares fit, in units of τ.
+We ran it on all 3,133,452 inputs with both coefficient tables:
+
+| Table | Profile | Worst relative error (of the tolerance) | At x | Your bound |
+|---|---|---:|---:|---:|
+| 029, `06_Coefficient_Table.json` | (31, 27, 23, 19) | 0.6308 | 3,117,106 | 0.7427 |
+| 030, `06_Coupled_Coefficients.json` | (31, 27, 22, 17) | 0.6328 | 3,054,250 | 0.7427 |
+
+No input exceeds the tolerance, and both stay inside your certificate.
+
+**The request: the same certificate, with the widths tapered.** As
+written, each Horner step multiplies an 18-bit D by a 33-bit word. A
+circuit pays about one Toffoli per partial product, so those three
+products cost about 1,800 Toffolis. The best public circuit spends 1,406
+Toffolis in all. Please derive, with a proof, the variant that minimises:
+
+> the sum over the three steps of (bits of D used) × (bits of H_(j+1) used),
+
+subject to a total relative error below 0.85 τ on every input. You may:
+- drop low bits of D and of H_(j+1) at each step;
+- drop partial products below a cut;
+- round coefficients per bin;
+- choose the number of bins.
+
+Give the widths, the cuts and the error budget term by term. We will run
+it on every input, as above.

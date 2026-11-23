@@ -99,17 +99,17 @@ shots (weights drawn as the verifier draws them, mostly 25 to 35):
   scale s ∈ {0 … 10}; the error budget shared by more rotations (each
   then needs more T); measurement clean-up of each term's bits.
 
-**C6. A correction to a published-in-conversation table.**
-- **The setting.** Take a cell of 2ⁿ consecutive integers x₀ … x₀ + 2ⁿ − 1
-  and approximate x^(−1/2) on it by A + Σ_j B_j·bit_j, where bit_j are
-  the bits of x − x₀.
-- **Our claim.** The best such approximation, measured in relative error,
+**C6. A linear fit in the low bits cannot beat the curvature.**
+- **The setting.** Take a cell of 2ⁿ consecutive integers x₀ … x₀ + 2ⁿ − 1.
+  Approximate x^(−1/2) on it by A + Σ_j B_j·bit_j, where bit_j are the
+  bits of x − x₀.
+- **The claim.** The best such approximation, measured in relative error,
   has error (3/16)(H/s)², with H = (2ⁿ − 1)/2 and s the cell's centre.
-  - We checked this by linear programming to four digits.
-  - At x₀ = 2²⁰ and n = 10, that is 0.748 × 2⁻²⁴, not 0.187 × 2⁻²⁴ as an
-    earlier table stated for "every cell".
-  - 0.187 holds for x₀ ≥ 2²¹, or for n = 9.
-- **Check by hand.** The second-derivative argument gives (3/16)(H/s)².
-  Do the bit-wise coefficients B_j, which are freer than one slope,
-  really not help? Our argument: the quadratic error term is symmetric
-  under flipping every bit, so its best affine fit is a constant.
+  - We checked it by linear programming to four digits.
+  - At x₀ = 2²⁰ and n = 10, that is 0.748 × 2⁻²⁴. At x₀ = 2²¹ and n = 10,
+    it is 0.187 × 2⁻²⁴.
+- **Our argument.** The bit-wise coefficients B_j, which are freer than
+  one slope, do not help. The quadratic error term is symmetric under
+  flipping every bit, so its best affine fit is a constant.
+- **Check the argument by hand,** and say whether the cubic term could
+  change the conclusion at n = 11 or 12.

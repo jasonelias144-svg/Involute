@@ -4,8 +4,9 @@ Written by Claude for Involute. Same semantics as `vqcc.kmx`. Used for:
 - `invsqrt_errors`: the exact phase error of an `invsqrt` circuit on every
   input, in the verifier's own integer arithmetic (units of 2^-64 turns),
   with every measurement outcome 0, 1 or drawn at random once per input;
-- `invsqrt_cost`: the mean Toffolis, T gates and rotations that run, and
-  from them the verifier's cost C and score Q * C;
+- `invsqrt_counts`: the mean Toffolis, T gates and rotations that run;
+  `invsqrt_cost`: from them and the precision figures, the verifier's
+  cost C and score Q * C;
 - `live_counts`: how many qubits are nonzero, in some input, after each
   instruction, to see whether qubits could be shared.
 
@@ -206,18 +207,26 @@ def summarize(err: np.ndarray, tol: np.ndarray, n_rot: float) -> dict:
     }
 
 
-def invsqrt_cost(ops: list[Op], nq: int, s: dict, step: int = 1, seed: int = 1) -> dict:
+def invsqrt_counts(ops: list[Op], nq: int, step: int = 1, seed: int = 1) -> dict:
     """Mean Toffolis, T gates and rotations that run (random outcomes, one
-    draw per input, every `step`-th x), and the verifier's C and score."""
+    draw per input, every `step`-th x)."""
     xs = np.arange(1, INVSQRT_MAX_X + 1, step, dtype=np.uint64)
     st = State(ops, nq, xs, outcomes="random", seed=seed).run(count=True)
-    tof = float(st.toffolis[: st.n].mean())
-    t_gates = float(st.t_gates[: st.n].mean())
-    n_rot = float(st.rotations[: st.n].mean())
-    t_total = t_gates + (n_rot * s["t_per_rotation"] if n_rot and s["t_per_rotation"] else 0.0)
-    c = tof + t_total / 4
-    return {"qubits": nq, "toffolis": tof, "t_gates": t_gates, "rotations": n_rot,
-            "C": c, "score": nq * c}
+    return {"qubits": nq, "toffolis": float(st.toffolis[: st.n].mean()),
+            "t_gates": float(st.t_gates[: st.n].mean()),
+            "rotations": float(st.rotations[: st.n].mean())}
+
+
+def invsqrt_cost(counts: dict, s: dict) -> dict:
+    """The verifier's C and score from `invsqrt_counts` and `summarize`.
+    A circuit with rotations but no precision margin has no finite cost:
+    that is an error, not a cost without its rotations."""
+    n_rot = counts["rotations"]
+    if n_rot and not s["t_per_rotation"]:
+        raise ValueError("rotations with no precision margin: the cost is not finite")
+    t_total = counts["t_gates"] + (n_rot * s["t_per_rotation"] if n_rot else 0.0)
+    c = counts["toffolis"] + t_total / 4
+    return {**counts, "C": c, "score": counts["qubits"] * c}
 
 
 def live_counts(ops: list[Op], nq: int, xs: np.ndarray, width: int = 22, first: int | None = None,
@@ -241,7 +250,7 @@ def live_counts(ops: list[Op], nq: int, xs: np.ndarray, width: int = 22, first: 
 
 def rotation_count(ops: list[Op]) -> int:
     """Z_POW instructions that are neither Clifford nor T, in the circuit
-    (not the number that run; see `invsqrt_cost` for that)."""
+    (not the number that run; see `invsqrt_counts` for that)."""
     return sum(1 for op in ops if op.name == "Z_POW" and z_pow_class(op.angle) == "rotation")
 
 
@@ -253,14 +262,14 @@ def main(argv: list[str]) -> None:
     ops = parse(path)
     err, tol, clean = invsqrt_errors(ops, nq)
     err_r, tol_r, clean_r = invsqrt_errors(ops, nq, outcomes="random", seed=1)
-    cost0 = invsqrt_cost(ops, nq, {"t_per_rotation": None}, step=97)
-    s = summarize(err, tol, cost0["rotations"])
+    counts = invsqrt_counts(ops, nq)
+    s = summarize(err, tol, counts["rotations"])
     print(f"clean on every input: {clean}")
     print(f"with random outcomes: clean {clean_r}, same phase on every input {bool(np.array_equal(err, err_r))}")
     for k, v in s.items():
         print(f"{k}: {v}")
-    if s["failing_inputs"] == 0 and clean:
-        for k, v in invsqrt_cost(ops, nq, s).items():
+    if s["failing_inputs"] == 0 and clean and clean_r and np.array_equal(err, err_r):
+        for k, v in invsqrt_cost(counts, s).items():
             print(f"{k}: {v}")
 
 

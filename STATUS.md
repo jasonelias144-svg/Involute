@@ -11,7 +11,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: nothing live. Nothing has been submitted to the competition yet.
+- Where: one submission so far, the competition's own sample, as the
+  pipeline's test (2026-11-23 08:57 UTC; score pending; `docs/LEDGER.md`)
 - Version: none
 - Last check: 2026-11-23, the 29 tests pass (`python -m pytest -q`)
 
@@ -20,9 +21,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Claude: the founder's decisions of 2026-11-23 recorded; what other
   participants share (`docs/analysis/public-approaches.md`); the daily
   watch (`docs/watch/`) with its first digest (this pull request)
-- Claude: the first submission, the competition's own sample, through
-  our submission gate on Kaggle (all three official verifiers, two
-  salts, and the metric's file checks)
+- Claude: the first submission made: the competition's own sample, after
+  our gate on Kaggle passed it (73 of 73 checks); its score is pending
 - Claude: the three days to a working entry, 2026-11-23 to 2026-11-25:
   our own `invsqrt` circuit and `dfthcsos` loaders, from our own
   generator code
@@ -32,8 +32,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 1. **Days 1 to 3: a working entry of our own** (the founder: "We get
    something up and running in three-days and then spend the rest of the
    time improving upon it."). Done: the official verifiers on Kaggle, the
-   public best checked under two salts, our checking tools. Left: the
-   test submission; our own `invsqrt` circuit and `dfthcsos` loaders;
+   public best checked under two salts, our checking tools, the test
+   submission. Left: our own `invsqrt` circuit and `dfthcsos` loaders;
    `dqi` stays the reference circuit for now.
 2. **Days 4 to 14: improve, starting with `invsqrt` (phasing by 1/√x),**
    the smallest and fastest to check, and where a qubit is worth most.
@@ -52,20 +52,32 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
-- None for the founder at the moment.
+- **For the founder: the training setting in your own AI accounts.**
+  Before our designs or code go into ChatGPT, DeepSeek or Gemini, the
+  setting that lets each app train on your conversations would need to
+  be off, and only you can switch it in your accounts. Will you?
+  Recommendation: yes, before the first brief; until then, briefs hold
+  only public material.
+- **For the founder to confirm: privacy gives up one prize.** With no
+  public notebook of ours, we cannot win the longest-leader prize, which
+  needs public notebooks and counts until 2027-01-04
+  (`docs/RULES.md`). Recommendation: confirm, and keep everything
+  private, as you decided; leading the public board for long would need
+  the public best first.
 
 ## Decided
 
 - 2026-11-23, founder: "We do not have resources, but we have
-  strategy." Hence every idea is priced before it is built, checked
-  exactly and cheaply first, and each AI model gets a narrow brief with a
-  checker.
+  strategy." The technical lead's way of working from it: every idea is
+  priced before it is built, checked exactly and cheaply first, and each
+  AI model gets a narrow brief with a checker.
 - 2026-11-23, founder: "And now, bless those that are freely making
   their code public, we will be more strategic, utilizing all public data
   from the leaderboards, notebooks, discussion boards, research papers,
   and our project archive. And we will keep the details of our solutions
-  private until after the competition." Hence `docs/RULES.md`, "Ours
-  stays private".
+  private until after the competition." The technical lead's reading of
+  what that takes is in `docs/RULES.md`, "Ours stays private"; two points
+  of it are put to the founder (Open questions).
 - 2026-11-23, founder: "Also consider the discussion boards for the
   competition. We should make it a regular process to check the posted
   notebooks and ongoing discussions." Hence the daily watch
@@ -77,10 +89,13 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 - 2026-11-23, founder: "You may submit from my Kaggle account and to my
   Kaggle account. You can add it to your list of official activities, and
   place managing the project Kaggle account alongside managing GitHub
-  repos for the project." Hence the technical lead submits, after the gate
-  in `docs/RULES.md` ("Our submissions"), and reports each submission to
-  the founder the same day. Choosing the two final submissions stays the
-  founder's unless they say otherwise.
+  repos for the project." The grant has no conditions. The technical
+  lead's own safeguards (`docs/RULES.md`, "Our submissions"; handbook
+  decision 0009): every submission passes our gate first and is reported
+  to the founder the same day; the two final submissions, and team
+  invitations and mergers, are left to the founder. The recommendation
+  the founder answered also asked that each submission beat our previous
+  best; the gate drops that, since a test or a probe need not.
 - 2026-11-23, founder, on the three days: "We get something up and
   running in three-days and then spend the rest of the time improving
   upon it. That is how understood the three-days idea." Hence `Next`,
@@ -97,8 +112,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
   - **The first commit's email address** stays as it is.
   - Also: the parallel study read next, and the public best `invsqrt`
     circuit taken apart. The question of a standing go-ahead for
-    submissions had no recommendation when this was said, so it stays
-    open, now with one.
+    submissions had no recommendation when this was said, so it stayed
+    open; the founder answered it later the same day (the Kaggle entry
+    above).
 - 2026-11-23, founder, on the competition: "Yes, definitely an attempt. I
   have been looking for something like this to attempt. Even failing would
   be a success. A three-day attempt seems unnecessarily short." Then:

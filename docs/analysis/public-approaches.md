@@ -13,12 +13,12 @@ as for every other source.
   2026-11-23 the best public score is 33.17 (up from 33.10 two days
   earlier). The top notebooks are mostly *compositions*: each takes the
   best public circuit per task, adds a small change, and carries a long
-  credit chain. Most say they were written with teams of AI agents.
+  credit chain. Several say they were written with teams of AI agents.
 - **Datasets of generator sources.** At least one participant publishes
   the programs that build their circuits, with design notes, under
   Apache 2.0: the dataset "VQCC Own-Circuit Portfolio" (4,111 files,
-  including the `invsqrt` generator whose line our 37-qubit circuit
-  descends from). This is the richest source of method.
+  including the `invsqrt` generator whose line the public 37-qubit
+  circuit, not ours, descends from). This is the richest source of method.
 - **GitHub.** We found nine repositories naming the competition and read
   five READMEs. They lag the Kaggle frontier: the best shows a combined
   score near 24. Two are useful as tools: "kickmix-engine", a fast
@@ -43,8 +43,9 @@ later compression in the same line):
    (modulo X⁸ + 1 and X² + X + 1) to save gates.
 2. **A square root that consumes its input.** The 22-bit normalised
    input is turned, in place, into a 12-bit root and a signed 10-bit
-   residual (digit-by-digit square root), so the root costs no extra
-   qubits. 198 Toffolis there, forward and back.
+   residual (digit-by-digit square root), so the root's result fits in
+   the input's 22 qubits; the notes give a local peak of 41 qubits there,
+   flags included. 198 Toffolis there, forward and back.
 3. **A small fitted table.** A 64-bin table of intercepts and slopes
    (six address bits), loaded by a Boolean circuit, gives a coefficient
    for the next stage.
@@ -109,8 +110,9 @@ place of three T gates (T 8.5 to 5.5, a full-domain proof), and a
     gates sharing a control become one CCZ and a CZ, since
     ab + ac + bc = (a + c)(b + c) + c.
   - *Cut searches:* thousands of single and paired gate deletions,
-    screened on random trajectories and then checked exhaustively; in
-    that record every one of them failed.
+    screened on random trajectories: in the dataset's record, 17 of 4,166
+    deletions survived 256 trajectories, and every one of them failed on
+    another 3,072.
 - **Closed routes are recorded,** with the search that closed them, so
   no one repeats them.
 
@@ -141,13 +143,16 @@ From the ablation notebook (its own reading of published costs):
    and they tested more. Gains will come from new designs.
 2. **The method is the lesson, and we can run it.** An exact, fast judge
    plus many proposals: we now have the judge for `invsqrt` (`vqcc/`,
-   every input in seconds). Next: the window-rewrite loop, with briefs
+   every input in about a minute). Next: the window-rewrite loop, with briefs
    for ChatGPT, DeepSeek and Gemini in the same form (a window, its exact
    entry facts, its cost, a checker).
 3. **Inexact rewrites priced against failed shots** are a real lever in
-   `dqi`, where a failure rate up to about 10⁻³ costs almost nothing;
-   in `invsqrt` and `dfthcsos` every input must pass, so it does not
-   apply there.
+   `dqi`, but failures are nearly free only while they stay well below
+   one per run of 102,400 shots. One failure raised R from 1.191 to 1.197
+   (`docs/LEDGER.md`); a rate of 10⁻³, about 100 failures a run, would
+   give R ≈ 1.40 by R(ε) = ln 2 / −ln(½ + 2√ε) (`docs/references/`),
+   some 17% more on the `dqi` cost. In `invsqrt` and `dfthcsos` every
+   input must pass, so the lever does not apply there.
 4. **The `invsqrt` design space is mapped:** root in place, a small
    table, a divider whose bits are rotated as they appear. A new design
    would have to beat that whole chain, not one stage of it.

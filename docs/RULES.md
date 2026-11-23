@@ -65,18 +65,23 @@ The rules page is the authority; this is our summary of what we must keep.
 From the competition's discussion board (`docs/watch/`); the rules page
 stays the authority.
 
-- **A generator for every circuit** (topic 752010). A host: "For prize
-  eligibility, a circuit generator that produces the exact circuits must
-  be provided. The requirement applies for all benchmarks and all
-  prizes." Kaggle staff added that "prize-winning submissions are
-  expected to include the complete code and generators needed to
-  reproduce the submitted circuits and verify their open-source license
-  lineage". Hence every circuit we submit is built by code in this
-  repository.
-- **Open, without a host answer yet:** whether the final evaluation adds
-  checks beyond the published verifiers (topic 755427), and whether R
-  may clear workspace that depends on the input (topic 755302; the
-  verifier already fails it, since R on a 1 flips the phase at random).
+- **A generator for every circuit** (topic 752010, posted 2026-10-23;
+  both replies below are dated "a month ago" on the page, read
+  2026-11-23). A host: "For prize eligibility, a circuit generator that
+  produces the exact circuits must be provided. The requirement applies
+  for all benchmarks and all prizes." Kaggle staff, in a reply that says
+  the hosts' follow-up is still to come, called this "a general best
+  practice in the meantime": "prize-winning submissions are expected to
+  include the complete code and generators needed to reproduce the
+  submitted circuits and verify their open-source license lineage".
+  Hence every circuit we enter for a prize is built by code in this
+  repository; the competition's own sample, submitted only as a test, is
+  the one exception ("Our submissions", item 2).
+- **Open, without a host answer yet** (read 2026-11-23): whether the
+  final evaluation adds checks beyond the published verifiers (topic
+  755427, posted 2026-11-03), and whether R may clear workspace that
+  depends on the input (topic 755302, posted 2026-11-03; the verifier
+  already fails it, since R on a 1 flips the phase at random).
 
 ## What the metric checks before the verifiers
 
@@ -90,35 +95,46 @@ failing rejects the whole submission, even when every verifier passes:
 - only kickmix's listed instructions; every qubit and bit id below
   699,050; at most 1 register (`invsqrt`), 4,165 (`dqi`) or 128 (each
   ANGLE circuit); every register named;
-- the `.npz` arrays are plain numbers in the `.npy` 1.0 format, floats
-  (the Givens tree integers), little-endian, of the expected shapes, and
+- the `.npz` arrays are plain numbers in the `.npy` 1.0 format, floats,
+  and `tree_edges` integers, little-endian, of the expected shapes, and
   at most 2²⁶ bytes in all;
-- every file is a regular file, not a link.
+- each file the metric reads is a regular file, not a link.
 
 Each task is verified once per leaderboard split, each split with its own
 secret salt of at least 32 characters.
 
 ## Our submissions
 
-The founder's standing go-ahead (2026-11-23, `STATUS.md`): the technical
-lead submits from the founder's Kaggle account, and manages that account
-for the project alongside its GitHub repositories. Every submission:
+The founder's standing go-ahead (2026-11-23, quoted in `STATUS.md`) has
+no conditions: the technical lead submits from the founder's Kaggle
+account, and manages that account for the project alongside its GitHub
+repositories.
 
-1. passes our gate first: the metric's file checks above, then all three
-   official verifiers under two salts, the empty one and one of ours,
-   with every result kept;
+**Safeguards, the technical lead's own** (not the founder's; handbook
+decision 0009 records them the same way). Every submission:
+
+1. passes our gate first (`tools/kaggle/gate.py`, run on Kaggle): the
+   metric's file checks above, then all three official verifiers under
+   two salts, the empty one and one of ours, with every result kept;
 2. is built from code in this repository (the generator rule above),
    or is the competition's own sample, said so;
 3. is reported to the founder the same day, and recorded in
    `docs/LEDGER.md` with its archive's SHA-256 and its scores.
 
-At most five a day. The two final submissions are the founder's choice
-unless the founder says otherwise.
+At most five a day (the rules). The two final submissions are left to
+the founder unless they say otherwise, and so are team invitations and
+mergers on the account: people are the founder's to decide.
+
+The recommendation the founder answered also asked that each submission
+beat our own previous best. The gate drops that condition: a test, such
+as the first submission (the sample), or a probe of the leaderboard need
+not beat it, and the two finals, not the best score, are what is judged.
 
 ## Ours stays private
 
 The founder (2026-11-23): "we will keep the details of our solutions
-private until after the competition." So, until 2027-01-20:
+private until after the competition." What follows is the technical
+lead's reading of what that takes, until 2027-01-20:
 
 - this repository, our Kaggle notebooks and any Kaggle datasets of ours
   stay private;
@@ -126,11 +142,16 @@ private until after the competition." So, until 2027-01-20:
   anywhere public; a question to the hosts or a report of a verifier
   fault may be posted only if the founder agrees and it reveals nothing
   of our methods;
-- before our designs or code go into ChatGPT, DeepSeek or Gemini, the
-  app's setting that lets it train on our conversations is switched off;
-  every brief marks what is ours and private;
+- our designs or code go into ChatGPT, DeepSeek or Gemini only once the
+  founder has switched off, in their own accounts, the setting that lets
+  each app train on conversations (asked in `STATUS.md`, "Open
+  questions"); until then, briefs hold only public material; every brief
+  marks what is ours and private;
 - what we learn from public work is credited, by title, in
-  `docs/LEDGER.md` and in the write-up when this repository opens.
+  `docs/LEDGER.md` and in the write-up when this repository opens;
+- a consequence, for the founder to confirm (`STATUS.md`): with no public
+  notebook of ours, we cannot win the longest-leader prize, which needs
+  public notebooks and counts until 2027-01-04.
 
 ## How scoring works
 

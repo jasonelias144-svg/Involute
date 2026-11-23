@@ -18,6 +18,11 @@ and to record it here, one file per day: `YYYY-MM-DD.md`.
 4. **New papers** on reversible arithmetic, inverse square roots,
    Reed–Solomon and DQI decoders, tensor hypercontraction (DF-THC) and
    measurement-based uncomputation.
+5. **Our project archive,** which the founder named among the sources:
+   this repository's earlier analyses and ledger, and the records in the
+   founder's other repositories. It is searched first when a question
+   comes up, before outside sources, so that nothing already found is
+   looked for again.
 
 ## What a digest holds
 

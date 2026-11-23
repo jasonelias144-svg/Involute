@@ -47,8 +47,10 @@ to the founder (P5).
   our solutions private until then (`docs/RULES.md`, "Ours stays
   private"). Nothing from here is posted, published
   or pasted anywhere public before then, except what the founder decides
-  to publish as a public Kaggle notebook (`docs/RULES.md`), and the
-  handbook registry's one-line entry naming this repository as private.
+  to publish as a public Kaggle notebook (`docs/RULES.md`), the handbook
+  registry's one-line entry naming this repository as private, and the
+  handbook's decision 0009 (the Kaggle account handed to the technical
+  lead, and the safeguards on it; no methods and no results).
 - **No competition data in the repository.** The verifiers, `kickmix.so`,
   the sample submissions and the FCIDUMP file stay on Kaggle or in a
   session's scratch space; our own circuits and code are kept here.
@@ -58,7 +60,8 @@ to the founder (P5).
   2026-11-23): notebooks, datasets and submissions, private unless the
   founder decides otherwise. Its token lives only in the session
   environment's network secrets: never printed, written, or asked for in
-  a conversation.
+  a conversation. Every session in that environment can use it, not only
+  this project's; the limit to this project is kept by practice.
 - **Nothing counts until it passes the official verifier,** under more
   than one salt, with its cost recorded.
 - **Credit, as the handbook's decision 0008 says:** who wrote each part

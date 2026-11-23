@@ -22,10 +22,35 @@ def test_maps_exact_on_every_input():
     assert all(gt.cube_l().apply(d, d) == T.L_of[gt.pw(gt.L_val(d), 3)] for d in range(8))
     assert all(gt.conj_mul().apply(c, g) == T.K_of[gt.mul(gt.pw(gt.K_val(c), 8), gt.L_val(g))]
                for c in range(64) for g in range(8))
+
+
+def _all_pairs(f, target):
+    """f on all 2^na x 2^nb input pairs, as matrix products over GF(2),
+    against target; the matrix form is tied to f.apply on random pairs."""
+    import numpy as np
+    par = np.array([bin(i).count("1") & 1 for i in range(1 << max(f.na, f.nb))], dtype=np.int64)
+    A, B = np.arange(1 << f.na), np.arange(1 << f.nb)
+    PA = np.stack([par[A & u] for u, _ in f.prods], axis=1)
+    PB = np.stack([par[B & v] for _, v in f.prods], axis=1)
+    out = np.zeros((len(A), len(B)), dtype=np.int64)
+    for k in range(f.no):
+        w = np.array([(f.W[k] >> t) & 1 for t in range(len(f.prods))], dtype=np.int64)
+        bit = (PA * w) @ PB.T % 2
+        if f.lin:
+            bit ^= par[A & f.lin[k]][:, None]
+        out |= bit << k
+    want = np.array([[target(a, b) for b in range(len(B))] for a in range(len(A))], dtype=np.int64)
+    assert (out == want).all()
     rng = random.Random(3)
-    for _ in range(20000):
-        a, w = rng.randrange(4096), rng.randrange(64)
-        assert gt.y_map().apply(a, w) == gt.pw(gt.mul(a, gt.K_val(w)), 64)
+    for _ in range(200):
+        a, b = rng.randrange(len(A)), rng.randrange(len(B))
+        assert f.apply(a, b) == out[a, b]
+
+
+def test_y_map_and_conj_f_mul_on_every_pair():
+    """Both 12 x 6-bit maps on all 4,096 x 64 input pairs."""
+    _all_pairs(gt.y_map(), lambda a, w: gt.pw(gt.mul(a, gt.K_val(w)), 64))
+    _all_pairs(gt.conj_f_mul(), lambda a, w: gt.mul(gt.pw(a, 64), gt.K_val(w)))
 
 
 def test_inverse_chain_identity():

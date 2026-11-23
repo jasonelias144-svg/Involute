@@ -198,10 +198,11 @@ K-product is Karatsuba over L, three L-products of six Toffolis each.
 The erasures are by measurement with CZ fix-ups, as in A0. The workspace
 is 66 qubits, against A0's 83.
 
-**What the traces show.** Every map is exact on every input; y_map is
-checked on 20,000 random pairs. The inverse identity holds on all 4,095
-nonzero D. The scan gives the model's phase on shots of weight 0, 1, 7,
-30 and 35 under all three measurement outcomes, at 92 Toffolis a position.
+**What the traces show.** Every map is exact on every input, y_map and
+conj_f_mul included (all 4,096 × 64 pairs). The inverse identity holds on
+all 4,095 nonzero D. The scan gives the model's phase on shots of weight
+0, 1, 7, 30 and 35 under all three measurement outcomes, at 92 Toffolis a
+position.
 
 **The locator stage uses the tower too.** `gf_tower.TowerInverse` and
 `tower_inverse_acc` have the interfaces of `OpenInverse` and
@@ -227,8 +228,8 @@ from 1,864 to 1,843. Normalisation keeps its two Itoh–Tsujii inverses
 
 A1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
 2c14c2008fef0a66a6c5ffbf48119a597eb4629ac74186eda025527a5883b794. It has
-fewer instructions than A0 because each Itoh–Tsujii erasure fixed its
-phases with many CZs.
+fewer instructions than A0 mostly through CNOTs, 62.1 million → 37.6
+million. CZs fall from 9.9 million to 5.0 million.
 
 **Not yet tried:** better product formulas. GF(64)'s product is known to
 need 15 products, not our Karatsuba's 18. At that, a position would cost

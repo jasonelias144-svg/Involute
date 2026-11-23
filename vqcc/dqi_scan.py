@@ -212,7 +212,7 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     - N^-1 = N^8 / N2, with N2 = N^9 in GF(8), and N2^-1 = (N2^3)^2.
     - g = f AND N2^-1 (3 bits), W = N^8 g = f N^-1, Y = Omega W.
 
-    At a root, e = beta Omega / s'(beta) = beta Omega D^-1 = beta Y D^64.
+    At a root, e = Omega / s'(beta) = beta Omega D^-1 = beta Y D^64.
     Everywhere else Y = 0.
 
     The mask's parity is Tr(gamma_M e) for the linear functional's dual

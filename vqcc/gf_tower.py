@@ -99,10 +99,6 @@ def tower() -> Tower:
     return Tower(lam, zeta, t2, n2, t, n, L_of, K_of, F_of)
 
 
-def from_L(bits: int) -> int:
-    return {v: k for k, v in tower().L_of.items()}[bits]
-
-
 @lru_cache(maxsize=None)
 def _inv_table(name: str) -> dict:
     T = tower()
@@ -115,11 +111,6 @@ def L_val(bits: int) -> int:
 
 def K_val(bits: int) -> int:
     return _inv_table("K_of")[bits]
-
-
-def F_val(bits: int) -> int:
-    """The field element whose F-coordinates (u, v over K) are `bits`."""
-    return _inv_table("F_of")[bits]
 
 
 # --- bilinear maps --------------------------------------------------------
@@ -274,24 +265,6 @@ def solve(prods: list[tuple[int, int]], na: int, nb: int, target) -> list[int] |
             comb ^= bc
         W.append(comb)
     return W
-
-
-def prune(prods, na, nb, target, tries: int = 20, seed: int = 0):
-    """Drop products greedily (random orders) while the span still holds."""
-    import random
-    rng = random.Random(seed)
-    best = list(prods)
-    for _ in range(tries):
-        order = list(range(len(prods)))
-        rng.shuffle(order)
-        keep = list(order)
-        for k in order:
-            trial = [x for x in keep if x != k]
-            if solve([prods[x] for x in trial], na, nb, target) is not None:
-                keep = trial
-        if len(keep) < len(best):
-            best = [prods[x] for x in sorted(keep)]
-    return best
 
 
 def make(prods, na, nb, target, lin=None) -> Bilinear:

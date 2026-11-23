@@ -78,6 +78,25 @@ def test_decimal_angles_are_exact():
     assert _decimal(Fraction(7, 4)) == "1.75"
     assert _decimal(Fraction(1, 1 << 20)) == "0.00000095367431640625"
     assert Fraction(_decimal(Fraction(3, 1 << 30))) == Fraction(3, 1 << 30)
+    # kickmix requires a point and a digit after it (found on Kaggle: "1"
+    # was refused as an angle).
+    assert _decimal(Fraction(1)) == "1.0" and _decimal(Fraction(3, 2)) == "1.5"
+    assert _decimal(Fraction(-3, 4)) == "-0.75"
+
+
+KICKMIX_ANGLE = __import__("re").compile(r"[-+]?[0-9]+\.[0-9]+")
+
+
+def test_every_angle_is_written_as_kickmix_reads_it():
+    b = Builder()
+    [q] = b.alloc(1)
+    wanted = [Fraction(1)] + [Fraction(-1, 2 ** (k - 1)) for k in range(1, 40)]
+    for angle in wanted:
+        b.z_pow(q, angle)
+    angles = [line.split()[2] for line in b.lines if line.startswith("Z_POW")]
+    assert len(angles) == len(wanted)
+    assert all(KICKMIX_ANGLE.fullmatch(a) for a in angles)
+    assert [Fraction(a) for a in angles] == [w % 2 for w in wanted]
 
 
 def test_registers_are_written():

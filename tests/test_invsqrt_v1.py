@@ -73,3 +73,11 @@ def test_v1_phase_is_exactly_the_digit_model(circuit):
     st = State(ops, b.num_qubits, xs, outcomes="random", seed=9).run()
     got = st.phase_units()
     assert all(int(g) == model_phase_units(int(x)) for g, x in zip(got, xs))
+
+
+def test_v1_angles_are_written_as_kickmix_reads_them(circuit):
+    import re
+    b, _ = circuit
+    angles = [line.split()[2] for line in b.lines if line.startswith("Z_POW")]
+    assert len(angles) == 38  # 36 digits (Z, S, T among them) and the centring
+    assert all(re.fullmatch(r"[-+]?[0-9]+\.[0-9]+", a) for a in angles)

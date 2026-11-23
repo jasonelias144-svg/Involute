@@ -161,6 +161,7 @@ def train(params, epochs, frozen, eps, lr=1e-3):
 
 def fit_shape(R, B, C, minutes):
     rec = {"R_B_C": [R, B, C]}
+    LOG.setdefault("in_progress", {})[f"{R}_{B}_{C}"] = rec  # saved as it fills, in case a later step fails
     params = {**Params("Qaggle", R, B, C, 76, 0), **SHIFT}
     t = time.time()
     params, rec["pilot"] = train(params, PILOT, SHIFT, 0.010)

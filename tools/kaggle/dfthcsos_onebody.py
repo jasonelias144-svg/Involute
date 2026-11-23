@@ -37,8 +37,16 @@ def say(*a):
     print(f"[{time.time() - T0:7.0f}s]", *a, flush=True)
 
 
+def plain(o):
+    if isinstance(o, np.ndarray):
+        return o.tolist()
+    if hasattr(o, "item"):
+        return o.item()
+    return str(o)
+
+
 def save():
-    (OUT / "onebody1.json").write_text(json.dumps(LOG, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+    (OUT / "onebody1.json").write_text(json.dumps(LOG, indent=1, default=plain))
 
 
 comp = glob.glob("/kaggle/input/**/verify_submission_invsqrt.py", recursive=True)
@@ -101,6 +109,7 @@ def run(name, fact, brots):
             "kit": {k: m_kit[k] for k in KEEP} | {"passes": vf.passes_accuracy(m_kit)},
             "our_error_1_of_kit_words": ours_kit,
             "h1p_check": abs(ours_kit - m_kit["error_1"]),
+            "h1p_check_ok": bool(abs(ours_kit - m_kit["error_1"]) < 1e-9),  # our h1' is the verifier's
             "h1p_fro": float(np.linalg.norm(h1p)),
             "h1p_eigenvalues": {"min": float(lam.min()), "max": float(lam.max()),
                                 "sum_abs": float(np.abs(lam).sum()), "fro": float(np.sqrt(np.sum(lam**2)))},
@@ -124,7 +133,8 @@ for path in sorted(glob.glob("/kaggle/input/**/fit1_*.npz", recursive=True)):
     with np.load(path, allow_pickle=False) as z:
         fact = {k: np.asarray(z[k], dtype=np.float64) for k in KEYS if k in z.files}
     if len(fact) == len(KEYS):
-        run(pathlib.Path(path).stem, fact, (10, 9, 8, 7))
+        # a refit's rows are already 7-bit vectors: judge them only at 7
+        run(pathlib.Path(path).stem, fact, (7,) if "_refit" in path else (10, 9, 8, 7))
     else:
         LOG["notes"].append(f"{path}: missing arrays, skipped")
 say("done")

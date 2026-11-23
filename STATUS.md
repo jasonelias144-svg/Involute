@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 114 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 141 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -50,7 +50,17 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   1.81 to about 4.9). A bit-exact classical model of the task is written
   (`vqcc/dqi_model.py`, kickmix's own field, read on Kaggle); the error
   weights cluster at 27 to 35, so designs are judged near weight 30.
-  Next: a cost model of designs
+  The paper behind the public decoders (arXiv:2610.22367) gives a design
+  we can build: Berlekamp–Massey in a rescaled form. Written from its
+  equations and run on 1.98 million of the verifier's random shots
+  (`vqcc/dqi_bm.py`), it needs only ⌈r/2⌉ + 1 coefficients in round r and
+  a two-entry stack (no failure seen; below about 1.5 × 10⁻⁶ at 95%
+  confidence for a rate the same at every weight, 5.5 × 10⁻⁶ if
+  concentrated at the likeliest weight). Structured inputs do break it. Design A, priced (`vqcc/dqi_costs.py`): about 711k
+  Toffolis and 1,838 qubits, about 8.5 times the reference (the board
+  from 1.81 to about 3.7), estimates. The larger lever is qubits: the public
+  decoders work at 900. Next: design A's gadgets, starting with the
+  GF(2¹²) product, built and traced here with our own builder
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact

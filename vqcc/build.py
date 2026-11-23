@@ -19,6 +19,8 @@ Gadgets:
   is decoded from two bits of its result.
 - `sqrt` / `unsqrt`: signed-digit integer square root in place, one adder
   a step.
+- `qrom`: a table lookup by unary iteration (Babbush et al., "Encoding
+  electronic spectra in quantum circuits with linear T complexity", 2018).
 """
 from __future__ import annotations
 
@@ -287,6 +289,57 @@ class Builder:
             self.cx(prev, q)
         self.x(t1)
         self.cx(prev, t1)
+
+    def qrom(self, sel: list[int], table: list[int], outs: list[int]) -> None:
+        """outs ^= table[address], for the address held in `sel` (LSB
+        first), by unary iteration: one Toffoli per branching node of the
+        address tree, the temporaries erased by measurement. Addresses at or
+        beyond len(table) must not occur: their branches are left out."""
+        n, size = len(sel), len(table)
+        assert size >= 1 and size <= 1 << n
+        bits = sel[::-1]  # most significant first
+
+        def leaf(addr: int, ctrl: int) -> None:
+            v = table[addr]
+            for j, q in enumerate(outs):
+                if (v >> j) & 1:
+                    self.cx(ctrl, q)
+
+        def rec(ctrl: int, level: int, base: int) -> None:
+            if level == n:
+                leaf(base, ctrl)
+                return
+            b, half = bits[level], 1 << (n - level - 1)
+            if base + half >= size:  # no reachable address has this bit set
+                rec(ctrl, level + 1, base)
+                return
+            self.x(b)
+            t = self.and_(ctrl, b)  # ctrl and not b
+            self.x(b)
+            rec(t, level + 1, base)
+            self.cx(ctrl, t)  # now ctrl and b
+            rec(t, level + 1, base + half)
+            self.unand(t, ctrl, b)
+
+        if n == 0:
+            for j, q in enumerate(outs):
+                if (table[0] >> j) & 1:
+                    self.x(q)
+            return
+        top, half = bits[0], 1 << (n - 1)
+        if half >= size:
+            # The top bit is 0 for every reachable address: iterate below it
+            # with a qubit that is always 1 as the control.
+            [one] = self.alloc(1)
+            self.x(one)
+            rec(one, 1, 0)
+            self.x(one)
+            self.release([one])
+            return
+        self.x(top)
+        rec(top, 1, 0)  # the top bit itself (inverted) controls the lower half
+        self.x(top)
+        rec(top, 1, half)
 
     def to_kmx(self) -> str:
         head = []

@@ -190,3 +190,21 @@ def test_square_root_in_place(n):
             q, phase, _, _ = trace(b2, v, 2 * n, outcomes)
             assert sum(q[i] << i for i in range(2 * n)) == v
             assert phase % 2 == 0 and not any(q[2 * n:])
+
+
+@pytest.mark.parametrize("n,size,width", [(0, 1, 3), (1, 1, 2), (1, 2, 3), (2, 3, 4), (3, 5, 3), (3, 8, 5), (4, 11, 4), (5, 32, 3)])
+def test_qrom_xors_the_table_entry(n, size, width):
+    import random
+    rng = random.Random(n * 100 + size)
+    table = [rng.randrange(1 << width) for _ in range(size)]
+    b = Builder()
+    sel, outs = b.alloc(n), b.alloc(width)
+    b.qrom(sel, table, outs)
+    for a in range(size):
+        for z in range(1 << width):
+            for outcomes in ("zero", "one"):
+                q, phase, tof, _ = trace(b, a | (z << n), n + width, outcomes)
+                assert sum(q[sel[i]] << i for i in range(n)) == a
+                assert sum(q[outs[j]] << j for j in range(width)) == z ^ table[a]
+                assert phase % 2 == 0 and not any(q[n + width:])
+                assert tof <= max(size - 2, 0)

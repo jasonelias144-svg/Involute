@@ -17,11 +17,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Claude: the founder's decisions recorded, and the public best's
-  verification in the ledger (this pull request)
-- Claude: Involute listed in the handbook's registry (P9), as private
-- Claude: reading the parallel study (arXiv:2610.22367), then taking
-  apart the public best `invsqrt` circuit (37 qubits)
+- Claude: notes on the parallel study (arXiv:2610.22367) as paper 6
+  (this pull request)
+- Claude: taking apart the public best `invsqrt` circuit (37 qubits) on
+  Kaggle's machines
 
 ## Next
 
@@ -123,6 +122,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the parallel study (#4): notes on arXiv:2610.22367 as
+  paper 6 in `docs/references/`.
 - 2026-11-23: the founder's decisions (#3): CC0 and Apache 2.0, settings,
   the first commit; the public best verified under two salts, in the
   ledger.

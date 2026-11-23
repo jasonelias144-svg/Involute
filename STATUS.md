@@ -69,9 +69,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   each, and applies the mask's phase as CZs conditioned on classical bits.
   Measured: 1,864 qubits, 1,515,083 Toffolis and 79.6 million
   instructions, about 3.9 times better than the reference if no shot fails
-  (`docs/analysis/dqi-design-a.md`). Next: the official verifier on
-  Kaggle, then Ψ = 1/σ′ at the roots, which would cut the scan's 220-Toffoli
-  inverse. In parallel, a decoder inside the syndrome registers (design B),
+  (`docs/analysis/dqi-design-a.md`). Design A1 (branch
+  `claude/dqi-tower`) takes every inverse through GF(8) < GF(64) <
+  GF(2¹²): 92 Toffolis a position, 866,918 Toffolis on 1,843 qubits,
+  about 7.0 times better than the reference if no shot fails. Next: the
+  official verifier on Kaggle for both, then submissions. In parallel, a decoder inside the syndrome registers (design B),
   put to ChatGPT and Gemini as precise questions (`docs/briefs/`)
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a

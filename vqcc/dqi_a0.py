@@ -30,19 +30,20 @@ N_SYNDROMES = 70
 W = 12
 
 
-def build(positions=None) -> Builder:
+def build(positions=None, method: str = "itoh-tsujii") -> Builder:
     """The whole circuit. `positions` limits the scan (for tests); the
-    registers are the verifier's either way."""
+    registers are the verifier's either way. method="tower" is design A1
+    (`vqcc.dqi_a1`)."""
     b = Builder()
     S = [b.alloc(W) for _ in range(N_SYNDROMES)]
     for i, reg in enumerate(S):
         b.register(f"S{i}", reg)
     masks = {j: b.classical_register(f"E{j}", W) for j in range(POSITIONS)}
-    L = Layout.alloc(b, S)
+    L = Layout.alloc(b, S, inverse="tower" if method == "tower" else "itoh-tsujii")
     deferred = forward(b, L)
     s_regs = normalise(b, L.sigma)
     omega(b, s_regs, S)
-    scan(b, s_regs[1:], S[:35], masks, positions)
+    scan(b, s_regs[1:], S[:35], masks, positions, method=method)
     unomega(b, s_regs, S)
     L.sigma = unnormalise(b, s_regs)
     reverse(b, L, deferred)

@@ -65,16 +65,30 @@ class Layout:
     tau: list[list[int]]          # tau[i] is the register holding coefficient i now
     d: list[int]
     stack: list[tuple[list[int], list[int]]]
+    inverse: str = "itoh-tsujii"      # or "tower" (vqcc.gf_tower)
+
+    def open_inverse(self, b: Builder, a: list[int], out: list[int]):
+        if self.inverse == "tower":
+            from vqcc.gf_tower import TowerInverse
+            return TowerInverse(b, a, out)
+        return OpenInverse(b, a, out)
+
+    def inverse_acc(self, b: Builder, a: list[int], out: list[int]) -> None:
+        if self.inverse == "tower":
+            from vqcc.gf_tower import tower_inverse_acc
+            tower_inverse_acc(b, a, out)
+        else:
+            inverse_acc(b, a, out)
 
     @classmethod
-    def alloc(cls, b: Builder, S: list[list[int]]) -> "Layout":
+    def alloc(cls, b: Builder, S: list[list[int]], inverse: str = "itoh-tsujii") -> "Layout":
         sigma = [b.alloc(W) for _ in range(36)]
         tau = [b.alloc(W) for _ in range(36)]
         b.x(sigma[0][0])            # sigma = 1
         b.x(tau[0][0])              # tau = 1
         d = b.alloc(D_BITS)
         stack = [(b.alloc(W), b.alloc(R_BITS)) for _ in range(2)]
-        return cls(S, sigma, tau, d, stack)
+        return cls(S, sigma, tau, d, stack, inverse)
 
 
 def _measure_out(b: Builder, reg: list[int]) -> list[int]:
@@ -148,7 +162,7 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     alpha = b.alloc(W)
     mul_acc(b, delta, L.sigma[0], alpha)
     inv = b.alloc(W)
-    inverse_acc(b, alpha, inv)
+    L.inverse_acc(b, alpha, inv)
     for i in range(W):
         b.cswap(rep, alpha[i], inv[i])       # alpha now holds the multiplier
     for i in range(k + 1):
@@ -270,7 +284,7 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     # Delta: 1/sigma'_0 if replace, the stack's if retain
     delta = b.alloc(W)
     q = b.alloc(W)
-    oi = OpenInverse(b, L.sigma[0], q)
+    oi = L.open_inverse(b, L.sigma[0], q)
     for i in range(W):
         b.ccx(rep, q[i], delta[i])
     oi.close()
@@ -289,7 +303,7 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     for i in range(W):
         b.cswap(rep, L.sigma[0][i], L.tau[0][i])
     inv = b.alloc(W)
-    oi2 = OpenInverse(b, alpha, inv)
+    oi2 = L.open_inverse(b, alpha, inv)
     for i in range(W):
         b.cswap(rep, alpha[i], inv[i])       # as after the forward select
     for reg, name in ((inv, "inv"), (alpha, "alpha"), (delta, "delta"),

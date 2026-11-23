@@ -221,7 +221,14 @@ from 1,864 to 1,843. Normalisation keeps its two Itoh–Tsujii inverses
 | Scan | 4,095 × 243 | 4,095 × 92 |
 | **Toffolis** | **1,515,083** | **866,918** |
 | **Qubits** | **1,864** | **1,843** |
+| Classical bits | 540,326 | 503,366 |
+| Instructions | 79,626,491 | 47,225,175 |
 | Against the reference, at zero failures | about 3.9 times | about 7.0 times |
+
+A1's text SHA-256 (`python3 -m vqcc.dqi_a1 --sha256`) is
+2c14c2008fef0a66a6c5ffbf48119a597eb4629ac74186eda025527a5883b794. It has
+fewer instructions than A0 because each Itoh–Tsujii erasure fixed its
+phases with many CZs.
 
 **Not yet tried:** better product formulas. GF(64)'s product is known to
 need 15 products, not our Karatsuba's 18. At that, a position would cost

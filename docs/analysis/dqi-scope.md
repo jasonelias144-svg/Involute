@@ -66,6 +66,30 @@ From the notes of public notebooks, read as text, credited by title:
   (about 519k at 883 qubits in one notebook's version, 316k at 900 in the
   public best).
 
+## The error weights (`vqcc/dqi_model.py`)
+
+The verifier draws a shot's error weight k with probability w_k², where
+w is the principal eigenvector of the DQI matrix. That distribution is
+far from uniform:
+
+| k | P(k) | Expected shots in 102,400 |
+|---:|---:|---:|
+| 0 to 17 | 7.7 × 10⁻⁷ in all | 0.08 |
+| 18 to 20 | 5.4 × 10⁻⁵ in all | 5.5 |
+| 25 | 0.0078 | 800 |
+| 30 | 0.142 | 14,500 |
+| 33 | 0.154 | 15,800 |
+| 35 | 0.028 | 2,800 |
+
+The mean is 31.0 and 77.5% of shots have k ≥ 30. Two consequences:
+- **Design for weights near 30.** The mean Toffoli count is set there.
+- **A decoder that fails only at low weights is almost never caught.** One
+  that fails at every k ≤ 17 fails about 0.08 shots per run, so its R
+  barely moves. That is presumably why the public decoder's failures at
+  weights 16 and 17 (below) pass, and what the public "rare-branch cuts"
+  trade on. The score prices failures through R by design, so this is
+  within the rules. For us it is a measured choice, never an accident.
+
 ## The risks
 
 - **Random shots are not all inputs.** One public author reports that the

@@ -6,26 +6,28 @@ built from reversible, self-undoing operations (involutions: every XOR and
 every Toffoli gate undoes itself). The design is in `unit/DESIGN.md`.
 
 Its first proving ground is Google Quantum AI's *Verifiable Quantum
-Circuit Compilation* competition on Kaggle (2026-10-22 to 2027-01-20). The
-competition's three tasks are the three most expensive operations of the
-unit's quantum form:
+Circuit Compilation* competition on Kaggle (2026-10-22 to 2027-01-20). We
+expect three of the costliest operations of the unit's quantum form to
+be the competition's three tasks (untested; `unit/DESIGN.md`):
 
 | The unit's operation | The competition task |
 |---|---|
-| Divide by the pooled activity, x / √(mean x²) | Phasing by 1/√x (fusion) |
-| Correct an error from a compressed fingerprint of it | Reed–Solomon syndrome decoding (DQI) |
-| Load learned numbers, then rotate | Lookup tables and Givens rotations (chemistry) |
+| Divide by the pooled activity, x / √(mean x²) | `invsqrt`: phasing by 1/√x |
+| Correct an error from a compressed fingerprint of it | `dqi`: Reed–Solomon syndrome decoding |
+| Load learned numbers, then rotate | `dfthcsos`: lookup tables and Givens rotations |
 
-So each technique the competition produces becomes a part of the unit,
-tested against a public benchmark and thousands of other teams.
+So we expect techniques the competition produces to become parts of the
+unit, first tested against a public benchmark and thousands of other
+teams.
 
 ## State
 
 Private until the competition ends, as its rules require (no sharing of
 code outside the team before then); then public, under CC0 1.0
-(`LICENSE`). Any code that wins a prize is also licensed under Apache 2.0,
-as the rules require of winners. What stands where is in `STATUS.md`; the
-plan for the 52 days in `docs/PLAN.md`; the rules we keep in
+(`LICENSE`). The competition's rules also license submitted code under
+Apache 2.0, at least for winners; how far that reaches is uncertain
+(`docs/RULES.md`). What stands where is in `STATUS.md`; the
+plan for the 59 days in `docs/PLAN.md`; the rules we keep in
 `docs/RULES.md`; what was spent and who found what in `docs/LEDGER.md`.
 
 ## Who

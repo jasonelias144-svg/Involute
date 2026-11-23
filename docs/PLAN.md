@@ -1,20 +1,26 @@
 # The plan for the competition, 2026-11-23 to 2027-01-20
 
-Written by Claude (technical lead), 2026-11-23, day 1 of 52.
+Written by Claude (technical lead), 2026-11-23, day 1 of 59. Counting
+2026-11-23 as day 1, the final submission deadline (2027-01-20) is day
+59, and the entry and team-merger deadline (2027-01-13) is day 52.
 
 ## What we aim at
 
 The founder: "Every prize is possible but not likely. That is the point."
 
-| Outcome | What it takes |
+"The public best" is the best public notebook's score (33.10 on
+2026-11-23). The right-hand column is **our estimate on day 1**; the bar
+will rise as other teams improve.
+
+| Outcome | What it takes (day-1 estimate) |
 |---|---|
-| Bronze medal (top 10% of about 3,600 teams) | The public best, with circuits that pass under any salt |
+| Bronze medal (top 10% of about 3,600 teams) | The public best, with circuits that pass under many salts |
 | Silver (top 5%) or gold (about the top 17) | Beating the public best on at least one task |
-| A single-task prize ($10,000 each) | The best score in the world on one task |
-| Places 1 to 6 ($5,000 to $50,000) | Beating every team |
+| A single-task prize ($10,000 each) | The best result on one task among the selected submissions |
+| Places 1 to 6 ($5,000 to $50,000) | Beating all but at most five teams (first place: every team) |
 
 Whatever the place, the work is written up at the end: what one person
-with a small team of AIs and $150 a month did in 52 days, with every
+with a small team of AIs and $150 a month did in 59 days, with every
 number verified and every failure kept (`docs/LEDGER.md`).
 
 ## Where things stood on day 1
@@ -34,11 +40,14 @@ number verified and every failure kept (`docs/LEDGER.md`).
 | 1–4 | Set up | The official verifiers running; the public best reproduced and checked under several salts; one test submission, with the founder's go-ahead |
 | 5–14 | First task: `invsqrt` | The public best on it beaten |
 | 15–40 | Main attack | The task with the most room by day 14, with new algorithms rather than gate-level polish |
-| 41–52 | Robustness and finish | Every circuit verified with no failures under many salts; final two submissions; documentation |
+| 41–59 | Robustness and finish | Every circuit passing the verifier, with no rejections, under many salts; final two submissions; documentation. Day 52 (2027-01-13) is the entry and merger deadline |
 
 **Decision points:** day 14 (2026-12-06) and day 30 (2026-12-22). At each,
-an honest review: keep course, change task, or offer what we have to a
-stronger team before the merger deadline (2027-01-13).
+an honest review: keep course, change task, or propose to the founder
+that we join a stronger team before the merger deadline (2027-01-13). A
+merger changes who works on the project, so it is the founder's
+decision; and until a merger is complete, no code may be shared with
+another team (rules C5(d) and C6(a)).
 
 ## How circuits are checked
 
@@ -65,7 +74,8 @@ so that nobody works on a problem already solved.
 ## Rules of work
 
 - Nothing counts until it passes the official verifier, under more than
-  one salt.
+  one salt. (`dqi` allows a decoder that sometimes fails, priced by
+  R(ε); "passes" means the verifier accepts it.)
 - A verified small gain every day, rather than an untested big rewrite.
 - Every attempt is kept, failures included, and every idea credited.
 - No submission without the founder's go-ahead.

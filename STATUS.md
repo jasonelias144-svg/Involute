@@ -13,13 +13,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 - Where: nothing live. Nothing has been submitted to the competition yet.
 - Version: none
-- Last check: 2026-11-23, the 4 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 8 tests pass (`python -m pytest -q`)
 
 ## Now
 
 - Claude: the repository set up (this pull request)
-- Claude: the competition's checker on Kaggle's machines, first on the
-  reference circuit of the fusion task (`docs/PLAN.md`, days 1 to 4)
+- Claude: the competition's verifiers on Kaggle's machines, first on the
+  reference circuit of `invsqrt` (`docs/PLAN.md`, days 1 to 4)
 
 ## Next
 
@@ -27,14 +27,14 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
    machines; the public best (33.10 on 2026-11-23) reproduced and checked
    under several salts; one test submission, with the founder's go-ahead,
    to prove the pipeline.
-2. **Days 5 to 14: the fusion task (1/√x),** the smallest and fastest to
-   check. Target: the public best on it beaten. Then the first briefs for
-   ChatGPT, DeepSeek and Gemini.
+2. **Days 5 to 14: `invsqrt` (phasing by 1/√x),** the smallest and
+   fastest to check. Target: the public best on it beaten. Then the
+   first briefs for ChatGPT, DeepSeek and Gemini.
 3. **Days 15 to 40: the main attack,** on the task with the most room by
    day 14, with new algorithms rather than gate-level polish.
-4. **Days 41 to 52: robustness and finish:** every circuit verified with
-   no failures under many salts; the final two submissions chosen; the
-   documentation winners must give written.
+4. **Days 41 to 59: robustness and finish:** every circuit passing the
+   verifier, with no rejections, under many salts; the final two
+   submissions chosen; the documentation winners must give written.
 5. **The unit's quantum form,** built from the library the competition
    produces (`unit/DESIGN.md`, "The quantum form"), checked and priced in
    Toffolis × qubits by 2027-01-20.
@@ -46,6 +46,17 @@ in the handbook's registry (P9), naming it private.
 
 - For the founder: a standing go-ahead for verified submissions that the
   technical lead reports, or a go-ahead for each one (asked 2026-11-23).
+- For the founder: the rules may already license every submission's code
+  under Apache 2.0, not only a winner's (`docs/RULES.md`, "If we win
+  anything"). CC0 when public is compatible either way. Recommendation:
+  keep CC0 for the repository, and accept Apache 2.0 for submitted code
+  as the rules ask.
+- For the founder: the repository's settings. The handbook (P9) asks for
+  squash merges only and branches deleted after merging; now all three
+  merge methods are allowed and branches are kept.
+- For the founder: the repository's first commit carries an email
+  address; before the repository becomes public, decide whether that
+  matters.
 
 ## Decided
 
@@ -56,8 +67,8 @@ in the handbook's registry (P9), naming it private.
   really, the point is to learn and to push with a goal, for a purpose,
   under a deadline, with real stakes." And: "motivated by the
   *possibility* of winning and the *inevitability* of learning." Hence a
-  full attempt over the 52 days left (`docs/PLAN.md`); the order of work
-  and the decision points are the technical lead's.
+  full attempt over the 59 days to 2027-01-20 (`docs/PLAN.md`); the
+  order of work and the decision points are the technical lead's.
 - 2026-11-23, founder, on the team: "Yes, but we also have ChatGPT,
   DeepSeek, and Gemini." Hence briefs for each, independent attempts, and
   every contribution credited (`docs/LEDGER.md`).
@@ -83,6 +94,16 @@ in the handbook's registry (P9), naming it private.
   utilizes that knowledge to design a new basic neural processing unit."
   The full words are in `unit/DESIGN.md`.
 
+## Noticed
+
+<!-- Things seen in passing, not yet acted on. -->
+
+- Nothing yet.
+
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-23: the repository set up (#1): governance, the plan, the
+  rules we keep, the ledger, the unit's design with its quantum form,
+  the GF(2) delta rule and its tests.

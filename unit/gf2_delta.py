@@ -6,13 +6,14 @@ vectors) by the delta rule is
 
     S' = S + k^T (v + k S)        (all arithmetic mod 2)
 
-which is (I + k^T k) S + k^T v. With P = k^T k, P^2 = (k . k) P, and k . k is
-the parity of the key's weight:
+which is (I + k^T k) S + k^T v. With P = k^T k, P^2 = k^T (k k^T) k =
+(k . k) P, and k . k is the parity of the key's weight:
 
 - odd weight: (I + P) k^T = 0, so the update is not invertible, and k S' = v
   exactly: a perfect overwrite, which erases what k read before;
-- even weight: (I + P)^2 = I, so the update undoes itself, and k S' = k S:
-  reversible, but it writes nothing that its own key reads.
+- even weight: P^2 = 0, so (I + P)^2 = I, and (I + P) k^T = k^T, so a second
+  write of the same v gives back S; and k S' = k S: reversible, but it
+  writes nothing that its own key reads.
 """
 from itertools import product
 from typing import Sequence, Tuple

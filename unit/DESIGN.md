@@ -13,7 +13,8 @@ of its `experiments/README.md`.
 
 Claims carry the labels of TriNet's `docs/NEURON-CATALOG.md`:
 **Established**, **Reported**, **Leading theory**, **Contested**,
-**Open**, **Our reading**, **Our proposal**.
+**Open**, **Our reading**, **Our proposal**, and **Our result** (shown
+here, by proof or exhaustive test).
 
 ## Why this page
 
@@ -271,20 +272,37 @@ and logical qubits, and every step must be reversible.
 
 ### Why the competition is its test
 
-**Our reading.** The three most expensive operations of the unit's
-quantum form are the competition's three tasks:
+**Our reading,** untested: three of the most expensive operations of the
+unit's quantum form are the competition's three tasks. (The unit's d × d
+matrix products are another, which the competition does not cover.)
 
 | The unit's operation | On a quantum computer | The competition task |
 |---|---|---|
 | Divide the read by the pooled activity | An inverse square root, 1/√(σ² + mean o²) | `invsqrt`: phasing by 1/√x |
-| Correct an error from a mismatch | When only a compressed fingerprint of the error is kept, infer the error from it, then clean up | `dqi`: Reed–Solomon syndrome decoding |
+| Correct an error from a mismatch | **Our proposal:** if the memory keeps only a compressed fingerprint (a syndrome) of the error, infer the error from it, then clean up | `dqi`: Reed–Solomon syndrome decoding |
 | Load learned weights, then rotate | Lookup tables (QROM) and controlled rotations | `dfthcsos`: lookup tables and Givens rotations |
 
-The chemistry task loads a molecule's coefficients into rotations; a
-quantum unit would load its weights the same way. So every technique the
-competition produces is a part of the unit, priced and verified.
+How close each match is:
+
+- `invsqrt` writes 1/√x into a phase and discards the value. The unit
+  needs the value itself, then a multiplication, so only the core (the
+  lookup and the Newton step) is shared.
+- The unit can compute its error directly. Decoding from a fingerprint
+  is needed only if the memory keeps syndromes, which is a design choice
+  of ours, not a necessity.
+- In `dfthcsos`, the Givens rotations act on the orbitals' amplitudes;
+  they are not kickmix circuits, and the task prices them by formula.
+
+**Our proposal.** The chemistry task loads a molecule's coefficients into
+rotations; a quantum unit could load its weights the same way. A lookup
+table pays only when a quantum register chooses the weight; fixed
+classical weights can be compiled in as constants. So techniques the
+competition produces could become parts of the unit. They are priced and
+verified on the competition's instances, not yet in the unit.
 
 ### What changes
+
+**Our proposal,** with the facts it rests on labelled.
 
 1. **The cost model** is Toffolis × qubits, not arithmetic operations or
    memory bandwidth. Every dial is priced in those units.
@@ -292,8 +310,11 @@ competition produces is a part of the unit, priced and verified.
    is a phase written onto the state (phase kickback), as the `invsqrt`
    task does; reading it needs interference in the layers after it.
 3. **Nonlinearity** follows the competition's pattern: compute into
-   scratch qubits, apply the phase, uncompute. Measurement-based
-   uncomputation halves the cost of the uncompute step.
+   scratch qubits, apply the phase, uncompute. **Established:**
+   measurement-based uncomputation removes the Toffoli from uncomputing
+   an AND, which halves the cost of computing and uncomputing it
+   (Gidney 2018; the competition overview, "What makes a circuit
+   expensive"). For wider scratch values a phase correction remains.
 4. **Weights are coarse,** −1, 0 or +1, so that multiplication becomes
    addition; learned tables are loaded by lookup; every approximation is
    made within a stated tolerance, as the competition allows.
@@ -303,48 +324,61 @@ competition produces is a part of the unit, priced and verified.
    fingerprint is decoding.
 7. **Testing uses kickmix.** A unit built from reversible gates, phases
    and measurement-based uncomputation can be checked on a classical
-   computer by fuzz testing, as the competition checks circuits; by
-   linearity, correct on every input means correct on every superposition.
-8. **The honest limit.** Such a unit can be simulated classically on each
-   input, so it gives no quantum speed-up by itself. Its use is as a
-   learned part inside a quantum algorithm, for example a learned phase
-   oracle. **Open.**
+   computer by fuzz testing, as the competition checks circuits.
+   **Established** (the competition overview): by linearity, a circuit
+   that gives the right output and the right phase on every basis input,
+   with clean scratch qubits, is right on every superposition. Fuzz
+   testing does not show "every input": it bounds the fraction ε of
+   inputs that fail, and the output is then within 2√ε of the ideal.
+   Parts priced by formula, such as `dfthcsos`'s rotations, are outside
+   this check.
+8. **The honest limit.** **Established:** such a unit can be simulated
+   classically on each input, so it gives no quantum speed-up by itself.
+   **Open:** its use, as a learned part inside a quantum algorithm, for
+   example a learned phase oracle.
 
 ### The delta rule over GF(2): writing is erasing
 
 **Our result** (`unit/gf2_delta.py`, tested in `tests/test_gf2_delta.py`).
 Over GF(2), with a key k (a row of d_k bits) and a value v, the delta rule
-is S′ = S + kᵀ(v + kS) = (I + kᵀk)S + kᵀv. Let P = kᵀk; then P² = (k·kᵀ)P,
-and k·kᵀ is the parity of k's weight.
+is S′ = S + kᵀ(v + kS) = (I + kᵀk)S + kᵀv. Let P = kᵀk; then
+P² = kᵀ(kkᵀ)k = (k·k)P, and k·k is the parity of k's weight.
 
 - **Odd weight:** (I + P)kᵀ = 0, so the update is not invertible, and
   kS′ = v exactly. The write is a perfect overwrite, and it erases.
-- **Even weight:** (I + P)² = I, so the update undoes itself, and kS′ =
-  kS. It is reversible, and it writes nothing that its own key reads.
+- **Even weight:** P² = 0, so (I + P)² = I; and (I + P)kᵀ = kᵀ, so a
+  second write of the same v gives back S. Also kS′ = kS. It is
+  reversible, and it writes nothing that its own key reads.
 
 So a write that can be read back must erase, and on a quantum computer
 erasing costs fresh qubits or a measurement. This ties to the book *A
 Mathematical Theory of Opposites*: Chapter 23 (involutions) and §28.4 (an
-inverse that depends on the field). The test checks both cases
-exhaustively for small sizes, and the algebra holds for all.
+inverse that depends on the field). The test checks every write against
+the closed form, and both cases exhaustively for small sizes; the
+algebra holds for all sizes. That a write that can be read back must
+erase holds over any field.
 
 ### Predictions for the quantum form, written before any circuit
 
-**Our proposal**, each to be checked with kickmix:
+**Our proposal**, each to be checked with kickmix. (Made precise at
+review, 2026-11-23, before any circuit was built.)
 
-1. At the precision a unit needs (8 to 12 bits rather than the
-   competition's 24), a 1/√x built with the competition's techniques costs
-   under a tenth of the competition circuit's qubits × (Toffolis + T/4).
-   (Fairly confident: cost grows with precision.)
-2. The memory is the most expensive part of the unit: a binary memory of
-   d_k × d_v bits that keeps its last w writes reversibly costs more
-   qubits than the unit's arithmetic, for w of 4 or more. (Fairly
-   confident.)
-3. Weights of −1, 0 and +1 cost at least four times fewer Toffolis per
-   weight than any format of 4 bits or more. (Fairly confident.)
-4. A whole unit (8 inputs, an 8 × 8-bit memory, a phase output) fits in at
-   most 128 qubits, the chemistry task's width limit, when built with the
-   competition's techniques. (About even chances.)
+1. A 1/√x phase with a 12-bit input and relative error 2⁻¹², built with
+   the competition's techniques, costs at most a fifth of the qubits ×
+   (Toffolis + T/4) of the best public `invsqrt` circuit (37 qubits;
+   22-bit input, error 2⁻²⁴). (Fairly confident: qubits × Toffolis grows
+   about as the cube of the bit width, which alone gives about 1/8.)
+2. A binary memory with d_k = d_v = 8 that keeps its last w = 4 writes
+   reversibly needs more logical qubits than all the rest of the unit
+   (8 inputs of 8 bits, a 12-bit normalization). (Fairly confident.)
+3. With weights held in qubits, a multiply–accumulate of an 8-bit input
+   into a 12-bit sum costs at least four times fewer Toffolis with a
+   weight of −1, 0 or +1 (2 qubits) than with a 4-bit weight. (About
+   even chances: a schoolbook count gives three to four times.)
+4. A whole unit (8 inputs of 8 bits, the memory of prediction 2, a
+   12-bit normalization, a phase output) fits in at most 128 qubits, the
+   chemistry task's width limit, when built with the competition's
+   techniques. (About even chances.)
 
 ### Order of work for the quantum form
 

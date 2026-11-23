@@ -24,7 +24,11 @@ to the founder (P5).
 - **What it is:** a neural unit with two back ends, and its first proving
   ground, Google Quantum AI's Verifiable Quantum Circuit Compilation
   competition on Kaggle (README.md).
+- **Run:** nothing to run yet; the unit's code is tested, not deployed.
 - **Test:** `python -m pytest -q` (CI runs it on every pull request).
+- **Other checks:** none yet.
+- **Data:** none kept here. The competition's data stays on Kaggle or
+  in a session's scratch space (below).
 - **Checking circuits:** the competition's own verifiers, run on Kaggle's
   machines (`docs/PLAN.md`, "How circuits are checked").
 - **Merge method:** squash
@@ -36,7 +40,8 @@ to the founder (P5).
 - **Private until 2027-01-20.** The competition forbids sharing code
   outside the team before it ends. Nothing from here is posted, published
   or pasted anywhere public before then, except what the founder decides
-  to publish as a public Kaggle notebook (`docs/RULES.md`).
+  to publish as a public Kaggle notebook (`docs/RULES.md`), and the
+  handbook registry's one-line entry naming this repository as private.
 - **No competition data in the repository.** The verifiers, `kickmix.so`,
   the sample submissions and the FCIDUMP file stay on Kaggle or in a
   session's scratch space; our own circuits and code are kept here.
@@ -46,7 +51,9 @@ to the founder (P5).
   than one salt, with its cost recorded.
 - **Every idea is credited** in `docs/LEDGER.md`, whoever it came from,
   and every attempt is kept, failures included.
-- **No personal data:** no account names, no personal circumstances.
+- **No personal data:** no account names (the GitHub owner's name in the
+  handbook links aside, which the handbook requires), no personal
+  circumstances.
 
 ## Always
 

@@ -56,8 +56,9 @@ def decode(words: np.ndarray, tree: np.ndarray, brot: int) -> np.ndarray:
     return v
 
 
-def encode(vectors: np.ndarray, tree: np.ndarray, brot: int) -> np.ndarray:
-    """Unit vectors (M, N) to their nearest words (M, N - 1)."""
+def angles(vectors: np.ndarray, tree: np.ndarray) -> np.ndarray:
+    """Unit vectors (M, N) to their exact angles theta / pi in [0, 2), (M, N - 1):
+    the tree's rotations undone from the last edge to the first."""
     u = np.array(vectors, dtype=np.float64, ndmin=2)
     u /= np.linalg.norm(u, axis=1, keepdims=True)
     theta = np.zeros((u.shape[0], u.shape[1] - 1))
@@ -66,7 +67,12 @@ def encode(vectors: np.ndarray, tree: np.ndarray, brot: int) -> np.ndarray:
         theta[:, t] = np.arctan2(u[:, q], u[:, p])
         u[:, p] = np.hypot(u[:, p], u[:, q])
         u[:, q] = 0.0
-    x = np.mod(theta / np.pi, 2.0) * (1 << (brot - 1))
+    return np.mod(theta / np.pi, 2.0)
+
+
+def encode(vectors: np.ndarray, tree: np.ndarray, brot: int) -> np.ndarray:
+    """Unit vectors (M, N) to their nearest words (M, N - 1)."""
+    x = angles(vectors, tree) * (1 << (brot - 1))
     return np.floor(x + 0.5).astype(np.int64) % (1 << brot)
 
 
@@ -84,7 +90,9 @@ def optimize_one_body(h1p: np.ndarray, tree: np.ndarray, brot: int, sweeps: int 
                       words: np.ndarray | None = None) -> tuple[np.ndarray, list[float]]:
     """Words for the N one-body rows with a small error_1, and its history
     (the error under the eigenvector pairing fixed at the start; `error_1`
-    gives the verifier's figure)."""
+    gives the verifier's figure). Row j is paired with the j-th eigenvector
+    of np.linalg.eigh(h1p) throughout, so `words`, if given, must be in that
+    order (as `encode` of eigh's eigenvectors gives them)."""
     lam, V = np.linalg.eigh(h1p)
     n = len(lam)
     W = encode(V.T, tree, brot) if words is None else np.array(words, dtype=np.int64)

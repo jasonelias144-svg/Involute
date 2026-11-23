@@ -22,3 +22,22 @@ def test_embedded_module_is_the_repository_module():
     assert g["MODULE_SHA256"] == hashlib.sha256(module.encode()).hexdigest()
     assert callable(g["words_mod"].optimize_one_body)
     compile(run, "run.py", "exec")
+
+
+def test_two_modules_are_embedded_with_their_own_checksums():
+    paths = ["vqcc/dfthcsos_words.py", "vqcc/dfthcsos_qat.py"]
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/dfthcsos_fit2.py", *paths],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout
+    assert "@@" not in run
+    for path in paths:
+        module = (ROOT / path).read_text(encoding="utf-8")
+        assert module in run
+        assert hashlib.sha256(module.encode()).hexdigest() in run
+    compile(run, "run.py", "exec")
+
+
+def test_an_unknown_marker_is_refused():
+    # absolute paths do not match the markers, so the markers stay and the helper refuses
+    run = subprocess.run([sys.executable, str(ROOT / "tools/kaggle/embed.py"), str(ROOT / "tools/kaggle/dfthcsos_fit2.py"),
+                          str(ROOT / "vqcc/dfthcsos_words.py")], capture_output=True, text=True)
+    assert run.returncode != 0 and "unfilled" in run.stderr

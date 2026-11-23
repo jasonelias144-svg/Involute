@@ -99,12 +99,6 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
-- **For the founder: the training setting in your own AI accounts.**
-  Before our designs or code go into ChatGPT, DeepSeek or Gemini, the
-  setting that lets each app train on your conversations would need to
-  be off, and only you can switch it in your accounts. Will you?
-  Recommendation: yes, before the first brief; until then, briefs hold
-  only public material.
 - **For the founder to confirm: privacy gives up one prize.** With no
   public notebook of ours, we cannot win the longest-leader prize, which
   needs public notebooks and counts until 2027-01-04
@@ -114,6 +108,14 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Decided
 
+- 2026-11-23, founder: "I have switched off the learning-from-my-data
+  feature." This answers the open question on the setting that lets each
+  AI app train on the founder's conversations. Our designs may now go
+  into the briefs for ChatGPT, DeepSeek and Gemini, marked as ours and
+  private (`docs/RULES.md`). The technical lead asked the founder to say
+  if the setting is still on in any of the three apps. The first three
+  briefs, on decoding `dqi` inside the syndrome registers and on
+  `invsqrt`, are kept in `docs/briefs/`.
 - 2026-11-23, founder: "We do not have resources, but we have
   strategy." The technical lead's way of working from it: every idea is
   priced before it is built, checked exactly and cheaply first, and each

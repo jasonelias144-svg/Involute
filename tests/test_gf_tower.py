@@ -76,3 +76,37 @@ def test_map_circuits_exact_and_clean():
     rng = random.Random(9)
     _circuit_check(gt.norm_f(), [(d, d) for d in rng.sample(range(4096), 150)], same_register=True)
     _circuit_check(gt.y_map(), [(rng.randrange(4096), rng.randrange(64)) for _ in range(150)])
+
+
+def test_tower_inverse_gadgets_on_every_input():
+    """tower_inverse_acc leaves a^-1 (0 for 0) and nothing else; TowerInverse
+    holds it open and closes clean. 78 Toffolis, 40 ancillas, on all 4,096
+    inputs, with random measurement outcomes."""
+    gf = gt.gf()
+    for mode in ("acc", "open"):
+        b = Builder()
+        a = b.alloc(12)
+        out = b.alloc(12)
+        if mode == "acc":
+            gt.tower_inverse_acc(b, a, out)
+            mid = len(b.lines)
+        else:
+            ti = gt.TowerInverse(b, a, out)
+            mid = len(b.lines)
+            ti.close()
+        assert b.num_qubits == 24 + 40
+        ops_mid, ops = parse_lines(b.lines[:mid]), parse_lines(b.lines)
+        for v in range(4096):
+            x = sum(((v >> i) & 1) << q for i, q in enumerate(a))
+            q, phase, tof = run(ops_mid, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                                rng=random.Random(v))
+            assert sum(q[o] << k for k, o in enumerate(out)) == (gf.inv(v) if v else 0)
+            assert tof == 78
+            if mode == "acc":
+                assert phase % 2 == 0
+                assert not any(q[k] for k in range(b.num_qubits) if k not in a and k not in out)
+            else:
+                q, phase, tof = run(ops, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                                    rng=random.Random(v + 1))
+                assert phase % 2 == 0 and tof == 78
+                assert not any(q[k] for k in range(b.num_qubits) if k not in a)

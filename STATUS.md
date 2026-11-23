@@ -43,6 +43,12 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   at 7 bits). Next: the refit with the
   two-body rows frozen (Kaggle run "fit 1", waiting for a GPU since
   12:02 UTC)
+- Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
+  measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
+  better (900 qubits, 316k Toffolis, decoding in place in the syndrome
+  registers); worth more on the board than `dfthcsos` (20 times would take
+  1.81 to about 4.9). Next: a bit-exact classical model of the decoder,
+  then a cost model of designs
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact

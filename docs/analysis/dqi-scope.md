@@ -46,6 +46,16 @@ array reuses the syndrome registers.
 
 ## What the public circuits do (ideas only)
 
+**The root of the public lineage** is a paper we read on day 1 (Gu et
+al., arXiv:2610.22367; our note `docs/references/llm-circuits-2026.md`).
+Its decoder for this very instance: the locator by Berlekamp–Massey in a
+rescaled form (one shared arithmetic path for both kinds of update, no
+template history), each round over only the coefficients it can need, the
+evaluator ω written over the syndromes in place, the phase bit taken as a
+trace of ω·Ψ with Ψ = 1/σ′ at the roots precomputed once, and a scan at
+23 Toffolis a position. 440,000 Toffolis and 1,837 qubits: 12 times better
+than the reference in T × Q, but our score squares Q.
+
 From the notes of public notebooks, read as text, credited by title:
 - **Work in place.** The public decoders use 883 to 900 qubits, which is 840
   syndrome qubits plus 43 to 60 of workspace. The decoding happens almost
@@ -65,6 +75,18 @@ From the notes of public notebooks, read as text, credited by title:
   chain of small savings behind the public decoders' Toffoli counts
   (about 519k at 883 qubits in one notebook's version, 316k at 900 in the
   public best).
+- **Rational-function decoders at 877 to 889 qubits.** A "confluent
+  Hermite" decoder reads the syndromes through the values and derivatives
+  of a rational function at 17 nodes ("jets"), about halving the steps of
+  its extraction stage; at 889 qubits and 480,214 Toffolis it scored
+  53.6 times the reference ("QCC 21.0 | Open circuits"). Reusing two
+  registers early took it to 877 qubits and 482,543 Toffolis, 55.3 times
+  ("Narrowed 877Q DQI and Progressive R10 Chemistry").
+- **A weight cutoff.** A "cutoff-18" decoder, by its own audit, fails the
+  syndromes of all 128 weight-17 test inputs and the phase of 65, and none
+  at weights 18 and 19 ("Quantum Circuits | Retained Product Audit"). It
+  passes the verifier because weights up to 17 have probability
+  7.7 × 10⁻⁷ (below).
 
 ## The error weights (`vqcc/dqi_model.py`)
 
@@ -90,6 +112,79 @@ The mean is 31.0 and 77.5% of shots have k ≥ 30. Two consequences:
   trade on. The score prices failures through R by design, so this is
   within the rules. For us it is a measured choice, never an accident.
 
+## Berlekamp–Massey on the verifier's shots (`vqcc/dqi_bm.py`)
+
+We wrote the paper's rescaled Berlekamp–Massey ourselves, from its
+equations, and checked it against textbook BM. Both find the same locator
+at every weight from 0 to 35, through the same branches. We then ran it on
+1.8 million shots (`tools/dqi_bm_stats.py`, 100,000 at each weight from 18
+to 35, as the verifier draws them). Two things set a circuit's size:
+
+- **The coefficient range per round.** After r syndromes the locator's
+  degree is ⌈r/2⌉ in 99.9% of shots, not the worst case min(r, 35). A
+  circuit that updates coefficients 0 to k_r = ⌈r/2⌉ + 1 in round r failed
+  on none of the 1.8 million shots. With k_r = ⌈r/2⌉ it fails 0.74% of
+  them.
+- **The stack.** A "retain" round with a nonzero discrepancy must keep
+  that discrepancy (12 bits, and its round, 7) for the reverse pass. 1.2%
+  of shots need one entry; 3.4 × 10⁻⁷ need three.
+
+| Cutoffs | Stack entries | Failure probability | Expected failures in 102,400 shots |
+|---|---:|---:|---:|
+| ⌈r/2⌉ | any | 7.4 × 10⁻³ | about 760 |
+| ⌈r/2⌉ + 1 | 1 | 1.1 × 10⁻⁴ | 11.3 |
+| ⌈r/2⌉ + 1 | 2 | 1.1 × 10⁻⁶ | 0.11 |
+
+The failure probabilities count every shot of weight below 18 as a
+failure, which bounds them from above. In fact weights 0 to 17 (5,000
+shots each) decode correctly within these cutoffs, so a decoder built this
+way fails only on a rare stack overflow, at any weight. Each failure costs
+about 0.5% through R, so the second stack entry (19 qubits, about 2% on
+Q²) pays for itself.
+
+## Design A, priced (`vqcc/dqi_costs.py`)
+
+Design A is the paper's structure with our own choices and prices:
+- σ and τ in registers of 36 words each, with the cutoffs and the two
+  stack entries above;
+- a product in GF(2¹²) at 45 Toffolis: one temporary AND per bilinear
+  product, erased by measurement. A bilinear formula built from residues
+  modulo small polynomials needs about 44 or 45 products, against 54 for
+  three levels of Karatsuba and 144 for the schoolbook method. Its
+  construction is the next piece of work;
+- an inverse by Itoh–Tsujii (five products);
+- where we do not yet have a phase fix-up for an erasure, the
+  computation run backwards.
+
+| Stage | Toffolis |
+|---|---:|
+| Berlekamp–Massey, forward | 182,036 |
+| Berlekamp–Massey, reverse | 153,186 |
+| σ normalised, there and back | 6,930 |
+| ω in place, there and back | 163,800 |
+| Ψ by the half-degree Euclid, there and back | 112,302 |
+| The scan (4,024 positions × 23) | 92,552 |
+| **Total** | **710,806** |
+
+**About 1,837 qubits:**
+- 840 for the syndromes;
+- 864 for σ and τ;
+- 133 temporaries: the discrepancy, α and its inverse, the inverse's
+  intermediates, the counter, the flags, the stack, and one AND.
+
+So about **8.6 times the reference**, or 9.2 times if the inverses can be
+erased without running them backwards. That would take our board from
+1.81 to about 3.8. These are estimates, not measurements. Prices like
+these are what the build will test.
+
+**What the model shows.** Q is the larger lever. The same Toffolis at 900
+qubits would be 4.2 times better again, and that is where the public
+decoders are. Information sets the floor: σ and ω normalised together
+hold 70 words, as many as the syndromes. A decoder can therefore, in
+principle, work inside the syndrome registers plus a few words. Design A
+keeps σ and τ beside them (864 qubits). Finding an in-place form we can
+build (design B) is the research step after design A works.
+
 ## The risks
 
 - **Random shots are not all inputs.** One public author reports that the
@@ -97,7 +192,8 @@ The mean is 31.0 and 77.5% of shots have k ≥ 30. Two consequences:
   inputs at error weights 16 and 17 ("Quantum Circuits: Iso-Gap + DQI
   h5"). The final evaluation reruns the verifiers under new salts; a
   decoder that fails rarely pays through R, and one that fails on a
-  family of inputs could fail many shots.
+  family of inputs could fail many shots. Design A fails only when its
+  stack overflows, at any weight (above), not on a family of weights.
 - **The size of the build.** A reversible Reed–Solomon decoder over
   GF(2¹²) in about 60 qubits of workspace is the largest build of the
   three tasks.
@@ -120,24 +216,35 @@ about 8 times (×2.0 on the board).
 
 ## The plan
 
-1. **A classical model of the decoder, bit-exact.** GF(2¹²) arithmetic,
-   syndromes from random errors drawn as the verifier draws them, the key
-   equation by the solver we choose, Chien and Forney, and the phase.
-   Errors of every weight, crafted cases included. It is the test oracle
-   for everything after.
-2. **A cost model of candidate designs,** like the one for `dfthcsos`:
-   qubits and mean Toffolis per stage, so designs are compared before any
-   circuit is written.
-3. **The circuit in kickmix, built and verified on Kaggle,** stage by stage
-   against the classical model, then whole by the official verifier under
-   several salts.
+1. **A classical model of the decoder, bit-exact.** Done
+   (`vqcc/dqi_model.py`, `vqcc/dqi_bm.py`): the field is kickmix's own,
+   shots are drawn as the verifier draws them, and decoding is checked at
+   every weight.
+2. **A cost model of candidate designs.** Design A is priced (above);
+   design B, in place, is not yet designed.
+3. **Design A's gadgets, each tested exhaustively or on random inputs**
+   with our own builder and tracer (`vqcc/build.py`, `vqcc/kmx.py`),
+   which run here:
+   - the GF(2¹²) product by a bilinear formula;
+   - the inverse;
+   - one Berlekamp–Massey round, forward and reverse;
+   - ω in place;
+   - the half-degree Euclid;
+   - the scan.
+4. **The whole circuit,** traced here on shots from the classical model,
+   then judged on Kaggle by the official verifier under several salts.
+5. **Design B,** towards the 900 qubits of the public decoders.
 
-The order of work stays as decided: `dfthcsos` first, since its runs are
-under way, with step 1 here started alongside.
+The order of work: `dfthcsos` first while its runs are under way on
+Kaggle. While they run, design A's gadgets are built here, since they
+need no Kaggle time until the whole circuit is judged.
 
 ## Credit
 
 The task, the reference decoder and the verifier are Google's (the
 competition's data). The reference's design is the companion paper's
-(Khattar et al., arXiv:2510.10967). The public ideas are credited above by
-notebook title; no public code was run or copied. This note is Claude's.
+(Khattar et al., arXiv:2510.10967). The decoder ideas of design A are the paper's
+(Gu, Kemeny, Yelin and Lukin, arXiv:2610.22367); our code follows its
+equations, and none of its released code was read or used. The public
+ideas are credited above by notebook title; no public code was run or
+copied. This note is Claude's.

@@ -54,7 +54,9 @@ template history), each round over only the coefficients it can need, the
 evaluator ω written over the syndromes in place, the phase bit taken as a
 trace of ω·Ψ with Ψ = 1/σ′ at the roots precomputed once, and a scan at
 23 Toffolis a position. 440,000 Toffolis and 1,837 qubits: 12 times better
-than the reference in T × Q, but our score squares Q.
+in T × Q than the paper's own build of the reference (5.1 million Toffolis,
+1,938 qubits). On our score, which squares Q, it would be about 13.8 times
+our reference.
 
 From the notes of public notebooks, read as text, credited by title:
 - **Work in place.** The public decoders use 883 to 900 qubits, which is 840
@@ -115,38 +117,69 @@ The mean is 31.0 and 77.5% of shots have k ≥ 30. Two consequences:
 ## Berlekamp–Massey on the verifier's shots (`vqcc/dqi_bm.py`)
 
 We wrote the paper's rescaled Berlekamp–Massey ourselves, from its
-equations, and checked it against textbook BM. Both find the same locator
-at every weight from 0 to 35, through the same branches. We then ran it on
-1.8 million shots (`tools/dqi_bm_stats.py`, 100,000 at each weight from 18
-to 35, as the verifier draws them). Two things set a circuit's size:
+equations. The tests check it against textbook BM on three shots at each
+of eight weights from 0 to 35, and on shots with retain rounds. Both forms
+take the same branches and find the model's locator.
 
-- **The coefficient range per round.** After r syndromes the locator's
-  degree is ⌈r/2⌉ in 99.9% of shots, not the worst case min(r, 35). A
-  circuit that updates coefficients 0 to k_r = ⌈r/2⌉ + 1 in round r failed
-  on none of the 1.8 million shots. With k_r = ⌈r/2⌉ it fails 0.74% of
-  them.
+We then ran it on 1,980,000 shots drawn as the verifier draws them:
+100,000 at each weight from 18 to 35 and 10,000 at each weight below,
+seed 1 (`PYTHONPATH=. python3 tools/dqi_bm_stats.py 100000 1 needs.npz`).
+What sets a circuit's size:
+
+- **The coefficient range per round.** Round by round, the locator's
+  degree is min(⌈r/2⌉, weight) in all but a fraction of a percent of
+  shots. With k_r = ⌈r/2⌉ + 1, no shot broke a cutoff. With
+  k_r = ⌈r/2⌉, 11,620 did.
 - **The stack.** A "retain" round with a nonzero discrepancy must keep
-  that discrepancy (12 bits, and its round, 7) for the reverse pass. 1.2%
-  of shots need one entry; 3.4 × 10⁻⁷ need three.
+  that discrepancy (12 bits, and its round, 7) for the reverse pass.
+  - 1.47% of shots, weighted by the verifier's distribution, need one
+    entry.
+  - 112 of these shots needed two, and none needed three. An earlier run
+    of 1.8 million shots had one shot that needed three, at weight 27.
+- **τ in a register of 36 words.** τ̃ reaches degree 70 − weight, so a
+  36-word register with τ̃ = zτ as a cyclic relabelling wraps in almost
+  every shot of weight 34 or less. It wraps only in rounds where Δ = 0
+  and the counter d is positive. So the reverse pass can still read each
+  round's case: a replace iff τ's slot 0 is nonzero, d ≤ 0 and no stack
+  entry holds the round. It cannot use slot 0 alone, as the paper's
+  argument would. This rule misread no round in these shots.
 
-| Cutoffs | Stack entries | Failure probability | Expected failures in 102,400 shots |
-|---|---:|---:|---:|
-| ⌈r/2⌉ | any | 7.4 × 10⁻³ | about 760 |
-| ⌈r/2⌉ + 1 | 1 | 1.1 × 10⁻⁴ | 11.3 |
-| ⌈r/2⌉ + 1 | 2 | 1.1 × 10⁻⁶ | 0.11 |
+| Cutoffs | Stack entries | Failing shots, of 1,980,000 | Failure probability | Expected failures in 102,400 shots |
+|---|---:|---:|---:|---:|
+| ⌈r/2⌉ | 2 | 11,620 | 7.4 × 10⁻³ | about 760 |
+| ⌈r/2⌉ + 1 | 1 | 112 | 6.8 × 10⁻⁵ | 7.0 |
+| ⌈r/2⌉ + 1 | 2 | 0 | below 1.5 × 10⁻⁶ (see below) | below 0.16 |
 
-The failure probabilities count every shot of weight below 18 as a
-failure, which bounds them from above. In fact weights 0 to 17 (5,000
-shots each) decode correctly within these cutoffs, so a decoder built this
-way fails only on a rare stack overflow, at any weight. Each failure costs
-about 0.5% through R, so the second stack entry (19 qubits, about 2% on
-Q²) pays for itself.
+**What these numbers support.** They come from random shots, as the
+verifier draws them, and not from every input.
+- **The bound on rare failures.** No shot broke a cutoff, overflowed a
+  two-entry stack or was misread. With no events in 1,980,000 shots, a
+  failure rate the same at every weight is below 1.5 × 10⁻⁶ at 95%
+  confidence, about 0.16 expected failures per verifier run. A rate
+  concentrated at the likeliest weight (P = 0.18) could be up to 0.57.
+- **A model, not a proof.** A model of the degree dynamics puts the
+  cutoff failure rate near 5 × 10⁻¹⁰: going two coefficients over needs
+  three accidental zero discrepancies, essentially in a row.
+- **Structured inputs fail.** Errors on two cosets of the subgroup of
+  order 9 (weight 18) need 9 coefficients in round 9, against a cutoff
+  of 6. Random draws meet such inputs with negligible probability, but a
+  decoder built this way is right on the verifier's distribution, not on
+  every input.
+- **The cost of a failure.** One failure in 102,400 shots raises R from
+  1.1913 to 1.1967 (0.46%), and ten raise it to 1.2290 (3.2%). This uses
+  the verifier's own R(ε) = ln 2 / −ln(½ + 2√ε) and its Clopper–Pearson
+  bound, read on Kaggle in "Involute dqi probe 2". A second stack entry
+  costs about 2.4% (19 qubits on Q², and about 2,100 Toffolis). One entry's
+  expected failures cost about as much: 7 failures in this run (6.8 × 10⁻⁵)
+  raise R by about 2.4%, so it is close to break-even. At the earlier
+  run's rate (1.1 × 10⁻⁴, 11 failures; the paper reports 1.0 × 10⁻⁴) the
+  second entry is about 1% ahead. We keep it for now.
 
 ## Design A, priced (`vqcc/dqi_costs.py`)
 
 Design A is the paper's structure with our own choices and prices:
-- σ and τ in registers of 36 words each, with the cutoffs and the two
-  stack entries above;
+- σ and τ in registers of 36 words each (τ cyclic, as above), with the
+  cutoffs and the two stack entries above;
 - a product in GF(2¹²) at 45 Toffolis: one temporary AND per bilinear
   product, erased by measurement. A bilinear formula built from residues
   modulo small polynomials needs about 44 or 45 products, against 54 for
@@ -166,16 +199,20 @@ Design A is the paper's structure with our own choices and prices:
 | The scan (4,024 positions × 23) | 92,552 |
 | **Total** | **710,806** |
 
-**About 1,837 qubits:**
+**About 1,838 qubits:**
 - 840 for the syndromes;
 - 864 for σ and τ;
-- 133 temporaries: the discrepancy, α and its inverse, the inverse's
-  intermediates, the counter, the flags, the stack, and one AND.
+- 134 temporaries: the discrepancy, α and its inverse, the inverse's
+  intermediates, the 8-bit counter, the flags, the stack, and one AND.
 
-So about **8.6 times the reference**, or 9.2 times if the inverses can be
+So about **8.5 times the reference**, or 9.2 times if the inverses can be
 erased without running them backwards. That would take our board from
-1.81 to about 3.8. These are estimates, not measurements. Prices like
-these are what the build will test.
+1.81 to about 3.7 (3.8 if the inverses are erased without running them
+backwards). These are estimates, not measurements. Prices like these are
+what the build will test. They are about 1.6 times the paper's own count
+for the same structure (440,000), mostly in ω (164k) and the reverse pass
+of Berlekamp–Massey (153k), where our prices are higher than the paper's
+count.
 
 **What the model shows.** Q is the larger lever. The same Toffolis at 900
 qubits would be 4.2 times better again, and that is where the public
@@ -192,8 +229,11 @@ build (design B) is the research step after design A works.
   inputs at error weights 16 and 17 ("Quantum Circuits: Iso-Gap + DQI
   h5"). The final evaluation reruns the verifiers under new salts; a
   decoder that fails rarely pays through R, and one that fails on a
-  family of inputs could fail many shots. Design A fails only when its
-  stack overflows, at any weight (above), not on a family of weights.
+  family of inputs could fail many shots. On the verifier's random shots
+  design A is not tied to a family of weights: its rare failures come
+  from stack overflow and, in principle, the cutoffs (above). Structured
+  inputs, such as errors on cosets of a small subgroup, do break its
+  cutoffs; random draws meet them with negligible probability.
 - **The size of the build.** A reversible Reed–Solomon decoder over
   GF(2¹²) in about 60 qubits of workspace is the largest build of the
   three tasks.

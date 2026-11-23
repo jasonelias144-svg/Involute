@@ -1,0 +1,26 @@
+# Briefs for ChatGPT, DeepSeek and Gemini
+
+Each brief is written by the technical lead and given to a collaborator by
+the founder. A brief:
+
+- **Stands alone.** No earlier conversation record is needed. DeepSeek's
+  file limit and their limited reading of long records make this a
+  necessity for them, and it is the better practice for all three.
+- **Asks precise questions with checkable answers,** and asks for
+  specifications rather than cost totals. We price designs ourselves,
+  with exact models.
+- **Asks for a status label on every claim:** proved, checked
+  exhaustively, checked on samples, or conjecture.
+- **Marks what is ours and private** (`docs/RULES.md`, "Ours stays
+  private").
+
+Answers are checked here before anything is built on them: proofs by
+reading, and designs on every input (`invsqrt`) or on a small code case by
+case and on the verifier's shots (`dqi`). The conversation records
+themselves stay outside this repository.
+
+| File | For | Questions |
+|---|---|---|
+| `2026-11-23-1-brief-for-ChatGPT.md` | ChatGPT | `dqi` in place (proofs, a solver, exhaustive checks); a correction to their `invsqrt` table |
+| `2026-11-23-2-brief-for-Gemini.md` | Gemini | Specifications: the in-place `dqi` solver; an `invsqrt` design using phase additivity |
+| `2026-11-23-3-brief-for-DeepSeek.md` | DeepSeek | Six claims to attack (5.7 KB, for their file limit) |

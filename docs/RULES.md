@@ -142,11 +142,11 @@ lead's reading of what that takes, until 2027-01-20:
   anywhere public; a question to the hosts or a report of a verifier
   fault may be posted only if the founder agrees and it reveals nothing
   of our methods;
-- our designs or code go into ChatGPT, DeepSeek or Gemini only once the
-  founder has switched off, in their own accounts, the setting that lets
-  each app train on conversations (asked in `STATUS.md`, "Open
-  questions"); until then, briefs hold only public material; every brief
-  marks what is ours and private;
+- our designs or code go into ChatGPT, DeepSeek or Gemini only while the
+  setting that lets each app train on conversations is off in the
+  founder's accounts (switched off by the founder on 2026-11-23,
+  `STATUS.md`, "Decided"); every brief marks what is ours and private,
+  and is kept in `docs/briefs/`;
 - what we learn from public work is credited, by title, in
   `docs/LEDGER.md` and in the write-up when this repository opens;
 - a consequence, for the founder to confirm (`STATUS.md`): with no public

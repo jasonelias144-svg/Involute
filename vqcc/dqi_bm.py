@@ -26,6 +26,17 @@ and the retain rounds with Delta != 0, whose Delta a circuit must keep on a
 stack (a replace round's Delta can be read back from sigma_0 = 1/Delta).
 A circuit that updates only sigma_0 .. sigma_(k_r) in round r is right on
 every shot with need_r <= k_r in every round.
+
+tau in a circuit: a register of 36 words, with z * tau a relabelling of
+its words (cyclic), cannot hold tau~ once its degree reaches 36, and on the
+verifier's shots it does in almost every shot of weight 34 or less (tau~
+reaches degree 70 - weight). The top word then wraps into slot 0. This is
+harmless where it happens: in rounds with Delta = 0, where tau is not used,
+and with the counter d positive after the round. But slot 0 is then not the
+zero constant term the paper's argument assumes, so the reverse pass must
+read a replace round as "slot 0 nonzero and d <= 0" (and not a retain), not
+by slot 0 alone. `batch_rounds` records `misread`: a shot where that rule
+would misread some round.
 """
 from __future__ import annotations
 
@@ -128,6 +139,7 @@ class BatchRounds:
     need: np.ndarray          # count x n, int8
     retains: np.ndarray       # count: retain rounds with Delta != 0
     degree: np.ndarray        # count: the final locator's degree
+    misread: np.ndarray       # count: the reverse pass's rule would misread a round
 
 
 def batch_rounds(gf: GF, s: np.ndarray) -> BatchRounds:
@@ -141,7 +153,7 @@ def batch_rounds(gf: GF, s: np.ndarray) -> BatchRounds:
     d = np.zeros(count, dtype=np.int64)
     need = np.zeros((count, n), dtype=np.int8)
     retains = np.zeros(count, dtype=np.int64)
-    rows = np.arange(count)
+    misread = np.zeros(count, dtype=bool)
     for r in range(1, n + 1):
         tau = np.roll(tau, 1, axis=1)
         tau[:, 0] = 0
@@ -164,5 +176,8 @@ def batch_rounds(gf: GF, s: np.ndarray) -> BatchRounds:
             sigma[ret] ^= _vmul(gf, np.broadcast_to(a, tau[ret].shape), tau[ret])
         retains += ret
         d = np.where(rep, -d, d + 1)
-    del rows
-    return BatchRounds(need, retains, _degrees(sigma))
+        # a 36-word cyclic tau's slot 0 after the round, and the reverse
+        # pass's reading of the round (retain rounds are known from the stack)
+        slot0 = tau[:, 0] ^ tau[:, 36]
+        misread |= (~ret & (d <= 0) & (slot0 != 0)) != rep
+    return BatchRounds(need, retains, _degrees(sigma), misread)

@@ -102,7 +102,7 @@ class DesignA:
 
     def qubits(self) -> int:
         regs = SYNDROME_WORDS * WORD + 2 * 36 * WORD     # S, sigma, tau
-        temps = 3 * WORD + 4 * WORD + 7 + 3 + 19 * self.stack + 1
+        temps = 3 * WORD + 4 * WORD + 8 + 3 + 19 * self.stack + 1
         return regs + temps
 
     def ratio(self, r: float = R_NO_FAILURES) -> float:

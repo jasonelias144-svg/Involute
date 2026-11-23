@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 114 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 141 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -52,11 +52,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   weights cluster at 27 to 35, so designs are judged near weight 30.
   The paper behind the public decoders (arXiv:2610.22367) gives a design
   we can build: Berlekamp–Massey in a rescaled form. Written from its
-  equations and run on 1.8 million shots (`vqcc/dqi_bm.py`), it needs
-  only ⌈r/2⌉ + 1 coefficients in round r and a two-entry stack (failure
-  about 10⁻⁶). Design A, priced (`vqcc/dqi_costs.py`): about 711k
-  Toffolis and 1,837 qubits, about 8.6 times the reference (the board
-  from 1.81 to about 3.8). The larger lever is qubits: the public
+  equations and run on 1.98 million of the verifier's random shots
+  (`vqcc/dqi_bm.py`), it needs only ⌈r/2⌉ + 1 coefficients in round r and
+  a two-entry stack (no failure seen; below about 1.5 × 10⁻⁶ at 95%
+  confidence for a rate the same at every weight, 5.5 × 10⁻⁶ if
+  concentrated at the likeliest weight). Structured inputs do break it. Design A, priced (`vqcc/dqi_costs.py`): about 711k
+  Toffolis and 1,838 qubits, about 8.5 times the reference (the board
+  from 1.81 to about 3.7), estimates. The larger lever is qubits: the public
   decoders work at 900. Next: design A's gadgets, starting with the
   GF(2¹²) product, built and traced here with our own builder
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
@@ -97,12 +99,6 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
-- **For the founder: the training setting in your own AI accounts.**
-  Before our designs or code go into ChatGPT, DeepSeek or Gemini, the
-  setting that lets each app train on your conversations would need to
-  be off, and only you can switch it in your accounts. Will you?
-  Recommendation: yes, before the first brief; until then, briefs hold
-  only public material.
 - **For the founder to confirm: privacy gives up one prize.** With no
   public notebook of ours, we cannot win the longest-leader prize, which
   needs public notebooks and counts until 2027-01-04
@@ -112,6 +108,14 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Decided
 
+- 2026-11-23, founder: "I have switched off the learning-from-my-data
+  feature." This answers the open question on the setting that lets each
+  AI app train on the founder's conversations. Our designs may now go
+  into the briefs for ChatGPT, DeepSeek and Gemini, marked as ours and
+  private (`docs/RULES.md`). Asked whether that covers all three apps:
+  "Yes, each app data sharing was switched off individually." The first
+  three briefs, on decoding `dqi` inside the syndrome registers and on
+  `invsqrt`, are kept in `docs/briefs/`.
 - 2026-11-23, founder: "We do not have resources, but we have
   strategy." The technical lead's way of working from it: every idea is
   priced before it is built, checked exactly and cheaply first, and each

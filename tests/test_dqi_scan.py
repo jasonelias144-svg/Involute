@@ -4,6 +4,7 @@ every word ends as it began, and the workspace ends at 0."""
 import random
 
 import numpy as np
+import pytest
 
 from vqcc.build import Builder
 from vqcc.dqi_model import GF, berlekamp_massey, sample_shot
@@ -24,12 +25,12 @@ def _evaluator(gf, loc, syn):
     return om
 
 
-def _build(positions):
+def _build(positions, method="itoh-tsujii"):
     b = Builder()
     s = [b.alloc(12) for _ in range(35)]
     om = [b.alloc(12) for _ in range(35)]
     masks = {j: b.classical_register(f"E{j}", 12) for j in positions}
-    scan(b, s, om, masks, positions=positions)
+    scan(b, s, om, masks, positions=positions, method=method)
     return b, s, om, masks
 
 
@@ -53,7 +54,11 @@ def test_times_xinv_and_advance_multiply():
             assert _word(q, out) == want and phase == 0 and tof == 0
 
 
-def test_scan_phase_on_random_shots():
+COSTS = {"itoh-tsujii": (243, 83), "tower": (92, 66)}   # Toffolis a position, workspace
+
+
+@pytest.mark.parametrize("method", sorted(COSTS))
+def test_scan_phase_on_random_shots(method):
     gf = GF()
     rng = np.random.default_rng(11)
     for weight in (0, 1, 7, 30, 35):
@@ -63,7 +68,7 @@ def test_scan_phase_on_random_shots():
         extra = {0, POSITIONS - 1} | {int(x) for x in rng.choice(POSITIONS, 6, replace=False)}
         extra |= {(p + 1) % POSITIONS for p in errs[:3]}
         positions = sorted(set(errs) | extra)
-        b, s, om, masks = _build(positions)
+        b, s, om, masks = _build(positions, method)
         loc = berlekamp_massey(gf, shot.syndromes)
         assert len(loc) == weight + 1
         sv = (loc[1:] + [0] * 35)[:35]
@@ -82,8 +87,8 @@ def test_scan_phase_on_random_shots():
             assert [_word(q, reg) for reg in s] == sv
             assert [_word(q, reg) for reg in om] == ov
             assert not any(q[840:])
-            assert tof == 243 * len(positions)
-        assert b.num_qubits == 840 + 83
+            assert tof == COSTS[method][0] * len(positions)
+        assert b.num_qubits == 840 + COSTS[method][1]
 
 
 def test_scan_registers_and_bits():

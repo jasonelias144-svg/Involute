@@ -190,8 +190,112 @@ def position(b: Builder, j: int, r: list[list[int] | None], w: list[list[int]],
     b.bit_log = log
 
 
+def _copy(b: Builder, src: list[int]) -> list[int]:
+    out = b.alloc(len(src))
+    for x, y in zip(src, out):
+        b.cx(x, y)
+    return out
+
+
+def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
+    for x, y in zip(src, out):
+        b.cx(x, y)
+    b.release(out)
+
+
+def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[int]],
+                   mask: list[int], h: list[int]) -> None:
+    """As `position`, with D's inverse through the tower GF(8) < GF(64) <
+    GF(2^12) (`vqcc.gf_tower`): 92 Toffolis instead of 243.
+
+    - D^-1 = conj(D) / N(D), with conj(D) = D^64 and N(D) = D^65 in GF(64).
+    - N^-1 = N^8 / N2, with N2 = N^9 in GF(8), and N2^-1 = (N2^3)^2.
+    - g = f AND N2^-1 (3 bits), W = N^8 g = f N^-1, Y = Omega W.
+
+    At a root, e = beta Omega / s'(beta) = beta Omega D^-1 = beta Y D^64.
+    Everywhere else Y = 0.
+
+    The mask's parity is Tr(gamma_M e) for the linear functional's dual
+    element gamma_M. A trace is unchanged by Frobenius, so
+    Tr(gamma_M beta Y D^64) = Tr((gamma_M beta)^64 Y^64 D). The circuit
+    forms Y' = Y^64 directly (`gf_tower.y_map`), so the parity is
+    sum over (a, c) of Y'_a D_c h_(a+c), with
+    h_n = Tr((gamma_M beta)^64 x^n) = parity(M_j AND beta x^(64 n)),
+    n = 0 .. 22."""
+    from vqcc import gf_tower as gt
+    gf = _gf()
+    log, b.bit_log = b.bit_log, []
+    odd = list(range(3, len(r), 2))
+    rest = [k for k in range(1, len(r)) if k != 2]
+    for k in rest:
+        _xor_into(b, r[k], r[2])
+    for k in odd:
+        _xor_into(b, r[k], r[1])
+    A, D = r[2], r[1]
+    for q in A[1:]:
+        b.x(q)
+    chain = [b.and_(A[0], A[1])]
+    for q in A[2:]:
+        chain.append(b.and_(chain[-1], q))
+    f = chain[-1]
+    NF, NK, CL, CM, YM = gt.norm_f(), gt.norm_k(), gt.cube_l(), gt.conj_mul(), gt.y_map()
+    Dc = _copy(b, D)
+    Nr = b.alloc(6)
+    NF.acc(b, D, Dc, Nr)                     # N = D conj(D), in GF(64)
+    Nc = _copy(b, Nr)
+    N2 = b.alloc(3)
+    NK.acc(b, Nr, Nc, N2)                    # N2 = N^9, in GF(8)
+    N2c = _copy(b, N2)
+    C3 = b.alloc(3)
+    CL.acc(b, N2c, N2, C3)                   # N2^3
+    linear_in_place(b, gt.sq3_cols(), C3)    # (N2^3)^2 = N2^-1
+    g = [b.and_(f, q) for q in C3]           # f N2^-1
+    Wr = b.alloc(6)
+    CM.acc(b, Nr, g, Wr)                     # W = N^8 f N2^-1 = f N^-1
+    for k in range(1, len(w)):
+        _xor_into(b, w[k], w[0])             # Omega
+    Y = b.alloc(12)
+    YM.acc(b, w[0], Wr, Y)                   # Y' = (Omega W)^64
+    for n in range(23):
+        v = int(gf.antilog[(64 * n - j) % gf.order])
+        b.bit_store0(h[n])
+        for t in range(W):
+            if (v >> t) & 1:
+                b.bit_invert(h[n], cond=mask[t])
+    for a in range(W):
+        for c in range(W):
+            b.cz(Y[a], D[c], cond=h[a + c])
+    YM.erase(b, w[0], Wr, Y)
+    for k in range(1, len(w)):
+        _xor_into(b, w[k], w[0])
+    CM.erase(b, Nr, g, Wr)
+    for t, q in zip(g, C3):
+        b.unand(t, f, q)
+    linear_in_place(b, gt.sq3_inv_cols(), C3)
+    CL.erase(b, N2c, N2, C3)
+    _uncopy(b, N2, N2c)
+    NK.erase(b, Nr, Nc, N2)
+    _uncopy(b, Nr, Nc)
+    NF.erase(b, D, Dc, Nr)
+    _uncopy(b, D, Dc)
+    for i in range(len(chain) - 1, 0, -1):
+        m = b.hmr(chain[i])
+        b.cz(chain[i - 1], A[i + 1], cond=m)
+    m = b.hmr(chain[0])
+    b.cz(A[0], A[1], cond=m)
+    b.release(chain)
+    for q in A[1:]:
+        b.x(q)
+    for k in odd:
+        _xor_into(b, r[k], r[1])
+    for k in rest:
+        _xor_into(b, r[k], r[2])
+    b.release_bits(b.bit_log)
+    b.bit_log = log
+
+
 def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int, list[int]],
-         positions=None) -> None:
+         positions=None, method: str = "itoh-tsujii") -> None:
     """Apply (-1)^(popcount(M_j AND e_j)) for each position j in
     `positions` (default: all 4095, in order). s holds s_1..s_35, omega
     holds omega_0..omega_34, and masks[j] holds M_j's 12 bits. The words
@@ -207,7 +311,7 @@ def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int
         for k in range(len(w)):
             w[k] = advance(b, w[k], k * (j - at))
         at = j
-        position(b, j, r, w, masks[j], h)
+        (position_tower if method == "tower" else position)(b, j, r, w, masks[j], h)
     for k in range(1, len(r)):
         r[k] = advance(b, r[k], k * (POSITIONS - at))
         _restore_order(b, r[k], s[k - 1])

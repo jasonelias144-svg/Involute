@@ -154,12 +154,70 @@ is `vqcc/dqi_a0.py`, traced in `tests/test_dqi_a0.py`.
 1.1913 × 1,864² × 1,515,083 ≈ 6.27 × 10¹². That is about 3.9 times better
 than the reference. The official verifier on Kaggle is the judge.
 
+## Design A1: the inverse through a tower of fields (built)
+
+`vqcc/gf_tower.py` and `dqi_scan.position_tower`, traced in
+`tests/test_gf_tower.py`, `tests/test_dqi_scan.py` and
+`tests/test_dqi_a0.py`. The whole circuit is `vqcc/dqi_a1.py`.
+
+**The idea.** GF(2¹²) contains GF(64), which contains GF(8). An inverse
+can be taken one level down at a time.
+- Over K = GF(64), write D = u + vα. Then:
+  - its conjugate D⁶⁴ = (u + tv) + vα is linear in D;
+  - its norm N = D⁶⁵ = u² + t·uv + n·v² lies in K and costs one
+    K-product;
+  - D⁻¹ = D⁶⁴ / N.
+- One level down, over L = GF(8): N⁻¹ = N⁸ / N₂, with N₂ = N⁹ in L
+  (one L-product), and N₂⁻¹ = (N₂³)² (one L-product).
+- Squares and conjugates are linear, so they cost only CNOTs.
+
+**Every product is a bilinear map** with its coordinate changes and
+Frobenius powers folded into the linear forms. So the registers stay in
+kickmix's polynomial basis, and each product costs one Toffoli. A
+K-product is Karatsuba over L, three L-products of six Toffolis each.
+
+| Step | Toffolis |
+|---|---|
+| f, the zero test (as A0) | 11 |
+| N = N(D) | 18 |
+| N₂ = N⁹, and N₂³ | 6 + 6 |
+| g = f AND N₂⁻¹ (3 bits) | 3 |
+| W = N⁸·g = f·N⁻¹ | 12 |
+| Y′ = (Ω·W)⁶⁴ | 36 |
+| **A position** | **92** |
+
+**The phase.** At a root, e = βΩD⁻¹ = β·Y·D⁶⁴ with Y = Ω·W.
+- The mask's parity is Tr(γ_M·e) for the dual element γ_M of the mask's
+  linear functional.
+- A trace is unchanged by Frobenius, so
+  Tr(γ_M β Y D⁶⁴) = Tr((γ_M β)⁶⁴ · Y⁶⁴ · D).
+- With Y′ = Y⁶⁴ formed directly, the parity is Σ Y′_a D_c h_(a+c), with
+  h_n = parity(M_j AND β x^(64n)): 23 classical bits and 144 conditioned
+  CZs, as in A0.
+
+The erasures are by measurement with CZ fix-ups, as in A0. The workspace
+is 66 qubits, against A0's 83.
+
+**What the traces show.** Every map is exact on every input; y_map is
+checked on 20,000 random pairs. The inverse identity holds on all 4,095
+nonzero D. The scan gives the model's phase on shots of weight 0, 1, 7,
+30 and 35 under all three measurement outcomes, at 92 Toffolis a position.
+
+**The whole circuit:** 353,238 + 166,760 + 4,095 × 92 = 896,738
+Toffolis, on 1,864 qubits. At zero failures that is about 6.6 times better
+than the reference, against A0's 3.9.
+
+**Not yet tried:** better product formulas. GF(64)'s product is known to
+need 15 products, not 18. At that, a position would cost 83 Toffolis and
+the whole circuit about 860,000 (about 6.9 times the reference).
+
 ## Next
 
 1. The official verifier on Kaggle (the gate), then a submission with our
    `invsqrt` v1.1.
-2. Ψ by the Euclid above, in the zero words. It replaces the 220-Toffoli
-   inverse at each position with linear maps, for about 23 Toffolis per
-   position.
+2. Ψ by the Euclid above, in the zero words. It would replace A1's
+   tower inverse at each position (78 Toffolis) with linear maps, for about
+   23 Toffolis a position, at the cost of the Euclid and its degenerate
+   shots. A1 already takes most of that gain.
 3. Fewer CNOTs in the scan, if the file's size or the verifier's time
    needs it.

@@ -6,18 +6,20 @@ on its own)."""
 import random
 
 import numpy as np
+import pytest
 
 from vqcc.dqi_a0 import build
 from vqcc.dqi_model import GF, sample_shot
 from vqcc.kmx import parse_lines, run
 
 
-def test_whole_circuit_on_a_shot():
+@pytest.mark.parametrize("method,per_position", [("itoh-tsujii", 243), ("tower", 92)])
+def test_whole_circuit_on_a_shot(method, per_position):
     gf = GF()
-    rng = np.random.default_rng(23)
+    rng = np.random.default_rng(23 if method == "itoh-tsujii" else 29)
     shot = sample_shot(gf, rng, weight=31)
     positions = sorted(set(shot.errors) | {0, 1, 2, 4094})
-    b = build(positions)
+    b = build(positions, method)
     assert [n for n, _ in b.registers] == [f"S{i}" for i in range(70)]
     assert [n for n, _ in b.bit_registers] == [f"E{j}" for j in range(4095)]
     assert all(len(bits) == 12 for _, bits in b.bit_registers)
@@ -35,5 +37,5 @@ def test_whole_circuit_on_a_shot():
     assert [sum(q[qb] << i for i, qb in enumerate(reg)) for reg in S] == [int(v) for v in shot.syndromes]
     syndrome_qubits = {qb for reg in S for qb in reg}
     assert not any(v for k, v in enumerate(q) if k not in syndrome_qubits)
-    assert tof == 353_238 + 166_760 + 243 * len(positions)
+    assert tof == 353_238 + 166_760 + per_position * len(positions)
     assert b.num_qubits == 1_864

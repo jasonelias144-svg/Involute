@@ -1,0 +1,411 @@
+"""GF(2^12) as a tower GF(8) < GF(64) < GF(2^12), for a cheap inverse in the
+`dqi` scan. Written by Claude for Involute; checked on every element
+(tests/test_gf_tower.py).
+
+The fields, all inside kickmix's GF(2^12) (`vqcc.dqi_model.GF`):
+- L = GF(8) = {c : c^8 = c}, coordinates over {1, lam, lam^2},
+  lam^3 = lam + 1;
+- K = GF(64) = {c : c^64 = c} = L(zeta), c = p + q zeta;
+- F = GF(2^12) = K(alpha), a = u + v alpha.
+
+**The inverse.** Write conj(a) = a^64 = (u + t v) + v alpha. Then:
+- N(a) = a conj(a) = u^2 + t u v + n v^2 lies in K;
+- a^-1 = conj(a) / N(a).
+
+One level down, for c = p + q zeta in K:
+- N2(c) = c^9 = p^2 + t2 p q + n2 q^2 lies in L;
+- c^-1 = c^8 / N2(c), and d^-1 = d^6 = (d^2 d)^2 in L.
+
+Each norm costs one product in the smaller field; squares and conjugates
+are linear (CNOTs).
+
+**Bilinear maps.** Every product used is a `Bilinear` map with these
+parts:
+- products (u_t . A)(v_t . B), with u_t and v_t masks over the bits of
+  two registers;
+- an output matrix over the products;
+- optional linear terms in A.
+
+Coordinate changes and Frobenius powers are folded into the masks. So the
+registers stay in kickmix's polynomial basis, except for the small
+intermediates.
+
+- `Bilinear.acc` adds the map into an output register. Each product is
+  an AND of two gathered parities: one Toffoli, the temporary erased by
+  measurement.
+- `Bilinear.erase` clears the output by measurement, with CZ (and Z)
+  fix-ups and no Toffoli.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from functools import lru_cache
+
+from vqcc.build import Builder
+from vqcc.dqi_model import GF
+
+N = 12
+
+
+@lru_cache(maxsize=1)
+def gf() -> GF:
+    return GF()
+
+
+def mul(a: int, b: int) -> int:
+    return gf().mul(a, b)
+
+
+def pw(a: int, e: int) -> int:
+    return gf().pow(a, e)
+
+
+# --- the tower's constants and coordinates -------------------------------
+
+@dataclass(frozen=True)
+class Tower:
+    lam: int            # in L, lam^3 = lam + 1
+    zeta: int           # in K \ L
+    t2: int             # zeta + zeta^8 (in L)
+    n2: int             # zeta^9 (in L)
+    t: int              # alpha + alpha^64 (in K)
+    n: int              # alpha^65 (in K)
+    L_of: dict          # element of L -> 3-bit coordinates
+    K_of: dict          # element of K -> 6-bit coordinates (p bits 0-2, q bits 3-5)
+    F_of: dict          # element of F -> 12-bit coordinates (u bits 0-5, v bits 6-11)
+
+
+@lru_cache(maxsize=1)
+def tower() -> Tower:
+    alpha = 2
+    L = [c for c in range(4096) if pw(c, 8) == c]
+    K = [c for c in range(4096) if pw(c, 64) == c]
+    lam = next(c for c in L if pw(c, 3) == c ^ 1)
+    L_of = {}
+    for bits in range(8):
+        c = 0
+        for i in range(3):
+            if (bits >> i) & 1:
+                c ^= pw(lam, i)
+        L_of[c] = bits
+    assert sorted(L_of) == sorted(L)
+    zeta = next(c for c in K if c not in L_of)
+    t2, n2 = zeta ^ pw(zeta, 8), mul(zeta, pw(zeta, 8))
+    K_of = {p ^ mul(q, zeta): L_of[p] | (L_of[q] << 3) for p in L for q in L}
+    assert sorted(K_of) == sorted(K)
+    t, n = alpha ^ pw(alpha, 64), mul(alpha, pw(alpha, 64))
+    F_of = {u ^ mul(v, alpha): K_of[u] | (K_of[v] << 6) for u in K for v in K}
+    assert len(F_of) == 4096
+    return Tower(lam, zeta, t2, n2, t, n, L_of, K_of, F_of)
+
+
+def from_L(bits: int) -> int:
+    return {v: k for k, v in tower().L_of.items()}[bits]
+
+
+@lru_cache(maxsize=None)
+def _inv_table(name: str) -> dict:
+    T = tower()
+    return {v: k for k, v in getattr(T, name).items()}
+
+
+def L_val(bits: int) -> int:
+    return _inv_table("L_of")[bits]
+
+
+def K_val(bits: int) -> int:
+    return _inv_table("K_of")[bits]
+
+
+def F_val(bits: int) -> int:
+    """The field element whose F-coordinates (u, v over K) are `bits`."""
+    return _inv_table("F_of")[bits]
+
+
+# --- bilinear maps --------------------------------------------------------
+
+@dataclass
+class Bilinear:
+    """out = W (U A .* V B) + Lin A, over GF(2). A has na bits, B nb, out no."""
+    na: int
+    nb: int
+    no: int
+    prods: list[tuple[int, int]]            # (u mask over A, v mask over B)
+    W: list[int]                            # per output bit: mask over products
+    lin: list[int] = field(default_factory=list)   # per output bit: mask over A (linear terms)
+
+    def apply(self, a: int, b: int) -> int:
+        vals = [(_par(a & u) & _par(b & v)) for u, v in self.prods]
+        out = 0
+        for k in range(self.no):
+            bit = 0
+            for t, x in enumerate(vals):
+                if (self.W[k] >> t) & 1:
+                    bit ^= x
+            if self.lin:
+                bit ^= _par(a & self.lin[k])
+            out |= bit << k
+        return out
+
+    def form(self, k: int) -> list[tuple[int, int]]:
+        """The bilinear part of output bit k as pairs (i, j): a_i b_j."""
+        m = {}
+        for t, (u, v) in enumerate(self.prods):
+            if (self.W[k] >> t) & 1:
+                for i in range(self.na):
+                    if (u >> i) & 1:
+                        for j in range(self.nb):
+                            if (v >> j) & 1:
+                                m[(i, j)] = m.get((i, j), 0) ^ 1
+        return sorted(p for p, x in m.items() if x)
+
+    def acc(self, b: Builder, A: list[int], B: list[int], out: list[int]) -> None:
+        """out ^= the map of (A, B): one Toffoli per product. A and B must be
+        different registers, and out different from both."""
+        assert len(A) == self.na and len(B) == self.nb and len(out) == self.no
+        for t, (u, v) in enumerate(self.prods):
+            pa, undo_a = _gather(b, A, u)
+            pb, undo_b = _gather(b, B, v)
+            tq = b.and_(pa, pb)
+            for k in range(self.no):
+                if (self.W[k] >> t) & 1:
+                    b.cx(tq, out[k])
+            b.unand(tq, pa, pb)
+            for s, d in reversed(undo_b):
+                b.cx(s, d)
+            for s, d in reversed(undo_a):
+                b.cx(s, d)
+        for k, m in enumerate(self.lin):
+            for i in range(self.na):
+                if (m >> i) & 1:
+                    b.cx(A[i], out[k])
+
+    def erase(self, b: Builder, A: list[int], B: list[int], out: list[int]) -> None:
+        """Clear out = the map of (A, B), with A and B unchanged since `acc`:
+        each bit measured, its phase undone by CZs (and Zs for the linear
+        terms). No Toffoli; out is released."""
+        for k in range(self.no):
+            m = b.hmr(out[k])
+            b.push(m)
+            for i, j in self.form(k):
+                b.cz(A[i], B[j])
+            if self.lin:
+                for i in range(self.na):
+                    if (self.lin[k] >> i) & 1:
+                        b.z(A[i])
+            b.pop()
+        b.release(out)
+
+
+def _par(x: int) -> int:
+    return bin(x).count("1") & 1
+
+
+def _gather(b: Builder, reg: list[int], form: int):
+    bits = [i for i in range(len(reg)) if (form >> i) & 1]
+    pivot, rest = bits[0], bits[1:]
+    undo = []
+    for i in rest:
+        b.cx(reg[i], reg[pivot])
+        undo.append((reg[i], reg[pivot]))
+    return reg[pivot], undo
+
+
+# --- building maps from field functions -----------------------------------
+
+KAR3 = [(0b001, 0b001), (0b010, 0b010), (0b100, 0b100), (0b011, 0b011), (0b101, 0b101), (0b110, 0b110)]
+"""Karatsuba for two 3-term polynomials: the six products whose span holds
+every coefficient of the product."""
+
+
+def _compose(mask: int, cols: list[int]) -> int:
+    """The form `mask` over coordinates, pulled back through a linear map
+    given by columns: coordinate c of the image is sum_i cols[i]_c x_i."""
+    out = 0
+    for i, col in enumerate(cols):
+        if _par(col & mask):
+            out |= 1 << i
+    return out
+
+
+def solve(prods: list[tuple[int, int]], na: int, nb: int, target) -> list[int] | None:
+    """W such that out_k = sum_t W_kt (u_t A)(v_t B) equals target(a_i, b_j)'s
+    bit k on every pair of basis vectors; None if the products do not span."""
+    def flat(u, v):
+        r = 0
+        for i in range(na):
+            if (u >> i) & 1:
+                r |= v << (nb * i)
+        return r
+    vecs = [flat(u, v) for u, v in prods]
+    no = max(target(1 << i, 1 << j).bit_length() for i in range(na) for j in range(nb))
+    tforms = []
+    for k in range(no):
+        f = 0
+        for i in range(na):
+            for j in range(nb):
+                if (target(1 << i, 1 << j) >> k) & 1:
+                    f |= 1 << (nb * i + j)
+        tforms.append(f)
+    # Gaussian elimination keeping track of combinations
+    basis: dict[int, tuple[int, int]] = {}
+    for t, v in enumerate(vecs):
+        comb = 1 << t
+        x = v
+        while x:
+            h = x.bit_length() - 1
+            if h in basis:
+                bv, bc = basis[h]
+                x ^= bv
+                comb ^= bc
+            else:
+                basis[h] = (x, comb)
+                break
+    W = []
+    for f in tforms:
+        x, comb = f, 0
+        while x:
+            h = x.bit_length() - 1
+            if h not in basis:
+                return None
+            bv, bc = basis[h]
+            x ^= bv
+            comb ^= bc
+        W.append(comb)
+    return W
+
+
+def prune(prods, na, nb, target, tries: int = 20, seed: int = 0):
+    """Drop products greedily (random orders) while the span still holds."""
+    import random
+    rng = random.Random(seed)
+    best = list(prods)
+    for _ in range(tries):
+        order = list(range(len(prods)))
+        rng.shuffle(order)
+        keep = list(order)
+        for k in order:
+            trial = [x for x in keep if x != k]
+            if solve([prods[x] for x in trial], na, nb, target) is not None:
+                keep = trial
+        if len(keep) < len(best):
+            best = [prods[x] for x in sorted(keep)]
+    return best
+
+
+def make(prods, na, nb, target, lin=None) -> Bilinear:
+    W = solve(prods, na, nb, target)
+    assert W is not None, "the products do not span the map"
+    return Bilinear(na, nb, len(W), list(prods), W, lin or [])
+
+
+# --- the maps the scan uses -----------------------------------------------
+
+def _pull(comp, nbits: int):
+    """For a linear map comp: register bits -> 3-bit L-coordinates, return a
+    function taking a mask over those coordinates to a mask over the
+    register's nbits bits."""
+    cols = [comp(1 << i) for i in range(nbits)]
+    return lambda m: sum(1 << i for i in range(nbits) if _par(cols[i] & m))
+
+
+def _kar(pa, pb):
+    """Karatsuba's six products for L-coordinate maps pa (on A) and pb (on B)."""
+    return [(pa(m1), pb(m2)) for m1, m2 in KAR3]
+
+
+def _kmul_prods(a_p, a_q, b_p, b_q):
+    """The 18 products of a K-product (p + q zeta)(p' + q' zeta), over L."""
+    return (_kar(a_p, b_p) + _kar(a_q, b_q)
+            + _kar(lambda m: a_p(m) ^ a_q(m), lambda m: b_p(m) ^ b_q(m)))
+
+
+def _Fc(x: int) -> int:
+    return tower().F_of[x]
+
+
+@lru_cache(maxsize=1)
+def norm_f() -> Bilinear:
+    """N(D) = u^2 + t u v + n v^2 in K-coordinates; A = D, B = a copy of D,
+    both 12 bits in the polynomial basis. Products: one K-product."""
+    T = tower()
+    def u_of(x): return K_val(_Fc(x) & 63)
+    def v_of(x): return K_val(_Fc(x) >> 6)
+    def target(a, b):
+        return T.K_of[mul(T.t, mul(u_of(a), v_of(b)))]
+    pu = _pull(lambda x: _Fc(x) & 7, 12); qu = _pull(lambda x: (_Fc(x) >> 3) & 7, 12)
+    pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
+    lin = [0] * 6
+    for i in range(12):
+        x = 1 << i
+        w = T.K_of[mul(u_of(x), u_of(x)) ^ mul(T.n, mul(v_of(x), v_of(x)))]
+        for k in range(6):
+            if (w >> k) & 1:
+                lin[k] |= 1 << i
+    return make(_kmul_prods(pu, qu, pv, qv), 12, 12, target, lin)
+
+
+@lru_cache(maxsize=1)
+def norm_k() -> Bilinear:
+    """N2(c) = p^2 + t2 p q + n2 q^2 in L-coordinates; A = c, B = a copy,
+    both 6-bit K-coordinates. Products: one L-product."""
+    T = tower()
+    def target(a, b):
+        return T.L_of[mul(T.t2, mul(L_val(a & 7), L_val(b >> 3)))]
+    lin = [0] * 3
+    for i in range(6):
+        p, q = L_val((1 << i) & 7), L_val((1 << i) >> 3)
+        w = T.L_of[mul(p, p) ^ mul(T.n2, mul(q, q))]
+        for k in range(3):
+            if (w >> k) & 1:
+                lin[k] |= 1 << i
+    return make(_kar(lambda m: m, lambda m: m << 3), 6, 6, target, lin)
+
+
+@lru_cache(maxsize=1)
+def cube_l() -> Bilinear:
+    """d^3 = d^2 d in L; A = a copy of d, B = d (3-bit L-coordinates)."""
+    T = tower()
+    def target(a, b):
+        return T.L_of[mul(mul(L_val(a), L_val(a)), L_val(b))]
+    sq = _pull(lambda x: T.L_of[mul(L_val(x), L_val(x))], 3)
+    return make(_kar(sq, lambda m: m), 3, 3, target)
+
+
+@lru_cache(maxsize=1)
+def conj_mul() -> Bilinear:
+    """conj2(c) g = c^8 g in K-coordinates; A = c (6-bit K), B = g (3-bit L)."""
+    T = tower()
+    def target(a, b):
+        return T.K_of[mul(pw(K_val(a), 8), L_val(b))]
+    def p_plus_t2q(x):
+        return T.L_of[L_val(x & 7) ^ mul(T.t2, L_val(x >> 3))]
+    pa = _pull(p_plus_t2q, 6)
+    qa = _pull(lambda x: x >> 3, 6)
+    return make(_kar(pa, lambda m: m) + _kar(qa, lambda m: m), 6, 3, target)
+
+
+@lru_cache(maxsize=1)
+def y_map() -> Bilinear:
+    """(Omega W)^64 in the polynomial basis; A = Omega (12 bits, polynomial
+    basis), B = W (6-bit K-coordinates). Products: two K-products."""
+    def target(a, b):
+        return pw(mul(a, K_val(b)), 64)
+    pu = _pull(lambda x: _Fc(x) & 7, 12); qu = _pull(lambda x: (_Fc(x) >> 3) & 7, 12)
+    pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
+    bp, bq = (lambda m: m), (lambda m: m << 3)
+    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+
+
+@lru_cache(maxsize=1)
+def sq3_cols() -> list[int]:
+    """Columns of d -> d^2 on GF(8)'s 3-bit coordinates."""
+    T = tower()
+    return [T.L_of[mul(L_val(1 << i), L_val(1 << i))] for i in range(3)]
+
+
+@lru_cache(maxsize=1)
+def sq3_inv_cols() -> list[int]:
+    """Columns of the inverse of squaring on GF(8): d -> d^4 (d^8 = d)."""
+    T = tower()
+    return [T.L_of[pw(L_val(1 << i), 4)] for i in range(3)]

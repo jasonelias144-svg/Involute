@@ -16,16 +16,22 @@ the final account is honest whatever the result.
 
 | Week | Founder's hours | Submissions | Kaggle CPU hours | Notes |
 |---|---|---|---|---|
-| 2026-11-23 | | 0 | | Rules accepted; repository set up |
+| 2026-11-23 | | 0 | about 1 | Rules accepted; repository set up; the reference and the public best verified |
 
 ## Verified results, by task
 
 Every row passed the official verifier; the salts it passed under are
-named.
+named. Rows marked "not ours" are others' public work, checked by us as a
+baseline; they are not results of this project. The `dqi` and `dfthcsos`
+ratios use the reference costs in the companion paper and the verifier's
+scoring notes; we have not run those two reference circuits ourselves.
 
 | Date | Task | Cost | Ratio to the reference | Salts | Circuit | Idea from |
 |---|---|---|---|---|---|---|
 | 2026-11-23 | `invsqrt` | 2,076,774 (260 qubits × 7,987.6 Toffoli-equivalents: 7,735 Toffolis, 1 T, 37 rotations) | 1.00 | the empty default and `involute-check-1`, both at the official 64 shots per input (200,540,928 shots) | the competition's reference circuit (SHA-256 e2bf8eb6…) | Google (the reference); a check of our verifier, which matches the companion paper's numbers exactly |
+| 2026-11-23 | `invsqrt` | 60,955 (37 qubits × 1,647.4: 1,406.3 Toffolis mean, 8.5 T, 33 rotations) | 34.07 | the empty default and `involute-check-1`, official shots | the best public submission (SHA-256 d2148a7c…), worst error 99.95% of tolerance at x = 252 | public notebooks under Apache 2.0, assembled in the notebook "VQCC 33.102 LB \| DAG Splicing & Visual Guide", whose lineage table names the authors; not ours |
+| 2026-11-23 | `dqi` | 3.050 × 10¹¹ (900 qubits; 316,131 Toffolis mean; R = 1.191) | about 80.1 | the empty default (0 failures) and `involute-check-1` (1 failure in 102,400; R = 1.197) | the best public submission (SHA-256 4b572141…) | the same; not ours |
+| 2026-11-23 | `dfthcsos` | 2.525 × 10⁸ (λ_eff 46.92 × 13,290 Toffolis × 405 qubits; b_rot = 7, J = 5) | 13.29 | both | the best public submission (SHA-256 ae5bbee8…) | the same; not ours |
 
 ## Ideas and their outcomes
 

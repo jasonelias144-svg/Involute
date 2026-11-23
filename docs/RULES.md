@@ -50,9 +50,10 @@ The rules page is the authority; this is our summary of what we must keep.
   - So every submission's code may already be under an open-source
     licence (Apache 2.0, the one the website names), or only a winner's.
     Either way, the CC0 dedication when this repository becomes public
-    is compatible: CC0 adds permissions and takes none away. Which
-    licence the project uses is the founder's decision (an open question
-    in `STATUS.md`).
+    is compatible: CC0 adds permissions and takes none away.
+  - **Decided** by the founder, 2026-11-23 (`STATUS.md`): the repository
+    stays CC0, and submitted code is licensed under Apache 2.0 as the
+    rules ask.
 - A winner delivers the code with documentation good enough to
   reproduce it.
 - The milestone and longest-leader prizes need public notebooks. The

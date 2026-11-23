@@ -17,20 +17,18 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Claude: the reading list, notes on all six papers (this pull request,
-  `docs/references/`)
-- Claude: the public best `invsqrt` circuit under two salts, on Kaggle's
-  machines (running); then taking it apart. The verifier itself is shown
-  to work: the reference `invsqrt` circuit passes under two salts at the
-  official shot count, with the companion paper's exact numbers
-  (`docs/LEDGER.md`).
+- Claude: the founder's decisions recorded, and the public best's
+  verification in the ledger (this pull request)
+- Claude: Involute listed in the handbook's registry (P9), as private
+- Claude: reading the parallel study (arXiv:2610.22367), then taking
+  apart the public best `invsqrt` circuit (37 qubits)
 
 ## Next
 
-1. **Days 1 to 4: set up.** The official verifiers running on Kaggle's
-   machines; the public best (33.10 on 2026-11-23) reproduced and checked
-   under several salts; one test submission, with the founder's go-ahead,
-   to prove the pipeline.
+1. **Days 1 to 4: set up.** Done: the official verifiers run on Kaggle's
+   machines, and the public best (33.10) passes under two salts
+   (`docs/LEDGER.md`). Left: one test submission, with the founder's
+   go-ahead, to prove the pipeline.
 2. **Days 5 to 14: `invsqrt` (phasing by 1/√x),** the smallest and
    fastest to check. Target: the public best on it beaten. Then the
    first briefs for ChatGPT, DeepSeek and Gemini.
@@ -43,31 +41,35 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
    produces (`unit/DESIGN.md`, "The quantum form"), checked and priced in
    Toffolis × qubits by 2027-01-20.
 
-Decision points on day 14 and day 30 (`docs/PLAN.md`). Also: list Involute
-in the handbook's registry (P9), naming it private.
+Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
 - For the founder: a standing go-ahead for verified submissions that the
   technical lead reports, or a go-ahead for each one (asked 2026-11-23).
-- For the founder: the rules may already license every submission's code
-  under Apache 2.0, not only a winner's (`docs/RULES.md`, "If we win
-  anything"). CC0 when public is compatible either way. Recommendation:
-  keep CC0 for the repository, and accept Apache 2.0 for submitted code
-  as the rules ask.
-- For the founder: the repository's settings. The handbook (P9) asks for
-  squash merges only and branches deleted after merging; now all three
-  merge methods are allowed and branches are kept. Recommendation: set
-  them as P9 asks (Settings, General: allow squash merging only; turn on
-  "Automatically delete head branches").
-- For the founder: the repository's first commit carries an email
-  address; before the repository becomes public, decide whether that
-  matters. Recommendation: leave it, as in the founder's other public
-  repositories, unless the founder wants it gone; removing it means
-  rewriting the history of `main`.
+  Recommendation: a standing go-ahead for any submission that passes all
+  three official verifiers under at least two salts and beats our own
+  previous best, each reported to the founder the same day; the first,
+  a test, to be the competition's own sample submission (the reference
+  circuits), so that no one else's work goes in under our name. Choosing
+  the final two submissions stays the founder's.
 
 ## Decided
 
+- 2026-11-23, founder, on the technical lead's recommendations: "Yeah, go
+  ahead with your suggestions." Hence:
+  - **Licence:** the repository stays CC0 1.0 when it becomes public, and
+    submitted code is licensed under Apache 2.0 as the rules ask
+    (`docs/RULES.md`).
+  - **Settings:** squash merges only and head branches deleted after
+    merging, as P9 asks. The founder sets these: Claude has no access to
+    the repository's settings, and their attempts to delete merged
+    branches were refused (HTTP 403).
+  - **The first commit's email address** stays as it is.
+  - Also: the parallel study read next, and the public best `invsqrt`
+    circuit taken apart. The question of a standing go-ahead for
+    submissions had no recommendation when this was said, so it stays
+    open, now with one.
 - 2026-11-23, founder, on the competition: "Yes, definitely an attempt. I
   have been looking for something like this to attempt. Even failing would
   be a success. A three-day attempt seems unnecessarily short." Then:
@@ -106,12 +108,24 @@ in the handbook's registry (P9), naming it private.
 
 <!-- Things seen in passing, not yet acted on. -->
 
-- Nothing yet.
+- 2026-11-23: the public best's `dfthcsos` entry has λ_eff = 46.9, barely
+  below the baseline's 49.3: its 13.3× comes from the circuits and from
+  b_rot = 7, not from the factorization. The factorization lever (λ_eff
+  toward the floor's 19.2) looks unused in public.
+- 2026-11-23: the public best's `invsqrt` circuit runs at 99.95% of the
+  error tolerance (worst at x = 252), so it has no precision margin left
+  to trade.
+- 2026-11-23: under our second salt the public best's `dqi` circuit
+  failed once in 102,400 shots and still passed (R = 1.197 instead of
+  1.191). Circuits that fail rarely do fail under new salts.
 
 ## Log
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-23: the founder's decisions (#3): CC0 and Apache 2.0, settings,
+  the first commit; the public best verified under two salts, in the
+  ledger.
 - 2026-11-23: the reading list (#2): notes on the six papers in
   `docs/references/`; the reference `invsqrt` cost in the ledger.
 - 2026-11-23: the repository set up (#1): governance, the plan, the

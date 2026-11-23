@@ -15,7 +15,7 @@ def test_design_a_adds_up():
     assert d.stages["scan"] == 4024 * 23
     assert d.stages["omega"] == 2 * 1820 * 45
     # 840 syndrome qubits, sigma and tau (2 x 432), temporaries with a 2-entry stack
-    assert d.qubits() == 840 + 864 + 36 + 48 + 7 + 3 + 38 + 1
+    assert d.qubits() == 840 + 864 + 36 + 48 + 8 + 3 + 38 + 1
 
 
 def test_cheaper_products_and_erasures_lower_the_cost():

@@ -1,0 +1,61 @@
+"""Design A's stages after the locator, traced: sigma normalised and omega in
+place agree with the classical model, and everything undoes cleanly."""
+import random
+
+import numpy as np
+
+from vqcc.build import Builder
+from vqcc.dqi_bm import batch_syndromes
+from vqcc.dqi_bm_circuit import Layout, forward, reverse
+from vqcc.dqi_model import GF, berlekamp_massey
+from vqcc.dqi_stages import normalise, omega, unnormalise, unomega
+from vqcc.kmx import parse_lines, run
+
+
+def _word(q, reg):
+    return sum(q[x] << i for i, x in enumerate(reg))
+
+
+def _x(S, s):
+    x = 0
+    for j, reg in enumerate(S):
+        for i, qb in enumerate(reg):
+            x |= ((int(s[j]) >> i) & 1) << qb
+    return x
+
+
+def test_normalise_and_omega_then_undo():
+    gf = GF()
+    b = Builder()
+    S = [b.alloc(12) for _ in range(70)]
+    L = Layout.alloc(b, S)
+    deferred = forward(b, L)
+    s_regs = normalise(b, L.sigma)
+    omega(b, s_regs, S)
+    mid = len(b.lines)
+    unomega(b, s_regs, S)
+    L.sigma = unnormalise(b, s_regs)
+    reverse(b, L, deferred)
+    b.x(L.sigma[0][0])
+    b.x(L.tau[0][0])
+    ops = parse_lines(b.to_kmx().splitlines())
+    ops_mid = parse_lines(b.to_kmx().splitlines()[: len(b.to_kmx().splitlines()) - (len(b.lines) - mid)])
+    rng = np.random.default_rng(5)
+    for w in (3, 30, 35):
+        s = batch_syndromes(gf, rng, w, 1)[0]
+        loc = berlekamp_massey(gf, s) + [0] * 36
+        om = [0] * 70
+        for i in range(70):
+            for j in range(min(i, 35) + 1):
+                om[i] ^= gf.mul(loc[j], int(s[i - j]))
+        q, _, _ = run(ops_mid, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes="random",
+                      rng=random.Random(w))
+        assert [_word(q, reg) for reg in s_regs[1:]] == loc[1:36]
+        assert [_word(q, reg) for reg in S] == om
+        assert all(v == 0 for v in om[35:])
+        for outcomes in (("random", "zero", "one") if w == 30 else ("random",)):
+            q, phase, tof = run(ops, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes=outcomes,
+                                rng=random.Random(w + 1))
+            assert [_word(q, reg) for reg in S] == [int(v) for v in s]
+            assert not any(q[840:]) and phase % 2 == 0
+    assert tof == 353_238 + 166_760 and b.num_qubits == 1_864

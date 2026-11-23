@@ -18,7 +18,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   cube root of our `invsqrt` ratio, as expected: v1 scored 1.78529; the
   sample, 1.00000
 - Version: none
-- Last check: 2026-11-23, the 141 tests pass (`python -m pytest -q`)
+- Last check: 2026-11-23, the 155 tests pass (`python -m pytest -q`)
 
 ## Now
 
@@ -59,8 +59,15 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   concentrated at the likeliest weight). Structured inputs do break it. Design A, priced (`vqcc/dqi_costs.py`): about 711k
   Toffolis and 1,838 qubits, about 8.5 times the reference (the board
   from 1.81 to about 3.7), estimates. The larger lever is qubits: the public
-  decoders work at 900. Next: design A's gadgets, starting with the
-  GF(2¹²) product, built and traced here with our own builder
+  decoders work at 900. Design A's gadgets are built and traced
+  (`docs/analysis/dqi-design-a.md`): the GF(2¹²) product in 44 Toffolis
+  (the reference paper's takes 51) and the inverse in 220, both also run
+  clean in kickmix on Kaggle; Berlekamp–Massey forward and back (353k
+  Toffolis, 1,864 qubits); σ normalised and ω written over the syndromes
+  (167k). Next: Ψ = 1/σ′ at the roots (space-limited, see the note), the
+  scan with the classical masks, then the whole circuit on Kaggle. In
+  parallel, a decoder inside the syndrome registers (design B), put to
+  ChatGPT and Gemini as precise questions (`docs/briefs/`)
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact

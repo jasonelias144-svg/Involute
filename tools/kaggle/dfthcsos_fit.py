@@ -10,18 +10,21 @@ B. Factorizations of a few shapes (R, B, C) trained with the hosts' trainer
 C. Each encoded at 10 down to 7 bits and judged; then its weights refit with
    the two-body vectors frozen at their 7-bit decoded values, and judged.
 
+On a GPU it trains four shapes; on a CPU (no GPU to be had), only the
+first, with longer time boxes. The refit is time-boxed too.
+
 Costs are for our own loaders (one unary-iteration lookup per batch, rows - 2
 Toffolis each way, the widest batch under the 128-qubit cap), with the
 verifier's own heuristic_costs for the rest. Results: /kaggle/working/fit1.json
 and one .npz per factorization (competition-derived; kept out of the repo).
 """
-import glob, json, math, pathlib, sys, time, traceback
+import glob, json, math, pathlib, subprocess, sys, time, traceback
 
 import numpy as np
 
 OUT = pathlib.Path("/kaggle/working")
 T0 = time.time()
-BUDGET = 5.0 * 3600              # seconds for the whole run
+BUDGET = 5.0 * 3600              # seconds for the whole run (10.5 h on a CPU, below)
 LOG = {"stages": {}, "notes": []}
 
 
@@ -115,7 +118,22 @@ stage("A_reference_sweep", stage_a)
 import jax  # noqa: E402
 import jax.numpy as jnp  # noqa: E402
 
-LOG["jax"] = {"version": jax.__version__, "devices": [str(d) for d in jax.devices()]}
+try:
+    import optax  # noqa: E402,F401
+except ImportError:  # only with the internet on
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "optax"], check=True)
+    import optax  # noqa: E402,F401
+ON_GPU = jax.default_backend() != "cpu"
+if ON_GPU:
+    SHAPES = [(9, 127, 46), (9, 63, 60), (8, 127, 52), (18, 63, 30)]
+    PILOT, MAIN_MINUTES, REFIT_MINUTES = 2000, 45, 60
+else:
+    BUDGET = 10.5 * 3600
+    SHAPES = [(9, 127, 46)]
+    PILOT, MAIN_MINUTES, REFIT_MINUTES = 500, 180, 180
+LOG["jax"] = {"version": jax.__version__, "devices": [str(d) for d in jax.devices()],
+              "optax": optax.__version__, "on_gpu": ON_GPU, "shapes": SHAPES,
+              "pilot_epochs": PILOT, "main_minutes": MAIN_MINUTES, "refit_minutes": REFIT_MINUTES}
 say("jax", LOG["jax"])
 from dfthc import df_thc_sga  # noqa: E402
 from dfthc.train_df_thc_sga import Initialize, Params, Train  # noqa: E402
@@ -145,11 +163,13 @@ def fit_shape(R, B, C, minutes):
     rec = {"R_B_C": [R, B, C]}
     params = {**Params("Qaggle", R, B, C, 76, 0), **SHIFT}
     t = time.time()
-    params, rec["pilot"] = train(params, 2000, SHIFT, 0.010)
-    per_epoch = (time.time() - t) / 2000
-    epochs = int(min(300_000, max(2000, minutes * 60 / per_epoch)) // 1000 * 1000)
+    params, rec["pilot"] = train(params, PILOT, SHIFT, 0.010)
+    per_epoch = (time.time() - t) / PILOT
+    epochs = int(min(300_000, max(1000, minutes * 60 / per_epoch)) // 1000 * 1000)
+    refit_epochs = int(min(20_000, max(1000, REFIT_MINUTES * 60 / per_epoch)) // 1000 * 1000)
     rec["pilot_seconds_per_epoch_upper"] = per_epoch
     rec["epochs"] = epochs
+    rec["refit_epochs"] = refit_epochs
     say(f"shape {R},{B},{C}: pilot {rec['pilot']}, main {epochs} epochs")
     params, rec["trained"] = train(params, epochs, SHIFT, 0.010)
     fact = as_np(params)
@@ -167,7 +187,7 @@ def fit_shape(R, B, C, minutes):
         vecs = words_to_vectors(words2, TREE, b).reshape(R, B, 76)
         frozen = {**SHIFT, "U": jnp.asarray(vecs, dtype=df_thc_sga.dtype)}
         start = {**{k: jnp.asarray(fact[k], dtype=df_thc_sga.dtype) for k in ("W", "H2_I")}, **frozen}
-        p2, v2 = train(start, 20_000, frozen, 0.017)
+        p2, v2 = train(start, refit_epochs, frozen, 0.017)
         f2 = as_np(p2)
         f2["U"] = vecs
         np.savez(OUT / f"fit1_{R}_{B}_{C}_refit{b}.npz", **f2)
@@ -179,12 +199,12 @@ def fit_shape(R, B, C, minutes):
     return rec
 
 
-SHAPES = [(9, 127, 46), (9, 63, 60), (8, 127, 52), (18, 63, 30)]
-for R, B, C in SHAPES:
+for k, (R, B, C) in enumerate(SHAPES):
     left = BUDGET - (time.time() - T0)
     if left < 40 * 60:
         LOG["notes"].append(f"stopped before {R},{B},{C}: {left:.0f} s left")
         break
-    stage(f"B_C_{R}_{B}_{C}", lambda: fit_shape(R, B, C, minutes=min(45, (left / 60 - 30) / 2)))
+    minutes = min(MAIN_MINUTES, max(10, (left / 60 - 30 - REFIT_MINUTES) / (len(SHAPES) - k)))
+    stage(f"B_C_{R}_{B}_{C}", lambda: fit_shape(R, B, C, minutes=minutes))
 say("done")
 save()

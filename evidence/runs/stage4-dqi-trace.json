@@ -1,0 +1,557 @@
+{
+ "started": "2026-11-24T15:12:55Z",
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+ "published": {
+  "path_tail": "dqi.kmb",
+  "sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "sha256_listed": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "num_qubits": 890,
+  "num_bits": 97519,
+  "num_registers": 4165,
+  "num_instructions": 105702547,
+  "num_toffoli_like": 359597,
+  "kinds": {
+   "NEG": 64,
+   "BIT_INVERT": 46522528,
+   "BIT_STORE0": 12708475,
+   "BIT_STORE1": 91616,
+   "X": 115916,
+   "Z": 57226,
+   "R": 49285,
+   "HMR": 72073,
+   "CX": 31964756,
+   "CZ": 556447,
+   "SWAP": 587288,
+   "CCX": 353337,
+   "CCZ": 6260,
+   "POP_CONDITION": 6308638,
+   "PUSH_CONDITION": 6308638
+  },
+  "registers_summary": "4,165 registers (the full lists are left out of this copy): S0..S69, 12 qubits each, S_i holding qubits 12i..12i+11 (qubits 0..839); E0..E4094, 12 classical bits each (the masks)"
+ },
+ "archive": {
+  "repacked": true,
+  "members": 630
+ },
+ "sources_checked": 630,
+ "emit": {
+  "code": 0,
+  "seconds": 641.8
+ },
+ "events": {
+  "count": 14,
+  "tagged": 14,
+  "live_Q_agree": 14,
+  "where": [
+   "full_emit:builder"
+  ],
+  "errors": []
+ },
+ "calls_meta": {
+  "mode": "sys.monitoring",
+  "tags": 241800,
+  "calls": 120900,
+  "capped": 0,
+  "mismatch": 0,
+  "unwinds": 56,
+  "errors": [],
+  "maxd": 4,
+  "deepd": 8,
+  "deep": [
+   "axis_closing",
+   "axis_prefix",
+   "close_gauge",
+   "closing",
+   "connect_pair",
+   "divide_pair_prefix",
+   "emit_closing",
+   "emit_prefix",
+   "emit_scan",
+   "extraction_closing",
+   "extraction_prefix",
+   "first3_closing",
+   "first3_prefix",
+   "input_prefix",
+   "inverse_closed",
+   "inverse_deferred",
+   "local_closing",
+   "local_prefix",
+   "node_view",
+   "open_gauge",
+   "pair_query",
+   "prefix",
+   "repay_source_masks",
+   "stage",
+   "synthesis_closing",
+   "synthesis_prefix"
+  ],
+  "done": true,
+  "per_code": 25000,
+  "code_capped": {
+   "GaugeLender.__getattr__@gauge_park_lender.py:33": 54478,
+   "scale_mask@adaptive_gauge64.py:125": 23306
+  }
+ },
+ "receipt": {
+  "status": "EMITTED_MERGED_RAW_PENDING_FINISH_AND_CHECKS",
+  "raw_static_T": 359597,
+  "Q": 890,
+  "parts": [
+   "61A",
+   "62A",
+   "62B",
+   "62C",
+   "63A",
+   "65A",
+   "66A",
+   "66B",
+   "67A",
+   "67B",
+   "68A",
+   "68B",
+   "P4B",
+   "P4O",
+   "P4P",
+   "P4R",
+   "P4S",
+   "P4V",
+   "P4AD",
+   "P4AE",
+   "P4AI",
+   "P4BL",
+   "P4BM",
+   "P4BN",
+   "69H",
+   "69I",
+   "ALL183",
+   "70B1",
+   "70B2",
+   "70B3",
+   "70B4",
+   "70B5",
+   "70B6"
+  ]
+ },
+ "tagged_raw": {
+  "num_qubits": 890,
+  "num_instructions": 105923721,
+  "num_toffoli_like": 359597,
+  "kinds": {
+   "NEG": 64,
+   "BIT_INVERT": 46522528,
+   "BIT_STORE0": 12708475,
+   "BIT_STORE1": 91616,
+   "X": 115916,
+   "Z": 57226,
+   "R": 49285,
+   "HMR": 72073,
+   "CX": 31944116,
+   "CZ": 556447,
+   "SWAP": 587288,
+   "CSWAP": 10320,
+   "CCX": 343017,
+   "CCZ": 6260,
+   "INFO_TAG": 241814,
+   "POP_CONDITION": 6308638,
+   "PUSH_CONDITION": 6308638
+  },
+  "registers_equal_published": true
+ },
+ "identity": {
+  "tags": 241814,
+  "cswap_in_raw": 10320,
+  "instructions_without_tags_plus_lowering": 105702547,
+  "published_instructions": 105702547,
+  "toffoli_like_raw": 359597,
+  "generator_raw_static_T": 359597,
+  "published_toffoli_like": 359597,
+  "holds": true
+ },
+ "profile": {
+  "code": 0,
+  "seconds": 318.9,
+  "stdout": "instructions 105923721 toffoli-like 359597 tags 241814\n",
+  "stderr": ""
+ },
+ "stages": [
+  {
+   "segment": 0,
+   "ends_at_tag": "@stage:0:hybrid_adaptive_mask_gauge",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 59800161,
+   "hmr": 0
+  },
+  {
+   "segment": 1,
+   "ends_at_tag": "@stage:1:repeated_first3_prefix",
+   "toffoli_like": 1171,
+   "conditioned": 0,
+   "instructions": 390447,
+   "hmr": 421
+  },
+  {
+   "segment": 2,
+   "ends_at_tag": "@stage:2:repeated_axis_prefix",
+   "toffoli_like": 55823,
+   "conditioned": 0,
+   "instructions": 3819933,
+   "hmr": 3638
+  },
+  {
+   "segment": 3,
+   "ends_at_tag": "@stage:3:repeated_local_prefix",
+   "toffoli_like": 6354,
+   "conditioned": 0,
+   "instructions": 212352,
+   "hmr": 257
+  },
+  {
+   "segment": 4,
+   "ends_at_tag": "@stage:4:odd_border_and_elimination",
+   "toffoli_like": 29577,
+   "conditioned": 0,
+   "instructions": 5021574,
+   "hmr": 1028
+  },
+  {
+   "segment": 5,
+   "ends_at_tag": "@stage:5:odd_full_preimage",
+   "toffoli_like": 53217,
+   "conditioned": 0,
+   "instructions": 3018381,
+   "hmr": 6218
+  },
+  {
+   "segment": 6,
+   "ends_at_tag": "@stage:6:raw_boundary",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 2064,
+   "hmr": 0
+  },
+  {
+   "segment": 7,
+   "ends_at_tag": "@stage:7:hybrid_finish_prefix",
+   "toffoli_like": 1752,
+   "conditioned": 0,
+   "instructions": 433414,
+   "hmr": 408
+  },
+  {
+   "segment": 8,
+   "ends_at_tag": "@stage:8:hybrid_shared_finish_return",
+   "toffoli_like": 51559,
+   "conditioned": 0,
+   "instructions": 10330528,
+   "hmr": 44078
+  },
+  {
+   "segment": 9,
+   "ends_at_tag": "@stage:9:shared_seam_undo_odd_full_preimage",
+   "toffoli_like": 1470,
+   "conditioned": 0,
+   "instructions": 64366,
+   "hmr": 24
+  },
+  {
+   "segment": 10,
+   "ends_at_tag": "@stage:10:shared_seam_restored_raw_inputs",
+   "toffoli_like": 54234,
+   "conditioned": 0,
+   "instructions": 4053315,
+   "hmr": 6750
+  },
+  {
+   "segment": 11,
+   "ends_at_tag": "@stage:11:repeated_local_return",
+   "toffoli_like": 37193,
+   "conditioned": 0,
+   "instructions": 5372520,
+   "hmr": 3876
+  },
+  {
+   "segment": 12,
+   "ends_at_tag": "@stage:12:repeated_first3_return",
+   "toffoli_like": 67247,
+   "conditioned": 0,
+   "instructions": 8162032,
+   "hmr": 5375
+  },
+  {
+   "segment": 13,
+   "ends_at_tag": "@stage:13:hybrid_all_original_inputs_restored",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 5242632,
+   "hmr": 0
+  },
+  {
+   "segment": 14,
+   "ends_at_tag": "(after the last stage line)",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 2,
+   "hmr": 0
+  }
+ ],
+ "calls": {
+  "measured": 120900,
+  "missing_tags": 0,
+  "duplicate_tags": 0,
+  "meta": {
+   "mode": "sys.monitoring",
+   "tags": 241800,
+   "calls": 120900,
+   "capped": 0,
+   "mismatch": 0,
+   "unwinds": 56,
+   "errors": [],
+   "maxd": 4,
+   "deepd": 8,
+   "deep": [
+    "axis_closing",
+    "axis_prefix",
+    "close_gauge",
+    "closing",
+    "connect_pair",
+    "divide_pair_prefix",
+    "emit_closing",
+    "emit_prefix",
+    "emit_scan",
+    "extraction_closing",
+    "extraction_prefix",
+    "first3_closing",
+    "first3_prefix",
+    "input_prefix",
+    "inverse_closed",
+    "inverse_deferred",
+    "local_closing",
+    "local_prefix",
+    "node_view",
+    "open_gauge",
+    "pair_query",
+    "prefix",
+    "repay_source_masks",
+    "stage",
+    "synthesis_closing",
+    "synthesis_prefix"
+   ],
+   "done": true,
+   "per_code": 25000,
+   "code_capped": {
+    "GaugeLender.__getattr__@gauge_park_lender.py:33": 54478,
+    "scale_mask@adaptive_gauge64.py:125": 23306
+   }
+  },
+  "toffoli_like_total": 359597
+ },
+ "full_emit": [
+  {
+   "s": 0,
+   "n": "emit",
+   "f": "build_hybrid.py",
+   "toff": 359597,
+   "toff_if": 0,
+   "hmr": 72073,
+   "instr": 105681907,
+   "q": 840,
+   "qx": 840
+  }
+ ],
+ "full_emit_children": [
+  {
+   "s": 1,
+   "n": "Provider.open_gauge",
+   "f": "adaptive_pool.py",
+   "l": 182,
+   "a": {},
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 59772594,
+   "q": 840,
+   "qx": 840
+  },
+  {
+   "s": 13783,
+   "n": "main.<locals>.stage",
+   "f": "strict_d68_p4bs.py",
+   "l": 3038,
+   "a": {
+    "label": "hybrid_adaptive_mask_gauge"
+   },
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 0,
+   "q": 840,
+   "qx": 840
+  },
+  {
+   "s": 13784,
+   "n": "install.<locals>.prefix",
+   "f": "designp4ae_endpoint_flag_refit.py",
+   "l": 44,
+   "a": {},
+   "toff": 91348,
+   "toff_if": 0,
+   "hmr": 5292,
+   "instr": 9333776,
+   "q": 840,
+   "qx": 865
+  },
+  {
+   "s": 15307,
+   "n": "make_d61a_outer_finish_seam.<locals>.emit_outer_prefix_d61a",
+   "f": "design61_outer_finish_seam_upgrade.py",
+   "l": 139,
+   "a": {
+    "fused": false
+   },
+   "toff": 54794,
+   "toff_if": 0,
+   "hmr": 6270,
+   "instr": 3054102,
+   "q": 865,
+   "qx": 865
+  },
+  {
+   "s": 52221,
+   "n": "make_d61a_outer_finish_seam.<locals>.emit_finish_prefix_d61a",
+   "f": "design61_outer_finish_seam_upgrade.py",
+   "l": 186,
+   "a": {},
+   "toff": 1752,
+   "toff_if": 0,
+   "hmr": 408,
+   "instr": 421922,
+   "q": 865,
+   "qx": 865
+  },
+  {
+   "s": 57962,
+   "n": "main.<locals>.stage",
+   "f": "strict_d68_p4bs.py",
+   "l": 3038,
+   "a": {
+    "label": "hybrid_finish_prefix"
+   },
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 0,
+   "q": 865,
+   "qx": 865
+  },
+  {
+   "s": 57963,
+   "n": "install.<locals>.emit",
+   "f": "designp4o_parallel_gold_ends.py",
+   "l": 719,
+   "a": {},
+   "toff": 45834,
+   "toff_if": 0,
+   "hmr": 42320,
+   "instr": 9561331,
+   "q": 865,
+   "qx": 865
+  },
+  {
+   "s": 104500,
+   "n": "make_d61a_outer_finish_seam.<locals>.emit_finish_closing_keep_inverse_d61a",
+   "f": "design61_outer_finish_seam_upgrade.py",
+   "l": 250,
+   "a": {},
+   "toff": 5725,
+   "toff_if": 0,
+   "hmr": 1758,
+   "instr": 670610,
+   "q": 865,
+   "qx": 877
+  },
+  {
+   "s": 107255,
+   "n": "main.<locals>.stage",
+   "f": "strict_d68_p4bs.py",
+   "l": 3038,
+   "a": {
+    "label": "hybrid_shared_finish_return"
+   },
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 0,
+   "q": 877,
+   "qx": 877
+  },
+  {
+   "s": 107256,
+   "n": "make_d68a_seam_closing.<locals>.outer_closing_with_inverse_d68a",
+   "f": "design68_seam_wth_q889_upgrade.py",
+   "l": 100,
+   "a": {},
+   "toff": 55704,
+   "toff_if": 0,
+   "hmr": 6774,
+   "instr": 4093758,
+   "q": 877,
+   "qx": 865
+  },
+  {
+   "s": 119217,
+   "n": "NoOpGaugeCarrier.clean_boundary",
+   "f": "no_loan_axis_middle.py",
+   "l": 36,
+   "a": {},
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 0,
+   "q": 865,
+   "qx": 865
+  },
+  {
+   "s": 119219,
+   "n": "emit_closing",
+   "f": "reopen_full_repeated_key.py",
+   "l": 104,
+   "a": {},
+   "toff": 104440,
+   "toff_if": 0,
+   "hmr": 9251,
+   "instr": 13784815,
+   "q": 865,
+   "qx": 840
+  },
+  {
+   "s": 120819,
+   "n": "Provider.close_gauge",
+   "f": "adaptive_pool.py",
+   "l": 191,
+   "a": {},
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 4988999,
+   "q": 840,
+   "qx": 840
+  },
+  {
+   "s": 120899,
+   "n": "main.<locals>.stage",
+   "f": "strict_d68_p4bs.py",
+   "l": 3038,
+   "a": {
+    "label": "hybrid_all_original_inputs_restored"
+   },
+   "toff": 0,
+   "toff_if": 0,
+   "hmr": 0,
+   "instr": 0,
+   "q": 840,
+   "qx": 840
+  }
+ ],
+ "finished": "2026-11-24T15:30:29Z"
+}

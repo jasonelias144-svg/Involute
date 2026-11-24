@@ -82,5 +82,190 @@ Confidence: high on the form a·s + b, low on a and b.
 
 ## Measurement
 
-To follow: the trace with tags at function entry and exit, and the gap to
-each prediction.
+Kaggle run "Involute stage 4 dqi calls" (version 1, 2026-11-24 15:12 to
+15:30 UTC, script `tools/kaggle/stage4_trace.py`, SHA-256 f0e45905…).
+Its records are in `evidence/runs/` (`stage4-dqi-*`), and
+`tools/stage4_parts.py` turns them into every figure below.
+
+### Method
+
+The decoder was built again from its generator, as in stage 3, under a
+wrapper of ours. Inside the generator's full emit, the wrapper added an
+`INFO_TAG` to the circuit when a function of the generator started and
+when it returned (Python's `sys.monitoring`; Python 3.13 on Kaggle).
+That covered every call down to depth 4 below the full emit, and calls
+of 26 named functions (the key equation's pieces) down to depth 8. A
+call's cost is the count of Toffoli-like gates between its two tags. The
+stage lines were tagged too, as in stage 3.
+
+### Checks
+
+- **The tags change nothing else.** With the tags removed and the
+  Fredkin lowering applied, the instruction count is the published
+  file's (105,702,547). The Toffoli-like count is 359,597, as the
+  generator says, and the registers equal the published file's.
+- **The Toffolis between stage lines equal stage 3's,** in all 15
+  segments. (Their instruction counts differ by this run's function
+  tags.) At each of the 14 stage lines, the live-qubit count the
+  generator printed equals the builder's.
+- **Every tagged call was closed.** 120,900 calls were tagged and
+  measured, with no tag missing or repeated. 56 calls ended in an
+  exception, and the wrapper closed them.
+- **Two helpers reached the cap** of 25,000 tagged calls per function:
+  an attribute lookup in the gauge's lender and a mask-scaling helper in
+  the gauge. Their tagged calls have no Toffoli gates, and the calls past
+  the cap are counted in their callers.
+- **Work outside every tagged call is still counted.** A function deeper
+  than the trace followed is counted in its caller's total, and between
+  its neighbours' tags. In the forward key equation, 5,418 Toffolis lie
+  outside its tagged calls, in two pieces. The undoing has two tagged
+  calls ("endpoint queries") of the same total, 5,418. In the
+  extraction, 12,463 lie outside tagged calls.
+- **The extraction that runs is not the module's text.** The generator
+  patches it before the emit ("70B1"), so the code read before the
+  predictions was not the code that ran. The trace records what ran.
+
+### The parts at function boundaries
+
+The full emit's ten pieces, in order (the gauge's are classical bits
+only):
+
+| Work | Toffolis | Measurements (HMR) |
+|---|---:|---:|
+| Mask gauge, opened (59,772,594 instructions) | 0 | 0 |
+| Key equation, forward | 91,348 | 5,292 |
+| Converter, forward | 54,794 | 6,270 |
+| Finish, forward | 1,752 | 408 |
+| Scan (4,095 positions) | 45,834 | 42,320 |
+| Finish, undone | 5,725 | 1,758 |
+| Converter, undone | 55,704 | 6,774 |
+| Converter's carrier, cleaned | 0 | 0 |
+| Key equation, undone | 104,440 | 9,251 |
+| Mask gauge, closed (4,988,999 instructions) | 0 | 0 |
+| **All** | **359,597** | **72,073** |
+
+**Prediction 2** (the parts' shares):
+
+| Part | Predicted | Range | Measured | |
+|---|---:|---|---:|---|
+| Key equation | 52% | 48 to 58% | 54.4% (195,788) | in range |
+| Converter | 33% | 28 to 37% | 30.7% (110,498) | in range |
+| Scan alone | 12.5% | 11.5 to 13.5% | 12.7% (45,834) | in range |
+| Finish | 2.5% | 0.5 to 4% | 2.1% (7,477) | in range |
+| Mask gauge | 0 | | 0 | as predicted |
+
+The key equation gained 28,000 Toffolis from stage 3's split, and the
+converter lost them: the synthesis's forward cost, exactly 28,000
+(predicted 15,000 to 30,000). It runs after the key equation's last
+printed stage line, so stage 3 counted it in the converter's first row.
+
+**Prediction 3** (undoing over forward): the key equation 1.14
+(predicted 1.0 to 1.4), the converter 1.02 (predicted 0.8 to 1.1). Both
+are in range. But the undone totals turned out to be exactly stage 3's
+rows (37,193 + 67,247 and 1,470 + 54,234). Only the forward boundary
+moved, so stage 3's asymmetry (1.65 and 0.67) was all that one
+boundary.
+
+### Qubits 840 to 863
+
+**Prediction 1** holds as far as this trace can see:
+
+- The first instruction on qubit 840 is an X, in the forward key
+  equation; its last is an X, in the key equation's undoing.
+- All of qubits 840 to 863 are first used in the forward key equation
+  and last used in its undoing.
+- 840 qubits are live when the key equation starts and 864 when its
+  extraction starts: 24 were added before the extraction. The live count
+  returns to 840 across the undoing.
+
+Two things were not predicted:
+
+- Within 173 instructions, the 1 is copied into qubits 841 to 851
+  (their first instructions are CX gates from qubit 840, or for 843 from
+  841). So the register does not start as simply the field element 1 in
+  its first word. This trace does not say what it represents.
+- The register is erased by measurement: the last instruction on each of
+  qubits 841 to 863 is a measurement (HMR). In all, 43 of the 50 qubits
+  beyond the syndromes end with a measurement. All 50 are first used in
+  the forward key equation and last used in its undoing.
+
+The trace sees use, not allocation, so it does not prove that the same
+register is held from start to end. Between the key equation's two
+halves, the live count is at least 865 at the entry and exit of every
+tagged call.
+
+### One round: the extraction's groups
+
+The groups cost (forward):
+
+| Slot s | Toffolis | Pair queries | Their Toffolis | The rest |
+|---:|---:|---:|---:|---:|
+| 3 | 3,049 | 0 | 0 | 3,049 |
+| 5 to 15 (6 groups) | 1,433 rising by 356 a group to 3,213 | s − 3 | 178 (s − 3) | 1,077 each |
+| 17 to 29 (7 groups) | 3,617 rising by 356 a group to 5,753 | s − 3 | 178 (s − 3) | 1,125 each |
+| 31 | 5,995 | 28 | 4,984 | 1,011 |
+| **All 15** | **55,777** | **210** | **37,380** | |
+
+So T(s) = 178 (s − 3) + 1,077 for the early groups and + 1,125 for the
+late ones, exactly, apart from the first and the last group. A pair
+query costs 173 or 183 Toffolis (183 when its connection constant is
+not zero). In an early group, 780 of the 1,077 are one "reciprocal
+packet" (the division).
+
+**Prediction 4** against this:
+
+| | Predicted | Measured | |
+|---|---|---|---|
+| The form a·s + b | high confidence | exact, but with s − 3 queries, not s | right form |
+| a, one pair query | 60 to 120 | 173 or 183 | wrong: about 1.5 times the top |
+| b, early groups | 200 to 600 | 1,077 | wrong: about 1.8 times the top |
+| b, late groups | 400 to 1,200 | 1,125 | in range |
+| The 15 groups' total | 25,000 to 45,000 | 55,777 | wrong |
+| The rest of the 55,823 row | mostly the axis | the axis is 46 | wrong |
+
+The predictions read the module's loop (`for old in range(slot)`, s
+queries a group). The patched extraction that ran makes s − 3, and the
+first three slots are handled before the groups. Pricing a pair query
+at one or two field products was too low: the generator's field product
+(`xor_product`) costs 42 Toffolis a call, and a pair query costs about
+four.
+
+### The rest of the key equation
+
+- **Forward (91,348):** the first three slots 1,171; the 15 groups
+  55,777; between the extraction and the synthesis 6,400 (the axis 46,
+  two seeds 168, the 5,418 untagged, the local step 768); the synthesis
+  28,000 over 33 nodes.
+- **A synthesis node** costs about 42 Toffolis per degree of the
+  numerator: exactly 42 (d + 1) for degree d from 19 to 35, and 203 +
+  42 (d − 3) or 210 + 42 (d − 4) below, for odd and even d.
+- **Undone (104,440):** the extraction 61,433 (1.08 times its forward;
+  it makes the same 210 pair queries at the same 37,380), the synthesis
+  36,206 (1.29 times), the endpoint queries 5,418, and 1,383 in the local
+  step, seeds and axis.
+
+## What changes
+
+- **Where the Toffolis are.** The key equation is 54% of the decoder.
+  Its pair queries are 74,760 (210 forward and 210 undone, 20.8% of the
+  decoder), and the synthesis 64,206 (28,000 forward and 36,206 undone,
+  17.9%). Any cheaper decoder of ours has to price
+  these pieces first.
+- **The predicted ranking holds, and the order is no longer in doubt:**
+  key equation, converter, scan, finish.
+- **The next stage that touches `dqi`** should start from the numbers
+  here, not from the module text: the run patches what it imports, and
+  a reading of the text missed it.
+
+## Records
+
+- `evidence/runs/stage4-dqi-trace.json`: the run's record (its register
+  lists replaced by a one-line summary, as in stage 3).
+- `evidence/runs/stage4-dqi-calls.jsonl`: the 9,547 calls at depth 0 or
+  1, with Toffolis, or with a stage label, each with its running Toffoli
+  count at entry and exit (from the run's 120,900).
+- `evidence/runs/stage4-dqi-parts.json`: every figure above, from
+  `tools/stage4_parts.py`; its qubit section needs the run's profile,
+  which stays on Kaggle.
+- `evidence/runs/stage4-dqi-stage-events.jsonl`: the 14 stage lines as
+  the wrapper saw them.

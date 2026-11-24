@@ -48,9 +48,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   at 7 bits). Fit 1 (both runs done) found that training is the first
   obstacle: no shape reached the 20 mHa limit even before rounding (the
   best, (9, 127, 46), 52.2 mHa), and λ_eff came out at 62 to 74, not 47.
-  Fit 2 is not run. Next: Kaggle run "fit 1b" (started 02:05 UTC on
-  2026-11-24): whether L-BFGS, a new Adam schedule, or the larger shape
-  (12, 127, 46) gets below the limit
+  Fit 2 is not run. Fit 1b (done) found no pass either: L-BFGS gains
+  nothing, a second Adam schedule takes (9, 127, 46) to 44.0 mHa, and the
+  larger (12, 127, 46) reaches 35.8; at 12 bits the hosts' encoder adds
+  about 12 mHa in quadrature. Next: Kaggle run "fit 1c" (started 04:04
+  UTC on 2026-11-24): (15, 127, 46) and (18, 127, 46) with a longer
+  schedule. A pass at 12 bits would be about 1.45 and 1.23 times the
+  reference; from R = 23 our own training cannot beat it
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome
@@ -257,6 +261,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: `dfthcsos` fit 1b's results (no arm passes; the best,
+  (12, 127, 46), 35.8 mHa unrounded) and the fit 1c run (R = 15 and 18).
 
 - 2026-11-24: `dfthcsos` fit 1's results; fit 2 not run; the fit 1b run
   (L-BFGS, schedules, a larger shape) and its tools.

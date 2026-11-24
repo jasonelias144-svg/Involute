@@ -13,7 +13,7 @@ steered by it.
 | 1 | How far can one person with general-purpose AI assistants get on verified circuit compilation, at about $150 a month? | Every submission and verified result; resources and effort by week | `docs/LEDGER.md` |
 | 2 | How reliable are the AI collaborators' technical claims? | Every claim checked: its source, how it was checked, and whether it held, failed or could not be checked | the claims log below |
 | 3 | Does understanding first work? | Every prediction, written down and committed before its measurement, with the measurement and the gap | the prediction log below |
-| 4 | What did each task teach that carried over to the others? | The course's day notes and the spirals' look-backs | `docs/course/`, `docs/analysis/spirals.md` |
+| 4 | What did each task teach that carried over to the others? | The course's stage notes and the spirals' look-backs | `docs/course/`, `docs/analysis/spirals.md` |
 | 5 | How does the public frontier move, and what moves it? | A dated snapshot each spiral: the board, the public best per task, both our tracks | the Observe step, `docs/watch/` |
 
 ## How the data is kept

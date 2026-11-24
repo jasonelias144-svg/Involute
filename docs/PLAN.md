@@ -82,13 +82,28 @@ look back):
 4. **Act:** build; predict with our own model before measuring, and
    commit the prediction first; pass the gate; submit when a track
    improves (at most five a day). The evidence goes into `evidence/`.
-   Each day's reading and assignment are in `docs/course/`.
+   Each stage's reading and assignment are in `docs/course/`.
 5. **Look back**, on its last day: what we learned and what it changes,
    as a dated entry in `docs/analysis/spirals.md`. The next spiral's
    steps follow from it.
 
 Every day: the daily watch (`docs/watch/`), and at least one verified
 result or one recorded failure.
+
+### Pacing
+
+The founder (2026-11-24): "We need not be limited by calendar days."
+Spirals and their stages are units of work, not of time. Their dates
+are a plan, kept so that we can see whether we are ahead or behind:
+
+- when a stage's goals are met, the next stage starts at once, the same
+  day if there is time;
+- a stage that needs more time than its date gets it; the later dates
+  move, and `STATUS.md` says so;
+- what does not move: the competition's deadlines (2027-01-13 and
+  2027-01-20), the weekly renewal of Kaggle's GPU quota, and the two
+  reviews (2026-12-06 and 2026-12-22), which look at the calendar on
+  purpose, to ask whether the pace is right.
 
 ### The spirals
 

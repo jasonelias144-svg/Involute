@@ -7,16 +7,16 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-23 by Claude
+**Updated:** 2026-11-24 by Claude
 
 ## Live
 
-- Where: five submissions (`docs/LEDGER.md`). The fifth, 2026-11-23
-  22:07 UTC, carries our own `dqi` design A1 (the official verifier:
-  3.508 × 10¹², 6.97 times better than the reference, 0 failures) and
+- Where: six submissions (`docs/LEDGER.md`). The sixth, 2026-11-24
+  00:04 UTC, carries our own `dqi` design A1.1 (the official verifier:
+  3.454 × 10¹², 7.08 times better than the reference, 0 failures) and
   `invsqrt` v1.1 (351,531.65, 5.91 times), with the sample's `dfthcsos`;
-  public score 3.45271, our best. The fourth, with design A0 in place of
-  A1, scored 2.84051. Each score is the cube root of the product of our
+  public score 3.47068, our best. The fifth, with design A1, scored 3.45271; the
+  fourth, with A0, 2.84051. Each score is the cube root of the product of our
   three ratios: v1.1 alone scored 1.80776; v1, 1.78529; the sample,
   1.00000. A0's score is 0.15% below that: it implies R = 1.1967, one
   failed shot in 102,400 in the hidden evaluation, though our gate saw
@@ -86,8 +86,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   design A1.1 (#27): the counter and the stack undone earlier, and
   normalisation through the tower, take A1 to 1,829 qubits and 866,634
   Toffolis, 1.6% better (7.08 times the reference if no shot fails).
-  Its gate run ("Involute submit 7") is running; it goes in on
-  2026-11-24 if it passes. A0's hidden failure: its scan position checked
+  It passed the gate ("Involute submit 7") and was submitted on
+  2026-11-24: 3.47068, as expected. A0's hidden failure: its scan position checked
   over every D at five positions (40,960 lanes), with no failure, so the
   cause is probably a rare event in the stages A0 and A1 share, under a
   different salt; not yet known
@@ -255,6 +255,7 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: our sixth submission, with `dqi` design A1.1, recorded.
 - 2026-11-23: `dqi` design A1.1: the locator stage's counter and stack
   undone before the inverse opens, and normalisation through the tower:
   1,829 qubits, 866,634 Toffolis (#27).

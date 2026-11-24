@@ -207,7 +207,7 @@ with its README). Our reading:
   Bennett's schedules. Phases are again deferred by measurement.
 - **Where its cost goes.** The core is about 52,000 Toffolis each way,
   29% of the decoder (stage 4). The README of its latest change prices
-  steps of 38 Toffolis, checked on hundreds of exhaustive cases. The
+  steps of 38 Toffolis, checked on 266 recorded converter cases. The
   authors work at that grain.
 
 **What it means for us.**

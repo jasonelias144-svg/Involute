@@ -41,3 +41,18 @@ def test_an_unknown_marker_is_refused():
     run = subprocess.run([sys.executable, str(ROOT / "tools/kaggle/embed.py"), str(ROOT / "tools/kaggle/dfthcsos_fit2.py"),
                           str(ROOT / "vqcc/dfthcsos_words.py")], capture_output=True, text=True)
     assert run.returncode != 0 and "unfilled" in run.stderr
+
+
+def test_fit1b_carries_its_worker_unchanged():
+    import ast
+    worker = "tools/kaggle/dfthcsos_fit1b_worker.py"
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/dfthcsos_fit1b.py", worker],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout
+    assert "@@" not in run
+    held = {node.targets[0].id: node.value.value for node in ast.parse(run).body
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in ("WORKER_SRC", "WORKER_SHA")}
+    module = (ROOT / worker).read_text(encoding="utf-8")
+    assert held["WORKER_SRC"] == module
+    assert held["WORKER_SHA"] == hashlib.sha256(module.encode()).hexdigest()
+    compile(module, worker, "exec")

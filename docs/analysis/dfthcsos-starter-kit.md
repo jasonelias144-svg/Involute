@@ -249,6 +249,65 @@ the hosts' encoder. The script is as at 43d5950 (SHA-256 2ce985fa…). It
 was dry-run here end to end, with stand-ins for the kit and the verifier,
 and started at 02:05 UTC on 2026-11-24.
 
+It ended at 03:56 UTC, after 1 hour 51 minutes instead of the 3.5 hours
+planned, because L-BFGS stopped after its first chunk on every arm.
+The trainer's own figures before any rounding, and error_2 as the
+verifier judged it at 12 bits with the hosts' encoder:
+
+| Arm | Shape | Adam steps | ε_fro, mHa | Λ (Ha) | λ_eff (Ha) | error_2 at 12 bits, mHa | Ratio if it passed at 12 bits |
+|---|---|---:|---:|---:|---:|---:|---:|
+| a | (9, 127, 46) | none | 52.2 | 589 | 68.0 | 53.5 | 2.12 |
+| b | (9, 127, 46) | 270,000 | 44.0 | 568 | 66.7 | 45.7 | 2.16 |
+| c | (9, 127, 46) | 241,000 | 57.9 | 545 | 65.3 | 59.2 | 2.20 |
+| d | (12, 127, 46) | 217,000 | 35.8 | 528 | 64.3 | 37.8 | 1.75 |
+
+(The limit is 20 mHa. E_gap is at its floor, 3.93 Ha, on every arm. The
+last column uses the verifier's λ_eff at 12 bits and our plain loaders'
+T and Q.) No arm passes, at 12 bits or at 7, where error_2 is 365 to 381
+mHa. What it shows:
+
+- **L-BFGS does nothing here.** From every arm's best point, 200 steps
+  (49 to 69 seconds) changed the error by less than 0.01 mHa, so each arm
+  stopped after one chunk.
+- **Adam's schedule is worth a little.** Run again from fit 1's point
+  with the rate decaying to 10⁻⁶, b came down from 52.2 to 44.0 mHa. Its
+  first steps threw the error up to 379 mHa. It was back below 52.2 by
+  about step 40,000 and flat from about step 100,000. From the random
+  start, a higher starting rate did worse: c, at 3 × 10⁻³ decaying to
+  10⁻⁵ over 241,000 steps, ended at 57.9 mHa against fit 1's 52.2.
+- **More ranks help most.** (12, 127, 46) reached 35.8 mHa, against 52.2
+  for (9, 127, 46) in fit 1, from the same seed and starting rate. Its
+  final rate was lower, 10⁻⁵ against 10⁻⁴, so this run does not say how
+  much of the gain comes from the ranks. It was still falling slowly at
+  the end: 36.1 to 35.8 mHa from step 162,750 to the last, 217,000.
+- **At 12 bits the encoder adds about 12 mHa in quadrature.** On the
+  four arms, √(error_2² − ε_fro²) is 11.6 to 12.5 mHa. If that holds, a
+  factorization passes at 12 bits only below about 16 mHa unrounded. At
+  13 bits the added error would be about 6 mHa, if it halves with each
+  bit, and our cost model prices 13 bits at 1% more Toffolis than 12
+  (31,272 against 30,972 for (9, 127, 46)). Whether the encoder and the
+  verifier accept 13 bits is not yet checked.
+- **More ranks also cost Toffolis.** λ_eff stays at 64 to 68 Ha. At
+  λ_eff 64.5, a factorization passing at 12 bits, with our plain loaders,
+  would be worth 2.23 times the reference at R = 9, 1.75 at 12, 1.45 at 15
+  and 1.23 at 18. From R = 23 it would score below the reference (0.98),
+  so our own training can only pay if it passes with fewer ranks than that.
+
+## Kaggle run "Involute dfthcsos fit 1c" (`tools/kaggle/dfthcsos_fit1c.py`)
+
+Whether the two larger shapes that would still beat the reference if
+they passed get under the limit with a longer schedule:
+
+| Arm | Shape | Start | Phases (minutes) |
+|---|---|---|---|
+| e | (15, 127, 46) | random, seed 0 | Adam 10⁻³ → 10⁻⁵ (150) |
+| f | (18, 127, 46) | random, seed 0 | Adam 10⁻³ → 10⁻⁵ (150) |
+
+One arm per GPU, no L-BFGS. The worker is fit 1b's, embedded unchanged,
+so each arm is judged at 12 and 7 bits as before. The script is as at
+2f804d4 (SHA-256 0472bf63…). It was dry-run here end to end with the
+same stand-ins, and started at 04:04 UTC on 2026-11-24.
+
 ## Credit
 
 The trainer, the encoder and the verifier are the hosts' (the starter

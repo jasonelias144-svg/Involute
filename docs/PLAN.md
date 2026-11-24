@@ -69,7 +69,7 @@ weakest task gains the most.
 
 ### The loop every spiral runs
 
-Each spiral is about a week. It visits all three tasks on both tracks,
+Most spirals are about a week (spiral 7 is twelve days). Each visits all three tasks on both tracks,
 in five steps (the founder named the OODA loop; the fifth step is the
 look back):
 

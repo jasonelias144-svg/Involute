@@ -78,7 +78,8 @@ competition ends. That risk is the founder's to weigh (`STATUS.md`,
 What we do (the technical lead's proposal; the founder decides on the
 open question):
 - **Before 2027-01-20,** nothing that reveals our circuits' designs goes
-  outside the team, in any form. What goes with the funding application
+  to anyone outside the team, in any form. AIs are tools, not members
+  ("Who and how"), so our briefs to them are not affected. What goes with the funding application
   is the method of working (predictions committed first, claims
   checked, failures kept, independent review) and facts that are
   already public, such as our public leaderboard score. It has no code,

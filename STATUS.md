@@ -230,9 +230,14 @@ application due 2027-01-07; then the final sprint to 2027-01-20
      done, or have our best results targeted for Jan 1, one week before
      the application deadline. That way we can provide a paper on this
      competition as well."
-  2. The technical lead proposed a results snapshot and paper draft on
-     01-01, the competition worked to 01-20, and the paper kept to prose
-     and private until then, and offered to check the rules. The
+  2. The technical lead proposed:
+     - a results snapshot and a paper draft on 01-01, the paper being the
+       method (predictions committed first, claims checked, failures
+       kept, independent review) with this competition as its case
+       study;
+     - the competition worked to 01-20;
+     - the paper kept to prose and private until then;
+     - a check of the rules. The
      founder: "Agreed, record it and check the rules".
   3. Then, on what the date means: "the competition does not end Jan 1.
      Setting that as a project deadline is a way of setting an

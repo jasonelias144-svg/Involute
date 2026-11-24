@@ -17,7 +17,7 @@ distinct words per column, and the median number of algebraic-normal-form
 terms per output bit. The public loader plans are not read here.
 Results: /kaggle/working/stage6_price.json (metrics only).
 """
-import glob, hashlib, json, pathlib, time, types
+import glob, hashlib, json, pathlib, sys, time, types
 
 import numpy as np
 
@@ -29,6 +29,7 @@ MODULE_SHA256 = "@@MODULE_SHA256@@"
 MODULE_SRC = r'''@@MODULE_SRC@@'''
 assert hashlib.sha256(MODULE_SRC.encode()).hexdigest() == MODULE_SHA256, "embedded module changed"
 L = types.ModuleType("loader_anf")
+sys.modules["loader_anf"] = L        # dataclasses look their module up by name
 exec(compile(MODULE_SRC, "vqcc/loader_anf.py", "exec"), L.__dict__)
 LOG["module_sha256"] = MODULE_SHA256
 

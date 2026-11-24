@@ -60,3 +60,20 @@ def test_random_full_size_loader_within_the_cap():
     r = L.price(w, 7)
     assert r["checked"] and r["qubits"] <= 128
     assert r["unary_iteration"] == 1218 and r["toffoli"] < r["unary_iteration"]
+
+
+def test_the_kaggle_script_loads_the_embedded_module(tmp_path):
+    # Run the script's embedding block alone, as Kaggle runs it: the module is
+    # executed from its text, not imported (its dataclasses must still work).
+    import subprocess
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/stage6_price.py", "vqcc/loader_anf.py"],
+                         capture_output=True, text=True, check=True, cwd=root).stdout
+    block = run[:run.index('LOG["module_sha256"]')] + 'print(L.price(__import__("numpy").arange(40).reshape(-1, 1) % 7, 3)["checked"])\n'
+    script = tmp_path / "block.py"
+    script.write_text(block)
+    out = subprocess.run([sys.executable, "-I", str(script)], capture_output=True, text=True, cwd=tmp_path)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "True"

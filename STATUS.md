@@ -28,7 +28,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 ## Now
 
 - Claude: **starting from the public best** (the founder, 2026-11-24).
-  Kaggle run "Involute portfolio rebuild 1" (started 05:14 UTC) rebuilds
+  Run 1 (05:14 to 06:11 UTC) rebuilt the decoder and the chemistry
+  loaders byte for byte, and they passed the official verifiers under
+  both salts (`dqi` 72.55 times the reference, 72.22 under our salt with
+  one failed shot; `dfthcsos` 11.38). The inverse square root stopped at
+  its 17th stage: Kaggle had decompressed the `.gz` files in the dataset.
+  Not submitted (not complete). Run 2 gives them back. Kaggle run
+  "Involute portfolio rebuild" rebuilds
   the three circuits of the public dataset "VQCC Own-Circuit Portfolio"
   (v17, Apache 2.0; 28.71 on its own receipts, against our 3.47) from
   its generators, checks them byte for byte against the published hashes,

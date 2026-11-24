@@ -1,4 +1,4 @@
-"""Involute portfolio rebuild 1 (written by Claude). Read only; nothing is submitted.
+"""Involute portfolio rebuild (written by Claude). Read only; nothing is submitted.
 
 Rebuilds the three circuits of the public dataset "VQCC Own-Circuit
 Portfolio" (version 17, Apache 2.0) from the generators it ships, with the
@@ -23,6 +23,12 @@ and every final output must equal the published SHA-256. The chemistry
 generator needs no change; it takes the published table (submission.npz)
 as input, and the code that fitted that table is not run here.
 
+Kaggle also decompresses the .gz files inside a dataset (run 1's inverse
+square root stopped at a stage that wanted one). Before packing, each .gz
+file the source names literally is given back from its decompressed copy;
+if a stage still reports a missing .gz, that one is given back and the
+build starts again from the beginning, at most eight times in all.
+
 The decoder is built with the profile that reproduces the published file
 (stack100), not the generator's default, which its README scores 0.085%
 better; that one can follow once this base is in.
@@ -34,7 +40,7 @@ rebuild.json's "complete" says whether all three tasks rebuilt.
 The generators are not ours and are not copied into this repository. Their
 LICENSE and NOTICE are copied next to the outputs in /kaggle/working/rebuild.
 """
-import glob, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time, zipfile
+import glob, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time, zipfile
 
 INPUT = os.environ.get("REBUILD_INPUT", "/kaggle/input")      # the variables are for the dry run only
 OUT = pathlib.Path(os.environ.get("REBUILD_OUT", "/kaggle/working"))
@@ -72,6 +78,22 @@ def pack(folder, archive):
             info.external_attr = 0o644 << 16
             z.writestr(info, p.read_bytes())
     return len(names), sha(archive)
+
+
+def restore_gz(tree):
+    """Kaggle decompresses the .gz files inside a dataset. Give back each X.gz the source names
+    literally, where X is there and X.gz is not (deterministic gzip, mtime 0); readers get the same bytes."""
+    named = set()
+    for p in tree.rglob("*"):
+        if p.is_file() and p.suffix in (".py", ".json", ".sh", ".txt", ".md") and p.stat().st_size < 20_000_000:
+            named.update(re.findall(r"([\w-][\w.-]*\.gz)\b", p.read_text(errors="ignore")))
+    made = []
+    for p in sorted(tree.rglob("*")):
+        gz = p.with_name(p.name + ".gz")
+        if p.is_file() and gz.name in named and not gz.exists():
+            gz.write_bytes(gzip.compress(p.read_bytes(), mtime=0))
+            made.append(gz.relative_to(tree).as_posix())
+    return made
 
 
 def run(name, cmd, cwd, env, timeout):
@@ -145,17 +167,39 @@ def invsqrt():
     pin = re.search(r"digest\(HERE/'([\w.-]+)\.zip'\)=='([0-9a-f]{64})'", build)   # the archive build.py pins
     assert pin, "build.py no longer pins its archive as expected"
     archive = g / f"{pin.group(1)}.zip"
+    out = WORK / "invsqrt_out"
+    cmd = [sys.executable, "-B", "build.py", "--out", str(out)]
     if archive.exists():
         rec["archive"] = {"kept": True, "sha256": sha(archive)}
+        rec["code"], rec["seconds"], rec["tail"] = run("invsqrt_build", cmd, g, ENV, 3 * 3600)
+        save()
     else:
-        count, digest = pack(g / pin.group(1), archive)
-        shutil.rmtree(g / pin.group(1))
-        (g / "build.py").write_text(build.replace(pin.group(2), digest, 1))
-        rec["archive"] = {"kept": False, "members": count, "sha256": digest, "pin_replaced": pin.group(2)}
-    out = WORK / "invsqrt_out"
-    rec["code"], rec["seconds"], rec["tail"] = run("invsqrt_build", [sys.executable, "-B", "build.py", "--out", str(out)],
-                                                   g, ENV, 3 * 3600)
-    save()
+        # The unpacked folder is moved out of the generator's sight, so the build reads only the archive.
+        tree = WORK / "invsqrt_unpacked"
+        shutil.move(str(g / pin.group(1)), tree)
+        rec["gz_restored"] = restore_gz(tree)
+        for attempt in range(1, 9):
+            count, digest = pack(tree, archive)
+            (g / "build.py").write_text(build.replace(pin.group(2), digest, 1))
+            rec["archive"] = {"kept": False, "members": count, "sha256": digest, "pin_replaced": pin.group(2)}
+            shutil.rmtree(out, ignore_errors=True)
+            rec["code"], rec["seconds"], rec["tail"] = run(f"invsqrt_build_{attempt}", cmd, g, ENV, 3 * 3600)
+            rec["attempts"] = attempt
+            save()
+            missing = re.search(r"No such file or directory: '([^']+\.gz)'", rec["tail"])
+            if rec["code"] == 0 or not missing:
+                break
+            # A stage wants a .gz file that Kaggle decompressed: give it back, then build again from the start.
+            try:
+                rel = pathlib.Path(missing.group(1)).relative_to(out / "stages")
+            except ValueError:
+                break
+            plain = tree / rel.parent / rel.stem
+            if not plain.is_file() or (tree / rel).exists():
+                break
+            (tree / rel).write_bytes(gzip.compress(plain.read_bytes(), mtime=0))
+            rec["gz_restored"].append(rel.as_posix())
+            say("invsqrt: gave back", rel.as_posix(), "and builds again")
     if check("invsqrt", ["invsqrt.kmb"], [out / "invsqrt.kmb"]):
         shutil.copyfile(out / "invsqrt.kmb", CAND / "invsqrt.kmb")
     for extra in ("build_receipt.json",):

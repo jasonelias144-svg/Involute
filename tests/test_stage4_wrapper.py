@@ -106,11 +106,10 @@ def run(tmp_path):
     (gen / "fake_emit.py").write_text(EMIT)
     (gen / "keymod.py").write_text(KEY)
     (lib / "fake_builder.py").write_text(textwrap.dedent(BUILDER))
-    # The builder is not the generator's code: put it outside the traced tree.
-    (gen / "fake_builder.py").symlink_to(lib / "fake_builder.py")
     wrap = tmp_path / "call_tags.py"
     wrap.write_text(wrapper_text())
-    env = dict(os.environ, FAKE_OUT=str(tmp_path / "out.txt"), STAGE_EVENTS=str(tmp_path / "stages.jsonl"),
+    # The builder is not the generator's code: it is imported from outside the traced tree.
+    env = dict(os.environ, PYTHONPATH=str(lib), FAKE_OUT=str(tmp_path / "out.txt"), STAGE_EVENTS=str(tmp_path / "stages.jsonl"),
                CALL_EVENTS=str(tmp_path / "calls.jsonl"), TRACE_ROOTS=json.dumps([str(gen) + "/"]),
                TRACE_DEPTH="1", TRACE_DEEP_NAMES=json.dumps(["pair_query", "stage"]), TRACE_DEEP_DEPTH="8",
                TRACE_PER_CODE="20")

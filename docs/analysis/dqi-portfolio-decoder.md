@@ -100,7 +100,9 @@ Other measured costs:
 
 - the converter's core (`transpose14_core`), one call each way: 51,747
   forward and 52,633 undone, 104,380 together (29.0% of the decoder),
-  the largest single piece;
+  the largest piece the trace does not break down (the key equation's
+  extraction, also one call each way, is larger at 118,381, 32.9%, but
+  splits into its pair queries, packets and untagged work);
 - the generator's GF(2¹²) product (`xor_product`): 42 Toffolis in 147 of
   its 149 tagged calls (15 in the other two), all in the converter and
   the finish;

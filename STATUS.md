@@ -154,9 +154,10 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    `docs/course/stages/stage-04.md`). At function boundaries the key
    equation is 54.4% of the Toffolis, the converter 30.7%, the scan
    12.7%, the finish 2.1%, and the classical mask gauge none. The
-   largest single pieces: the converter's core (one call each way,
-   29.0%), the key equation's 420 pair queries (20.8%) and its synthesis
-   (17.9%). Next for `dqi`: price these three against our own gadgets.
+   biggest pieces: the converter's core (one call each way, 29.0%, the
+   largest piece the trace does not break down), the key equation's 420
+   pair queries (20.8%) and its synthesis (17.9%). Next for `dqi`: price
+   these three against our own gadgets.
 2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
    checked ourselves; why (8, 143, 44); how the public best passes at 7
    bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.

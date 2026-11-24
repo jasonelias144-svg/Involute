@@ -250,8 +250,12 @@ packet" (the division).
 | The rest of the 55,823 row | mostly the axis | the axis is 46 | wrong |
 
 The predictions read the module's loop (`for old in range(slot)`, s
-queries a group). The patched extraction that ran makes s − 3: its
-queries start at slot 3, and the first three slots have their own step
+queries a group). The patched extraction that ran makes s − 3. In the
+call's own numbering, the group whose new node is t (t = 3 + g, from 3
+to 17) queries each earlier node from 3 to t − 1 twice: once with a
+zero constant (173 Toffolis) and once with a non-zero one (183). That
+is (s − 3)/2 nodes and s − 3 queries, which is why a group's queries
+sum to exactly 178 (s − 3). The first three slots have their own step
 before the groups. Pricing a pair query
 at one or two field products was too low. The generator's field product
 (`xor_product`) costs 42 Toffolis in 147 of its 149 tagged calls (15 in
@@ -278,9 +282,11 @@ products inside a pair query, which were not tagged.
 ## What changes
 
 - **Where the Toffolis are.** The key equation is 54% of the decoder.
-  The largest single piece is the converter's core (`transpose14_core`),
-  one call each way: 104,380 (29.0%). In the key equation, the pair
-  queries are 74,760 (210 forward and 210 undone, 20.8%) and the
+  The largest piece the trace does not break down is the converter's
+  core (`transpose14_core`), one call each way: 104,380 (29.0%). (The key
+  equation's extraction, also one call each way, is larger at 118,381,
+  32.9%, but splits into the pieces below.) In the key equation, the
+  pair queries are 74,760 (210 forward and 210 undone, 20.8%) and the
   synthesis 64,206 (28,000 forward and 36,206 undone, 17.9%). A cheaper
   decoder of ours has to price these three first.
 - **The predicted ranking holds, and the order is no longer in doubt:**
@@ -293,9 +299,10 @@ products inside a pair query, which were not tagged.
 
 - `evidence/runs/stage4-dqi-trace.json`: the run's record (its register
   lists replaced by a one-line summary, as in stage 3).
-- `evidence/runs/stage4-dqi-calls.jsonl`: the 9,547 calls at depth 0 or
-  1, with Toffolis, or with a stage label, each with its running Toffoli
-  count at entry and exit (from the run's 120,900).
+- `evidence/runs/stage4-dqi-calls.jsonl`: 9,547 of the run's 120,900
+  calls: every call that is at depth 0 or 1, or has any Toffoli, or
+  carries a stage label, each with its running Toffoli count at entry
+  and exit.
 - `evidence/runs/stage4-dqi-parts.json`: the figures above that
   `tools/stage4_parts.py` computes (all but the two kinds named at the
   start of "Measurement"); its qubit section needs the run's profile,

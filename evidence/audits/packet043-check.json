@@ -1,0 +1,121 @@
+{
+ "canonical_gf16": {
+  "0": {
+   "pairs": 3840,
+   "mismatches": 0
+  },
+  "1": {
+   "pairs": 61440,
+   "mismatches": 0
+  },
+  "2": {
+   "pairs": 983040,
+   "mismatches": 0
+  },
+  "b_zero_m2_fibre_sizes": {
+   "c=0": [
+    256
+   ],
+   "c!=0": [
+    16
+   ]
+  }
+ },
+ "packed_gf16": {
+  "1": {
+   "products": {
+    "evaluation": 1,
+    "coefficient": 1,
+    "full": 3
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  },
+  "2": {
+   "products": {
+    "evaluation": 2,
+    "coefficient": 3,
+    "full": 4
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  },
+  "3": {
+   "products": {
+    "evaluation": 3,
+    "coefficient": 4,
+    "full": 5
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  }
+ },
+ "packed_gf4096_random": {
+  "2": {
+   "products": {
+    "evaluation": 2,
+    "coefficient": 3,
+    "full": 4
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  },
+  "19": {
+   "products": {
+    "evaluation": 19,
+    "coefficient": 20,
+    "full": 21
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  },
+  "35": {
+   "products": {
+    "evaluation": 35,
+    "coefficient": 36,
+    "full": 37
+   },
+   "evaluation_ok": true,
+   "coefficient_ok": true,
+   "full_ok": true,
+   "full_targets_nonzero": true
+  }
+ },
+ "packed_seed": 43,
+ "monic_identity_mismatches": {
+  "gf16_m1": 0,
+  "gf16_m2": 0,
+  "gf16_m3": 0,
+  "gf4096_m2": 0,
+  "gf4096_m19": 0,
+  "gf4096_m35": 0
+ },
+ "monic_m2_circuit": {
+  "inputs": 196608,
+  "forward_mismatches": 0,
+  "back_mismatches": 0,
+  "products_each_way": 3
+ },
+ "inverse_phase": {
+  "affine_derivatives_on_all_inputs": 0,
+  "nullity_all_inputs": 12,
+  "affine_derivatives_on_b0_equal_1": 0,
+  "nullity_hyperplane": 11,
+  "gate_lower_bound": "ceil(nullity / 3)",
+  "lower_bound_all": 4,
+  "lower_bound_hyperplane": 4,
+  "distinct_nonzero_masks_from_scaling": 4095,
+  "scaling_identity": true,
+  "boolean_degree_bit0": 11
+ }
+}

@@ -139,7 +139,7 @@ The structure our compile can use explains only 90 of the 703 − 268.5 ≈ 435 
 | 4. Where the 15 loaders differ | loader 0 dearest, because its first rotation varies most; the spread follows distinct words per column | loader 0 is dearest (291), which was known beforehand; its first column has the fewest distinct words of all 75 (215); over loaders 1 to 14, the public cost correlates with the sum of distinct words over the five columns at r = 0.66 (0.51 over all 15; 0.49 over loaders 4 to 14); our compile costs nearly the same for all | the reason wrong; "dearest" not a test; the spread moderately correlated over loaders 1 to 14, its cause untested |
 
 **Why prediction 1 is not a test:**
-- It claims a lower bound for any generic compile. 704 is one compile of our own, written after predicting and without sharing products across high monomials, the trick the public notes describe. One compile can only bound generic compiles from above.
+- It claims a lower bound for any generic compile. 703.1 (on average) is one compile of our own, written after predicting and without sharing products across high monomials, the trick the public notes describe. One compile can only bound generic compiles from above.
 - It clears the stated 700 by little, and loader 14 falls below it (696). The frozen text's other threshold, 2.5 × 268.5, is 671.
 - The counting under "Known beforehand" put random words at about 1,000 to 1,400 within the cap. They cost 794, so that count was 25 to 45% too high.
 

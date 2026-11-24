@@ -40,7 +40,11 @@ steered by it.
 
 ## Before anything is written
 
-- The competition's rules on publication are checked in full.
+- The competition's rules on publication are checked in full. Done on
+  2026-11-24: `docs/RULES.md`, "Publication and write-ups".
+- The write-up is drafted from 2026-12-22, with results as of the
+  milestone on 2027-01-01, and stays private until 2027-01-20
+  (`docs/PLAN.md`, "The milestone of 2027-01-01").
 - The repository stays private until 2027-01-20 (the founder).
 - The technical lead's reading, for the founder to confirm (`STATUS.md`,
   "Open questions"): a write-up's references would cite their authors,

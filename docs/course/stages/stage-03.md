@@ -150,10 +150,9 @@ all three were wrong by 7 to 12 points. As split here, the ranking came
 out as predicted: the key equation first, then the converter, then the
 scan, then the rest. But the first two depend on the split's limit: if
 most of the first undoing row of the key equation (37,193 Toffolis)
-belonged to the converter, their order would reverse. Only the scan's
-share and the rest's zero are independent of the limit. The scan and
-finish together are bounded by the stage lines on both sides, and the
-gauge holds no Toffolis at all.
+belonged to the converter, their order would reverse. Two figures do not
+depend on the limit: the scan with the finish's closing, 51,559 Toffolis
+(14.3%), which has stage lines on both sides; and the gauge's zero.
 
 **Prediction 1 against the measurement.** Known beforehand, and not
 noticed when the prediction was written: the generator's stage names and
@@ -162,8 +161,8 @@ build log kept in `evidence/runs/portfolio-rebuild-2.json`, committed at
 12:30, 41 minutes before the prediction. So the counts below are not new
 findings of this trace; the per-qubit use is.
 
-The prediction assumed that the 50 qubits hold fixed things. About half
-do. The live counts at the stage lines:
+The prediction assumed that the 50 qubits hold fixed things. Most
+likely about half do. The live counts at the stage lines:
 
 - 840 at the start and at the end;
 - 864 to 866 through the key equation and the converter, so 24 to 26
@@ -174,9 +173,9 @@ do. The live counts at the stage lines:
 
 The per-qubit use (`evidence/runs/stage3-dqi-qubits.json`) matches these
 counts. Qubits 840 to 863 (24) are used in every stage of the decoder,
-from the key equation's first Toffoli to the end of its undoing, so they
+from about the key equation's first Toffoli to the end of its undoing, so they
 are most likely held throughout. Qubits 864 to 889 (26) are used in 10
-or 11 of the 12 stages (867 in only 3). With only 0 to 2 of them
+or 11 of the 12 stages (867 in only 3). With only 1 or 2 of them
 allocated at each stage line before the finish, they are most likely
 allocated and freed inside the stages.
 
@@ -196,9 +195,10 @@ length L, this trace does not show.
 1. **The work outside the decoder costs no Toffolis.** The two gauge
    segments are 65.0 million instructions, 61.5% of the circuit. They
    hold no Toffolis: almost all of it is classical bit operations on the
-   masks, done afresh in every shot, with 7,288 Z gates on qubits when
-   the gauge opens and, when it closes, the CX tail listed under the
-   limit above. The gauge's own share of the instructions is therefore a
+   masks and classical conditions (about 11.0 million `PUSH_CONDITION`
+   and `POP_CONDITION`), done afresh in every shot. On qubits they hold
+   only 7,288 Z gates when the gauge opens and, when it closes, the CX
+   tail listed under the limit above. The gauge's own share of the instructions is therefore a
    little less than 61.5% (about 61.3% without that tail). It leaves 69
    of the 4,095 positions without a point test (4,026 tests). How it
    picks them is not yet read.
@@ -238,4 +238,6 @@ qubit) stays with the Kaggle run's output. The per-qubit figures above
 are drawn from it into `evidence/runs/stage3-dqi-qubits.json`. The
 record's field `conditioned` counts only Toffolis with an inline `if`
 guard (none). Toffolis inside `PUSH_CONDITION` blocks are not counted
-there, so it does not contradict the 2,616 conditioned Toffolis above.
+there. So it does not contradict the 2,616-Toffoli gap above between
+the static count and the mean per shot. At least 1,712 Toffolis sit
+inside condition blocks; how many in all is not counted.

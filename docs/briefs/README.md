@@ -3,9 +3,20 @@
 Each brief is written by the technical lead and given to a collaborator by
 the founder. A brief:
 
-- **Stands alone.** No earlier conversation record is needed. DeepSeek's
-  file limit and their limited reading of long records make this a
-  necessity for them, and it is the better practice for all three.
+- **Fits its reader.** Each collaborator gets a file shaped to what they
+  can take in (the table below). A small file that stands alone is the
+  form every collaborator can read, and it stays the form for Gemini and
+  DeepSeek. ChatGPT opens links and has no input limit we know of, so
+  their briefs are longer: background, links to the sources, and room to
+  choose. Each link comes with a line on what it holds, at a pinned
+  version, so a dead link costs only that one source.
+- **Leaves room to choose.** Besides its precise questions, a brief offers
+  avenues: what each might pay, what it would take and what to read, with
+  our recommendation marked as ours, and room for an avenue of the
+  collaborator's own. The collaborator picks, says why, and says what they
+  set aside. How results come back does not change (the labels below, the
+  code they ran, Toffoli and qubit counts), so whatever route is taken, we
+  can check it.
 - **Asks precise questions with checkable answers,** and asks for
   specifications rather than cost totals. We price designs ourselves,
   with exact models.
@@ -13,6 +24,23 @@ the founder. A brief:
   exhaustively, checked on samples, or conjecture.
 - **Marks what is ours and private** (`docs/RULES.md`, "Ours stays
   private").
+- **Carries one reading** where the reader opens links (ChatGPT, from the
+  brief after their packet 044): one paper matched to the brief's
+  question, checked here before it is assigned (that it exists, who wrote
+  it, that it is free to read), with the sections that matter. The answer
+  starts with a short reading note: what applies, what does not, one idea
+  to test, or a plain statement that they could not read it. The readings
+  will be logged in `docs/references/reading-log.md`.
+
+## What each collaborator can take
+
+| Collaborator | Links | Input | Form of their brief |
+|---|---|---|---|
+| ChatGPT | Opens them (the founder, 2026-11-24) | No limit found | Longer: background, linked sources, avenues to choose from, one reading |
+| Gemini | Not yet recorded | Limited file reading (the founder) | Short and self-contained; avenues in a sentence each |
+| DeepSeek | Not relied on: papers are summarised in the text | Small files: 5.7 KB worked (`2026-11-23-3`) | Shortest; claims to attack; avenues in a sentence each |
+
+## Answers, and the briefs so far
 
 Answers are checked here before anything is built on them: proofs by
 reading, and designs on every input (`invsqrt`) or on a small code case by

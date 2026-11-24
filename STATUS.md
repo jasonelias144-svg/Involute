@@ -28,24 +28,19 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 ## Now
 
 - Claude: **starting from the public best** (the founder, 2026-11-24).
-  Run 1 (05:14 to 06:11 UTC) rebuilt the decoder and the chemistry
-  loaders byte for byte, and they passed the official verifiers under
-  both salts (`dqi` 72.55 times the reference, 72.22 under our salt with
-  one failed shot; `dfthcsos` 11.38). The inverse square root stopped at
-  its 17th stage: Kaggle had decompressed the `.gz` files in the dataset.
-  Not submitted (not complete). Run 2 gives them back. Kaggle run
-  "Involute portfolio rebuild" rebuilds
-  the three circuits of the public dataset "VQCC Own-Circuit Portfolio"
-  (v17, Apache 2.0; 28.71 on its own receipts, against our 3.47) from
-  its generators, checks them byte for byte against the published hashes,
-  and gates them. It is submitted as our new base only if its record says
-  `complete: true` (all three rebuilt identically) and the gate passes,
-  and our work then moves to improving it. Our own `invsqrt` v2, `dqi` design B
-  and the A0 failure hunt are dropped: the public circuits are 5 to 11
-  times better on every task (28.67, 72.55 and 11.38 against our 5.91,
-  7.08 and 1). The public best (33.17) is higher still, but parts of it
-  are built on public circuit files; the rest can follow where their
-  generators are public.
+  Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
+  4eceb13) rebuilt all three circuits of the public dataset "VQCC
+  Own-Circuit Portfolio" (v17, Apache 2.0) from its generators, each
+  byte-identical to the published file (`complete: true`), and every
+  official verifier passed under both salts: `invsqrt` 28.67 times the
+  reference, `dqi` 72.55 (72.22 under our salt, one failed shot),
+  `dfthcsos` 11.38; 28.71 together, against our best of 3.47. Run 1 had
+  stopped at the inverse square root's 17th stage: Kaggle decompresses
+  the `.gz` files in a dataset, and run 2 gives back the seven the build
+  needed. The gated `submission.zip` (SHA-256 582d0acb…) is **held**: it
+  goes in once the founder answers the open question on our base. Our
+  work then moves to improving it. Our own `invsqrt` v2, `dqi` design B
+  and the A0 failure hunt are dropped
 - Claude: a working entry of our own on day 1. Our `invsqrt` v1 passed
   the official verifiers under two salts (364,974.73, equal to our
   checker's figure) and scored 1.78529 on the public board. v1.1, the
@@ -311,6 +306,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: the public portfolio rebuilt from its generators and gated
+  (28.71; held for the founder's answer on our base).
 
 - 2026-11-24: `dfthcsos` fit 1c's results (both shapes 22.2 mHa, no
   pass); our own training route closed.

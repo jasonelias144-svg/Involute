@@ -136,9 +136,11 @@ decision 0009 records them the same way). Every submission:
      our run, and a circuit file the public work publishes is never
      copied into a submission in its place; where the generator should
      reproduce that file, the run checks it does, byte for byte;
-   - the generator's own inputs are used as it ships them, each pinned by a
-     hash in the run's record (the archives that hold them, and the
-     chemistry table), though not listed one by one. Some are more than
+   - the generator's own inputs are used as it ships them, not listed one
+     by one: the run's record pins the two re-packed archives and the
+     chemistry table by their hashes; the other files (the chemistry
+     generator's plans and compiler, for one) are pinned only by the
+     dataset's version and checked by their outputs. Some are more than
      source code: fitted tables
      (the chemistry table, `submission.npz`, taken as fitted and not
      refitted by us) and, in one case, a 45-operation arithmetic macro

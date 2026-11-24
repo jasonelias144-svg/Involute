@@ -29,12 +29,18 @@ to the founder (P5).
 - **Run:** nothing to run yet; the unit's code is tested, not deployed.
 - **Test:** `python -m pytest -q` (CI runs it on every pull request).
 - **Other checks:** none yet.
-- **Data:** none kept here. The competition's data stays on Kaggle or
-  in a session's scratch space (below).
+- **Data:** none of the competition's is kept here; it stays on Kaggle
+  or in a session's scratch space (below). `evidence/` holds our own run
+  records (gate reports, run records, fit summaries, audits), which are
+  not competition data.
 - **Checking circuits:** the competition's own verifiers, run on Kaggle's
   machines (`docs/PLAN.md`, "How circuits are checked"); our own fast
   screens in `vqcc/` first.
-- **Merge method:** squash
+- **Merge method:** merge commit (the technical lead, 2026-11-24; #1 to
+  #9 and #25 were squashed, most merges since #10 already used merge
+  commits). A merge commit keeps each commit on `main`, so a
+  prediction's commit stays as evidence of when it was made
+  (`docs/paper/QUESTIONS.md`)
 - **Release:** none. Competition submissions go to Kaggle from the
   founder's account, made by the technical lead under the founder's
   standing go-ahead (2026-11-23), after the gate in `docs/RULES.md` ("Our

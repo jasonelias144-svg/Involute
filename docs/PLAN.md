@@ -101,9 +101,36 @@ are a plan, kept so that we can see whether we are ahead or behind:
 - a stage that needs more time than its date gets it; the later dates
   move, and `STATUS.md` says so;
 - what does not move: the competition's deadlines (2027-01-13 and
-  2027-01-20), the weekly renewal of Kaggle's GPU quota, and the two
+  2027-01-20), the weekly renewal of Kaggle's GPU quota, the two
   reviews (2026-12-06 and 2026-12-22), which look at the calendar on
-  purpose, to ask whether the pace is right.
+  purpose, to ask whether the pace is right, and the milestone of
+  2027-01-01 below.
+
+### The milestone of 2027-01-01
+
+The founder, 2026-11-24: our best results "targeted for Jan 1, one week
+before the application deadline. That way we can provide a paper on
+this competition as well." The date is an intermediate goal, with a
+demonstration output to mark the stage; it is not the end. In the
+founder's words: "If we are making progress and still improving
+designs, of course we will continue to work until the competition
+deadline. ... We will have almost three full weeks in that final
+sprint."
+
+- **The main attack aims its best results at 2027-01-01** (spirals 5
+  and 6 below).
+- **The demonstration output is a write-up,** drafted from 12-22: the
+  method (predictions committed first, claims checked, failures kept,
+  independent review) with this competition as its case study, and
+  results as of 01-01. Its material is already in `evidence/` and
+  `docs/paper/QUESTIONS.md`. It goes with a funding application due
+  2027-01-07.
+- **The final sprint, 01-02 to 01-20,** continues the work for as long
+  as designs keep improving (spirals 7 and 8 below).
+- **Before 2027-01-20 the write-up stays private:** prose and our own
+  figures only, with no code and no competition data, under the rules
+  as read in `docs/RULES.md`, "Publication and write-ups". After 01-20
+  it is updated with the final results and may be published.
 
 ### The spirals
 
@@ -162,14 +189,17 @@ are a plan, kept so that we can see whether we are ahead or behind:
   learned since.
 - **Day 30 review (12-22)**, as below.
 
-**Spirals 5 and 6, days 31 to 45 (12-23 to 2027-01-06): the main attack.**
-- The chosen task: the attack itself.
+**Spirals 5 and 6, days 31 to 40 (12-23 to 2027-01-01): the main attack.**
+- The chosen task: the attack itself, its best results aimed at
+  2027-01-01 ("The milestone of 2027-01-01", above).
 - The other two: upkeep, and whatever new public work teaches us.
 - Briefs for the holiday weeks go out early.
+- Alongside: the write-up, drafted from 12-22 and finished on 01-01.
 
-**Spiral 7, days 46 to 52 (01-07 to 01-13): consolidate.**
-- Candidates of both tracks frozen; no new design starts after day 48,
-  only fixes.
+**Spiral 7, days 41 to 52 (01-02 to 01-13): the final sprint, first
+part.**
+- Improvement continues on every design that is still improving.
+- 01-07: the funding application goes in (the founder's).
 - Robustness: many salts (20 for `dqi`, where a rare failure costs R).
 - The documentation the rules ask of a winner (`docs/RULES.md`)
   drafted, and the NOTICE question settled (`STATUS.md`, "Open
@@ -177,13 +207,16 @@ are a plan, kept so that we can see whether we are ahead or behind:
 - Day 52 (01-13) is the entry and merger deadline, the founder's to
   decide on.
 
-**Spiral 8, days 53 to 59 (01-14 to 01-20): finish.**
+**Spiral 8, days 53 to 59 (01-14 to 01-20): the final sprint, second
+part, and the finish.**
+- Improvement continues until day 55 (01-16): no new design starts
+  after it, only fixes.
 - The final candidates gated again under many salts. The founder
   chooses the two final submissions by day 58 (01-19), leaving a day in
   hand; only a track the hosts' rules allow goes in.
-- If the founder decides on one, the write-up: what we learned, every
-  number verified, every failure kept. The repository opens after
-  2027-01-20.
+- The write-up, drafted by 2027-01-01, updated with the final results:
+  what we learned, every number verified, every failure kept. It and
+  the repository may be published after 2027-01-20.
 - The unit's quantum form, built from the library the competition
   produces (`unit/DESIGN.md`, "The quantum form"), checked and priced in
   Toffolis × qubits by 2027-01-20. Its pieces are gathered in every

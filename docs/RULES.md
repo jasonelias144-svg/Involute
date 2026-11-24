@@ -34,6 +34,45 @@ The rules page is the authority; this is our summary of what we must keep.
   obtain them at a reasonable cost. The competition host, with Kaggle,
   applies this "Reasonableness Standard" and may exclude a tool.
 
+## Publication and write-ups
+
+Read on 2026-11-24 from the rules page, for the write-up planned in
+`docs/PLAN.md` ("The milestone of 2027-01-01"). This is
+our reading, not legal advice. Kaggle's own Terms of Use also apply, and
+were not read for this.
+
+What the rules say:
+- **C5(d), Private Sharing:** "Privately sharing code or data outside of
+  Teams is not permitted. It's okay to share code if made available to
+  all Participants on the forums."
+- **C6(a), Private Code Sharing:** during the competition period, no
+  private sharing of "source or executable code developed in connection
+  with or based upon the Competition Data or other source or executable
+  code relevant to the Competition".
+- **B4(b), Data Security:** we must not "transmit, duplicate, publish,
+  redistribute or otherwise provide or make available the Competition
+  Data to any party not participating in the Competition". No end date
+  is given.
+- **C18, Definitions:** the Competition Data include "any prototype or
+  executable code provided on the Competition Website", so kickmix and
+  the verifiers are Competition Data.
+- **Not mentioned:** papers, write-ups, or describing a method in
+  prose. The rules restrict code and data, not ideas.
+
+What we do:
+- **Before 2027-01-20,** a write-up shared outside the team (a funding
+  application, for instance) holds prose and our own figures only: no
+  code, no Competition Data, and no link to this repository. We do not
+  publish it before then either. No rule forbids publishing prose, but
+  it would hand our methods to the other teams.
+- **After 2027-01-20,** our code may be published. Under C6(b) it may
+  already be under an open-source licence ("If we win anything",
+  below).
+- **Always,** the Competition Data stay out of any write-up and any
+  public repository. They are cited by name and link, never copied,
+  because B4(b) has no end date. Public work by others is credited by
+  title, under its own licence.
+
 ## If we win anything
 
 - **Licences: the reading is uncertain.** Two clauses apply.

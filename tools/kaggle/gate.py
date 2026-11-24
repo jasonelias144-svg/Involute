@@ -14,8 +14,11 @@ import glob, hashlib, json, math, os, pathlib, shutil, stat, sys, time, tracebac
 import numpy as np
 
 OUT = pathlib.Path("/kaggle/working")
-found = glob.glob("/kaggle/input/**/verify_submission_invsqrt.py", recursive=True)
-ROOT = pathlib.Path(found[0]).parents[2]
+# The competition's own folder: the one with kickmix and the sample (an attached dataset may carry a copy of a verifier).
+roots = {pathlib.Path(p).parents[2] for p in glob.glob("/kaggle/input/**/verify_submission_invsqrt.py", recursive=True)}
+roots = [r for r in roots if (r / "kickmix").is_dir() and (r / "sample_submission").is_dir()]
+assert len(roots) == 1, f"expected one competition folder, found {roots}"
+ROOT = roots[0]
 sys.path[:0] = [str(ROOT / "kickmix"), str(ROOT / "verifiers")]
 import kickmix as km
 from invsqrt import verify_submission_invsqrt as vi

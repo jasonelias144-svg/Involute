@@ -36,7 +36,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   our work moves to improving them. Our own `invsqrt` v2, `dqi` design B
   and the A0 failure hunt are dropped: the public circuits are 5 to 11
   times better on every task (28.67, 72.55 and 11.38 against our 5.91,
-  7.08 and 1)
+  7.08 and 1). The public best (33.17) is higher still, but parts of it
+  are built on public circuit files; the rest can follow where their
+  generators are public.
 - Claude: a working entry of our own on day 1. Our `invsqrt` v1 passed
   the official verifiers under two salts (364,974.73, equal to our
   checker's figure) and scored 1.78529 on the public board. v1.1, the
@@ -146,6 +148,13 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Open questions
 
+- **For the founder: the public portfolio (28.71) as our base, rather
+  than the public best's files (33.17).** The public best is built partly
+  on public circuit files, which the hosts rule out for prizes; the
+  portfolio rebuilds from its own generators. Recommendation: the
+  portfolio, and add the rest of the public best piece by piece where its
+  generators are public. Submitting the public best's files would score
+  more on the board but could not win a prize, and teaches us nothing.
 - **For the founder to confirm: privacy gives up one prize.** With no
   public notebook of ours, we cannot win the longest-leader prize, which
   needs public notebooks and counts until 2027-01-04
@@ -159,8 +168,11 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
   the public best. Or do whatever you need to ensure we take advantage of
   all information available." The technical lead's reading, for prize
   eligibility: public generator code under an open licence is used, run
-  by our own code and credited; public circuit files are not used as
-  inputs (the hosts' ruling, `docs/RULES.md`). The first use: the public
+  by our own code and credited; a circuit file the public work publishes
+  is never copied into a submission in its place (the hosts' ruling,
+  `docs/RULES.md`, "Our submissions", item 2, which also lists the
+  generators' other inputs). Choosing this base over the public best's
+  files is put to the founder (open question below). The first use: the public
   dataset "VQCC Own-Circuit Portfolio" (Apache 2.0) rebuilt from its
   generators, Kaggle run "Involute portfolio rebuild 1".
 - 2026-11-24, founder, on names: "no names, unless necessary." A licence
@@ -193,7 +205,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 - 2026-11-23, founder, on what others share: "let's see what we can
   learn from them without copying their code, just the way they approach
   solving the problems." Hence ideas, not code
-  (`docs/analysis/public-approaches.md`).
+  (`docs/analysis/public-approaches.md`). Changed on 2026-11-24 (above):
+  public generator code may now be built on.
 - 2026-11-23, founder: "You may submit from my Kaggle account and to my
   Kaggle account. You can add it to your list of official activities, and
   place managing the project Kaggle account alongside managing GitHub

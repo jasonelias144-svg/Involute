@@ -10,13 +10,26 @@ gate writes /kaggle/working/submission.zip; whether to submit it is decided
 afterwards, from gate_report.json.
 
 Kaggle unpacks the archives inside a dataset, and two of the generators
-expect theirs: the inverse square root's syed_source.zip and the decoder's
-vendor/d70-source.zip. Where an archive is missing it is packed again from
-the unpacked folder, and the archive digest the generator pins is replaced
-by the new one (the decoder's pin is in its manifest, the inverse square
-root's in build.py). The real checks stay: the decoder's generator checks
-every member against its manifest, and every final output must equal the
-published SHA-256. The chemistry generator needs no change.
+expect theirs: the inverse square root's source archive (named in its
+build.py) and the decoder's vendor/d70-source.zip. Where an archive is
+missing it is packed again from the unpacked folder, the unpacked folder is
+removed (so the build reads only the archive), and the archive digest the
+generator pins is replaced by the new one (the decoder's pin is in its
+manifest, the inverse square root's in build.py). What is still checked:
+the decoder's generator checks every member against its manifest; the
+inverse square root's checks only its intermediate stages' hashes and its
+final output, so for it the sources are checked by their results alone;
+and every final output must equal the published SHA-256. The chemistry
+generator needs no change; it takes the published table (submission.npz)
+as input, and the code that fitted that table is not run here.
+
+The decoder is built with the profile that reproduces the published file
+(stack100), not the generator's default, which its README scores 0.085%
+better; that one can follow once this base is in.
+
+A task counts only if every output it produces equals the published file;
+the rest of the candidate then comes from the competition's sample, and
+rebuild.json's "complete" says whether all three tasks rebuilt.
 
 The generators are not ours and are not copied into this repository. Their
 LICENSE and NOTICE are copied next to the outputs in /kaggle/working/rebuild.
@@ -66,23 +79,32 @@ def run(name, cmd, cwd, env, timeout):
     fp = KEEP / f"{name}.log"
     t = time.time()
     with open(fp, "w") as f:
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            code = subprocess.run(cmd, cwd=cwd, env=env, stdout=f, stderr=subprocess.STDOUT, timeout=timeout).returncode
+            code = proc.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, 9)   # the generator's own subprocesses too
+            proc.wait()
             code = "timeout"
     say(name, "exit", code, f"after {time.time() - t:.0f} s")
     return code, round(time.time() - t, 1), fp.read_text(errors="replace")[-3000:]
 
 
 # The competition's files, the dataset, and an environment where kickmix imports.
-found = glob.glob(f"{INPUT}/**/verify_submission_invsqrt.py", recursive=True)
-COMP = pathlib.Path(found[0]).parents[2]
+# The competition's own folder: the one with kickmix and the sample (the dataset carries a copy of a verifier).
+roots = {pathlib.Path(p).parents[2] for p in glob.glob(f"{INPUT}/**/verify_submission_invsqrt.py", recursive=True)}
+roots = [r for r in roots if (r / "kickmix").is_dir() and (r / "sample_submission").is_dir()]
+assert len(roots) == 1, f"expected one competition folder, found {roots}"
+COMP = roots[0]
 DS = next(pathlib.Path(p).parent for p in glob.glob(f"{INPUT}/**/SOURCES.sha256", recursive=True)
           if (pathlib.Path(p).parent / "SHA256SUMS").exists())
 for d in (WORK, KEEP, CAND):
     d.mkdir(parents=True, exist_ok=True)
 for name in ("LICENSE", "NOTICE", "README.md", "SHA256SUMS", "SOURCES.sha256"):
-    shutil.copyfile(DS / name, KEEP / name)
+    if (DS / name).exists():
+        shutil.copyfile(DS / name, KEEP / name)
+    else:
+        LOG.setdefault("missing_in_dataset", []).append(name)
 PUBLISHED = {}
 for line in (DS / "SHA256SUMS").read_text().split("\n"):
     if line.strip():
@@ -107,8 +129,8 @@ def check(task, rel_paths, made):
     rec = LOG["tasks"][task]
     rec["outputs"] = {}
     for rel, path in zip(rel_paths, made):
-        got = sha(path) if path.exists() else None
-        rec["outputs"][rel] = {"sha256": got, "published": PUBLISHED.get(rel), "identical": got == PUBLISHED.get(rel)}
+        got, want = (sha(path) if path.exists() else None), PUBLISHED.get(rel)
+        rec["outputs"][rel] = {"sha256": got, "published": want, "identical": got is not None and got == want}
     rec["identical"] = all(o["identical"] for o in rec["outputs"].values())
     say(task, "identical to the published files" if rec["identical"] else "DIFFERS", rec["outputs"])
     save()
@@ -119,16 +141,17 @@ def check(task, rel_paths, made):
 def invsqrt():
     rec = LOG["tasks"].setdefault("invsqrt", {})
     g = generator("invsqrt_generator")
-    archive = g / "syed_source.zip"
+    build = (g / "build.py").read_text()
+    pin = re.search(r"digest\(HERE/'([\w.-]+)\.zip'\)=='([0-9a-f]{64})'", build)   # the archive build.py pins
+    assert pin, "build.py no longer pins its archive as expected"
+    archive = g / f"{pin.group(1)}.zip"
     if archive.exists():
         rec["archive"] = {"kept": True, "sha256": sha(archive)}
     else:
-        count, digest = pack(g / "syed_source", archive)
-        build = (g / "build.py").read_text()
-        pin = re.search(r"digest\(HERE/'syed_source\.zip'\)=='([0-9a-f]{64})'", build)
-        assert pin, "build.py no longer pins its archive as expected"
-        (g / "build.py").write_text(build.replace(pin.group(1), digest, 1))
-        rec["archive"] = {"kept": False, "members": count, "sha256": digest, "pin_replaced": pin.group(1)}
+        count, digest = pack(g / pin.group(1), archive)
+        shutil.rmtree(g / pin.group(1))
+        (g / "build.py").write_text(build.replace(pin.group(2), digest, 1))
+        rec["archive"] = {"kept": False, "members": count, "sha256": digest, "pin_replaced": pin.group(2)}
     out = WORK / "invsqrt_out"
     rec["code"], rec["seconds"], rec["tail"] = run("invsqrt_build", [sys.executable, "-B", "build.py", "--out", str(out)],
                                                    g, ENV, 3 * 3600)
@@ -153,6 +176,7 @@ def dqi():
         have = {p.relative_to(folder).as_posix(): sha(p) for p in folder.rglob("*") if p.is_file()}
         rec["unpacked_matches_manifest"] = have == manifest["files"]
         count, digest = pack(folder, archive)
+        shutil.rmtree(folder)
         rec["archive"] = {"kept": False, "members": count, "sha256": digest, "pin_replaced": manifest["archive_sha256"]}
         manifest["archive_sha256"] = digest
         (g / "manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -195,9 +219,11 @@ for task in (invsqrt, dfthcsos, dqi):
     save()
 LOG["in_candidate"] = sorted(p.relative_to(CAND).as_posix() for p in CAND.rglob("*") if p.is_file())
 LOG["rebuilt_seconds"] = round(time.time() - T0)
+LOG["complete"] = all(LOG["tasks"].get(t, {}).get("identical") for t in ("invsqrt", "dqi", "dfthcsos"))
 save()
 shutil.rmtree(WORK, ignore_errors=True)
 say("candidate:", LOG["in_candidate"])
+say("REBUILD COMPLETE: all three tasks identical" if LOG["complete"] else "REBUILD PARTIAL: the gate fills the rest from the sample")
 
 # 4. The gate, on whatever was rebuilt identically (anything missing comes from the sample).
 if os.environ.get("REBUILD_SKIP_GATE") != "1":

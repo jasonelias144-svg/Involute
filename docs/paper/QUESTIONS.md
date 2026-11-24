@@ -59,6 +59,7 @@ steered by it.
 | 2026-11-24 | ChatGPT's packet 039: the residual-quotient identities of a forward `dqi` decoder (ChatGPT) | Our own check, 350,000 rounds (`docs/LEDGER.md`) | Held; the route costs too much, closed |
 | 2026-11-24 | Gemini's Theorem 19: 44 qubits × 1,499 = 65,956 for `invsqrt` (Gemini's record; part of register item 11 above) | Not yet | Open: spiral 1 |
 | 2026-11-24 | A forum commenter's bound, reported in the public notes of "VQCC Own-Circuit Portfolio": no accepted `dfthcsos` table has λ_eff below √(−K × 3.914898) = 46.786 | Each step checked against the official verifier's code; K computed from the verifier's inputs (stage 5, `docs/course/stages/stage-05.md`) | Holds; the floor is approached, never reached (the guard is strict) |
+| 2026-11-24 | ChatGPT's packet 040: a 42-product GF(2¹²) multiplication table and its circuit (36 qubits, no ancillas); a 66-AND inverse; the subfields they use; R ≥ 34 for any such table (ChatGPT) | Our own code, reading the packet as data (`tools/check_packet040.py`): every ordered pair, every gate, every inverse input | All hold; R ≥ 34 rests on a code-table entry we did not check |
 
 ## The prediction log
 

@@ -1,0 +1,36 @@
+{
+ "bilinear": {
+  "terms": 42,
+  "symmetric": true,
+  "pairs": 16777216,
+  "mismatches": 0
+ },
+ "circuit": {
+  "qubits": 36,
+  "gates": {
+   "cx": 1240,
+   "ccx": 42
+  },
+  "pairs": 16777216,
+  "wrong": 0,
+  "accumulator": "random per pair (seed 40)"
+ },
+ "inverse": {
+  "ands": 66,
+  "outputs": 12,
+  "gates_in_order": true,
+  "zero_maps_to": 0,
+  "wrong_nonzero": 0
+ },
+ "subfields": {
+  "w^3+w+1": 0,
+  "u^2+u+1": 0,
+  "v^2+v+u": 0,
+  "w^8+w": 0
+ },
+ "small": {
+  "f8_six_product_wrong": 0,
+  "f8_three_and_inverse_wrong": 0,
+  "griesmer_sum": 31
+ }
+}

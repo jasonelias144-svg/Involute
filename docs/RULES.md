@@ -163,6 +163,34 @@ At most five a day (the rules). The two final submissions are left to
 the founder unless they say otherwise, and so are team invitations and
 mergers on the account: people are the founder's to decide.
 
+**Two tracks** (the founder, 2026-11-24: "We should keep two entries:
+one built from a public portfolio and one not. We can run two parallel
+tracks and only submit the one that is eligible."):
+
+- **the portfolio track** builds on public generator code under item 2
+  above;
+- **our own track** is built only from code in this repository: no
+  public generator code and no public circuit file. Ideas from published
+  work may be used, credited by title, as before the portfolio. Public
+  code may be taken apart to learn how it works (the founder: "We can
+  still reverse engineer the public code without using it."): we read
+  it, write down what it does and why in our own words in
+  `docs/analysis/`, and write our own code from that note, never by
+  translating theirs line by line. Nothing of theirs is an input to our
+  own track: not their code, not their fitted tables, not their circuit
+  files. Their files are read as text; their code runs only on Kaggle.
+
+Running public code is a first step, not the goal (the founder: "Knowing
+why something works, not just that it works."). Every public piece the
+portfolio track runs gets a note in `docs/analysis/` that explains what
+it does and why it works. The test of understanding is a prediction:
+our own model gives its qubits, Toffolis or error before we measure
+them, and the note records both numbers.
+
+Both tracks go to the board as they improve, so that each is measured.
+For the two final submissions, only a track the hosts' rules allow
+goes in; if both are allowed, the choice stays the founder's.
+
 The recommendation the founder answered also asked that each submission
 beat our own previous best. The gate drops that condition: a test, such
 as the first submission (the sample), or a probe of the leaderboard need

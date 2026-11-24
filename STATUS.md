@@ -11,11 +11,14 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: six submissions (`docs/LEDGER.md`). The sixth, 2026-11-24
-  00:04 UTC, carries our own `dqi` design A1.1 (the official verifier:
+- Where: seven submissions (`docs/LEDGER.md`). The seventh, 2026-11-24
+  11:03 UTC, is the portfolio track's first: the public portfolio rebuilt
+  from its generators, public score 28.70796, our best. Our own track's
+  best is the sixth, 2026-11-24
+  00:04 UTC, which carries our own `dqi` design A1.1 (the official verifier:
   3.454 × 10¹², 7.08 times better than the reference, 0 failures) and
   `invsqrt` v1.1 (351,531.65, 5.91 times), with the sample's `dfthcsos`;
-  public score 3.47068, our best. The fifth, with design A1, scored 3.45271; the
+  public score 3.47068. The fifth, with design A1, scored 3.45271; the
   fourth, with A0, 2.84051. Each score is the cube root of the product of our
   three ratios: v1.1 alone scored 1.80776; v1, 1.78529; the sample,
   1.00000. A0's score is 0.15% below that: it implies R = 1.1967, one
@@ -34,13 +37,19 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   byte-identical to the published file (`complete: true`), and every
   official verifier passed under both salts: `invsqrt` 28.67 times the
   reference, `dqi` 72.55 (72.22 under our salt, one failed shot),
-  `dfthcsos` 11.38; 28.71 together, against our best of 3.47. Run 1 had
+  `dfthcsos` 11.38; 28.71 together, against our own best of 3.47. Run 1 had
   stopped at the inverse square root's 17th stage: Kaggle decompresses
   the `.gz` files in a dataset, and run 2 gave back the seven its source
-  names, before packing; the build then ran through on its first try. The gated `submission.zip` (SHA-256 582d0acb…) is **held**: it
-  goes in once the founder answers the open question on our base. Our
-  work then moves to improving it. Our own `invsqrt` v2, `dqi` design B
-  and the A0 failure hunt are dropped
+  names, before packing; the build then ran through on its first try. The gated `submission.zip` (SHA-256 582d0acb…) was
+  submitted at 11:03 UTC with the founder's go-ahead (Kaggle ref
+  58825842): public score 28.70796, as the gate's figures predicted (28.709; one failed `dqi` shot would have given 28.665). Our work now moves to improving it,
+  first with Gemini's Theorem 19 for `invsqrt` (a reported 65,956
+  against the portfolio's 72,440, not yet checked; `docs/LEDGER.md`).
+  Our own track continues beside it (the founder: two entries, one
+  built from a public portfolio and one not; `docs/RULES.md`, "Two
+  tracks"): its best is the sixth submission, 3.47068. Its weakest task
+  is `dfthcsos`, still the competition's sample, so a first circuit of
+  our own there gains the most; `invsqrt` v2 is reopened for it
 - Claude: a working entry of our own on day 1. Our `invsqrt` v1 passed
   the official verifiers under two salts (364,974.73, equal to our
   checker's figure) and scored 1.78529 on the public board. v1.1, the
@@ -125,41 +134,30 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Next
 
-1. **Days 1 to 3: a working entry of our own** (the founder: "We get
-   something up and running in three-days and then spend the rest of the
-   time improving upon it."). Done: the official verifiers on Kaggle, the
-   public best checked under two salts, our checking tools, the test
-   submission (scored 1.00000), our own `invsqrt` circuit, v1 and
-   v1.1, passed by the official verifiers and submitted (1.78529 for
-   v1), and our own `dfthcsos` loaders (no gain on the baseline
-   factorization). `dqi` and `dfthcsos` stay the reference circuits for
-   now. Done on day 1.
-2. **Days 4 to 14: improve, starting with `invsqrt` (phasing by 1/√x),**
-   the smallest and fastest to check, and where a qubit is worth most.
-   Target: the public best on it beaten. The first briefs for ChatGPT,
-   DeepSeek and Gemini, each a narrow piece with a checker.
-3. **Days 15 to 40: the main attack,** on the task with the most room by
-   day 14, with new algorithms rather than gate-level polish.
-4. **Days 41 to 59: robustness and finish:** every circuit passing the
-   verifier, with no rejections, under many salts; the final two
-   submissions chosen; the documentation winners must give written.
-5. **The unit's quantum form,** built from the library the competition
-   produces (`unit/DESIGN.md`, "The quantum form"), checked and priced in
-   Toffolis × qubits by 2027-01-20.
+The roadmap to day 59, eight spirals of about a week, each visiting all
+three tasks on both tracks (`docs/PLAN.md`, "The roadmap from day 2").
+Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 
-Decision points on day 14 and day 30 (`docs/PLAN.md`).
+1. `dqi`: the portfolio's decoder taken apart
+   (`docs/analysis/dqi-portfolio-decoder.md`), with predictions beside
+   measurements.
+2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
+   checked ourselves; why (8, 143, 44); how the public best passes at 7
+   bits); our own fit 2 at (8, 143, 44) on Kaggle's GPU.
+3. `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model, and
+   built into the portfolio's generator if it holds.
+4. The record of this spiral's lessons starts in
+   `docs/analysis/spirals.md` on its last day.
+5. Standing, to 2027-01-20: **the unit's quantum form,** built from the
+   library the competition produces (`unit/DESIGN.md`, "The quantum
+   form"), checked and priced in Toffolis × qubits (spiral 8 in
+   `docs/PLAN.md`).
+
+Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
+(`docs/PLAN.md`).
 
 ## Open questions
 
-- **For the founder: the public portfolio (28.71) as our base, rather
-  than the public best's files (33.17).** The public best is built partly
-  on public circuit files, which the hosts rule out for prizes; the
-  portfolio rebuilds from its own generators, which on our reading keeps
-  it eligible; the hosts have not confirmed it (topic 761020, on stored
-  fit outputs and public code, is unanswered). Recommendation: the
-  portfolio, and add the rest of the public best piece by piece where its
-  generators are public. Submitting the public best's files would score
-  more on the board but could not win a prize, and teaches us nothing.
 - **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
   carries only the circuit files; whether the licence asks for its
   NOTICE to travel with them is not settled. To settle before the final
@@ -174,6 +172,31 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Decided
 
+- 2026-11-24, founder, on two tracks: "We should keep two entries: one
+  built from a public portfolio and one not. We can run two parallel
+  tracks and only submit the one that is eligible." Recorded in
+  `docs/RULES.md`, "Two tracks"; the final two submissions stay the
+  founder's to choose. And: "We can still reverse engineer the public
+  code without using it." Recorded in the same section: public code is
+  read and understood, the method is written down in our own words, and
+  our own code is written from that note. And, for both tracks: "We
+  should be learning from the public code, not just using it. Maybe to
+  get code running at first, but then the goal would be analysis and
+  reverse engineering. Knowing why something works, not just that it
+  works." Recorded in `docs/RULES.md`, "Two tracks": every public piece
+  we run gets a note in `docs/analysis/` that explains why it works,
+  tested by predicting its figures with our own model before measuring.
+- 2026-11-24, founder, on our base: "Go with the portfolio, submit it."
+  The public portfolio, rebuilt from its own generators (28.71), is our
+  base, not the public best's files (33.17), which are built partly on
+  public circuit files the hosts rule out for prizes. On our reading the
+  portfolio stays eligible; the hosts have not confirmed it (topic
+  761020, on stored fit outputs and public code, is unanswered). The
+  rest of the public best is added piece by piece where its generators
+  are public.
+- 2026-11-24, founder, on what we are here for: "our goal is not to win,
+  but to learn, to improve, to adapt to a challenge. Learning is
+  winning, in a real sense".
 - 2026-11-24, founder, on starting from the public best: "Yes, start from
   the public best. Or do whatever you need to ensure we take advantage of
   all information available." The technical lead's reading, for prize
@@ -284,6 +307,13 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Things seen in passing, not yet acted on. -->
 
+- 2026-11-24: a notebook site that ChatGPT's Sites feature built from
+  the founder's account, holding ChatGPT's checkpoints 038 and 039 and
+  its summaries of our results, could be read by anyone with its link
+  for some hours. The founder made it private the same day: every
+  address on it now asks for a sign-in. The three leads it raised and
+  its two scales (evidence, stage) are in the ledger.
+
 - 2026-11-23, corrected the same day: we first noted that the
   factorization lever of `dfthcsos` looked unused in public (λ_eff 46.9
   against the baseline's 49.3). It is not. The public entry sits at both
@@ -306,6 +336,11 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: the public portfolio submitted (28.70796) with the
+  founder's go-ahead; the founder's words on our base, our aim and two
+  tracks; the ledger's ideas given evidence and stage, and three new
+  leads.
 
 - 2026-11-24: the public portfolio rebuilt from its generators and gated
   (28.71; held for the founder's answer on our base).

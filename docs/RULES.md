@@ -170,7 +170,9 @@ tracks and only submit the one that is eligible."):
 - **the portfolio track** builds on public generator code under item 2
   above. A change of ours to that code (Theorem 19 in the `invsqrt`
   generator, say) lives in this repository under the code's licence,
-  with its NOTICE beside it. A circuit file it changes can no longer
+  with its NOTICE beside it, and each file we change says that we
+  changed it (Apache 2.0, section 4(b)); such files stay under Apache
+  2.0 inside this CC0 repository. A circuit file it changes can no longer
   match the published file, so for that file the official verifiers
   under two salts take the place of the byte-for-byte check;
 - **our own track** is built from code in this repository and the
@@ -191,8 +193,8 @@ tracks and only submit the one that is eligible."):
     here; their code runs on Kaggle only for the portfolio track or to
     measure it, never in an own-track build.
   - **How it is checked:** an own-track build attaches no Kaggle dataset
-    other than the competition's own and ours, and its run's record
-    says so.
+    other than the competition's own and ours, which hold only files
+    built from this repository, and its run's record says so.
 
 Running public code is a first step, not the goal (the founder: "Knowing
 why something works, not just that it works."). Every public piece the

@@ -349,8 +349,11 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   It held ChatGPT's checkpoints 038 and 039 (039 includes our brief of
   2026-11-24, with private results) and its summaries of them. The
   founder made it private the same day; every address on it now asks
-  for a sign-in. Our copies of those checkpoints hold no competition
-  data files and no verifier code (searched), so on our reading rule
+  for a sign-in. The founder had made its link public only to share it
+  with the technical lead; the record shows no other sharing of it. Our
+  copies of those checkpoints hold no competition data files and no
+  verifier code (searched; the code in them is our collaborators' own
+  check scripts), so on our reading rule
   B4(b) is not engaged; the site's own copies could not be compared
   byte for byte once it was private. A rule added (`docs/RULES.md`,
   "Ours stays private"); the three leads it raised and its two scales

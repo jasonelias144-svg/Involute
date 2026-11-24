@@ -1,0 +1,213 @@
+{
+ "phase_matrices": {
+  "rows": 144,
+  "mismatches_vs_field": 0,
+  "mismatches_vs_040_table": 0
+ },
+ "gf16_step_every_input_and_outcome": {
+  "cases": 65536,
+  "nonzero_residual_phase": 0,
+  "note": "the correction is a product over coefficients, so this covers every degree"
+ },
+ "gf16_statevector": {
+  "seed": 42,
+  "registers": "reference qubit, q, D, N, N' (17 qubits)",
+  "forward_worst_fidelity": 1.0,
+  "inverse_worst_fidelity": 1.0,
+  "drop_Z_worst_fidelity": 2.51162e-07,
+  "drop_CZ_worst_fidelity": 0.001295610619
+ },
+ "information": {
+  "gf16_pairs": 256,
+  "distinct_with_q": 256,
+  "distinct_without_q": 31,
+  "fibre_sizes": {
+   "1": 16,
+   "16": 15
+  },
+  "gf4096_scalar_largest_fibre": 4096
+ },
+ "tower_basis_matches": true,
+ "tower_formulas_all_4096": {
+  "mismatches": 0
+ },
+ "word_programs": {
+  "R": {
+   "assignments": 4096,
+   "ANDs": 15,
+   "claimed": 15,
+   "mismatches": 0,
+   "factors_ok": true
+  },
+  "T": {
+   "assignments": 64,
+   "ANDs": 6,
+   "claimed": 6,
+   "mismatches": 0,
+   "factors_ok": true
+  },
+  "J": {
+   "assignments": 8,
+   "ANDs": 3,
+   "claimed": 3,
+   "mismatches": 0,
+   "factors_ok": true
+  },
+  "H": {
+   "assignments": 512,
+   "ANDs": 12,
+   "claimed": 12,
+   "mismatches": 0,
+   "factors_ok": true
+  },
+  "V": {
+   "assignments": 262144,
+   "ANDs": 30,
+   "claimed": 30,
+   "mismatches": 0,
+   "factors_ok": true
+  }
+ },
+ "word_programs_total_ANDs": 66,
+ "erase_inverse_12_CCZ": {
+  "inputs": 4096,
+  "unit_masks": 12,
+  "terms": 12,
+  "mismatches": 0
+ },
+ "erase_quotient_30_CCZ": {
+  "pairs": 16777216,
+  "unit_masks": 12,
+  "factors_split_b_H": true,
+  "mismatches": 0
+ },
+ "gf8_inverse": {
+  "five_gate_circuit_forward": true,
+  "reversed_circuit_back": true,
+  "coordinate_formulas": true,
+  "toffolis_in_circuit": 3,
+  "min_toffolis_cnot_ccx": 3,
+  "states_cnot_ccx": 5040,
+  "min_toffolis_with_free_X": 3,
+  "states_with_free_X": 40320
+ },
+ "schedules": {
+  "inverse_66": {
+   "gates": 66,
+   "P": 0,
+   "peak": 42,
+   "live": [
+    "V1",
+    "b1"
+   ],
+   "pending": []
+  },
+  "inverse_69": {
+   "gates": 69,
+   "P": 0,
+   "peak": 39,
+   "live": [
+    "V1",
+    "b1"
+   ],
+   "pending": []
+  },
+  "inverse_75": {
+   "gates": 75,
+   "P": 0,
+   "peak": 36,
+   "live": [
+    "V1",
+    "b1"
+   ],
+   "pending": []
+  },
+  "erase_inverse": {
+   "gates": 36,
+   "P": 0,
+   "peak": 24,
+   "live": [
+    "b1"
+   ],
+   "pending": []
+  },
+  "erase_quotient": {
+   "gates": 66,
+   "P": 0,
+   "peak": 42,
+   "live": [
+    "a1",
+    "b1"
+   ],
+   "pending": []
+  },
+  "step_rows": {
+   "q_only": {
+    "forward": 108,
+    "undo": 66,
+    "peak": 42,
+    "end": []
+   },
+   "q_and_V": {
+    "forward": 108,
+    "undo": 36,
+    "peak": 30,
+    "end": []
+   },
+   "full_word_graph": {
+    "forward": 108,
+    "undo": 0,
+    "peak": 42,
+    "end": []
+   },
+   "saved_pivot": {
+    "forward": 117,
+    "forward_boundary": [
+     "s1"
+    ],
+    "undo": 117,
+    "peak": 48,
+    "end": []
+   }
+  },
+  "chains": {
+   "1": {
+    "forward": 108,
+    "reverse": 0,
+    "peak": 42,
+    "end": []
+   },
+   "2": {
+    "forward": 216,
+    "reverse": 75,
+    "peak": 48,
+    "end": []
+   },
+   "3": {
+    "forward": 342,
+    "reverse": 168,
+    "peak": 48,
+    "end": []
+   }
+  },
+  "scalar_pair_153": {
+   "gates": 153,
+   "P": 0,
+   "peak": 48,
+   "live": [
+    "a1",
+    "b1",
+    "q1"
+   ],
+   "pending": []
+  }
+ },
+ "packed_pivot_gf16": {
+  "L2_every_pivot_mismatches": 0,
+  "L3_pivot2_sampled_mismatches": 0
+ },
+ "closed_forms": {
+  "bennett_P_k_D_k_to_k12": true,
+  "restart_P_binom_s_2_to_s29": true
+ }
+}

@@ -23,12 +23,13 @@ What follows is our own summary, for a reader who cannot open the
 links. For the first paper it goes no further than the paper's abstract,
 which is all we have checked; it is not a substitute for either paper.
 
-**The first paper** builds DQI as an explicit circuit for Max-XORSAT, a
-problem over GF(2), rather than for the Reed–Solomon codes of our task.
-Its decoder is reversible Gauss–Jordan elimination, and the whole
-circuit was simulated on up to 30 qubits. It is useful here for how a
-decoder is built from reversible steps that must all be undone, not for
-its costs, which belong to a different code.
+**The first paper** builds DQI as a concrete circuit for instances of
+linear satisfiability, rather than for the Reed–Solomon codes of our
+task. Its decoder is a reversible Gauss–Jordan elimination circuit, and
+the authors validate it by simulation on systems of up to 30 qubits. It
+is useful here for how a decoder is built from reversible steps that
+must all be undone, not for its costs, which belong to a different
+problem.
 
 **The second paper** is about undoing work. Computing the AND of two
 qubits into a fresh qubit costs 4 T gates (a general Toffoli costs 7).
@@ -49,10 +50,12 @@ controlled-SWAP), not T gates. A measurement and a CZ count nothing.
 needs a Reed–Solomon decoder working on 70 syndrome words of 12 bits
 (840 qubits). A public portfolio's decoder for it (a Kaggle dataset
 under Apache 2.0), read as code, solves
-the key equation without the textbook Berlekamp–Massey loop. It works in
-groups: group g takes the next pair of syndrome words, at slot
-s = 3 + 2g (s = 3, 5, ..., 31), reduces the pair against each earlier
-slot with one "pair query" per slot, and then divides. A final
+the key equation without the textbook Berlekamp–Massey loop. As its
+module's text reads, it works in groups: group g takes the next pair of
+syndrome words, at slot s = 3 + 2g (s = 3, 5, ..., 31), reduces the pair
+against each earlier slot with one "pair query" per slot, and then
+divides. The build patches some of these functions before it runs, so
+the code that runs differs from the text in detail. A final
 "synthesis" then builds the error locator as a continued fraction. So
 one "round" of this decoder is one group, and its work grows with s.
 
@@ -69,9 +72,9 @@ one "round" of this decoder is one group, and its work grows with s.
    intermediate values can be erased by measurement, and which must be
    undone by running the work backwards? What does that imply for the
    cost of undoing relative to the cost of doing?
-4. In the public decoder above, group g makes s pair queries. Predict
-   how the Toffolis of one group grow with s, and what a group costs
-   apart from its pair queries.
+4. In the public decoder above, as its module's text reads, group g
+   makes s pair queries. Predict how the Toffolis of one group grow with
+   s, and what a group costs apart from its pair queries.
 
 ## The stage's assignment (the team)
 

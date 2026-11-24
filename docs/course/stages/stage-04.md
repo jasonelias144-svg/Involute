@@ -85,7 +85,12 @@ Confidence: high on the form a·s + b, low on a and b.
 Kaggle run "Involute stage 4 dqi calls" (version 1, 2026-11-24 15:12 to
 15:30 UTC, script `tools/kaggle/stage4_trace.py`, SHA-256 f0e45905…).
 Its records are in `evidence/runs/` (`stage4-dqi-*`), and
-`tools/stage4_parts.py` turns them into every figure below.
+`tools/stage4_parts.py` turns them into the figures below. Two kinds of
+figure need files that stay with the Kaggle run's output: the live
+counts between the key equation's halves (the full list of calls), and
+single instructions on qubits 840 to 889 (the run's profile). The tool
+takes each qubit's first and last instruction from the profile; the
+fan-out from qubit 840 was read from it by hand.
 
 ### Method
 
@@ -94,23 +99,31 @@ wrapper of ours. Inside the generator's full emit, the wrapper added an
 `INFO_TAG` to the circuit when a function of the generator started and
 when it returned (Python's `sys.monitoring`; Python 3.13 on Kaggle).
 That covered every call down to depth 4 below the full emit, and calls
-of 26 named functions (the key equation's pieces) down to depth 8. A
+of 26 named functions down to depth 8: the key equation's pieces, the
+stage function, and the gauge's and the scan's entry points. Generator
+functions were not followed, and the depth counts only the calls that
+were, so a call made inside a generator reads one level shallower. A
 call's cost is the count of Toffoli-like gates between its two tags. The
 stage lines were tagged too, as in stage 3.
+`tests/test_stage4_wrapper.py` runs the wrapper, taken from the script
+as it ran, on a small made-up generator.
 
 ### Checks
 
-- **The tags change nothing else.** With the tags removed and the
-  Fredkin lowering applied, the instruction count is the published
-  file's (105,702,547). The Toffoli-like count is 359,597, as the
-  generator says, and the registers equal the published file's.
+- **The tags change none of the counts checked.** With the tags removed
+  and the Fredkin lowering applied, the instruction count is the
+  published file's (105,702,547), and so is the count of each kind of
+  instruction. The Toffoli-like count is 359,597, as the generator says,
+  and the registers equal the published file's. These are counts; the
+  instructions were not compared one by one.
 - **The Toffolis between stage lines equal stage 3's,** in all 15
   segments. (Their instruction counts differ by this run's function
   tags.) At each of the 14 stage lines, the live-qubit count the
   generator printed equals the builder's.
 - **Every tagged call was closed.** 120,900 calls were tagged and
-  measured, with no tag missing or repeated. 56 calls ended in an
-  exception, and the wrapper closed them.
+  measured, with no tag missing or repeated. Over the whole run, 56
+  calls the wrapper followed ended in an exception, and it closed each
+  of them.
 - **Two helpers reached the cap** of 25,000 tagged calls per function:
   an attribute lookup in the gauge's lender and a mask-scaling helper in
   the gauge. Their tagged calls have no Toffoli gates, and the calls past
@@ -159,16 +172,29 @@ converter lost them: the synthesis's forward cost, exactly 28,000
 (predicted 15,000 to 30,000). It runs after the key equation's last
 printed stage line, so stage 3 counted it in the converter's first row.
 
+The five hits are not five independent ones. Stage 3's totals, known
+beforehand, already fixed the key equation and the converter together
+(306,286, 85.2%), the scan and the finish together (53,311, 14.8%), and
+the gauge (0). Two things were free to guess: the synthesis's cost,
+which moves Toffolis between the key equation and the converter (28,000,
+near the top of its range), and the split between the scan and the
+finish (anchored on the known 44,286). Both were in range.
+
 **Prediction 3** (undoing over forward): the key equation 1.14
 (predicted 1.0 to 1.4), the converter 1.02 (predicted 0.8 to 1.1). Both
 are in range. But the undone totals turned out to be exactly stage 3's
 rows (37,193 + 67,247 and 1,470 + 54,234). Only the forward boundary
 moved, so stage 3's asymmetry (1.65 and 0.67) was all that one
-boundary.
+boundary. With the undoing fixed, both ratios follow from Prediction 2's
+synthesis guess (15,000 to 30,000 gives 1.12 to 1.33 and 0.82 to 1.06),
+so Prediction 3 adds no evidence of its own.
 
 ### Qubits 840 to 863
 
-**Prediction 1** holds as far as this trace can see:
+**Prediction 1** holds in part. The register's lifetime and the X
+gates on qubit 840 are as predicted. Its content ("two GF(2¹²) words,
+the first set to 1") is not confirmed, and what it holds is not
+identified:
 
 - The first instruction on qubit 840 is an X, in the forward key
   equation; its last is an X, in the key equation's undoing.
@@ -216,7 +242,7 @@ packet" (the division).
 
 | | Predicted | Measured | |
 |---|---|---|---|
-| The form a·s + b | high confidence | exact, but with s − 3 queries, not s | right form |
+| The form a·s + b | high confidence | exact for 13 of the 15 groups (not those at slots 3 and 31), with s − 3 queries, not s | right form |
 | a, one pair query | 60 to 120 | 173 or 183 | wrong: about 1.5 times the top |
 | b, early groups | 200 to 600 | 1,077 | wrong: about 1.8 times the top |
 | b, late groups | 400 to 1,200 | 1,125 | in range |
@@ -224,18 +250,23 @@ packet" (the division).
 | The rest of the 55,823 row | mostly the axis | the axis is 46 | wrong |
 
 The predictions read the module's loop (`for old in range(slot)`, s
-queries a group). The patched extraction that ran makes s − 3, and the
-first three slots are handled before the groups. Pricing a pair query
-at one or two field products was too low: the generator's field product
-(`xor_product`) costs 42 Toffolis a call, and a pair query costs about
-four.
+queries a group). The patched extraction that ran makes s − 3: its
+queries start at slot 3, and the first three slots have their own step
+before the groups. Pricing a pair query
+at one or two field products was too low. The generator's field product
+(`xor_product`) costs 42 Toffolis in 147 of its 149 tagged calls (15 in
+the other two), all in the converter and the finish. A pair query's 173
+or 183 is about four times 42; that is arithmetic, not a count of the
+products inside a pair query, which were not tagged.
 
 ### The rest of the key equation
 
 - **Forward (91,348):** the first three slots 1,171; the 15 groups
   55,777; between the extraction and the synthesis 6,400 (the axis 46,
-  two seeds 168, the 5,418 untagged, the local step 768); the synthesis
-  28,000 over 33 nodes.
+  two seeds 168, the local step 768, and 5,418 in two untagged pieces of
+  2,646 and 2,772); the synthesis 28,000 over 33 nodes. The untagged
+  pieces are most likely the endpoint queries: the undoing makes them as
+  two tagged calls of the same two amounts.
 - **A synthesis node** costs about 42 Toffolis per degree of the
   numerator: exactly 42 (d + 1) for degree d from 19 to 35, and 203 +
   42 (d − 3) or 210 + 42 (d − 4) below, for odd and even d.
@@ -247,10 +278,11 @@ four.
 ## What changes
 
 - **Where the Toffolis are.** The key equation is 54% of the decoder.
-  Its pair queries are 74,760 (210 forward and 210 undone, 20.8% of the
-  decoder), and the synthesis 64,206 (28,000 forward and 36,206 undone,
-  17.9%). Any cheaper decoder of ours has to price
-  these pieces first.
+  The largest single piece is the converter's core (`transpose14_core`),
+  one call each way: 104,380 (29.0%). In the key equation, the pair
+  queries are 74,760 (210 forward and 210 undone, 20.8%) and the
+  synthesis 64,206 (28,000 forward and 36,206 undone, 17.9%). A cheaper
+  decoder of ours has to price these three first.
 - **The predicted ranking holds, and the order is no longer in doubt:**
   key equation, converter, scan, finish.
 - **The next stage that touches `dqi`** should start from the numbers
@@ -264,8 +296,9 @@ four.
 - `evidence/runs/stage4-dqi-calls.jsonl`: the 9,547 calls at depth 0 or
   1, with Toffolis, or with a stage label, each with its running Toffoli
   count at entry and exit (from the run's 120,900).
-- `evidence/runs/stage4-dqi-parts.json`: every figure above, from
-  `tools/stage4_parts.py`; its qubit section needs the run's profile,
+- `evidence/runs/stage4-dqi-parts.json`: the figures above that
+  `tools/stage4_parts.py` computes (all but the two kinds named at the
+  start of "Measurement"); its qubit section needs the run's profile,
   which stays on Kaggle.
 - `evidence/runs/stage4-dqi-stage-events.jsonl`: the 14 stage lines as
   the wrapper saw them.

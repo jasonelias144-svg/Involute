@@ -155,7 +155,112 @@
   "extraction": 56948,
   "synthesis": 28000,
   "synthesis_nodes": 33,
-  "between_extraction_and_synthesis": 6400
+  "between_extraction_and_synthesis": 6400,
+  "before_extraction": 0,
+  "between_synthesis_nodes": 0,
+  "after_synthesis": 0,
+  "between_tagged": [
+   {
+    "function": "prefix",
+    "file": "two_unit_axis_patch.py",
+    "toffoli": 46
+   },
+   {
+    "function": "emit_prefix",
+    "file": "scalar_seed.py",
+    "toffoli": 84
+   },
+   {
+    "function": "emit_prefix",
+    "file": "scalar_seed.py",
+    "toffoli": 84
+   },
+   {
+    "function": "prefix",
+    "file": "reopen_endpoint_cache_square_local.py",
+    "toffoli": 768
+   }
+  ],
+  "between_untagged": [
+   {
+    "toffoli": 2646,
+    "before": "emit_prefix"
+   },
+   {
+    "toffoli": 2772,
+    "before": "prefix"
+   }
+  ],
+  "extraction_untagged": [
+   {
+    "toffoli": 2269,
+    "before": "prefix"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 297,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 1125,
+    "before": "pair_query"
+   },
+   {
+    "toffoli": 47,
+    "before": "divide_pair_prefix"
+   },
+   {
+    "toffoli": 193,
+    "before": "(the end)"
+   }
+  ]
  },
  "key_undone_by_function": {
   "synthesis_closing": {
@@ -472,6 +577,61 @@
    "toffoli": 1512
   }
  ],
+ "pieces": {
+  "pair_queries": {
+   "calls": 420,
+   "toffoli": 74760,
+   "share": 0.2079,
+   "cost_by_constant": {
+    "forward, constant zero": {
+     "173": 105
+    },
+    "forward, constant not zero": {
+     "183": 105
+    },
+    "undone, constant not zero": {
+     "183": 105
+    },
+    "undone, constant zero": {
+     "173": 105
+    }
+   }
+  },
+  "packets": {
+   "calls": 7,
+   "toffoli": [
+    780
+   ]
+  },
+  "synthesis_both_ways": {
+   "toffoli": 64206,
+   "share": 0.1785
+  },
+  "field_products": {
+   "cost_counts": {
+    "42": 147,
+    "15": 2
+   },
+   "in_parts": [
+    "converter, forward",
+    "converter, undone",
+    "finish, forward",
+    "finish, undone"
+   ]
+  },
+  "converter_core": {
+   "by_work": {
+    "converter, forward": 51747,
+    "converter, undone": 52633
+   },
+   "toffoli": 104380,
+   "share": 0.2903
+  },
+  "endpoint_queries_undone": [
+   2772,
+   2646
+  ]
+ },
  "qubits": {
   "840": {
    "first": 60131798,

@@ -26,6 +26,10 @@ import sys
 TOP = ("gauge, opened", "key equation, forward", "converter, forward", "finish, forward", "scan",
        "finish, undone", "converter, undone", "converter's carrier, cleaned", "key equation, undone",
        "gauge, closed")
+# A word each piece's function name ends with (its last dotted part), checked so
+# that a reordering of the top level is caught.
+HINTS = ("open_gauge", "prefix", "outer", "finish", "emit", "finish", "outer", "clean_boundary",
+         "emit_closing", "close_gauge")
 PARTS = {"key equation": ("key equation, forward", "key equation, undone"),
          "converter": ("converter, forward", "converter, undone", "converter's carrier, cleaned"),
          "scan": ("scan",),
@@ -93,6 +97,8 @@ def parts(calls_path, profile_dir=None):
     full = full[0]
     top = [by[s] for s in kids[full["s"]] if not is_stage(by[s])]
     assert len(top) == len(TOP), [c["n"] for c in top]
+    for hint, c in zip(HINTS, top):
+        assert hint in c["n"].split(".")[-1], (hint, c["n"])
     total = full["toff"]
     rows = [dict(work=w, function=c["n"], file=c["f"], toffoli=c["toff"], hmr=c["hmr"],
                  live_qubits=[c["q"], c["qx"]], s=c["s"]) for w, c in zip(TOP, top)]
@@ -120,6 +126,7 @@ def parts(calls_path, profile_dir=None):
         prev = m["te"]
     assert ext["tx"] == prev, "work after the last group"
     inner_f = find(by, kids, kf, "emit_prefix", "reopen_partial_repeated_key.py")
+    assert ext["p"] == inner_f["s"]
     syn = [by[s] for s in kids[inner_f["s"]] if by[s]["n"] == "synthesis_prefix"]
     nodes = [by[s] for s in kids[inner_f["s"]] if is_stage(by[s]) and isinstance(label(by[s]), dict)
              and label(by[s]).get("stage") == "repeated_outer_synthesis_prefix"]
@@ -131,6 +138,18 @@ def parts(calls_path, profile_dir=None):
                    groups=sum(g["toffoli"] for g in groups), extraction=ext["toff"],
                    synthesis=syn_total, synthesis_nodes=len(syn))
     forward["between_extraction_and_synthesis"] = forward["total"] - ext["toff"] - syn_total
+    # Where that remainder lies: nothing before the extraction or after the synthesis,
+    # nothing between synthesis nodes; and what the tagged calls between them cost.
+    forward["before_extraction"] = ext["te"] - inner_f["te"]
+    forward["between_synthesis_nodes"] = syn[-1]["tx"] - syn[0]["te"] - syn_total
+    forward["after_synthesis"] = inner_f["tx"] - syn[-1]["tx"]
+    assert (forward["before_extraction"], forward["between_synthesis_nodes"], forward["after_synthesis"]) == (0, 0, 0)
+    assert syn[0]["te"] - ext["tx"] == forward["between_extraction_and_synthesis"]
+    middle = [by[s] for s in kids[inner_f["s"]] if ext["tx"] <= by[s]["te"] and by[s]["tx"] <= syn[0]["te"]
+              and by[s]["toff"]]
+    forward["between_tagged"] = [dict(function=c["n"].split(".")[-1], file=c["f"], toffoli=c["toff"]) for c in middle]
+    forward["between_untagged"] = gaps(by, kids, inner_f, ext["tx"], syn[0]["te"])
+    forward["extraction_untagged"] = gaps(by, kids, ext, ext["te"], ext["tx"])
 
     # The key equation, undone: its children, summed by function.
     ku = named["key equation, undone"]["s"]
@@ -146,10 +165,62 @@ def parts(calls_path, profile_dir=None):
     assert sum(u["toffoli"] for u in undone.values()) == inner_u["toff"] == named["key equation, undone"]["toffoli"]
 
     out = dict(total_toffoli=total, top=rows, parts=shares, undone_over_forward=ratios,
-               key_forward=forward, key_undone_by_function=undone, groups=groups, synthesis=synthesis)
+               key_forward=forward, key_undone_by_function=undone, groups=groups, synthesis=synthesis,
+               pieces=pieces(by, kids, named, total, ext, inner_u))
     if profile_dir:
         out["qubits"] = qubits(profile_dir, top)
     return out
+
+
+def gaps(by, kids, parent, start, end):
+    """Toffolis between `start` and `end` inside `parent` that fall in no tagged child."""
+    out, prev = [], start
+    for s in kids.get(parent["s"], []):
+        c = by[s]
+        if c["te"] < start or c["tx"] > end or not c["toff"]:
+            continue
+        if c["te"] > prev:
+            out.append(dict(toffoli=c["te"] - prev, before=c["n"].split(".")[-1]))
+        prev = c["tx"]
+    if end > prev:
+        out.append(dict(toffoli=end - prev, before="(the end)"))
+    return out
+
+
+def pieces(by, kids, named, total, ext, inner_u):
+    """Single pieces the stage note cites: pair queries, packets, products, the converter's core."""
+    calls = list(by.values())
+    pq = [c for c in calls if c["n"] == "pair_query"]
+    by_h = {}
+    for c in pq:
+        k = "%s, constant %s" % ("undone" if c["a"].get("reverse") else "forward",
+                                  "zero" if c["a"].get("h") == 0 else "not zero")
+        by_h.setdefault(k, {}).setdefault(str(c["toff"]), 0)
+        by_h[k][str(c["toff"])] += 1
+    packets = [c["toff"] for c in descendants(by, kids, ext["s"]) if c["f"].startswith("reciprocal_k24")
+               and c["p"] == ext["s"]]
+    products = {}
+    for c in calls:
+        if c["n"] == "xor_product":
+            products[str(c["toff"])] = products.get(str(c["toff"]), 0) + 1
+    product_parts = sorted({w for w, c0 in ((r["work"], by[r["s"]]) for r in named.values())
+                            for c in descendants(by, kids, c0["s"]) if c["n"] == "xor_product"})
+    core = {}
+    for w in ("converter, forward", "converter, undone"):
+        c = find(by, kids, named[w]["s"], "emit", "transpose14_core.py")
+        core[w] = c["toff"]
+    syn_u = sum(c["toff"] for c in calls if c["n"] == "synthesis_closing")
+    endpoint = [c["toff"] for s in kids[inner_u["s"]] for c in [by[s]] if c["n"].endswith("endpoint_queries_70b5")]
+    pq_total = sum(c["toff"] for c in pq)
+    syn_f = sum(c["toff"] for c in calls if c["n"] == "synthesis_prefix")
+    return dict(pair_queries=dict(calls=len(pq), toffoli=pq_total, share=round(pq_total / total, 4),
+                                  cost_by_constant=by_h),
+                packets=dict(calls=len(packets), toffoli=sorted(set(packets))),
+                synthesis_both_ways=dict(toffoli=syn_f + syn_u, share=round((syn_f + syn_u) / total, 4)),
+                field_products=dict(cost_counts=products, in_parts=product_parts),
+                converter_core=dict(by_work=core, toffoli=sum(core.values()),
+                                    share=round(sum(core.values()) / total, 4)),
+                endpoint_queries_undone=endpoint)
 
 
 def qubits(profile_dir, top):

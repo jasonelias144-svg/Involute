@@ -87,15 +87,23 @@ Inside the key equation (forward, then undone):
   31 5,995;
 - the pair queries inside them: 210 each way, 173 or 183 Toffolis each,
   74,760 in all (20.8% of the decoder);
-- the axis, seeds, endpoint queries and local step: 6,400, then 6,801
-  undone;
+- between the extraction and the synthesis: 6,400 (the axis 46, two
+  seeds 168, the local step 768, and 5,418 in two untagged pieces of
+  2,646 and 2,772), then 6,801 undone, where the endpoint queries are
+  tagged as two calls of 2,646 and 2,772, so the untagged forward pieces
+  are most likely the same queries;
 - the synthesis over 33 nodes: 28,000, then 36,206 undone (17.9% of the
   decoder together). A node of numerator degree d from 19 to 35 costs
   42 (d + 1).
 
 Other measured costs:
 
-- the generator's GF(2¹²) product (`xor_product`): 42 Toffolis a call;
+- the converter's core (`transpose14_core`), one call each way: 51,747
+  forward and 52,633 undone, 104,380 together (29.0% of the decoder),
+  the largest single piece;
+- the generator's GF(2¹²) product (`xor_product`): 42 Toffolis in 147 of
+  its 149 tagged calls (15 in the other two), all in the converter and
+  the finish;
 - the scan: 11.2 Toffolis a position, on average;
 - the 24 qubits 840 to 863 are first used in the forward key equation,
   starting with an X on qubit 840, and last used in its undoing, where
@@ -113,7 +121,9 @@ Stage 3 had split the decoder at the generator's own stage lines:
 | Scan and finish, undone | 51,559 | 14.3% |
 | Mask gauge (65.0 million instructions) | 0 | 0 |
 
-The two splits differ only in where the forward key equation ends. The
-synthesis (28,000) runs after the key equation's last printed stage
-line, so stage 3 counted it in the converter's first row. The undone
-totals were already exact in stage 3.
+The two splits differ in two places. The forward key equation ends
+later: the synthesis (28,000) runs after its last printed stage line,
+so stage 3 counted it in the converter's first row. And stage 4
+separates the scan (45,834) from the finish's undoing (5,725), which
+stage 3 counted together. The undone totals of the key equation and the
+converter were already exact in stage 3.

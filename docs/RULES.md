@@ -37,14 +37,15 @@ The rules page is the authority; this is our summary of what we must keep.
 ## Publication and write-ups
 
 Read on 2026-11-24 from the rules page, for the write-up planned in
-`docs/PLAN.md` ("The milestone of 2027-01-01"). This is
-our reading, not legal advice. Kaggle's own Terms of Use also apply, and
-were not read for this.
+`docs/PLAN.md` ("The milestone of 2027-01-01"). This is our reading, not
+legal advice. Not read for this: Kaggle's own Terms of Use, and the
+Overview and Data pages, whose content section A brings into the rules.
 
 What the rules say:
-- **C5(d), Private Sharing:** "Privately sharing code or data outside of
-  Teams is not permitted. It's okay to share code if made available to
-  all Participants on the forums."
+- **C5(d), Private Sharing,** in full: "No private sharing outside of
+  Teams. Privately sharing code or data outside of Teams is not
+  permitted. It's okay to share code if made available to all
+  Participants on the forums."
 - **C6(a), Private Code Sharing:** during the competition period, no
   private sharing of "source or executable code developed in connection
   with or based upon the Competition Data or other source or executable
@@ -53,25 +54,45 @@ What the rules say:
   redistribute or otherwise provide or make available the Competition
   Data to any party not participating in the Competition". No end date
   is given.
+- **B4(a), and the header "DATA ACCESS AND USE: Apache 2.0":** the
+  Competition Data may be used "for any purpose, whether commercial or
+  non-commercial, including ... for academic research and education".
+  This pulls against reading B4(b) as binding for ever; the conflict is
+  recorded here and not resolved.
 - **C18, Definitions:** the Competition Data include "any prototype or
   executable code provided on the Competition Website", so kickmix and
   the verifiers are Competition Data.
-- **Not mentioned:** papers, write-ups, or describing a method in
-  prose. The rules restrict code and data, not ideas.
+- **B5(c):** a winner may have to give the sponsor "a detailed
+  description of methodology", enough to reproduce the approach, with a
+  link to a code repository.
 
-What we do:
-- **Before 2027-01-20,** a write-up shared outside the team (a funding
-  application, for instance) holds prose and our own figures only: no
-  code, no Competition Data, and no link to this repository. We do not
-  publish it before then either. No rule forbids publishing prose, but
-  it would hand our methods to the other teams.
-- **After 2027-01-20,** our code may be published. Under C6(b) it may
-  already be under an open-source licence ("If we win anything",
-  below).
+Our reading. C5(d)'s first sentence names no object. We read it as the
+heading of the next sentence, which names code and data. On that
+reading, the rules name only code and data, and they are silent on
+prose: on papers, write-ups, or a method described in words. Silence is
+not permission. A stricter reader could take "No private sharing outside
+of Teams" to cover a methods write-up sent privately before the
+competition ends. That risk is the founder's to weigh (`STATUS.md`,
+"Open questions").
+
+What we do (the technical lead's proposal; the founder decides on the
+open question):
+- **Before 2027-01-20,** nothing that reveals our circuits' designs goes
+  outside the team, in any form. What goes with the funding application
+  is the method of working (predictions committed first, claims
+  checked, failures kept, independent review) and facts that are
+  already public, such as our public leaderboard score. It has no code,
+  no Competition Data, no link to this repository and no account of how
+  our circuits work. The full write-up stays inside the team until
+  01-20, and nothing is published before then.
+- **After 2027-01-20,** the full write-up and our code may be published.
+  Under C6(b) the code may already be under an open-source licence ("If
+  we win anything", below). If we win, the write-up is the draft of the
+  description B5(c) asks for.
 - **Always,** the Competition Data stay out of any write-up and any
   public repository. They are cited by name and link, never copied,
-  because B4(b) has no end date. Public work by others is credited by
-  title, under its own licence.
+  which is safe whichever way the conflict above is read. Public work by
+  others is credited by title, under its own licence.
 
 ## If we win anything
 

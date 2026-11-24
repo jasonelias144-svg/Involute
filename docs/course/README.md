@@ -64,5 +64,6 @@ For each circuit in the final submissions (up to six: two submissions of
 three tasks each), a written account of how it works and why, with our
 own model's prediction of its qubits, Toffolis (or T count) and error,
 set down before that circuit is first verified, and the measured figures
-beside it. A write-up of the whole course and competition follows only
-if the founder decides on one (`STATUS.md`, "Decided").
+beside it. A write-up of the whole course and competition, decided by
+the founder on 2026-11-24, is drafted for the milestone of 2027-01-01
+(`docs/PLAN.md`).

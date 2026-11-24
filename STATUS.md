@@ -143,7 +143,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Next
 
-The roadmap to day 59, eight spirals of about a week, each visiting all
+The roadmap to day 59, eight spirals (most of about a week), each visiting all
 three tasks on both tracks (`docs/PLAN.md`, "The roadmap from day 2").
 Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 
@@ -178,6 +178,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 (`docs/PLAN.md`, "The milestone of 2027-01-01").
 
 ## Open questions
+
+- **For the founder: sharing before 2027-01-20.** The rules' clause C5(d)
+  opens "No private sharing outside of Teams." We read that as the
+  heading of its next sentence, which names code and data, so prose
+  would not be covered (`docs/RULES.md`, "Publication and write-ups").
+  A stricter reader could disagree. Recommendation: before 01-20, send
+  the funder the method and public facts only, with nothing about how
+  our circuits work, and send the full write-up after 01-20. This keeps
+  the risk near zero at little cost.
 
 - **For the founder: names of published authors.** Our rules say our own
   writing credits work by title, and a name appears only where a licence
@@ -216,17 +225,22 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
-- 2026-11-24, founder, on the calendar: "I want to push the Quantum AI
-  timeline up so that we can have it done, or have our best results
-  targeted for Jan 1, one week before the application deadline. That
-  way we can provide a paper on this competition as well." And, on what
-  the date means: "the competition does not end Jan 1. Setting that as
-  a project deadline is a way of setting an intermediate goal with a
-  demonstration output to mark that stage. If we are making progress
-  and still improving designs, of course we will continue to work until
-  the competition deadline. ... We will have almost three full weeks in
-  that final sprint." At the founder's request ("Agreed, record it and
-  check the rules"), the competition's rules on publication were read.
+- 2026-11-24, founder, on the calendar, in order:
+  1. "I want to push the Quantum AI timeline up so that we can have it
+     done, or have our best results targeted for Jan 1, one week before
+     the application deadline. That way we can provide a paper on this
+     competition as well."
+  2. The technical lead proposed a results snapshot and paper draft on
+     01-01, the competition worked to 01-20, and the paper kept to prose
+     and private until then, and offered to check the rules. The
+     founder: "Agreed, record it and check the rules".
+  3. Then, on what the date means: "the competition does not end Jan 1.
+     Setting that as a project deadline is a way of setting an
+     intermediate goal with a demonstration output to mark that stage.
+     If we are making progress and still improving designs, of course
+     we will continue to work until the competition deadline. ... We
+     will have almost three full weeks in that final sprint."
+
   Recorded in `docs/PLAN.md` ("The milestone of 2027-01-01") and
   `docs/RULES.md` ("Publication and write-ups").
 - 2026-11-24, founder, on a possible write-up: "The paper shouldn't

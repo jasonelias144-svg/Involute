@@ -26,9 +26,10 @@ estimate on day 1**; the bar will rise as other teams improve.
 | A single-task prize ($10,000 each) | The best result on one task among the selected submissions |
 | Places 1 to 6 ($5,000 to $50,000) | Beating all but at most five teams (first place: every team) |
 
-Whatever the place, if the founder decides on a write-up, it tells what one person
-with a small team of AIs and $150 a month did in 59 days, with every
-number verified and every failure kept (`docs/LEDGER.md`).
+Whatever the place, the write-up (decided by the founder, 2026-11-24:
+"The milestone of 2027-01-01", below) tells what one person with a small
+team of AIs and $150 a month did in 59 days, with every number verified
+and every failure kept (`docs/LEDGER.md`).
 
 ## Where things stood on day 1
 
@@ -119,18 +120,21 @@ sprint."
 
 - **The main attack aims its best results at 2027-01-01** (spirals 5
   and 6 below).
-- **The demonstration output is a write-up,** drafted from 12-22: the
-  method (predictions committed first, claims checked, failures kept,
-  independent review) with this competition as its case study, and
-  results as of 01-01. Its material is already in `evidence/` and
-  `docs/paper/QUESTIONS.md`. It goes with a funding application due
-  2027-01-07.
+- **The demonstration output is a write-up,** drafted from 12-22, for
+  a funding application due 2027-01-07. Its shape is the technical
+  lead's proposal, which the founder agreed to ("Agreed, record it and
+  check the rules"): the method (predictions committed first, claims
+  checked, failures kept, independent review), with this competition as
+  its case study and results as of 01-01. Its material is already in
+  `evidence/` and `docs/paper/QUESTIONS.md`.
 - **The final sprint, 01-02 to 01-20,** continues the work for as long
   as designs keep improving (spirals 7 and 8 below).
-- **Before 2027-01-20 the write-up stays private:** prose and our own
-  figures only, with no code and no competition data, under the rules
-  as read in `docs/RULES.md`, "Publication and write-ups". After 01-20
-  it is updated with the final results and may be published.
+- **Before 2027-01-20 the full write-up stays inside the team.** What
+  goes with the application leaves out our circuits' designs (the
+  technical lead's proposal, under the rules as read in `docs/RULES.md`,
+  "Publication and write-ups"; one risk there is the founder's to
+  weigh). After 01-20 the write-up is updated with the final results and
+  may be published.
 
 ### The spirals
 
@@ -187,7 +191,8 @@ sprint."
   polish.
 - On the other two: a second pass of spirals 1 to 3, with what has been
   learned since.
-- **Day 30 review (12-22)**, as below.
+- **Day 30 review (12-22)**, as below. The write-up starts the same day
+  ("The milestone of 2027-01-01", above).
 
 **Spirals 5 and 6, days 31 to 40 (12-23 to 2027-01-01): the main attack.**
 - The chosen task: the attack itself, its best results aimed at

@@ -1,0 +1,16 @@
+{
+ "statevector": {
+  "programs": 60,
+  "seed": 41,
+  "inputs": 4,
+  "ands": "1 to 6",
+  "outputs": "1 to 3",
+  "worst_overlap": 1.0
+ },
+ "product_phase": {
+  "outcomes_m": 64,
+  "pairs_each": 16777216,
+  "mismatches": 0,
+  "max_cz_for_last_m": 57
+ }
+}

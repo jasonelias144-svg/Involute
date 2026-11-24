@@ -448,6 +448,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: ChatGPT's packet 041 checked here (erasing work by
+  measurement: proved by them, confirmed by our own statevector
+  simulation) and the next brief for ChatGPT, the in-place step
+  (`docs/briefs/2026-11-24-6-brief-for-ChatGPT.md`).
+
 - 2026-11-24: ChatGPT's packet 040 checked here on every input (the
   42-product table, its circuit, the 66-AND inverse; no saving on the
   product itself) and the next brief for ChatGPT, Question 2 on erasing

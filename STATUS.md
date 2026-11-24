@@ -453,6 +453,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: the watch: the top at 34.26; the best public notebook at
+  33.21 with shorter chemistry loaders, whose text describes the public
+  loaders' layout (paired products); a forum lower bound for loaders;
+  no new ruling (`docs/watch/2026-11-24.md`).
+
 - 2026-11-24: stage 6 measured: one `dfthcsos` loader priced with our own
   compile (703 Toffolis against the public's 268.5), and a structure in
   the public table found (bit 7 = bit 6 XOR one product of address bits),

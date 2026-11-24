@@ -314,7 +314,7 @@ error_2 as the verifier judged it at 12 bits with the hosts' encoder:
 | Arm | Shape | Adam steps | ε_fro, mHa | Λ (Ha) | λ_eff (Ha) | error_2 at 12 bits, mHa | Ratio if it passed at 12 bits |
 |---|---|---:|---:|---:|---:|---:|---:|
 | e | (15, 127, 46) | 397,000 | 22.2 | 506 | 63.0 | 25.0 | 1.48 |
-| f | (18, 127, 46) | 337,000 | 22.3 | 451 | 59.4 | 24.5 | 1.34 |
+| f | (18, 127, 46) | 337,000 | 22.2 | 451 | 59.4 | 24.5 | 1.34 |
 
 (The limit is 20 mHa.) Neither passes. What it shows:
 

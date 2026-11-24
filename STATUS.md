@@ -64,10 +64,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   Fit 2 is not run. Fit 1b (done) found no pass either: L-BFGS gains
   nothing, a second Adam schedule takes (9, 127, 46) to 44.0 mHa, and the
   larger (12, 127, 46) reaches 35.8; at 12 bits the hosts' encoder adds
-  about 12 mHa in quadrature. Next: Kaggle run "fit 1c" (started 04:04
-  UTC on 2026-11-24): (15, 127, 46) and (18, 127, 46) with a longer
-  schedule. A pass at 12 bits with our plain loaders would be about 1.45
-  and 1.23 times the reference; from R = 23 it would fall below it
+  about 12 mHa in quadrature. Fit 1c ((15, 127, 46) and (18, 127, 46),
+  a longer schedule) got both to 22.2 mHa and stopped there; neither
+  passes, and a pass would be worth only 1.48 and 1.34 times the
+  reference, against the public portfolio's 11.38. Our own training route
+  is closed; next is learning how the public table was built
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome
@@ -304,6 +305,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: `dfthcsos` fit 1c's results (both shapes 22.2 mHa, no
+  pass); our own training route closed.
 
 - 2026-11-24: starting from the public best: the founder's decisions
   (public generator code, names only where necessary), the rules that

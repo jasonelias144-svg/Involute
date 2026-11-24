@@ -149,7 +149,12 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 
 1. `dqi`: the portfolio's decoder taken apart
    (`docs/analysis/dqi-portfolio-decoder.md`), with predictions beside
-   measurements.
+   measurements. First trace done (stage 3,
+   `docs/course/stages/stage-03.md`): split at the generator's stage
+   lines, the key equation is 46.7% of the Toffolis, the converter 38.5%,
+   the scan with the finish 14.8%, and the classical mask gauge none.
+   Next: tags at function entry and exit, to split the scan from the
+   finish and settle the parts' boundaries.
 2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
    checked ourselves; why (8, 143, 44); how the public best passes at 7
    bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.
@@ -157,7 +162,7 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
    `docs/analysis/spirals.md` on its last day.
-5. The course: each day's reading and assignment in
+5. The course: each stage's reading and assignment in
    `docs/course/SYLLABUS.md`, a note per stage in `docs/course/stages/`;
    predictions committed before their measurements and logged in
    `docs/paper/QUESTIONS.md`, with the claims checked.
@@ -398,6 +403,12 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: stage 3 measured: the portfolio's `dqi` decoder traced by
+  stage on Kaggle (its counts and registers equal to the published
+  file's), beside the
+  predictions committed first (506f999); two prediction-log rows; the
+  trace script and its records in `evidence/runs/`.
 
 - 2026-11-24: stages, not days: the course's days renamed stages, each
   with a planned date; finishing a stage starts the next; the plan's

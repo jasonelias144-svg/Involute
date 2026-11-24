@@ -458,6 +458,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   public irreducible quadratic and recovered in the undo by a division
   in GF(2²⁴), about 341 Toffolis a step (`docs/analysis/dqi-portfolio-decoder.md`).
 
+- 2026-11-24: ChatGPT's packet 043 checked here (packed encodings of a
+  degree-one synthesis step, equal cost each way and no division; at
+  least 4 gates for an inverse phase; all confirmed by our own code) and
+  the next brief, a packed chain to replace the public synthesis
+  (`docs/briefs/2026-11-24-8-brief-for-ChatGPT.md`).
+
 - 2026-11-24: ChatGPT's packet 042 checked here (the synthesis step costs the
   same both ways with a live quotient; a computed quotient's information
   must be kept; the inverse's schedules and its 36-gate erasure; all

@@ -15,7 +15,7 @@ longer than its date gets it, and the later dates move. `SYLLABUS.md`
 shows each stage's planned date and, once it is done, its actual dates.
 
 The course follows the roadmap (`docs/PLAN.md`, "The roadmap from day
-2"): each spiral is about a week of stages, and each stage's reading is
+2"): each spiral is about a week of stages (spiral 7, twelve days), and each stage's reading is
 chosen for that stage's work, so it is used at once.
 
 ## How a stage runs
@@ -64,5 +64,6 @@ For each circuit in the final submissions (up to six: two submissions of
 three tasks each), a written account of how it works and why, with our
 own model's prediction of its qubits, Toffolis (or T count) and error,
 set down before that circuit is first verified, and the measured figures
-beside it. A write-up of the whole course and competition follows only
-if the founder decides on one (`STATUS.md`, "Decided").
+beside it. A write-up of the whole course and competition, decided by
+the founder on 2026-11-24, is drafted for the milestone of 2027-01-01
+(`docs/PLAN.md`).

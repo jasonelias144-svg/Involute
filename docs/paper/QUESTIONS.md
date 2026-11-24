@@ -60,6 +60,7 @@ steered by it.
 | 2026-11-24 | Gemini's Theorem 19: 44 qubits × 1,499 = 65,956 for `invsqrt` (Gemini's record; part of register item 11 above) | Not yet | Open: spiral 1 |
 | 2026-11-24 | A forum commenter's bound, reported in the public notes of "VQCC Own-Circuit Portfolio": no accepted `dfthcsos` table has λ_eff below √(−K × 3.914898) = 46.786 | Each step checked against the official verifier's code; K computed from the verifier's inputs (stage 5, `docs/course/stages/stage-05.md`) | Holds; the floor is approached, never reached (the guard is strict) |
 | 2026-11-24 | ChatGPT's packet 040: a 42-product GF(2¹²) multiplication table and its circuit (36 qubits, no ancillas); a 66-AND inverse; the subfields they use; R ≥ 34 for any such table (ChatGPT) | Our own code, reading the packet as data (`tools/check_packet040.py`): every ordered pair, every gate, every inverse input | All hold; R ≥ 34 rests on a code-table entry we did not check |
+| 2026-11-24 | ChatGPT's packet 041: our conjecture on erasing work by measurement, proved and strengthened (A + \|I\| ≤ 2A − 1; zero with a checkpoint); the Z/CZ correction for an AND of live parities (ChatGPT) | Our own statevector simulation of the full schedule, on 60 random programs with random outcomes, and two planted faults (`tools/check_packet041.py`) | Holds |
 
 ## The prediction log
 

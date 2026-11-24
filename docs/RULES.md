@@ -168,17 +168,31 @@ one built from a public portfolio and one not. We can run two parallel
 tracks and only submit the one that is eligible."):
 
 - **the portfolio track** builds on public generator code under item 2
-  above;
-- **our own track** is built only from code in this repository: no
-  public generator code and no public circuit file. Ideas from published
-  work may be used, credited by title, as before the portfolio. Public
-  code may be taken apart to learn how it works (the founder: "We can
-  still reverse engineer the public code without using it."): we read
-  it, write down what it does and why in our own words in
-  `docs/analysis/`, and write our own code from that note, never by
-  translating theirs line by line. Nothing of theirs is an input to our
-  own track: not their code, not their fitted tables, not their circuit
-  files. Their files are read as text; their code runs only on Kaggle.
+  above. A change of ours to that code (Theorem 19 in the `invsqrt`
+  generator, say) lives in this repository under the code's licence,
+  with its NOTICE beside it. A circuit file it changes can no longer
+  match the published file, so for that file the official verifiers
+  under two salts take the place of the byte-for-byte check;
+- **our own track** is built from code in this repository and the
+  competition's own materials (kickmix, the verifiers, the starter kit
+  and the data), and from nothing else. The competition's sample circuit
+  may stand in for a task we have no circuit of our own for yet, said
+  so, as in item 2 above; it is never one of our own track's finals.
+  - **What may be used:** ideas from published work, credited by title,
+    as before the portfolio. Public code may be taken apart to learn how
+    it works (the founder: "We can still reverse engineer the public
+    code without using it."): we read it, write down what it does and
+    why in our own words in `docs/analysis/`, and write our own code
+    from that note, never by translating theirs line by line. Shapes,
+    parameters and constants learned that way, such as a
+    factorization's shape, are ideas, and are credited.
+  - **What is an input, and is not used:** their files of any kind:
+    code, fitted tables, circuit files. Their files are read as text
+    here; their code runs on Kaggle only for the portfolio track or to
+    measure it, never in an own-track build.
+  - **How it is checked:** an own-track build attaches no Kaggle dataset
+    other than the competition's own and ours, and its run's record
+    says so.
 
 Running public code is a first step, not the goal (the founder: "Knowing
 why something works, not just that it works."). Every public piece the
@@ -187,9 +201,14 @@ it does and why it works. The test of understanding is a prediction:
 our own model gives its qubits, Toffolis or error before we measure
 them, and the note records both numbers.
 
-Both tracks go to the board as they improve, so that each is measured.
-For the two final submissions, only a track the hosts' rules allow
-goes in; if both are allowed, the choice stays the founder's.
+The technical lead's reading of the founder's "only submit the one that
+is eligible": both tracks go to the board as they improve, so that each
+is measured. For the two final submissions, only a track the hosts'
+rules allow goes in; if both are allowed, the choice stays the
+founder's. The finals are chosen explicitly: on Kaggle's usual rule,
+when none are chosen the best-scoring submissions are taken, which
+would be the portfolio track's even if it were ruled ineligible (to be
+confirmed against this competition's rules before the finals).
 
 The recommendation the founder answered also asked that each submission
 beat our own previous best. The gate drops that condition: a test, such
@@ -213,6 +232,10 @@ lead's reading of what that takes, until 2027-01-20:
   founder's accounts (switched off by the founder on 2026-11-23,
   `STATUS.md`, "Decided"); every brief marks what is ours and private,
   and is kept in `docs/briefs/`;
+- our material (this repository, our briefs, our collaborators'
+  checkpoints and records) is not put into an AI app's publishing or
+  sharing features, such as a public site or a public link (a lapse on
+  2026-11-24, `STATUS.md`, "Log");
 - what we learn from public work is credited, by title, in
   `docs/LEDGER.md` and in the write-up when this repository opens; a
   name appears only where a licence requires it (the founder: "no names,

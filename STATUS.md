@@ -30,7 +30,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Claude: **starting from the public best** (the founder, 2026-11-24).
+- Claude: **the portfolio track** (the founder, 2026-11-24: start from
+  the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
   4eceb13) rebuilt all three circuits of the public dataset "VQCC
   Own-Circuit Portfolio" (v17, Apache 2.0) from its generators, each
@@ -42,7 +43,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   the `.gz` files in a dataset, and run 2 gave back the seven its source
   names, before packing; the build then ran through on its first try. The gated `submission.zip` (SHA-256 582d0acb…) was
   submitted at 11:03 UTC with the founder's go-ahead (Kaggle ref
-  58825842): public score 28.70796, as the gate's figures predicted (28.709; one failed `dqi` shot would have given 28.665). Our work now moves to improving it,
+  58825842): public score 28.70796, as the gate's figures predicted (28.708; one failed `dqi` shot would have given 28.664). Our work now moves to improving it,
   first with Gemini's Theorem 19 for `invsqrt` (a reported 65,956
   against the portfolio's 72,440, not yet checked; `docs/LEDGER.md`).
   Our own track continues beside it (the founder: two entries, one
@@ -78,7 +79,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   a longer schedule) got both to 22.2 mHa and stopped there; neither
   passes, and a pass would be worth only 1.48 and 1.34 times the
   reference, against the public portfolio's 11.38. Our own training route
-  is closed; next is learning how the public table was built
+  was closed at the shapes tried. It is reopened (2026-11-24) for our own
+  track at the public chain's shape, (8, 143, 44), as fit 3: the public
+  team's notes, read as text, report direct fits there at 14.4 to
+  15.6 mHa before rounding, and we never tried 143 vectors per group
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome
@@ -121,7 +125,12 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   2026-11-24: 3.47068, as expected. A0's hidden failure: its scan position checked
   over every D at five positions (40,960 lanes), with no failure, so the
   cause is probably a rare event in the stages A0 and A1 share, under a
-  different salt; not yet known
+  different salt; not yet known. Since 2026-11-24: design B as first
+  planned is closed (packet 039's route, `docs/LEDGER.md`); our own
+  decoder inside the registers is to be designed afresh from the study
+  of the portfolio's decoder (spirals 1 to 3, `docs/PLAN.md`). The A0
+  failure hunt stays dropped: A1.1 replaced A0 and showed no hidden
+  failure
 - Claude: `invsqrt` v2, studied (`docs/analysis/invsqrt-v2-study.md`).
   v1's own levers are nearly spent (about 340k at best). v2 divides by a
   12-bit divisor and carries the correction in the numerator; an exact
@@ -143,7 +152,7 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    measurements.
 2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
    checked ourselves; why (8, 143, 44); how the public best passes at 7
-   bits); our own fit 2 at (8, 143, 44) on Kaggle's GPU.
+   bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.
 3. `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model, and
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
@@ -196,7 +205,9 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   are public.
 - 2026-11-24, founder, on what we are here for: "our goal is not to win,
   but to learn, to improve, to adapt to a challenge. Learning is
-  winning, in a real sense".
+  winning, in a real sense". And later the same day: "We have nothing
+  to lose, but time, and if we are learning, the time is not lost, it
+  is most valuable."
 - 2026-11-24, founder, on starting from the public best: "Yes, start from
   the public best. Or do whatever you need to ensure we take advantage of
   all information available." The technical lead's reading, for prize
@@ -205,7 +216,8 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   is never copied into a submission in its place (the hosts' ruling,
   `docs/RULES.md`, "Our submissions", item 2, which also lists the
   generators' other inputs). Choosing this base over the public best's
-  files is put to the founder (open question below). The first use: the public
+  files was put to the founder and decided the same day ("Go with the
+  portfolio, submit it", above). The first use: the public
   dataset "VQCC Own-Circuit Portfolio" (Apache 2.0) rebuilt from its
   generators, Kaggle run "Involute portfolio rebuild 1".
 - 2026-11-24, founder, on names: "no names, unless necessary." A licence
@@ -252,8 +264,9 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   best; the gate drops that, since a test or a probe need not.
 - 2026-11-23, founder, on the three days: "We get something up and
   running in three-days and then spend the rest of the time improving
-  upon it. That is how understood the three-days idea." Hence `Next`,
-  item 1, within the 59 days already decided.
+  upon it. That is how understood the three-days idea." Hence the
+  plan's first goal, a working entry of our own, met on day 1
+  (`docs/PLAN.md`).
 - 2026-11-23, founder, on the technical lead's recommendations: "Yeah, go
   ahead with your suggestions." Hence:
   - **Licence:** the repository stays CC0 1.0 when it becomes public, and
@@ -307,13 +320,6 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 
 <!-- Things seen in passing, not yet acted on. -->
 
-- 2026-11-24: a notebook site that ChatGPT's Sites feature built from
-  the founder's account, holding ChatGPT's checkpoints 038 and 039 and
-  its summaries of our results, could be read by anyone with its link
-  for some hours. The founder made it private the same day: every
-  address on it now asks for a sign-in. The three leads it raised and
-  its two scales (evidence, stage) are in the ledger.
-
 - 2026-11-23, corrected the same day: we first noted that the
   factorization lever of `dfthcsos` looked unused in public (λ_eff 46.9
   against the baseline's 49.3). It is not. The public entry sits at both
@@ -337,6 +343,18 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24, a lapse, recorded: a notebook site that ChatGPT's Sites
+  feature built from the founder's account, from a starter prompt the
+  app suggested, could be read by anyone with its link for some hours.
+  It held ChatGPT's checkpoints 038 and 039 (039 includes our brief of
+  2026-11-24, with private results) and its summaries of them. The
+  founder made it private the same day; every address on it now asks
+  for a sign-in. Our copies of those checkpoints hold no competition
+  data files and no verifier code (searched), so on our reading rule
+  B4(b) is not engaged; the site's own copies could not be compared
+  byte for byte once it was private. A rule added (`docs/RULES.md`,
+  "Ours stays private"); the three leads it raised and its two scales
+  are in the ledger.
 - 2026-11-24: the public portfolio submitted (28.70796) with the
   founder's go-ahead; the founder's words on our base, our aim and two
   tracks; the ledger's ideas given evidence and stage, and three new

@@ -13,9 +13,7 @@ The founder: "Every prize is possible but not likely. That is the point."
 And on 2026-11-24: "our goal is not to win, but to learn, to improve, to
 adapt to a challenge. Learning is winning, in a real sense", and "We
 have nothing to lose, but time, and if we are learning, the time is not
-lost, it is most valuable." The founder's earlier challenge, the SAIR
-Lean Kernel Challenge, did not win, and a month later it led to an
-invitation to submit a paper.
+lost, it is most valuable."
 
 "The public best" is the best public notebook's score (33.17 on
 2026-11-23; 33.10 two days earlier). The right-hand column is **our
@@ -62,7 +60,7 @@ written down here with its reason.
 | `invsqrt` | 60,955: 37 qubits, 34.07× | 72,440: 43 qubits, 28.67× | 351,532: 115 qubits, 5.91× (v1.1) |
 | `dqi` | 3.050 × 10¹¹: 900 qubits, about 80.1× | 3.368 × 10¹¹: 890 qubits, 72.55× | 3.454 × 10¹²: 1,829 qubits, 7.08× (A1.1) |
 | `dfthcsos` | 2.525 × 10⁸: 7-bit words, 405 qubits, 13.29× | 2.950 × 10⁸: 8-bit words, 427 qubits, 11.38× | the competition's sample, 1× |
-| Score | 33.17 | 28.70796 | 3.47068 |
+| Score | 33.10 (the board's best public notebook: 33.17) | 28.70796 | 3.47068 |
 
 The ratios are to the reference circuits, from `docs/LEDGER.md`. The
 score is the cube root of the product of the three ratios, so the
@@ -98,20 +96,21 @@ result or one recorded failure.
   how it keeps the decoder's state inside the 840 syndrome qubits, and
   the cost of each round.
 - Learn, `dfthcsos`: the public chain of tables. Derive the λ_eff floor
-  (46.786, their figure) and check it ourselves; why (8, 143, 44); and
+  (46.786, a figure in the public portfolio's chemistry notes, read as
+  text) and check it ourselves; why (8, 143, 44); and
   how the public best passes with 7-bit words when, by the portfolio
   team's own measurements, plain 7-bit tables fail.
 - Learn, `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model.
-- Build, our own track: `dfthcsos` fit 2 at (8, 143, 44) on Kaggle's GPU,
+- Build, our own track: `dfthcsos` fit 3 at (8, 143, 44) on Kaggle's GPU,
   from the competition's data only.
 - Build, portfolio track: Theorem 19 in the generator, if it holds.
 - Done when: three notes, each with its predictions beside the
-  measurements; fit 2's error before rounding; Theorem 19's verdict.
+  measurements; fit 3's error before rounding; Theorem 19's verdict.
 
 **Spiral 2, days 9 to 14 (12-01 to 12-06): our own versions.**
-- Own `dfthcsos`: fit 2 rounded with our encoder and our one-body
+- Own `dfthcsos`: fit 3 rounded with our encoder and our one-body
   optimizer, our own loaders, the gate, a submission. If it fails: the
-  reason, and fit 3.
+  reason, and fit 4.
 - Own `dqi`: a written design for decoding inside the syndrome
   registers, from spiral 1's note, each gadget priced; the first gadgets
   built and checked.
@@ -120,8 +119,11 @@ result or one recorded failure.
 - Learn, `invsqrt`: the portfolio's 43-qubit generator, in
   `docs/analysis/invsqrt-portfolio-generator.md`.
 - **Day 14 review (12-06)**, as below.
-- Done when: our own `dfthcsos` passes. Estimate: about 8 times the
-  reference with our loaders, which would put our own track near 7.
+- Done when: our own `dfthcsos` passes. Estimate: about 7 times the
+  reference with our plain loaders at 8-bit words (the portfolio's 11.38
+  scaled by 8.05 against 13.3, what our loaders reach against compiled
+  ones at 7 bits, `docs/analysis/dfthcsos-starter-kit.md`), which would
+  put our own track near 6.6.
 
 **Spiral 3, days 15 to 22 (12-07 to 12-14): close the gaps.**
 - Learn: what separates the portfolio from the frontier on each task
@@ -131,9 +133,10 @@ result or one recorded failure.
   built and gated.
 - Build, portfolio track: the first of those differences that we
   understand and can build within the rules.
-- Done when: our own `dqi` decodes in place. Estimate: about 40 times
-  the reference for a first version, which would put our own track near
-  12.
+- Done when: our own `dqi` decodes in place. Estimate: about 30 times
+  the reference for a first version with A1.1's Toffolis on 900 qubits
+  (`docs/analysis/dqi-scope.md`), which, with `dfthcsos` at about 7,
+  would put our own track near 11.
 
 **Spiral 4, days 23 to 30 (12-15 to 12-22): first attempts beyond the frontier.**
 - On the task the day-14 review chose: new algorithms rather than
@@ -151,6 +154,9 @@ result or one recorded failure.
 - Candidates of both tracks frozen; no new design starts after day 48,
   only fixes.
 - Robustness: many salts (20 for `dqi`, where a rare failure costs R).
+- The documentation the rules ask of a winner (`docs/RULES.md`)
+  drafted, and the NOTICE question settled (`STATUS.md`, "Open
+  questions").
 - Day 52 (01-13) is the entry and merger deadline, the founder's to
   decide on.
 
@@ -189,12 +195,13 @@ own track with an exact checker (`docs/briefs/`). The founder relays
 them, and every claim is checked before it counts. A starting split, to
 be changed by results: ChatGPT on the `dqi` decoder inside the syndrome
 registers (their work since packet 034), Gemini on `invsqrt` (Theorems
-11 to 19), DeepSeek on `dfthcsos` numerics (fitting and rounding).
+11 to 19 of their record, kept outside the repository; the ledger lists
+Theorem 19), DeepSeek on `dfthcsos` numerics (fitting and rounding).
 
 ### Limits
 
 - Kaggle's GPU: 30 hours a week (108,000 seconds), renewed on
-  Saturdays; 25,312 seconds used this week.
+  Saturdays; 25,312 seconds used this week, as last read on 2026-11-24.
 - Five submissions a day.
 - The founder's time, for relays and decisions; every question goes
   with a recommendation.
@@ -212,8 +219,8 @@ registers (their work since packet 034), Gemini on `invsqrt` (Theorems
 - **A large public release:** the Observe step meets it every spiral;
   we learn from it, under the same rules.
 - **A breakthrough on one task:** the next spiral goes to it.
-- **A collaborator's claim we cannot check:** it stays in the claims
-  register and nothing is built on it.
+- **A collaborator's claim we cannot check:** it stays in the ledger,
+  marked "Reported", and nothing is built on it.
 
 ## How circuits are checked
 

@@ -171,6 +171,26 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 
 ## Open questions
 
+- **For the founder: names of published authors.** Our rules say our own
+  writing credits work by title, and a name appears only where a licence
+  requires it; the founder: "no names, unless necessary". But
+  `docs/references/` and the ledger already name the authors of the
+  papers we read, as academic practice does, and a write-up's references
+  would have to. Recommendation: name published authors in citations;
+  the "no names" rule keeps covering private people, competition
+  participants and their handles. Until the founder answers, the course
+  cites readings by title and link only.
+- **For the founder: the founder's email address in the history.**
+  37 commits on `main` carry the founder's personal email as their
+  author: the first commit, and the merges and squash merges made
+  through GitHub on the founder's account. The founder's decision of
+  2026-11-23 covered the first commit only. Recommendation: switch on GitHub's setting that
+  keeps the founder's email address private now, so that later merges
+  carry GitHub's no-reply address; and before the repository is
+  published, decide whether to rewrite those commits (that rewrites the
+  history of `main`, which only the founder can approve) or to accept
+  them.
+
 - **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
   carries only the circuit files; whether the licence asks for its
   NOTICE to travel with them is not settled. To settle before the final
@@ -192,7 +212,9 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   decision is made." And: "the goal is to be prepared in case something
   happens, not to assume or predict what is going to happen, just
   prepare for possibilities." (The founder corrected "should" to
-  "shouldn't" in the first sentence.) Hence `evidence/` and
+  "shouldn't" in the first sentence.) Earlier the same day: the
+  competition is "something that may be written up later and described
+  for some scientific reasons". Hence `evidence/` and
   `docs/paper/QUESTIONS.md`.
 - 2026-11-24, founder, on running the 59 days as a course: daily
   reading known in advance and shared by the whole team, assignments

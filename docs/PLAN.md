@@ -26,7 +26,7 @@ estimate on day 1**; the bar will rise as other teams improve.
 | A single-task prize ($10,000 each) | The best result on one task among the selected submissions |
 | Places 1 to 6 ($5,000 to $50,000) | Beating all but at most five teams (first place: every team) |
 
-Whatever the place, the work is written up at the end: what one person
+Whatever the place, if the founder decides on a write-up, it tells what one person
 with a small team of AIs and $150 a month did in 59 days, with every
 number verified and every failure kept (`docs/LEDGER.md`).
 

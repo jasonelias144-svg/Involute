@@ -17,6 +17,10 @@ day's work, so it is used the same day.
    own earlier notes where they bear. ChatGPT and Gemini get the links.
    DeepSeek, who cannot follow links reliably, gets the day's handout
    as text: our own summary and short quotations, never whole papers.
+   A handout that goes to ChatGPT, Gemini or DeepSeek is a brief, under
+   the rules for briefs (`docs/RULES.md`, "Ours stays private"): it
+   marks whatever of ours is in it as ours and private, and it is kept
+   in `docs/briefs/`.
 2. **Assignment.** The day's step from the roadmap, put so that it has
    a checkable answer: most often a prediction from our own model,
    written down before the measurement.
@@ -48,8 +52,9 @@ day still has a reading, an assignment and a note.
 
 ## The final
 
-For each of the three circuits in the final submissions, a written
-account of how it works and why, with our own model's prediction of its
-qubits, Toffolis (or T count) and error, set down before the official
-verifier is run, and the measured figures beside it. Then the write-up
-of the whole course and competition (the plan's spiral 8).
+For each circuit in the final submissions (up to six: two submissions of
+three tasks each), a written account of how it works and why, with our
+own model's prediction of its qubits, Toffolis (or T count) and error,
+set down before that circuit is first verified, and the measured figures
+beside it. A write-up of the whole course and competition follows only
+if the founder decides on one (`STATUS.md`, "Decided").

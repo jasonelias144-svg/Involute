@@ -54,7 +54,10 @@ the two-body rows and which no choice of one-body words can lower.
 
 ## What the score rewards (`vqcc/dfthcsos_costs.py`)
 
-The score is λ_eff × T × Q. λ_eff is nearly fixed: the floor on E_gap
+The score is λ_eff × T × Q. λ_eff has a hard floor: no accepted table
+scores below 46.786 × T × Q (a forum commenter's bound, checked in
+`docs/course/stages/stage-05.md`).
+Before stage 5, we wrote: λ_eff is nearly fixed: the floor on E_gap
 binds (3.965 against 3.915 in the reference), and λ_eff ≈ √(2 Λ E_gap)
 with Λ about 280 to 310, so before rounding λ_eff stays near 47 to 49
 whatever the shape (rounding raises it; see the run below).

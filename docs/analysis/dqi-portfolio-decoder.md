@@ -180,3 +180,46 @@ in our own words:
   P = R/S in GF(2²⁴), consuming R, would save there.
 - Keeping the heads instead would cost 24 qubits each, far more on the
   score than it saves.
+
+## The converter, read from its modules (2026-11-24)
+
+The converter is read as text from the same vendored source: the outer
+module (`transpose_handoff_outer.py`) and its core (`transpose14_core.py`,
+with its README). Our reading:
+
+- **What it is for: Forney's formula without a division at every point.**
+  The key equation hands over the locator σ (D, degree 35) and the
+  numerator ω (N, 35 coefficients). Each error value is ω/σ′ at a root of
+  σ. Dividing at each of the 4,095 scan positions would cost far more than
+  the scan's 11.2 Toffolis a position. The converter instead does one
+  polynomial computation (the outer module calls the result a "Forney
+  preimage"), after which the scan evaluates a single polynomial at each
+  point.
+- **How: characteristic 2 and a second Euclid.** In characteristic 2,
+  σ(x) = A(x²) + x·B(x²), and the derivative σ′ is the odd part B(x²): the
+  even and odd halves of σ. The converter splits σ and ω into those halves
+  and runs a recursive Euclid (17 frames, "half-Euclidean … Bézout" in its
+  notes) on the pair (B, A). It applies each frame's quotient to the two
+  halves of ω.
+- **The cost of each frame.** Each frame inverts the leading coefficient
+  of its divisor (a GF(2¹²) inverse), divides, recurses, and then undoes
+  its own division before returning: nested forward-then-back, as in
+  Bennett's schedules. Phases are again deferred by measurement.
+- **Where its cost goes.** The core is about 52,000 Toffolis each way,
+  29% of the decoder (stage 4). The README of its latest change prices
+  steps of 38 Toffolis, checked on hundreds of exhaustive cases. The
+  authors work at that grain.
+
+**What it means for us.**
+- The decoder runs two Euclids: one on the syndromes (the key equation)
+  and one on the halves of the locator (the converter). Their quotient
+  sequences differ, so neither repeats the other.
+- The open question is whether the inverse the converter computes,
+  B⁻¹ modulo A applied to ω's halves, could come cheaper from what the key
+  equation already holds. The synthesis's steps have determinant q_i, a
+  known classical polynomial, so consecutive pairs satisfy a Bézout
+  identity up to a known factor. Whether that helps depends on tracking
+  the other column of the step matrices, which would cost about 28,000
+  more. Not yet worked out.
+- Local savings at the 38-Toffoli grain are the authors' own game. An
+  advantage for us would have to change the structure.

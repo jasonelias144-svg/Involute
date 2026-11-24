@@ -159,11 +159,14 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    pair queries (20.8%) and its synthesis (17.9%). Next for `dqi`: price
    these three against our own gadgets.
 2. `dfthcsos`: the public chain of tables understood. The λ_eff floor
-   is derived (stage 5, `docs/course/stages/stage-05.md`): no accepted
-   table can score below 46.786 × T × Q, and the public entry is within
-   0.29% of it, so the gains are in Toffolis and qubits. Still to learn:
-   why (8, 143, 44); how the public best passes at 7 bits. Our own fit 3
-   at (8, 143, 44) on Kaggle's GPU.
+   is checked (stage 5, `docs/course/stages/stage-05.md`; a forum
+   commenter's bound, via the public notes): no accepted table can score
+   below 46.786 × T × Q. The public tables are 0.28 to 0.33% above it,
+   so building on them the gains are in Toffolis and qubits. Our own fits
+   are 32 to 57% above it, so fit 3 at (8, 143, 44) on Kaggle's GPU
+   should also penalise the positive eigenvalues of h⁽¹⁾′ and sign
+   mixing. Still to learn: why (8, 143, 44); how the public best passes
+   at 7 bits.
 3. `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model, and
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
@@ -445,9 +448,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
-- 2026-11-24: stage 5 measured: the `dfthcsos` λ_eff floor (46.786)
-  derived from the verifier's code beside the predictions committed
-  first (4c0749e); four prediction-log rows; the reading script.
+- 2026-11-24: stage 5 measured: the `dfthcsos` λ_eff floor (46.786), a
+  forum commenter's bound via the public notes, checked step by step
+  against the verifier's code beside the predictions committed first
+  (4c0749e); four prediction-log rows, a claims-log row and a ledger
+  row; the reading script.
 
 - 2026-11-24: a brief for ChatGPT after their packet 039, from stage 4's
   measurements (`docs/briefs/2026-11-24-4-brief-for-ChatGPT.md`); given

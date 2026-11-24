@@ -59,70 +59,123 @@ Kaggle run "Involute stage 5 read 3" (2026-11-24, script
 the starter kit is not attached and the verifier's folder was not on the
 path). It read the official `dfthcsos` verifier and the public notes as
 text, and loaded the verifier's inputs for the reference factorization.
-Nothing of the verifier or the competition data is copied here; what
-follows is our derivation from it.
+Its `dfthcsos` pattern also caught some of the public generator's code,
+read as text too. With the starter kit missing, it computed no table's
+metrics: the script's "metrics at 12 bits" step did not run. Nothing of
+the verifier or the competition data is copied here; what follows is our
+reading of it.
 
 ### What the verifier computes
 
-With λ_j the eigenvalues of h⁽¹⁾′ (from the submitted one-body rows), and
-for each two-body block (ρ, c) the weights w_b and W:
+h⁽¹⁾′ = H1_THC − (η/2) S + β₁ I − Σ_(ρc) W X. The verifier builds it from
+the *decoded* two-body rows X and the block weights W, and λ_j are its
+eigenvalues. The submitted one-body rows enter only error_1, where each
+is paired with an eigenvector of h⁽¹⁾′. For each two-body block (ρ, c),
+with weights w_b and W:
 
 - Λ = Σ_j |λ_j| + ¼ Σ_(ρc) (Σ_b |w_b| + |W + Σ_b w_b|)².
 - E_SOS = E_core − η β₁ − (Σ_j |λ_j| − Σ_j λ_j) − ½ Σ_(ρc) W², with η = 113
   electrons.
 - E_gap = E_upper − E_SOS, and λ_eff = √(E_gap (2Λ − E_gap)).
-- A table is rejected if Λ ≤ 49.0 or E_gap ≤ 3.914898 Ha, or if
-  E_gap is not in (0, 2Λ]; λ_eff is also recomputed independently, and
-  must agree to a relative 10⁻⁶.
+- **Rejection rules:**
+  - Λ ≤ 49.0, or E_gap ≤ 3.914898 Ha.
+  - E_gap outside (0, 2Λ). The floating-point check allows E_gap = 2Λ,
+    but the 100-digit recomputation rejects a radicand of 0 or less.
+  - λ_eff recomputed in 100-digit decimal arithmetic, from the same
+    eigenvalues and weights (a guard against cancellation), disagreeing
+    with the float value by more than a relative 10⁻⁶.
 
-### The floor, derived
+  The two 20 mHa accuracy limits and the loaders' 128-qubit cap are
+  checked as well; they do not enter the bound below.
+
+The values, from the verifier's inputs: E_upper = −22,140.27335 Ha,
+E_core = −21,021.2140122 Ha, and β₁ = 4.955104996915907. β₁ is fixed by
+the verifier (its `load_fixed_shifts`), not by the submission.
+
+### The floor
+
+**Credit.** The bound, its route and the symbol K are a forum
+commenter's. We have them through the public notes ("VQCC Own-Circuit
+Portfolio", the `dfthcsos` generator's research notes, which cite the
+forum thread). The run read the notes and the verifier together, so we
+cannot claim to have derived the bound first. What is ours: each step
+checked against the verifier's code, and K computed from the verifier's
+own inputs.
 
 Write K = E_upper − E_core + η β₁. It depends only on the problem's data
-and the fixed symmetry shift β₁, not on the submitted table. From the
-verifier's inputs, K = −559.13247 Ha. Then:
+and the fixed β₁, not on the submitted table: K = −559.13247 Ha. Then:
 
 - E_gap = K + (Σ_j |λ_j| − Σ_j λ_j) + ½ Σ W².
 - 2Λ − E_gap = 2 Σ_(λ_j > 0) λ_j + ½ Σ_(ρc) [(Σ_b |w_b| + |W + Σ_b w_b|)² − W²] − K.
-- Both sums are at least 0. The first is a sum of positive eigenvalues.
-  The second holds term by term, because |W| ≤ |W + Σ_b w_b| + Σ_b |w_b|
-  (the triangle inequality).
+- **Both sums are at least 0.**
+  - The first is a sum of positive eigenvalues.
+  - The second holds term by term, because
+    |W| ≤ |W + Σ_b w_b| + Σ_b |w_b| (the triangle inequality).
 - So 2Λ − E_gap ≥ −K, and λ_eff² = E_gap (2Λ − E_gap) ≥ −K · E_gap.
 - With the guard E_gap > 3.914898 Ha: **λ_eff > √(559.13247 × 3.914898) =
   46.7862.**
 
-Equality needs E_gap at the guard, no positive eigenvalue in h⁽¹⁾′, and
-every block's weights aligned in sign so that the triangle inequality is
-tight. At the floor, Λ = (−K + 3.914898)/2 = 281.52 Ha.
+**The floor is approached, never reached,** because the guard is strict.
+Approaching it takes three things:
 
-The public notes ("VQCC Own-Circuit Portfolio", the `dfthcsos`
-generator's research notes) give the same bound, 46.7862, by the same
-route, crediting a forum comment. Our derivation is from the verifier's
-code, and its numbers are computed from the verifier's own inputs.
+- E_gap near its guard;
+- no positive eigenvalue in h⁽¹⁾′;
+- the triangle inequality tight in every block. That means all the w_b
+  have one sign σ, and w_B = W + Σ_b w_b has the sign −σ or is 0. So W
+  has the opposite sign to the w_b, and |W| ≥ |Σ_b w_b|.
+
+The public notes call a departure from the third "sign mixing". Near the
+floor, Λ approaches (−K + 3.914898)/2 = 281.52 Ha. Since 2Λ − E_gap ≥ −K
+and E_gap > 3.914898, every accepted table has Λ > 281.52, so the guard
+Λ > 49.0 never binds.
+
+**A check on recorded tables.** Seven (Λ, E_gap) pairs from our own
+records all satisfy 2Λ − E_gap ≥ 559.13. They reproduce their recorded
+λ_eff to within ±0.07 (the independent reviewer's check).
 
 ### Against the predictions
 
 | | Predicted | Measured | |
 |---|---|---|---|
-| 1. What 46.786 is | λ_eff at the E_gap guard with Λ ≈ 281.5 Ha; "a floor on Λ, not on E_gap" | λ_eff at the E_gap guard with Λ = 281.52; the bound is on 2Λ − E_gap (at least −K = 559.13), and uses the E_gap guard too | numbers right; the reading partly right |
+| 1. What 46.786 is | λ_eff at the E_gap guard with Λ ≈ 281.5 Ha; "a floor on Λ, not on E_gap" | λ_eff approaching the E_gap guard with Λ approaching 281.52; the bound is on 2Λ − E_gap (at least −K = 559.13), with the E_gap guard; it does imply Λ > 281.52 for every accepted table | the numbers were free: Λ = (46.786² / 3.914898 + 3.914898) / 2 follows from 46.786, the formula and the guard; the reading partly right |
 | 2. Where Λ's floor comes from | a fixed one-body part (30 to 80 Ha) plus a two-body bound (200 to 250 Ha) | no fixed one-body part: h⁽¹⁾′ depends on the two-body rows; the bound ties Λ to E_gap through the constant K | wrong in form |
-| 3. What is left | at most 0.3% below the public entry's 46.92 | 0.29% (46.92 against 46.786) | right |
-| 4. The verifier | the paper's formula, E_SOS from the table, the two guards | as predicted, plus a domain check and an independent recomputation | right |
+| 3. What is left | at most 0.3% below the public entry's 46.92 | 0.28 to 0.29%, from figures known beforehand | not a test: arithmetic on two figures known beforehand, conditional on the floor being true |
+| 4. The verifier | the paper's formula, E_SOS from the table, the two guards | as predicted, plus a domain check, a 100-digit recomputation, and the accuracy and qubit checks | right |
+
+**How far the tables we know sit above the floor:**
+
+- **The public best** ((9, 127, 46), 7 bits): λ_eff 46.918 from our
+  record of it (Λ = 283.1, rounded; E_gap = 3.9148980012). That is 0.28%
+  above the floor, or 0.29% from the rounded 46.92.
+- **The portfolio's table,** which we submitted ((8, 143, 44), 8 bits):
+  λ_eff 46.941 (the gate's figure), 0.33% above.
+- **The public notes** give 0.302% for what they call the best public
+  table, and 0.333% for their "package38". The second is consistent with
+  the portfolio's table. Which table the first is, we did not establish.
 
 ## What changes
 
-- **λ_eff is spent as a lever.** No accepted table can score below
-  46.786 × T × Q, and the public entry is within 0.29% of that. Every
-  further gain in `dfthcsos` has to come from Toffolis and qubits, which
-  is where our own work on loaders already points
-  (`docs/analysis/dfthcsos-starter-kit.md`).
-- **What a factorization must still do** is pass the two accuracy limits
-  with E_gap at its guard. Keeping h⁽¹⁾′ free of positive eigenvalues and
-  the block weights aligned in sign keeps λ_eff at the floor; that is a
-  constraint on our own fits, not a gain.
+- **For the public tables, λ_eff is spent as a lever.** No accepted table
+  can score below 46.786 × T × Q, and the public best is 0.28% above
+  that. Building on those tables, every further gain in `dfthcsos` has to
+  come from Toffolis and qubits.
+- **For our own track it is not.** Our fits so far have λ_eff of 62 to 74
+  Ha, at Λ of 487 to 609 Ha and E_gap of 3.93 to 4.45
+  (`docs/analysis/dfthcsos-starter-kit.md`). That is 32 to 57% above the
+  floor. The derivation says where that slack is: 2 Σ_(λ_j > 0) λ_j and
+  the sign-mixing term. So fit 3 should penalise both, along with the two
+  accuracy limits, with E_gap held near its guard. The shape and the bit
+  width set T × Q.
 
 ## Records
 
 - `tools/kaggle/stage5_read.py`: the script as run in "Involute stage 5
-  read 3". Its outputs (excerpts of the verifier and of the public notes)
-  stay with the run, because they are competition data or public code
-  with paths that name the dataset's owner.
+  read 3". Its outputs (excerpts of the verifier, of the public notes, and
+  of some of the public generator's code) stay with the run. They are
+  competition data or public code, with paths that name the dataset's
+  owner.
+- **Naming, not traced in this run:** the verifier's formulas take each
+  block's w_b (`w_b_rho_c`, shape (R, B, C)) and W (`W_rho_c`). The
+  submission has arrays named `W` and `H2_I`. The reviewer reads `W` as
+  the w_b and `H2_I` as w_B, so the verifier's W would be
+  `H2_I` − Σ_b `W`. Check this before fit 3 uses the names.

@@ -36,8 +36,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   reference, `dqi` 72.55 (72.22 under our salt, one failed shot),
   `dfthcsos` 11.38; 28.71 together, against our best of 3.47. Run 1 had
   stopped at the inverse square root's 17th stage: Kaggle decompresses
-  the `.gz` files in a dataset, and run 2 gives back the seven the build
-  needed. The gated `submission.zip` (SHA-256 582d0acb…) is **held**: it
+  the `.gz` files in a dataset, and run 2 gave back the seven its source
+  names, before packing; the build then ran through on its first try. The gated `submission.zip` (SHA-256 582d0acb…) is **held**: it
   goes in once the founder answers the open question on our base. Our
   work then moves to improving it. Our own `invsqrt` v2, `dqi` design B
   and the A0 failure hunt are dropped

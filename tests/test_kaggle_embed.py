@@ -5,6 +5,8 @@ import sys
 import types
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -43,10 +45,11 @@ def test_an_unknown_marker_is_refused():
     assert run.returncode != 0 and "unfilled" in run.stderr
 
 
-def test_fit1b_carries_its_worker_unchanged():
+@pytest.mark.parametrize("launcher", ["tools/kaggle/dfthcsos_fit1b.py", "tools/kaggle/dfthcsos_fit1c.py"])
+def test_fit1b_worker_is_carried_unchanged(launcher):
     import ast
     worker = "tools/kaggle/dfthcsos_fit1b_worker.py"
-    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/dfthcsos_fit1b.py", worker],
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", launcher, worker],
                          capture_output=True, text=True, check=True, cwd=ROOT).stdout
     assert "@@" not in run
     held = {node.targets[0].id: node.value.value for node in ast.parse(run).body

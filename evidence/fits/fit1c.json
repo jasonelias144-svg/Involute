@@ -1,0 +1,374 @@
+{
+ "arms": [
+  [
+   {
+    "name": "e",
+    "shape": [
+     15,
+     127,
+     46
+    ],
+    "start": {
+     "seed": 0
+    },
+    "phases": [
+     [
+      "adam",
+      0.001,
+      1e-05,
+      150
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "name": "f",
+    "shape": [
+     18,
+     127,
+     46
+    ],
+    "start": {
+     "seed": 0
+    },
+    "phases": [
+     [
+      "adam",
+      0.001,
+      1e-05,
+      150
+     ]
+    ]
+   }
+  ]
+ ],
+ "worker_sha256": "7d11b154c16555a83405fc0916164b18458d751f7c81859c2a491e7d79c6b546",
+ "notes": [],
+ "gpus": [
+  "GPU 0: Tesla T4 (UUID: GPU-1cbf0551-ed10-4623-5dac-aabe8f143d12)",
+  "GPU 1: Tesla T4 (UUID: GPU-451978da-dd3d-8ad7-40c5-0b55c4b25e61)"
+ ],
+ "return_codes": {
+  "0": 0,
+  "1": 0
+ },
+ "w0": {
+  "worker": 0,
+  "scale": 1.0,
+  "arms": {
+   "e": {
+    "arm": {
+     "name": "e",
+     "shape": [
+      15,
+      127,
+      46
+     ],
+     "start": {
+      "seed": 0
+     },
+     "phases": [
+      [
+       "adam",
+       0.001,
+       1e-05,
+       150
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "solver": "adam",
+      "lr": 0.001,
+      "lr_final": 1e-05,
+      "minutes": 150.0,
+      "pilot_seconds_per_step_upper": 0.022627142190933227,
+      "epochs": 397000,
+      "result": {
+       "E_SOS": -22144.205078125,
+       "Lambda": 506.2713928222656,
+       "Spectral norm above zero": 506.2713928222656,
+       "cost": 0.01852564513683319,
+       "epsilon_fro": 0.022228427231311798,
+       "error_h2_ord=1": 55.14873504638672,
+       "floor_violation": 0.0,
+       "gap_domain_violation": 0.0,
+       "lambda_H1": 12.804662704467773,
+       "lambda_H2": 493.46673583984375,
+       "lambda_eff": 62.97218704223633,
+       "sos_gap": 3.931640625
+      },
+      "seconds": 6812.7,
+      "best_after": {
+       "E_SOS": -22144.205078125,
+       "Lambda": 506.2713928222656,
+       "Spectral norm above zero": 506.2713928222656,
+       "cost": 0.01852564513683319,
+       "epsilon_fro": 0.022228427231311798,
+       "error_h2_ord=1": 55.14873504638672,
+       "floor_violation": 0.0,
+       "gap_domain_violation": 0.0,
+       "lambda_H1": 12.804662704467773,
+       "lambda_H2": 493.46673583984375,
+       "lambda_eff": 62.97218704223633,
+       "sos_gap": 3.931640625
+      }
+     }
+    ],
+    "start": {
+     "seed": 0,
+     "values": {
+      "lambda_eff": 931.2327270507812,
+      "lambda_H1": 750.234130859375,
+      "lambda_H2": 181.1046142578125,
+      "Lambda": 931.3387451171875,
+      "Spectral norm above zero": 931.3387451171875,
+      "E_SOS": -23085.666015625,
+      "epsilon_fro": 12.12159538269043,
+      "error_h2_ord=1": 3059.39208984375,
+      "sos_gap": 945.392578125,
+      "gap_domain_violation": 0.0,
+      "floor_violation": 0.0,
+      "cost": 12.204718589782715
+     }
+    },
+    "trained": {
+     "E_SOS": -22144.205078125,
+     "Lambda": 506.2713928222656,
+     "Spectral norm above zero": 506.2713928222656,
+     "cost": 0.01852564513683319,
+     "epsilon_fro": 0.022228427231311798,
+     "error_h2_ord=1": 55.14873504638672,
+     "floor_violation": 0.0,
+     "gap_domain_violation": 0.0,
+     "lambda_H1": 12.804662704467773,
+     "lambda_H2": 493.46673583984375,
+     "lambda_eff": 62.97218704223633,
+     "sos_gap": 3.931640625
+    },
+    "encoded": [
+     {
+      "label": "e 15,127,46",
+      "brot": 12,
+      "R_B_C": [
+       15,
+       127,
+       46
+      ],
+      "rows": 1981,
+      "J": 8,
+      "K": 10,
+      "T": 47529,
+      "Q": 756,
+      "metrics": {
+       "error_1": "0.0031200052047283336",
+       "error_2": "0.024982939756059665",
+       "Lambda": "506.27994834819884",
+       "E_SOS": "-22144.21267028357",
+       "E_gap": "3.9393202835708507",
+       "lambda_eff": "63.033955096360344",
+       "gap_in_domain": "True"
+      },
+      "passes": false,
+      "score_estimate": null,
+      "ratio_estimate": null
+     },
+     {
+      "label": "e 15,127,46",
+      "brot": 7,
+      "R_B_C": [
+       15,
+       127,
+       46
+      ],
+      "rows": 1981,
+      "J": 15,
+      "K": 5,
+      "T": 28711,
+      "Q": 478,
+      "metrics": {
+       "error_1": "0.11896890095708258",
+       "error_2": "0.34805560975344185",
+       "Lambda": "510.3752823095723",
+       "E_SOS": "-22148.308004244944",
+       "E_gap": "8.03465424494425",
+       "lambda_eff": "90.20433575062037",
+       "gap_in_domain": "True"
+      },
+      "passes": false,
+      "score_estimate": null,
+      "ratio_estimate": null
+     }
+    ]
+   }
+  },
+  "setup": {
+   "jax": "0.11.1",
+   "devices": [
+    "cuda:0"
+   ],
+   "eps": 0.01,
+   "rho": 0.0001
+  }
+ },
+ "w1": {
+  "worker": 1,
+  "scale": 1.0,
+  "arms": {
+   "f": {
+    "arm": {
+     "name": "f",
+     "shape": [
+      18,
+      127,
+      46
+     ],
+     "start": {
+      "seed": 0
+     },
+     "phases": [
+      [
+       "adam",
+       0.001,
+       1e-05,
+       150
+      ]
+     ]
+    },
+    "phases": [
+     {
+      "solver": "adam",
+      "lr": 0.001,
+      "lr_final": 1e-05,
+      "minutes": 150.0,
+      "pilot_seconds_per_step_upper": 0.02665735077857971,
+      "epochs": 337000,
+      "result": {
+       "E_SOS": -22144.205078125,
+       "Lambda": 450.9307556152344,
+       "Spectral norm above zero": 450.9307556152344,
+       "cost": 0.018190309405326843,
+       "epsilon_fro": 0.02224864438176155,
+       "error_h2_ord=1": 59.574954986572266,
+       "floor_violation": 0.0,
+       "gap_domain_violation": 0.0,
+       "lambda_H1": 12.84471321105957,
+       "lambda_H2": 438.0860290527344,
+       "lambda_eff": 59.41664505004883,
+       "sos_gap": 3.931640625
+      },
+      "seconds": 6857.8,
+      "best_after": {
+       "E_SOS": -22144.205078125,
+       "Lambda": 450.9307556152344,
+       "Spectral norm above zero": 450.9307556152344,
+       "cost": 0.018190309405326843,
+       "epsilon_fro": 0.02224864438176155,
+       "error_h2_ord=1": 59.574954986572266,
+       "floor_violation": 0.0,
+       "gap_domain_violation": 0.0,
+       "lambda_H1": 12.84471321105957,
+       "lambda_H2": 438.0860290527344,
+       "lambda_eff": 59.41664505004883,
+       "sos_gap": 3.931640625
+      }
+     }
+    ],
+    "start": {
+     "seed": 0,
+     "values": {
+      "lambda_eff": 965.9166870117188,
+      "lambda_H1": 748.8612060546875,
+      "lambda_H2": 217.3256072998047,
+      "Lambda": 966.1868286132812,
+      "Spectral norm above zero": 966.1868286132812,
+      "E_SOS": -23083.615234375,
+      "epsilon_fro": 12.111116409301758,
+      "error_h2_ord=1": 3221.569580078125,
+      "sos_gap": 943.341796875,
+      "gap_domain_violation": 0.0,
+      "floor_violation": 0.0,
+      "cost": 12.197708129882812
+     }
+    },
+    "trained": {
+     "E_SOS": -22144.205078125,
+     "Lambda": 450.9307556152344,
+     "Spectral norm above zero": 450.9307556152344,
+     "cost": 0.018190309405326843,
+     "epsilon_fro": 0.02224864438176155,
+     "error_h2_ord=1": 59.574954986572266,
+     "floor_violation": 0.0,
+     "gap_domain_violation": 0.0,
+     "lambda_H1": 12.84471321105957,
+     "lambda_H2": 438.0860290527344,
+     "lambda_eff": 59.41664505004883,
+     "sos_gap": 3.931640625
+    },
+    "encoded": [
+     {
+      "label": "f 18,127,46",
+      "brot": 12,
+      "R_B_C": [
+       18,
+       127,
+       46
+      ],
+      "rows": 2362,
+      "J": 8,
+      "K": 10,
+      "T": 55792,
+      "Q": 757,
+      "metrics": {
+       "error_1": "0.0033493095632495112",
+       "error_2": "0.024532402894622208",
+       "Lambda": "450.9433163397811",
+       "E_SOS": "-22144.216384993804",
+       "E_gap": "3.9430349938047584",
+       "lambda_eff": "59.503134607664855",
+       "gap_in_domain": "True"
+      },
+      "passes": false,
+      "score_estimate": null,
+      "ratio_estimate": null
+     },
+     {
+      "label": "f 18,127,46",
+      "brot": 7,
+      "R_B_C": [
+       18,
+       127,
+       46
+      ],
+      "rows": 2362,
+      "J": 15,
+      "K": 5,
+      "T": 33716,
+      "Q": 479,
+      "metrics": {
+       "error_1": "0.120542622636703",
+       "error_2": "0.3400634625354377",
+       "Lambda": "454.4678669227139",
+       "E_SOS": "-22147.740935576738",
+       "E_gap": "7.467585576738202",
+       "lambda_eff": "82.04748955269845",
+       "gap_in_domain": "True"
+      },
+      "passes": false,
+      "score_estimate": null,
+      "ratio_estimate": null
+     }
+    ]
+   }
+  },
+  "setup": {
+   "jax": "0.11.1",
+   "devices": [
+    "cuda:0"
+   ],
+   "eps": 0.01,
+   "rho": 0.0001
+  }
+ }
+}

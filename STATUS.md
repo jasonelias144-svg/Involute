@@ -157,7 +157,11 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
    `docs/analysis/spirals.md` on its last day.
-5. Standing, to 2027-01-20: **the unit's quantum form,** built from the
+5. The course: each day's reading and assignment in
+   `docs/course/SYLLABUS.md`, a note per day in `docs/course/days/`;
+   predictions committed before their measurements and logged in
+   `docs/paper/QUESTIONS.md`, with the claims checked.
+6. Standing, to 2027-01-20: **the unit's quantum form,** built from the
    library the competition produces (`unit/DESIGN.md`, "The quantum
    form"), checked and priced in Toffolis × qubits (spiral 8 in
    `docs/PLAN.md`).
@@ -181,6 +185,19 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 
 ## Decided
 
+- 2026-11-24, founder, on a possible write-up: "The paper shouldn't
+  steer anything. It just frames things to make us more careful and
+  meticulous now, that is all. It is to motivate good bookkeeping. We
+  may never write anything up. But we want to be prepared, in case that
+  decision is made." And: "the goal is to be prepared in case something
+  happens, not to assume or predict what is going to happen, just
+  prepare for possibilities." (The founder corrected "should" to
+  "shouldn't" in the first sentence.) Hence `evidence/` and
+  `docs/paper/QUESTIONS.md`.
+- 2026-11-24, founder, on running the 59 days as a course: daily
+  reading known in advance and shared by the whole team, assignments
+  and a final, the knowledge stored as it is gained. Recorded in
+  `docs/course/`.
 - 2026-11-24, founder, on two tracks: "We should keep two entries: one
   built from a public portfolio and one not. We can run two parallel
   tracks and only submit the one that is eligible." Recorded in
@@ -342,6 +359,12 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: the evidence behind the ledger moved into `evidence/`
+  (20 files, with an index of hashes); the course (`docs/course/`); the
+  questions a write-up might answer, with the claims and prediction
+  logs (`docs/paper/QUESTIONS.md`); the founder's words on preparing
+  for possibilities.
 
 - 2026-11-24, a lapse, recorded: a notebook site that ChatGPT's Sites
   feature built from the founder's account, from a starter prompt the

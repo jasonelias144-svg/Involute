@@ -79,8 +79,10 @@ look back):
    the closed routes in the ledger up to date.
 3. **Decide:** for each task, one step of learning and one of building,
    written into `STATUS.md`, "Now".
-4. **Act:** build; predict with our own model before measuring; pass
-   the gate; submit when a track improves (at most five a day).
+4. **Act:** build; predict with our own model before measuring, and
+   commit the prediction first; pass the gate; submit when a track
+   improves (at most five a day). The evidence goes into `evidence/`.
+   Each day's reading and assignment are in `docs/course/`.
 5. **Look back**, on its last day: what we learned and what it changes,
    as a dated entry in `docs/analysis/spirals.md`. The next spiral's
    steps follow from it.

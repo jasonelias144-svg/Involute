@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Twenty-one files are byte-identical to the originals.
+Nothing here is competition data. Twenty-three files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -51,3 +51,5 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `runs/stage4-dqi-parts.json` | The decoder's parts at function boundaries, the key equation's pieces and untagged work, its 15 extraction groups, its 33 synthesis nodes, the single pieces the stage note cites (pair queries, packets, field products, the converter's core), and where qubits 840 to 889 are first and last used | `b1d416e900ebcebfea98099ed21b1c28b1b228563dd0b6b5ff0fcc3ad200588d` | not a copy: computed by `tools/stage4_parts.py parts` from `runs/stage4-dqi-calls.jsonl` (all but the qubit section, which needs the run's `profile.json` and `profile.npz`, kept with the Kaggle run's output) |
 | `runs/stage4-dqi-stage-events.jsonl` | The 14 stage lines of the portfolio's `dqi` generator, as the stage-4 wrapper saw and tagged them ("Involute stage 4 dqi calls", 2026-11-24) | `a3db937cddc9a4ea0669f531efb5f1bd218d0903971b32deba57ef1359673cd6` | none: byte-identical to the original |
 | `runs/stage4-dqi-trace.json` | Record of "Involute stage 4 dqi calls": the identity checks, the segments between stage lines, the call counts and the full emit's ten pieces | `ae06e174b44a3efeeb53e2406ccbf371e742e3c0914419963855f3f0f928bbbc` | the published circuit's register lists (key `registers`) replaced by the same one-line summary as in stage 3, under the key `registers_summary`, checked against them by script, and a final newline added; nothing else changed |
+| `runs/stage6-price.json` | Kaggle run "Involute stage 6 price 2": our compile's cost for each of the portfolio's 15 `dfthcsos` loaders at 8 and 7 bits, and on random words (metrics only) | `d3d793907774b48b9ed5d35adc8bed3d4365f40675937a067c180a213cb9cafc` | none: byte-identical to the original |
+| `runs/stage6-bits.json` | `tools/stage6_bits.py` on the portfolio's two `dfthcsos` tables (hashes recorded): normal-form terms per bit, the bit 6 and 7 relation, loaders with bits randomised, every loader priced by the verifier's contract | `a6726271885133f938fba0a65e937e4a45bb3b3a59efb7d2bd968061c4b1eb38` | none: byte-identical to the original |

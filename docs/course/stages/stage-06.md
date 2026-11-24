@@ -85,55 +85,76 @@ hold. Confidence: low.
 ## Measurement
 
 **Runs:**
-- **"Involute stage 6 price 2"** (2026-11-24, 356 s; script `tools/kaggle/stage6_price.py`, which embeds `vqcc/loader_anf.py`; metrics in `evidence/runs/stage6-price.json`). It priced our own compile for each of the portfolio's 15 loaders, at the table's 8-bit words and rounded to 7 bits. It also priced random words of the same shape, three draws at each width. Every compile was checked by simulating its gates on all 1,220 addresses.
+- **"Involute stage 6 price 2"** (2026-11-24, 356 s; script `tools/kaggle/stage6_price.py`, which embeds `vqcc/loader_anf.py`; metrics in `evidence/runs/stage6-price.json`). It priced our own compile on each of the portfolio's 15 batches of five words, at the table's 8-bit words and rounded to 7 bits. It also priced random words of the same shape, three draws at each width. Every compile was checked by simulating its gates on all 1,220 addresses.
+  - **What it got wrong:** it priced each loader on its batch. By the verifier's contract (`vqcc/dfthcsos_v1.py`), loader k XORs in the change of batch k from batch k − 1. Only loader 0 loads its batch as it stands. The independent review caught this.
+  - The script pairs the first table it finds with the first manifest. It was checked after the run that they match: the table's hash equals the manifest's `real_word_prefix_sha256`, and the 15 public costs equal the manifest's.
 - **Run 1** stopped while loading the embedded module (fixed in 83ce4ed, with a test).
-- **"Involute stage 6 table 3"** (`tools/kaggle/stage6_table.py`) copied the table's words out. Two tables are in the dataset; the published one matches the manifest's hash (`7b1ab431…`). It is analysed here with `tools/stage6_bits.py` (`evidence/runs/stage6-bits.json`) and is not kept in the repository.
+- **"Involute stage 6 table 3"** (`tools/kaggle/stage6_table.py`) copied the table's words out. Two tables are in the dataset: the published one (`7b1ab431…`) and a research table (`0698a4f2…`). Neither is kept in the repository.
+- **The analysis:** `tools/stage6_bits.py` (`evidence/runs/stage6-bits.json`, which records both tables' hashes), run here on the copied tables. It prices each loader by the contract, at 8 and 7 bits, and analyses the bits.
 
-**The compile priced is ours**, from the public description only: the algebraic normal form of each output bit, the address split into 5 high and 6 low bits, and one product for each basis element per high monomial. It does not share products across high monomials. It does not use the public loader plans either, which were not read.
+**The compile priced is ours**, from the public description only: the algebraic normal form of each output bit, the address split into 5 high and 6 low bits, and one product for each basis element per high monomial. It does not share products across high monomials. It does not use the public loader plans either, which were not read. Its counts are checked by simulation. No circuit file was written, and the official verifier has seen nothing of it.
 
 ### Our compile against the public loaders
 
 | One loader (5 words, 1,220 rows) | Toffolis a call |
 |---|---:|
 | The public loaders (manifest) | 258 to 291, 268.5 on average |
-| Our compile, the published table at 8 bits | 704 for every loader |
-| Our compile, the table rounded to 7 bits | 654 to 704, 691.2 on average |
+| Our compile, each loader's real function (the change of its batch) at 8 bits | 696 to 704, 703.1 on average (704 for loaders 0 to 11; 701, 702 and 696 for 12 to 14) |
+| The same, every word first rounded to 7 bits | 654 to 704, 697.5 on average |
+| Our compile on each batch as it stands, 8 bits (run 2) | 704 for every loader |
 | Our compile, random 8-bit words | 794 |
 | Our compile, random 7-bit words | 704 |
 | Unary iteration (`vqcc/dfthcsos_v1.py`) | 1,218 |
 
-Each of our compiles needs 109 to 114 qubits, within the 128-qubit cap.
+Each of our compiles needs at most 114 qubits by our count, within the 128-qubit cap (the review's explicit allocation peaked at 113).
 
 ### What the table holds that random words do not
 
-- **Bits 6 and 7.** In every column, bit 7 equals bit 6 XOR the product of two low address bits, on every row. The pair depends only on the word's place within its loader: (0, 1), (0, 2), (1, 2), (0, 3) and (1, 3) for the five words of each of the 15 loaders. Bit 7 is the angle's half-turn, so this says: every angle lies in one half-turn, [−π/2, π/2), except on the quarter of the rows where the two address bits are both 1, where it is shifted by π. The research table in the same dataset (`0698a4f2…`) has the same structure.
-- **What that is worth to our compile:** 90 Toffolis a loader. Bit 7 then needs no product of its own for any high monomial, 18 × 5 = 90. Randomising bit 6 or bit 7 raises the cost from 704 to 794. Randomising any of bits 0 to 5 leaves it at 704. Dropping bit 0 gives 614.
+- **Bits 6 and 7.**
+  - **In every column of the table:** bit 7 equals bit 6 XOR the product of two low address bits, on every row. The pair depends only on the word's place within its batch: (0, 1), (0, 2), (1, 2), (0, 3) and (1, 3) for the five words of each of the 15 batches.
+  - **In what loaders 1 to 14 load:** the product cancels in every change of batch, so bit 7 equals bit 6 exactly.
+  - **In angles:** bit 7 is the angle's half-turn. So every angle lies in one half-turn, [−π/2, π/2), except on the quarter of the rows where the two address bits are both 1, where it is shifted by π, the same way in every batch.
+  - **The research table** in the same dataset (`0698a4f2…`) has the same structure, with the same pairs.
+- **What that is worth to our compile:** 90 Toffolis a loader. Bit 7 then needs no product of its own for any of the 18 high monomials used, and 18 × 5 = 90. Measured on loaders 0, 4 and 9, each priced on its batch:
+  - randomising bit 6 or bit 7 raises the cost from 704 to 794;
+  - randomising any of bits 0 to 5 leaves it at 704;
+  - dropping bit 0 gives 614.
 - **Bit 0:** its normal form has 195 terms (median per column), against about 610 for the other bits and for random words. Our compile does not use this: randomising bit 0 changes nothing.
 - **Bits 1 to 5:** they look random by both measures.
 
-So the table was built with its loaders in mind, in at least two ways that a generic compile can see. But the structure our compile can use explains only 90 of the 704 − 268.5 ≈ 436 Toffolis that separate it from the public loaders. The rest is in a better compiler, in structure our measures do not see, or in both. This stage cannot tell them apart.
+The pattern in bits 6 and 7, the same in every batch, cannot be chance: the table was built with it in mind. Bit 0's sparseness may be another design choice; that is an inference.
+
+The structure our compile can use explains only 90 of the 703 − 268.5 ≈ 435 Toffolis that separate it from the public loaders. **The rest has three possible sources,** and this stage cannot tell them apart:
+- a better compiler;
+- structure our measures do not see;
+- the contract itself. The verifier runs each loader only on the words its registers hold, so a public loader needs to be right only on those (the "dead words" of the public notes; forum topic 760938, `docs/watch/2026-11-23.md`). Our compile is right for every word.
 
 ### Against the predictions
 
 | | Predicted | Measured | |
 |---|---|---|---|
-| 1. The saving is in the table, not the compiler | a generic compile costs at least 2.5 times the public's 268.5 at 8 bits (700 or more) | 704, 2.62 times | the number right; the reason not established: the table is built for its loaders (bits 6 and 7, bit 0), but what our compile can use of that is 90 of about 436 Toffolis |
+| 1. The saving is in the table, not the compiler | a generic compile costs at least 2.5 times the public's 268.5 at 8 bits (700 or more) | ours: 703.1 on average, 2.62 times; 696 for loader 14 | consistent, not a test (see below) |
 | 2. The bits are simpler than random | the median normal-form terms per output bit at most half of random words' | about the same as random over all bits (605.5 against 604.5); bit 0 alone is a third (195 against about 610); bits 6 and 7 are related by one product | wrong as stated; two structures found that it did not predict |
-| 3. One loader at 7 bits | the public compiler about 7/8 of its 8-bit cost (225 to 245); ours 0.85 to 0.92 of its own; unary iteration 1,218 | public: not measured (no 7-bit table for its compiler; the public best's 226.3 is a different table); ours: 0.887 on random words, 0.982 on the table rounded to 7 bits (rounding breaks the bit 6 and 7 structure), 0.872 with bit 0 dropped; unary iteration 1,218 | ours right on random words and on the table's top 7 bits, wrong on the rounded table; the public part untested |
-| 4. Where the 15 loaders differ | loader 0 dearest, because its first rotation varies most; the spread follows distinct words per column | loader 0 is dearest (291); but its first column has the fewest distinct words of all 75 (215); the public cost correlates with distinct words at r = 0.51 (0.66 without loader 0); our compile costs the same, 704, for all 15 | partly: right that loader 0 is dearest, wrong about why; the spread's link to distinct words is weak (15 loaders) |
+| 3. One loader at 7 bits | the public compiler about 7/8 of its 8-bit cost (225 to 245); ours 0.85 to 0.92 of its own; unary iteration 1,218 | ours on the table, by the contract: 0.992; on random words 0.887; with bit 0 dropped (loaders 0, 4 and 9, on their batches) 0.872; the public compiler not run at 7 bits (the public best's 226.3 is a different table); unary iteration 1,218 by construction | wrong on the table; within range on random words and on the top 7 bits, but those depend on how the 7-bit words are made; the public part untested |
+| 4. Where the 15 loaders differ | loader 0 dearest, because its first rotation varies most; the spread follows distinct words per column | loader 0 is dearest (291), which was known beforehand; its first column has the fewest distinct words of all 75 (215); over loaders 1 to 14, the public cost correlates with the sum of distinct words over the five columns at r = 0.66 (0.51 over all 15; 0.49 over loaders 4 to 14); our compile costs nearly the same for all | the reason wrong; "dearest" not a test; the spread moderately correlated over loaders 1 to 14, its cause untested |
+
+**Why prediction 1 is not a test:**
+- It claims a lower bound for any generic compile. 704 is one compile of our own, written after predicting and without sharing products across high monomials, the trick the public notes describe. One compile can only bound generic compiles from above.
+- It clears the stated 700 by little, and loader 14 falls below it (696). The frozen text's other threshold, 2.5 × 268.5, is 671.
+- The counting under "Known beforehand" put random words at about 1,000 to 1,400 within the cap. They cost 794, so that count was 25 to 45% too high.
 
 ## What changes
 
-- **Our own loaders are 2.6 times the public's.** Their table costs us 704 a loader where its own compiler pays 268.5. Our plain unary-iteration loaders pay 1,218. For `dfthcsos`, using the public compiled loaders (Apache 2.0), as the portfolio does, stays far ahead of anything we can build now.
+- **Our own loaders are 2.6 times the public's.** On their table, by the contract, our compile pays 703 a loader where its own compiler pays 268.5. Our plain unary-iteration loaders pay 1,218. For `dfthcsos`, using the public compiled loaders (Apache 2.0), as the portfolio does, stays far ahead of anything we can build now.
 - **Two table levers for our own fits.**
-  - Use the π gauge to keep each angle in one half-turn, with the exceptions on a simple set of rows. That is worth about 13% of a generic loader.
-  - Choose the free low bit to make its normal form sparse. The second may matter to a monomial-based compiler, though not to ours.
-- **The next question is the compiler.** One option is to read the public loader compiler and its plans as text, as stage 4 read the `dqi` generator. The other is to improve ours, by sharing products across high monomials (one Toffoli covering two terms, as the public notes say). The first is faster; the second keeps us independent. I recommend reading first.
+  - Use the π gauge to keep each angle in one half-turn, with the exceptions on a simple set of rows. That is worth about 11% of a generic loader on random words (90 of 794).
+  - Choose the free low bit to make its normal form sparse. That may matter to a monomial-based compiler, though not to ours.
+- **The next question is the compiler and the contract.** One option is to read the public loader compiler and its plans as text, as stage 4 read the `dqi` generator. That would also show how much of the gap is the contract's freedom. The other is to improve ours, by sharing products across high monomials (one Toffoli covering two terms, as the public notes say). The first is faster; the second keeps us independent. I recommend reading first.
 
 ## Records
 
-- `vqcc/loader_anf.py` with `tests/test_loader_anf.py`: our compile and its checks (10 tests).
+- `vqcc/loader_anf.py` with `tests/test_loader_anf.py`: our compile and its checks (10 tests). Its docstring for `best_plan` says "every choice of low bits"; by default it tries 5 and 6. It is left as run.
 - `tools/kaggle/stage6_price.py`: the pricing run, as run in "price 2".
-- `tools/kaggle/stage6_table.py`: the run that copied the table out.
-- `tools/stage6_bits.py` with `tests/test_stage6_bits.py`: the bit analysis.
+- `tools/kaggle/stage6_table.py`: the run that copied the tables out.
+- `tools/stage6_bits.py` with `tests/test_stage6_bits.py`: the bit analysis and the pricing by the contract (4 tests).
 - `evidence/runs/stage6-price.json` and `evidence/runs/stage6-bits.json`: their outputs.

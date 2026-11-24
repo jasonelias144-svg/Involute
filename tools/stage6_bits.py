@@ -8,13 +8,22 @@ own compiler (vqcc/loader_anf.py):
    random 8-bit words of the same shape (seeded) beside it;
 2. for every column, the normal form of bit 7 XOR bit 6, and whether it is
    one product of two address bits on every row;
-3. for some loaders (five words each), our compile's cost as published, with
-   each bit position randomised in turn, and with bit 0 dropped.
+3. for some loaders (five words each), our compile's cost on their batch,
+   with each bit position randomised in turn, and with bit 0 dropped;
+4. what each loader actually loads, by the verifier's contract
+   (vqcc/dfthcsos_v1.py): loader k XORs in the change of batch k from batch
+   k - 1 (loader 0 its batch). For every loader: our compile's cost on that
+   change at 8 bits, and at 7 bits (each word rounded to the nearest of 128
+   before the change is taken); and whether bit 7 equals bit 6 in every
+   change.
 
-    python3 tools/stage6_bits.py TABLE.npy > result.json
+    python3 tools/stage6_bits.py TABLE.npy [--brief OTHER.npy ...] > result.json
+
+A table after --brief gets items 1 and 2 only.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 
@@ -67,15 +76,43 @@ def randomised(words: np.ndarray, loaders: list[int], seed: int) -> list[dict]:
     return out
 
 
-def main(path: str) -> dict:
+def changes(words: np.ndarray) -> list[np.ndarray]:
+    """What loader k loads: batch k XOR batch k - 1 (loader 0: batch 0)."""
+    batches = [words[:, 5 * k:5 * k + 5] for k in range(words.shape[1] // 5)]
+    return [batches[0]] + [batches[k] ^ batches[k - 1] for k in range(1, len(batches))]
+
+
+def loaders_by_contract(words: np.ndarray) -> list[dict]:
+    w7 = ((words + 1) >> 1) & 127
+    out = []
+    for k, (d8, d7) in enumerate(zip(changes(words), changes(w7))):
+        out.append({"loader": k, "toffoli_8bit": L.price(d8, 8)["toffoli"], "toffoli_7bit": L.price(d7, 7)["toffoli"],
+                    "bit7_equals_bit6": bool((((d8 >> 7) & 1) == ((d8 >> 6) & 1)).all())})
+    return out
+
+
+def table_hash(words: np.ndarray) -> str:
+    return hashlib.sha256(words.astype(np.uint8).tobytes()).hexdigest()
+
+
+def main(path: str, brief: list[str] = ()) -> dict:
     words = np.load(path, allow_pickle=False).astype(np.int64)
     rng = np.random.default_rng(20261124)
     rand = rng.integers(0, 256, size=words.shape)
-    return {"shape": list(words.shape),
-            "terms_per_bit": terms_per_bit(words), "terms_per_bit_random": terms_per_bit(rand),
-            "bit7_xor_bit6": top_pair(words),
-            "loaders": randomised(words, [0, 4, 9], seed=3)}
+    out = {"table_sha256": table_hash(words), "shape": list(words.shape),
+           "terms_per_bit": terms_per_bit(words), "terms_per_bit_random": terms_per_bit(rand),
+           "bit7_xor_bit6": top_pair(words),
+           "loaders": randomised(words, [0, 4, 9], seed=3),
+           "by_contract": loaders_by_contract(words)}
+    out["others"] = []
+    for other in brief:
+        w = np.load(other, allow_pickle=False).astype(np.int64)
+        out["others"].append({"table_sha256": table_hash(w), "terms_per_bit": terms_per_bit(w),
+                              "bit7_xor_bit6": top_pair(w)})
+    return out
 
 
 if __name__ == "__main__":
-    print(json.dumps(main(sys.argv[1]), indent=1))
+    args = sys.argv[1:]
+    brief = args[args.index("--brief") + 1:] if "--brief" in args else []
+    print(json.dumps(main(args[0], brief), indent=1))

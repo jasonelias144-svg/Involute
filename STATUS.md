@@ -163,7 +163,7 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    commenter's bound, via the public notes): no accepted table can score
    below 46.786 × T × Q. The public tables are 0.28 to 0.33% above it,
    so building on them the gains are in Toffolis and qubits. Our own fits
-   are 32 to 57% above it, so fit 3 at (8, 143, 44) on Kaggle's GPU
+   are 27 to 57% above it, so fit 3 at (8, 143, 44) on Kaggle's GPU
    should also penalise the positive eigenvalues of h⁽¹⁾′ and sign
    mixing. Still to learn: why (8, 143, 44); how the public best passes
    at 7 bits.

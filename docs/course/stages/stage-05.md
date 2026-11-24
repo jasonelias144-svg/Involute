@@ -150,8 +150,9 @@ records all satisfy 2Λ − E_gap ≥ 559.13. They reproduce their recorded
 - **The portfolio's table,** which we submitted ((8, 143, 44), 8 bits):
   λ_eff 46.941 (the gate's figure), 0.33% above.
 - **The public notes** give 0.302% for what they call the best public
-  table, and 0.333% for their "package38". The second is consistent with
-  the portfolio's table. Which table the first is, we did not establish.
+  table, and 0.333% for their "package38". The second is near the
+  portfolio's table (46.9419 implied, against the gate's 46.9413), not
+  the same figure. Which table the first is, we did not establish.
 
 ## What changes
 
@@ -159,10 +160,10 @@ records all satisfy 2Λ − E_gap ≥ 559.13. They reproduce their recorded
   can score below 46.786 × T × Q, and the public best is 0.28% above
   that. Building on those tables, every further gain in `dfthcsos` has to
   come from Toffolis and qubits.
-- **For our own track it is not.** Our fits so far have λ_eff of 62 to 74
-  Ha, at Λ of 487 to 609 Ha and E_gap of 3.93 to 4.45
-  (`docs/analysis/dfthcsos-starter-kit.md`). That is 32 to 57% above the
-  floor. The derivation says where that slack is: 2 Σ_(λ_j > 0) λ_j and
+- **For our own track it is not.** Our fits so far have λ_eff of 59 to 74
+  Ha, at Λ of 451 to 609 Ha and, where recorded, E_gap of 3.93 to 4.45
+  (both tables of fits in `docs/analysis/dfthcsos-starter-kit.md`, arms
+  a to f included). That is 27 to 57% above the floor. The derivation says where that slack is: 2 Σ_(λ_j > 0) λ_j and
   the sign-mixing term. So fit 3 should penalise both, along with the two
   accuracy limits, with E_gap held near its guard. The shape and the bit
   width set T × Q.
@@ -174,8 +175,10 @@ records all satisfy 2Λ − E_gap ≥ 559.13. They reproduce their recorded
   of some of the public generator's code) stay with the run. They are
   competition data or public code, with paths that name the dataset's
   owner.
-- **Naming, not traced in this run:** the verifier's formulas take each
-  block's w_b (`w_b_rho_c`, shape (R, B, C)) and W (`W_rho_c`). The
-  submission has arrays named `W` and `H2_I`. The reviewer reads `W` as
-  the w_b and `H2_I` as w_B, so the verifier's W would be
-  `H2_I` − Σ_b `W`. Check this before fit 3 uses the names.
+- **Naming, not traced line by line in this run:** the verifier's
+  formulas take each block's w_b (`w_b_rho_c`, shape (R, B, C)) and W
+  (`W_rho_c`). The submission has arrays named `W` and `H2_I`. The
+  reviewer reads `W` as the w_b and `H2_I` as w_B, so the verifier's W
+  would be `H2_I` − Σ_b `W`. The shapes the run recorded agree: the
+  sample's `W` is (65, 60, 60), like the w_b, and its `H2_I` is (65, 60),
+  like W. Check this before fit 3 uses the names.

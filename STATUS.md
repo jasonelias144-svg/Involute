@@ -150,10 +150,11 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 1. `dqi`: the portfolio's decoder taken apart
    (`docs/analysis/dqi-portfolio-decoder.md`), with predictions beside
    measurements. First trace done (stage 3,
-   `docs/course/stages/stage-03.md`): the key equation 46.7% of the
-   Toffolis, the converter 38.5%, the scan with the finish 14.8%, the
-   classical mask gauge none. Next: tags at function entry and exit, to
-   split the scan from the finish and check the parts' boundaries.
+   `docs/course/stages/stage-03.md`): split at the generator's stage
+   lines, the key equation is 46.7% of the Toffolis, the converter 38.5%,
+   the scan with the finish 14.8%, and the classical mask gauge none.
+   Next: tags at function entry and exit, to split the scan from the
+   finish and settle the parts' boundaries.
 2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
    checked ourselves; why (8, 143, 44); how the public best passes at 7
    bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.
@@ -404,7 +405,8 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 <!-- Newest first. One line per merged change. -->
 
 - 2026-11-24: stage 3 measured: the portfolio's `dqi` decoder traced by
-  stage on Kaggle (exact against the published file), beside the
+  stage on Kaggle (its counts and registers equal to the published
+  file's), beside the
   predictions committed first (506f999); two prediction-log rows; the
   trace script and its records in `evidence/runs/`.
 

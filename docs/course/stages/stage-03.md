@@ -63,13 +63,17 @@ tagged circuit as text, and counted the Toffoli-like gates (CCX, CCZ and
 CSWAP, one each) between tags. Checks, all passed:
 
 - all 14 stage lines were tagged;
-- at all 14, the builder's count of live qubits equalled the count the line printed;
+- at all 14, the builder's count of live qubits equalled the count the
+  line printed;
 - with the tags removed, and the generator's later Fredkin lowering
   added back (2 × 10,320), the instruction count is exactly the
   published file's, 105,702,547;
 - the Toffoli-like count, 359,597, equals both the generator's own count
   and the published file's;
 - the registers are the published ones.
+
+These compare counts, per kind of instruction and in total, and the
+registers. They do not compare the instruction stream itself.
 
 Which stage is which comes from the generator's top-level emit function,
 read as text. The lane-B builder calls it as `Full.emit`, and it emits,
@@ -111,20 +115,25 @@ Toffolis are under classical conditions.
 Each row counts the gates between the previous line and its own; the
 generator prints a stage's line when the stage ends.
 
-**A limit of this split.** The lines are printed from inside the parts,
-and I matched each line to its part by its name and its place in the
+**A limit of this split.** The lines are printed from inside the parts.
+Claude matched each line to its part by its name and its place in the
 order, without reading the parts' own code. So any work a part does
-after its last line is counted with the next part. Three cases:
+after its last line is counted with the next part. Four cases:
 
 - the converter's first row may hold the end of the key equation's
   forward pass;
 - the finish's prefix may hold the end of the converter;
 - the key equation's first undoing row may hold the end of the
-  converter's undoing.
+  converter's undoing;
+- the gauge's closing row holds 252,894 CX, 568 SWAP and one X on
+  qubits, most likely the end of the key equation's undoing (no
+  Toffolis).
 
 The undoing of the `axis` stage prints no line of its own, so it is
-counted in one of the two undoing rows of the key equation. Tags at function entry and exit would
-settle all of this; that is the first task of stage 4.
+counted in one of the two undoing rows of the key equation. Tags at
+function entry and exit would settle all of this; that is the first task
+of stage 4. Until then, every split between neighbouring parts below
+carries this limit.
 
 **Prediction 2 against the measurement.**
 
@@ -137,17 +146,24 @@ settle all of this; that is the first task of stage 4.
 
 The converter's share was partly known beforehand, from an earlier
 version's notes (about 33%). The other three were free predictions, and
-all three were wrong by 7 to 12 points. The ranking was right: the key
-equation first, then the converter, then the scan, then the rest. The
-sizes were not.
+all three were wrong by 7 to 12 points. As split here, the ranking came
+out as predicted: the key equation first, then the converter, then the
+scan, then the rest. But the first two depend on the split's limit: if
+most of the first undoing row of the key equation (37,193 Toffolis)
+belonged to the converter, their order would reverse. Only the scan's
+share and the rest's zero are independent of the limit. The scan and
+finish together are bounded by the stage lines on both sides, and the
+gauge holds no Toffolis at all.
 
-**Prediction 1 against the measurement.** The prediction assumed that
-the 50 qubits hold fixed things. They do not: the generator allocates and
-frees qubits as it goes. At the stage lines inside the decoder, only 24
-to 37 of the 50 are allocated, yet 48 to 50 different ones are used
-within each of its stages but one (`raw_boundary`, which uses 24), so the
-same qubits serve different parts at different times.
-The live counts at the stage lines:
+**Prediction 1 against the measurement.** Known beforehand, and not
+noticed when the prediction was written: the generator's stage names and
+the live counts at each line were already in our records. They are in the
+build log kept in `evidence/runs/portfolio-rebuild-2.json`, committed at
+12:30, 41 minutes before the prediction. So the counts below are not new
+findings of this trace; the per-qubit use is.
+
+The prediction assumed that the 50 qubits hold fixed things. About half
+do. The live counts at the stage lines:
 
 - 840 at the start and at the end;
 - 864 to 866 through the key equation and the converter, so 24 to 26
@@ -156,39 +172,70 @@ The live counts at the stage lines:
 - the peak, 890, which is the circuit's width. This trace does not show
   where in the circuit the peak falls, or what the extra qubits do there.
 
-No qubit is a round counter: the rounds are written out one by one when
-the circuit is built, so the round number is known classically. The
-prediction's 7 counter bits were therefore wrong. 24 to 26 qubits would
-fit two field words of 12 bits and one or two single qubits, and 37 would
-fit three words and one; that is a count, not an identification. Six
-qubits (858 to 863) are used together in every stage, as a 6-bit
-register would be, but this trace does not show whether they hold the
-length L.
+The per-qubit use (`evidence/runs/stage3-dqi-qubits.json`) matches these
+counts. Qubits 840 to 863 (24) are used in every stage of the decoder,
+from the key equation's first Toffoli to the end of its undoing, so they
+are most likely held throughout. Qubits 864 to 889 (26) are used in 10
+or 11 of the 12 stages (867 in only 3). With only 0 to 2 of them
+allocated at each stage line before the finish, they are most likely
+allocated and freed inside the stages.
+
+24 qubits are exactly two field words of 12 bits, and 24 to 26 would fit
+two words and up to two single qubits; 37 would fit three words and
+one. That is a count, not an identification.
+
+The round counter is inferred, not traced. The generator writes the
+circuit out instruction by instruction, with no loops in the file, so a
+round's number is fixed when its instructions are written. A quantum
+round counter would then serve no purpose. If that holds, the
+prediction's 7 counter bits were wrong. Whether any of the 24 hold the
+length L, this trace does not show.
 
 **What this changes in our work.**
 
-1. **The work outside the decoder costs no Toffolis.** The gauge is 65.0
-   million instructions, 61.5% of the circuit, all classical bit
-   operations and Clifford gates on the classical masks, done afresh in
-   every shot. It leaves 69 of the 4,095 positions without a point test
-   (4,026 tests). How it picks them is not yet read.
+1. **The work outside the decoder costs no Toffolis.** The two gauge
+   segments are 65.0 million instructions, 61.5% of the circuit. They
+   hold no Toffolis: almost all of it is classical bit operations on the
+   masks, done afresh in every shot, with 7,288 Z gates on qubits when
+   the gauge opens and, when it closes, the CX tail listed under the
+   limit above. The gauge's own share of the instructions is therefore a
+   little less than 61.5% (about 61.3% without that tail). It leaves 69
+   of the 4,095 positions without a point test (4,026 tests). How it
+   picks them is not yet read.
 2. **The scan is cheap.** The scan together with the finish's closing
    costs 51,559 Toffolis, at most 12.8 a point test, where our design
    A1.1 spends 92 a position. The lineage's own ledger, read as text
    from an earlier version of its pipeline, prices the scan alone at
    44,286 (11.0 a point test). That figure is not measured here: no
    stage line falls between the scan and the finish's closing.
-3. **Undoing is not symmetric.** Undoing the key equation costs 1.65
-   times its forward pass; undoing the converter costs 0.67 times its
-   forward pass. Why is open. Of the circuit's 72,073
-   measurement-and-reset operations (`HMR`), 44,078 fall in the scan and
-   finish.
-4. **The predictions undervalued the key equation and the converter.**
-   Together they are 85% of the Toffolis. The scan, where our own designs
-   spent most of theirs, is 15%.
+3. **Undoing may not be symmetric.** As split here, undoing the key
+   equation costs 1.65 times its forward pass, and undoing the converter
+   0.67 times. But the split's limit moves work in exactly that
+   direction: the end of the key equation's forward pass may sit in the
+   converter's row, and the end of the converter's undoing in the key
+   equation's. So this is a question for stage 4, not a finding. Of the
+   circuit's 72,073 measurement-and-reset operations (`HMR`), 44,078
+   fall in the scan and the finish's closing (44,486 with the finish's
+   prefix).
+4. **The predictions undervalued the decoder's middle.** Whatever the
+   split between them, the key equation and the converter together are
+   85% of the Toffolis. The scan, where our own designs spent most of
+   theirs, is 15%.
 
-**Open, for stage 4.** Separate the scan from the finish's closing, by
-tagging at function entry and exit, not only at the stage lines. Find
-out why the key equation's undoing costs more than its forward pass.
-Read how the gauge chooses its 69 positions, and what the 24 to 26 qubits
-held through the key equation are.
+**Open, for stage 4.** Tag at function entry and exit, not only at the
+stage lines, to:
+
+- separate the scan from the finish's closing;
+- settle the four boundary cases above;
+- with them, settle the ranking and the asymmetry.
+
+Also, read how the gauge chooses its 69 positions, and what qubits 840
+to 863 hold.
+
+**Records.** The run's full profile (`profile.npz`, 2.0 MB: the window
+counts, every Toffoli's position and qubits, and per-stage use of every
+qubit) stays with the Kaggle run's output. The per-qubit figures above
+are drawn from it into `evidence/runs/stage3-dqi-qubits.json`. The
+record's field `conditioned` counts only Toffolis with an inline `if`
+guard (none). Toffolis inside `PUSH_CONDITION` blocks are not counted
+there, so it does not contradict the 2,616 conditioned Toffolis above.

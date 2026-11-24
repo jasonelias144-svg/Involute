@@ -32,8 +32,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   the three circuits of the public dataset "VQCC Own-Circuit Portfolio"
   (v17, Apache 2.0; 28.71 on its own receipts, against our 3.47) from
   its generators, checks them byte for byte against the published hashes,
-  and gates them. If they pass, they are submitted as our new base, and
-  our work moves to improving them. Our own `invsqrt` v2, `dqi` design B
+  and gates them. It is submitted as our new base only if its record says
+  `complete: true` (all three rebuilt identically) and the gate passes,
+  and our work then moves to improving it. Our own `invsqrt` v2, `dqi` design B
   and the A0 failure hunt are dropped: the public circuits are 5 to 11
   times better on every task (28.67, 72.55 and 11.38 against our 5.91,
   7.08 and 1). The public best (33.17) is higher still, but parts of it
@@ -151,10 +152,17 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 - **For the founder: the public portfolio (28.71) as our base, rather
   than the public best's files (33.17).** The public best is built partly
   on public circuit files, which the hosts rule out for prizes; the
-  portfolio rebuilds from its own generators. Recommendation: the
+  portfolio rebuilds from its own generators, which on our reading keeps
+  it eligible; the hosts have not confirmed it (topic 761020, on stored
+  fit outputs and public code, is unanswered). Recommendation: the
   portfolio, and add the rest of the public best piece by piece where its
   generators are public. Submitting the public best's files would score
   more on the board but could not win a prize, and teaches us nothing.
+- **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
+  carries only the circuit files; whether the licence asks for its
+  NOTICE to travel with them is not settled. To settle before the final
+  submissions: check whether the metric accepts an extra NOTICE file, or
+  ask the hosts (a forum post needs the founder's agreement).
 - **For the founder to confirm: privacy gives up one prize.** With no
   public notebook of ours, we cannot win the longest-leader prize, which
   needs public notebooks and counts until 2027-01-04

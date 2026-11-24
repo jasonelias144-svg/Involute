@@ -136,17 +136,24 @@ decision 0009 records them the same way). Every submission:
      our run, and a circuit file the public work publishes is never
      copied into a submission in its place; where the generator should
      reproduce that file, the run checks it does, byte for byte;
-   - the generator's own inputs are used as it ships them, and the run's
-     record lists them. Some are more than source code: fitted tables
+   - the generator's own inputs are used as it ships them, each pinned by a
+     hash in the run's record (the archives that hold them, and the
+     chemistry table), though not listed one by one. Some are more than
+     source code: fitted tables
      (the chemistry table, `submission.npz`, taken as fitted and not
      refitted by us) and, in one case, a 45-operation arithmetic macro
      inside the source. Whether the hosts count such inputs as part of
      the generator is not yet answered (topic 761020);
    - it is credited by title in `docs/LEDGER.md`. Its licence's NOTICE
-     file stays unchanged with the code wherever the code or its outputs
-     are passed on, and where the licence asks for the original builder
-     to be named in the credit, the name appears there and only there
-     (the founder: "no names, unless necessary");
+     file stays unchanged with the code, and goes with any package of it
+     we pass on (a prize package; this repository if the code ever enters
+     it); where the licence asks for the original builder to be named in
+     the credit, the name appears there and only there (the founder: "no
+     names, unless necessary"). A Kaggle submission carries only the
+     files the metric reads, so it carries no NOTICE; whether the licence
+     asks for one there is not settled (open question in `STATUS.md`),
+     and no extra file goes into a submission until the metric has been
+     seen to accept it;
 3. is reported to the founder the same day, and recorded in
    `docs/LEDGER.md` with its archive's SHA-256 and its scores.
 

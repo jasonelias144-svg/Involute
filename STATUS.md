@@ -453,6 +453,13 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: ChatGPT's packet 042 checked here (the synthesis step costs the
+  same both ways with a live quotient; a computed quotient's information
+  must be kept; the inverse's schedules and its 36-gate erasure; all
+  confirmed by our own code) and the next brief for ChatGPT, a step that
+  stores a degree-one quotient in place
+  (`docs/briefs/2026-11-24-7-brief-for-ChatGPT.md`).
+
 - 2026-11-24: the watch: the top at 34.26; the best public notebook at
   33.21 with shorter chemistry loaders, whose text describes the public
   loaders' layout (paired products); a forum lower bound for loaders;

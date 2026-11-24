@@ -158,9 +158,12 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    largest piece the trace does not break down), the key equation's 420
    pair queries (20.8%) and its synthesis (17.9%). Next for `dqi`: price
    these three against our own gadgets.
-2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
-   checked ourselves; why (8, 143, 44); how the public best passes at 7
-   bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.
+2. `dfthcsos`: the public chain of tables understood. The λ_eff floor
+   is derived (stage 5, `docs/course/stages/stage-05.md`): no accepted
+   table can score below 46.786 × T × Q, and the public entry is within
+   0.29% of it, so the gains are in Toffolis and qubits. Still to learn:
+   why (8, 143, 44); how the public best passes at 7 bits. Our own fit 3
+   at (8, 143, 44) on Kaggle's GPU.
 3. `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model, and
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
@@ -441,6 +444,10 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: stage 5 measured: the `dfthcsos` λ_eff floor (46.786)
+  derived from the verifier's code beside the predictions committed
+  first (4c0749e); four prediction-log rows; the reading script.
 
 - 2026-11-24: stage 4 measured: the portfolio's `dqi` decoder traced at
   function entry and exit on Kaggle (the tags change nothing else),

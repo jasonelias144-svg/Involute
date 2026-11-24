@@ -198,10 +198,10 @@ length L, this trace does not show.
    masks and classical conditions (about 11.0 million `PUSH_CONDITION`
    and `POP_CONDITION`), done afresh in every shot. On qubits they hold
    only 7,288 Z gates when the gauge opens and, when it closes, the CX
-   tail listed under the limit above. The gauge's own share of the instructions is therefore a
-   little less than 61.5% (about 61.3% without that tail). It leaves 69
-   of the 4,095 positions without a point test (4,026 tests). How it
-   picks them is not yet read.
+   tail listed under the limit above. The gauge's own share of the
+   instructions is therefore a little less than 61.5% (about 61.3%
+   without that tail). It leaves 69 of the 4,095 positions without a
+   point test (4,026 tests). How it picks them is not yet read.
 2. **The scan is cheap.** The scan together with the finish's closing
    costs 51,559 Toffolis, at most 12.8 a point test, where our design
    A1.1 spends 92 a position. The lineage's own ledger, read as text

@@ -53,8 +53,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   larger (12, 127, 46) reaches 35.8; at 12 bits the hosts' encoder adds
   about 12 mHa in quadrature. Next: Kaggle run "fit 1c" (started 04:04
   UTC on 2026-11-24): (15, 127, 46) and (18, 127, 46) with a longer
-  schedule. A pass at 12 bits would be about 1.45 and 1.23 times the
-  reference; from R = 23 our own training cannot beat it
+  schedule. A pass at 12 bits with our plain loaders would be about 1.45
+  and 1.23 times the reference; from R = 23 it would fall below it
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome

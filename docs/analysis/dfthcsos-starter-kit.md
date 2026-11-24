@@ -215,13 +215,13 @@ E_gap back towards its floor, but nowhere near the limit. What it shows:
   limit even before rounding. The best, (9, 127, 46), is 2.6 times over
   it. At the end its error was still falling, but slowly: 53.6 to 52.2
   mHa over the last 30,000 steps.
-- **The bases per rank, B, matter most.** At B = 127 the error is 52 to
-  61 mHa; at B = 63 it is 91 to 179, whatever R and C.
+- **The bases per rank, B, matter most.** In the GPU runs, at B = 127
+  the error is 52 to 61 mHa; at B = 63 it is 91 to 179, whatever R and C.
 - **λ_eff is higher than our cost model assumed.** It is 62 to 74 Ha, not
   47, because Λ is about 490 to 610 Ha against the reference's 308. The
   trainer weighs λ_eff by ρ = 10⁻⁴, so while the error is above its
   target the cost is almost all error. A factorization at these values
-  would score about 30% below the ratios in the table above.
+  would score 24 to 36% below the ratios in the table above.
 
 **Fit 2 is not run.** It starts from these factorizations and can only
 lose accuracy by moving their rows onto the 7-bit grid. Its question

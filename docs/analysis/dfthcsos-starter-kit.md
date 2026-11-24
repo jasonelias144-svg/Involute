@@ -308,6 +308,32 @@ so each arm is judged at 12 and 7 bits as before. The script is as at
 2f804d4 (SHA-256 0472bf63…). It was dry-run here end to end with the
 same stand-ins, and started at 04:04 UTC on 2026-11-24.
 
+It ended by 06:55 UTC. Before rounding (the trainer's figures), and
+error_2 as the verifier judged it at 12 bits with the hosts' encoder:
+
+| Arm | Shape | Adam steps | ε_fro, mHa | Λ (Ha) | λ_eff (Ha) | error_2 at 12 bits, mHa | Ratio if it passed at 12 bits |
+|---|---|---:|---:|---:|---:|---:|---:|
+| e | (15, 127, 46) | 397,000 | 22.2 | 506 | 63.0 | 25.0 | 1.48 |
+| f | (18, 127, 46) | 337,000 | 22.2 | 451 | 59.4 | 24.5 | 1.34 |
+
+(The limit is 20 mHa.) Neither passes. What it shows:
+
+- **More ranks and a longer schedule got close, then stopped.** Both
+  shapes ended at 22.2 mHa, against 35.8 for (12, 127, 46) in fit 1b.
+  Arm e was still falling, but slowly: 22.8 to 22.3 mHa from step 258,050
+  to step 357,300.
+- **The encoder adds the same at 12 bits:** 11.4 and 10.3 mHa in
+  quadrature, so a pass at 12 bits needs about 16 mHa before rounding.
+- **Even a pass would be worth little now.** 1.48 and 1.34 times the
+  reference, against 11.38 for the public portfolio's chemistry entry
+  ((8, 143, 44) at 8 bits, λ_eff 46.9, rebuilt byte for byte by our run
+  "Involute portfolio rebuild 1").
+
+**Our own training route is closed.** The question worth learning from
+is now how the public table reaches the limit at 8 bits with fewer ranks
+and a lower λ_eff than any of ours: its dataset ships the code and records
+that built it (`table_chain/`, with `PROVENANCE.md`).
+
 ## Credit
 
 The trainer, the encoder and the verifier are the hosts' (the starter

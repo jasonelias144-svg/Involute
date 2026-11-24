@@ -1,0 +1,11 @@
+{
+  "profile": "stack100",
+  "sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "raw_sha256": "ca32b27dc55813e5c4e76554707e95c117c8bf1a5b347602590c342585b76768",
+  "width": 890,
+  "static_toffoli": 359597,
+  "bytes": 828975592,
+  "lowered_fredkin": 10320,
+  "inline_guarded_fredkin": 0,
+  "num_ops": 105702547
+}

@@ -44,7 +44,8 @@ circuits too, and agrees (2.444 × 10¹³ and 3.356 × 10⁹).
 
 ## Submissions
 
-Every submission to the competition, in order. Scores are the public
+Every submission to the competition, in order (their gate reports are
+in `evidence/gates/`). Scores are the public
 leaderboard's; the gate's results are from `tools/kaggle/gate.py` on
 Kaggle, in the version named in each row. Our own circuits are built
 from a commit on `main`, named in the row.

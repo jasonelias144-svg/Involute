@@ -1,0 +1,179 @@
+{
+ "started": "2026-11-24T05:14:17Z",
+ "tasks": {
+  "invsqrt": {
+   "archive": {
+    "kept": false,
+    "members": 1019,
+    "sha256": "1ca3a988700245d5ace17ae63252ff36589364fc90669e59450c7ffac73f6c10",
+    "pin_replaced": "1c3d7d7b66ad4df27ad216d03c3b77a095554580e84e5363b366f4512b7d241d"
+   },
+   "code": 1,
+   "seconds": 450.2,
+   "tail": "frozen_native_builder\nfrozen_finisher\nwindow1114\ncombined_retime\ncombined_selective\nfirst_coefficient\nfirst_coefficient_retime\nintegrated\nlate_virtual_owner\nphase_late\nphase_reference\nfour_banks\nv9_four_product\ncompose_v9_banks\nearly_half_carries\nquarter_case23\nouter_parity_retirement\nTraceback (most recent call last):\n  File \"/tmp/rebuild/invsqrt_generator/build.py\", line 73, in <module>\n    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);build(p.parse_args().out.resolve())\n                                                                                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rebuild/invsqrt_generator/build.py\", line 49, in build\n    run(name,[subst(o)for o in stage['argv']],cwd,{k:subst(v)for k,v in stage['environment'].items()})\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/rebuild/invsqrt_generator/build.py\", line 44, in run\n    if r.returncode:raise RuntimeError(name+' failed\\n'+fp.read_text()[-4000:])\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: outer_parity_retirement failed\nTraceback (most recent call last):\n  File \"/tmp/rebuild/invsqrt_out/stages/agents/paid_helper/emit_phase_outer_parity_retirement.py\", line 305, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/rebuild/invsqrt_out/stages/agents/paid_helper/emit_phase_outer_parity_retirement.py\", line 228, in main\n    masks_record=json.load(gzip.open(ORIGINAL_MASKS,'rt'));assert masks_record['native_sha256']==r.ORIGINAL_SHA\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/gzip.py\", line 66, in open\n    binary_file = GzipFile(filename, gz_mode, compresslevel)\n  File \"/usr/lib/python3.13/gzip.py\", line 205, in __init__\n    fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')\n                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/rebuild/invsqrt_out/stages/root/q43_integrated_width_base_root_v1/ALL_INPUT_ALL_HMR_OCCUPANCY.json.gz'\n\n",
+   "outputs": {
+    "invsqrt.kmb": {
+     "sha256": null,
+     "published": "70fe5f79d56bd48cd8fc9602757a0520b4d11859967627906cccb3dec25b7692",
+     "identical": false
+    }
+   },
+   "identical": false
+  },
+  "dfthcsos": {
+   "table": {
+    "sha256": "07f81f5f31341785821c773483e7bbeb7b7b087512dd65dc8c38589285373dbf",
+    "published": "07f81f5f31341785821c773483e7bbeb7b7b087512dd65dc8c38589285373dbf"
+   },
+   "code": 0,
+   "seconds": 10.5,
+   "tail": "{\"k\": 0, \"sha256\": \"ed0e37917eb890d5f85feb0befb13a0ab28ed63e502e55a9255a734a756ae95a\", \"toffoli_per_call\": 291, \"qubits\": 128}\n{\"k\": 1, \"sha256\": \"3369961bc4bbbc2adb50589aeeff77f18e5fa6730d54f76cc7374aef1eaab4e0\", \"toffoli_per_call\": 286, \"qubits\": 127}\n{\"k\": 2, \"sha256\": \"77e7617795492c3e1134fc6950dc74efc5d6bee4ee7e35d46d65562beef736e9\", \"toffoli_per_call\": 286, \"qubits\": 127}\n{\"k\": 3, \"sha256\": \"873dffe724f6cf4ffaa76570702b9f5050685e869d35b3ea994378608b9803c9\", \"toffoli_per_call\": 286, \"qubits\": 127}\n{\"k\": 4, \"sha256\": \"bda33d0f62f301e0c07bf54b59525ae35728320de255555fd6ea3f8a97e7d968\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 5, \"sha256\": \"550fc63afc2f283d5c692ecb673ade6c395e244266a68ef9002eb883589d2a2d\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 6, \"sha256\": \"cf18f63d18f523be9b328375623c378713f1ab82fb07b0ecb08d00d36e63178d\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 7, \"sha256\": \"e10ae07b2bb844b4f013e1b756045233be9b7c6db765d1d7aa453bc61ba3a558\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 8, \"sha256\": \"2d461781aa715d34e9c74fb45be5a5efd84e40e073e884cc12b3f33fa273ba8e\", \"toffoli_per_call\": 261, \"qubits\": 127}\n{\"k\": 9, \"sha256\": \"7605223c9c66f36d0458b2a8f8a543956ac9298e4840f381c8dace50ebace93c\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 10, \"sha256\": \"cad76ad08b8ed31902b39b0e7a3dca0eb97913199f1b5e99cbc1b3789c20f6b1\", \"toffoli_per_call\": 261, \"qubits\": 127}\n{\"k\": 11, \"sha256\": \"f86245868393ff372d2d6234c99f93d0bf8731d847dfcab37c705d8ab430834f\", \"toffoli_per_call\": 263, \"qubits\": 127}\n{\"k\": 12, \"sha256\": \"9d7e45e900d769bd9e12b9e21bcdd7fac1792df6e9084d7290b7bb35dda4abe0\", \"toffoli_per_call\": 259, \"qubits\": 127}\n{\"k\": 13, \"sha256\": \"5e078606d3c35f39560bfe7b5bee0622b268b40402ce37c7d9787d1d2428ec7a\", \"toffoli_per_call\": 262, \"qubits\": 127}\n{\"k\": 14, \"sha256\": \"5b9ad036220c6248288929ac63d7cb762a584419729a1e67fa2e9a80e4ca18f0\", \"toffoli_per_call\": 258, \"qubits\": 127}\n",
+   "outputs": {
+    "dfthcsos/angle_k_0.kmb": {
+     "sha256": "ed0e37917eb890d5f85feb0befb13a0ab28ed63e502e55a9255a734a756ae95a",
+     "published": "ed0e37917eb890d5f85feb0befb13a0ab28ed63e502e55a9255a734a756ae95a",
+     "identical": true
+    },
+    "dfthcsos/angle_k_1.kmb": {
+     "sha256": "3369961bc4bbbc2adb50589aeeff77f18e5fa6730d54f76cc7374aef1eaab4e0",
+     "published": "3369961bc4bbbc2adb50589aeeff77f18e5fa6730d54f76cc7374aef1eaab4e0",
+     "identical": true
+    },
+    "dfthcsos/angle_k_2.kmb": {
+     "sha256": "77e7617795492c3e1134fc6950dc74efc5d6bee4ee7e35d46d65562beef736e9",
+     "published": "77e7617795492c3e1134fc6950dc74efc5d6bee4ee7e35d46d65562beef736e9",
+     "identical": true
+    },
+    "dfthcsos/angle_k_3.kmb": {
+     "sha256": "873dffe724f6cf4ffaa76570702b9f5050685e869d35b3ea994378608b9803c9",
+     "published": "873dffe724f6cf4ffaa76570702b9f5050685e869d35b3ea994378608b9803c9",
+     "identical": true
+    },
+    "dfthcsos/angle_k_4.kmb": {
+     "sha256": "bda33d0f62f301e0c07bf54b59525ae35728320de255555fd6ea3f8a97e7d968",
+     "published": "bda33d0f62f301e0c07bf54b59525ae35728320de255555fd6ea3f8a97e7d968",
+     "identical": true
+    },
+    "dfthcsos/angle_k_5.kmb": {
+     "sha256": "550fc63afc2f283d5c692ecb673ade6c395e244266a68ef9002eb883589d2a2d",
+     "published": "550fc63afc2f283d5c692ecb673ade6c395e244266a68ef9002eb883589d2a2d",
+     "identical": true
+    },
+    "dfthcsos/angle_k_6.kmb": {
+     "sha256": "cf18f63d18f523be9b328375623c378713f1ab82fb07b0ecb08d00d36e63178d",
+     "published": "cf18f63d18f523be9b328375623c378713f1ab82fb07b0ecb08d00d36e63178d",
+     "identical": true
+    },
+    "dfthcsos/angle_k_7.kmb": {
+     "sha256": "e10ae07b2bb844b4f013e1b756045233be9b7c6db765d1d7aa453bc61ba3a558",
+     "published": "e10ae07b2bb844b4f013e1b756045233be9b7c6db765d1d7aa453bc61ba3a558",
+     "identical": true
+    },
+    "dfthcsos/angle_k_8.kmb": {
+     "sha256": "2d461781aa715d34e9c74fb45be5a5efd84e40e073e884cc12b3f33fa273ba8e",
+     "published": "2d461781aa715d34e9c74fb45be5a5efd84e40e073e884cc12b3f33fa273ba8e",
+     "identical": true
+    },
+    "dfthcsos/angle_k_9.kmb": {
+     "sha256": "7605223c9c66f36d0458b2a8f8a543956ac9298e4840f381c8dace50ebace93c",
+     "published": "7605223c9c66f36d0458b2a8f8a543956ac9298e4840f381c8dace50ebace93c",
+     "identical": true
+    },
+    "dfthcsos/angle_k_10.kmb": {
+     "sha256": "cad76ad08b8ed31902b39b0e7a3dca0eb97913199f1b5e99cbc1b3789c20f6b1",
+     "published": "cad76ad08b8ed31902b39b0e7a3dca0eb97913199f1b5e99cbc1b3789c20f6b1",
+     "identical": true
+    },
+    "dfthcsos/angle_k_11.kmb": {
+     "sha256": "f86245868393ff372d2d6234c99f93d0bf8731d847dfcab37c705d8ab430834f",
+     "published": "f86245868393ff372d2d6234c99f93d0bf8731d847dfcab37c705d8ab430834f",
+     "identical": true
+    },
+    "dfthcsos/angle_k_12.kmb": {
+     "sha256": "9d7e45e900d769bd9e12b9e21bcdd7fac1792df6e9084d7290b7bb35dda4abe0",
+     "published": "9d7e45e900d769bd9e12b9e21bcdd7fac1792df6e9084d7290b7bb35dda4abe0",
+     "identical": true
+    },
+    "dfthcsos/angle_k_13.kmb": {
+     "sha256": "5e078606d3c35f39560bfe7b5bee0622b268b40402ce37c7d9787d1d2428ec7a",
+     "published": "5e078606d3c35f39560bfe7b5bee0622b268b40402ce37c7d9787d1d2428ec7a",
+     "identical": true
+    },
+    "dfthcsos/angle_k_14.kmb": {
+     "sha256": "5b9ad036220c6248288929ac63d7cb762a584419729a1e67fa2e9a80e4ca18f0",
+     "published": "5b9ad036220c6248288929ac63d7cb762a584419729a1e67fa2e9a80e4ca18f0",
+     "identical": true
+    },
+    "dfthcsos/submission.npz": {
+     "sha256": "07f81f5f31341785821c773483e7bbeb7b7b087512dd65dc8c38589285373dbf",
+     "published": "07f81f5f31341785821c773483e7bbeb7b7b087512dd65dc8c38589285373dbf",
+     "identical": true
+    }
+   },
+   "identical": true
+  },
+  "dqi": {
+   "unpacked_matches_manifest": true,
+   "archive": {
+    "kept": false,
+    "members": 630,
+    "sha256": "c1b8138fa98197f676459a839b1efeade398d0adbc017ddb97fa6bde852ebc11",
+    "pin_replaced": "54fcce0d9846afae1fde0330e69803e4d9633a4e1ac4fcac49a7d1413ad20b45"
+   },
+   "code": 0,
+   "seconds": 453.3,
+   "tail": "{\"stage\": \"hybrid_adaptive_mask_gauge\", \"live_Q\": 840, \"seconds\": 234.20949302499992}\n{\"stage\": \"repeated_first3_prefix\", \"live_Q\": 865, \"seconds\": 238.80392541499998}\n{\"stage\": \"repeated_axis_prefix\", \"live_Q\": 866, \"seconds\": 258.23664387099996}\n{\"stage\": \"repeated_local_prefix\", \"live_Q\": 865, \"seconds\": 259.4062806810001}\n{\"stage\": \"odd_border_and_elimination\", \"live_Q\": 865, \"seconds\": 283.58827432500004}\n{\"stage\": \"odd_full_preimage\", \"live_Q\": 865, \"seconds\": 298.6408265040001}\n{\"stage\": \"raw_boundary\", \"live_Q\": 865, \"seconds\": 298.6485427660001}\n{\"stage\": \"hybrid_finish_prefix\", \"live_Q\": 865, \"seconds\": 300.325582542}\n{\"stage\": \"hybrid_shared_finish_return\", \"live_Q\": 877, \"seconds\": 334.66569506999997}\n{\"stage\": \"shared_seam_undo_odd_full_preimage\", \"live_Q\": 865, \"seconds\": 334.99564754999994}\n{\"stage\": \"shared_seam_restored_raw_inputs\", \"live_Q\": 865, \"seconds\": 356.2704605340001}\n{\"stage\": \"repeated_local_return\", \"live_Q\": 866, \"seconds\": 387.3702861790001}\n{\"stage\": \"repeated_first3_return\", \"live_Q\": 864, \"seconds\": 417.889524391}\n{\"stage\": \"hybrid_all_original_inputs_restored\", \"live_Q\": 840, \"seconds\": 426.80272884}\n{\"d68_recorders\": {\"get_max_q\": {\"890\": 13}, \"can_hold\": {\"25:True\": 1}, \"masked_mul_max_helpers\": {\"11\": 12}, \"cspb_max_helpers\": {\"12\": 1, \"11\": 1}, \"recorders_restored\": true}}\n{\"source_sha256\": \"e491f6b18aefba9664327a1711d7f0655b4a1cc2c4edfacd49e81b948fd1dbbc\", \"parts\": [\"61A\", \"62A\", \"62B\", \"62C\", \"63A\", \"65A\", \"66A\", \"66B\", \"67A\", \"67B\", \"68A\", \"68B\", \"P4B\", \"P4O\", \"P4P\", \"P4R\", \"P4S\", \"P4V\", \"P4AD\", \"P4AE\", \"P4AI\", \"P4BL\", \"P4BM\", \"P4BN\", \"69H\", \"69I\", \"ALL183\", \"70B1\", \"70B2\", \"70B3\", \"70B4\", \"70B5\", \"70B6\"], \"actual_affine_static_cut_T\": null, \"probe_counts\": {}, \"status\": \"EMITTED_MERGED_RAW_PENDING_FINISH_AND_CHECKS\", \"raw_static_T\": 359597, \"Q\": 890, \"stream\": {\"notice\": \"<the generator's copyright and credits notice, removed here>\", \"status\": \"PASS_EXACT_NATIVE_KMB_STREAM_TRANSFER\", \"mode\": \"compress\", \"uncompressed_sha256\": \"ca32b27dc55813e5c4e76554707e95c117c8bf1a5b347602590c342585b76768\", \"uncompressed_bytes\": 828789832, \"compressed_sha256\": \"111c96719915cb42485d0a682ca7fdf064871d7152abf4139a312b3f104dbf41\", \"compressed_bytes\": 132692510, \"deterministic_gzip_header\": true, \"seconds\": 11.009103015999926}, \"raw_static_cut_vs_pro2_eeb4_raw\": 5208, \"seconds\": 440.06712670800005}\n{\"profile\": \"stack100\", \"sha256\": \"a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2\", \"raw_sha256\": \"ca32b27dc55813e5c4e76554707e95c117c8bf1a5b347602590c342585b76768\", \"width\": 890, \"static_toffoli\": 359597, \"bytes\": 828975592, \"lowered_fredkin\": 10320, \"inline_guarded_fredkin\": 0, \"num_ops\": 105702547}\n",
+   "outputs": {
+    "dqi.kmb": {
+     "sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+     "published": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+     "identical": true
+    }
+   },
+   "identical": true
+  }
+ },
+ "competition": "/kaggle/input/competitions/google-verifiable-quantum-circuit-compilation",
+ "dataset": "/kaggle/input/datasets/<dataset-owner>/vqcc-own-circuit-portfolio",
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+ "published": {
+  "dfthcsos/angle_k_0.kmb": "ed0e37917eb890d5f85feb0befb13a0ab28ed63e502e55a9255a734a756ae95a",
+  "dfthcsos/angle_k_1.kmb": "3369961bc4bbbc2adb50589aeeff77f18e5fa6730d54f76cc7374aef1eaab4e0",
+  "dfthcsos/angle_k_10.kmb": "cad76ad08b8ed31902b39b0e7a3dca0eb97913199f1b5e99cbc1b3789c20f6b1",
+  "dfthcsos/angle_k_11.kmb": "f86245868393ff372d2d6234c99f93d0bf8731d847dfcab37c705d8ab430834f",
+  "dfthcsos/angle_k_12.kmb": "9d7e45e900d769bd9e12b9e21bcdd7fac1792df6e9084d7290b7bb35dda4abe0",
+  "dfthcsos/angle_k_13.kmb": "5e078606d3c35f39560bfe7b5bee0622b268b40402ce37c7d9787d1d2428ec7a",
+  "dfthcsos/angle_k_14.kmb": "5b9ad036220c6248288929ac63d7cb762a584419729a1e67fa2e9a80e4ca18f0",
+  "dfthcsos/angle_k_2.kmb": "77e7617795492c3e1134fc6950dc74efc5d6bee4ee7e35d46d65562beef736e9",
+  "dfthcsos/angle_k_3.kmb": "873dffe724f6cf4ffaa76570702b9f5050685e869d35b3ea994378608b9803c9",
+  "dfthcsos/angle_k_4.kmb": "bda33d0f62f301e0c07bf54b59525ae35728320de255555fd6ea3f8a97e7d968",
+  "dfthcsos/angle_k_5.kmb": "550fc63afc2f283d5c692ecb673ade6c395e244266a68ef9002eb883589d2a2d",
+  "dfthcsos/angle_k_6.kmb": "cf18f63d18f523be9b328375623c378713f1ab82fb07b0ecb08d00d36e63178d",
+  "dfthcsos/angle_k_7.kmb": "e10ae07b2bb844b4f013e1b756045233be9b7c6db765d1d7aa453bc61ba3a558",
+  "dfthcsos/angle_k_8.kmb": "2d461781aa715d34e9c74fb45be5a5efd84e40e073e884cc12b3f33fa273ba8e",
+  "dfthcsos/angle_k_9.kmb": "7605223c9c66f36d0458b2a8f8a543956ac9298e4840f381c8dace50ebace93c",
+  "dqi.kmb": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "invsqrt.kmb": "70fe5f79d56bd48cd8fc9602757a0520b4d11859967627906cccb3dec25b7692",
+  "dfthcsos/submission.npz": "07f81f5f31341785821c773483e7bbeb7b7b087512dd65dc8c38589285373dbf"
+ },
+ "in_candidate": [
+  "dfthcsos/angle_k_0.kmb",
+  "dfthcsos/angle_k_1.kmb",
+  "dfthcsos/angle_k_10.kmb",
+  "dfthcsos/angle_k_11.kmb",
+  "dfthcsos/angle_k_12.kmb",
+  "dfthcsos/angle_k_13.kmb",
+  "dfthcsos/angle_k_14.kmb",
+  "dfthcsos/angle_k_2.kmb",
+  "dfthcsos/angle_k_3.kmb",
+  "dfthcsos/angle_k_4.kmb",
+  "dfthcsos/angle_k_5.kmb",
+  "dfthcsos/angle_k_6.kmb",
+  "dfthcsos/angle_k_7.kmb",
+  "dfthcsos/angle_k_8.kmb",
+  "dfthcsos/angle_k_9.kmb",
+  "dfthcsos/submission.npz",
+  "dqi.kmb"
+ ],
+ "rebuilt_seconds": 1235
+}

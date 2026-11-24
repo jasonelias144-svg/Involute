@@ -26,7 +26,7 @@ estimate on day 1**; the bar will rise as other teams improve.
 | A single-task prize ($10,000 each) | The best result on one task among the selected submissions |
 | Places 1 to 6 ($5,000 to $50,000) | Beating all but at most five teams (first place: every team) |
 
-Whatever the place, the work is written up at the end: what one person
+Whatever the place, if the founder decides on a write-up, it tells what one person
 with a small team of AIs and $150 a month did in 59 days, with every
 number verified and every failure kept (`docs/LEDGER.md`).
 
@@ -79,8 +79,10 @@ look back):
    the closed routes in the ledger up to date.
 3. **Decide:** for each task, one step of learning and one of building,
    written into `STATUS.md`, "Now".
-4. **Act:** build; predict with our own model before measuring; pass
-   the gate; submit when a track improves (at most five a day).
+4. **Act:** build; predict with our own model before measuring, and
+   commit the prediction first; pass the gate; submit when a track
+   improves (at most five a day). The evidence goes into `evidence/`.
+   Each day's reading and assignment are in `docs/course/`.
 5. **Look back**, on its last day: what we learned and what it changes,
    as a dated entry in `docs/analysis/spirals.md`. The next spiral's
    steps follow from it.
@@ -164,8 +166,9 @@ result or one recorded failure.
 - The final candidates gated again under many salts. The founder
   chooses the two final submissions by day 58 (01-19), leaving a day in
   hand; only a track the hosts' rules allow goes in.
-- The write-up: what we learned, every number verified, every failure
-  kept. The repository opens after 2027-01-20.
+- If the founder decides on one, the write-up: what we learned, every
+  number verified, every failure kept. The repository opens after
+  2027-01-20.
 - The unit's quantum form, built from the library the competition
   produces (`unit/DESIGN.md`, "The quantum form"), checked and priced in
   Toffolis × qubits by 2027-01-20. Its pieces are gathered in every

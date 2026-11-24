@@ -157,7 +157,11 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
    `docs/analysis/spirals.md` on its last day.
-5. Standing, to 2027-01-20: **the unit's quantum form,** built from the
+5. The course: each day's reading and assignment in
+   `docs/course/SYLLABUS.md`, a note per day in `docs/course/days/`;
+   predictions committed before their measurements and logged in
+   `docs/paper/QUESTIONS.md`, with the claims checked.
+6. Standing, to 2027-01-20: **the unit's quantum form,** built from the
    library the competition produces (`unit/DESIGN.md`, "The quantum
    form"), checked and priced in Toffolis × qubits (spiral 8 in
    `docs/PLAN.md`).
@@ -166,6 +170,29 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 (`docs/PLAN.md`).
 
 ## Open questions
+
+- **For the founder: names of published authors.** Our rules say our own
+  writing credits work by title, and a name appears only where a licence
+  requires it; the founder: "no names, unless necessary". But
+  `docs/references/` and the ledger already name the authors of the
+  papers we read, as academic practice does, and a write-up's references
+  would have to. Recommendation: name published authors in citations;
+  the "no names" rule keeps covering private people, competition
+  participants and their handles. Until the founder answers, the course
+  cites readings by title and link only.
+- **For the founder: the founder's email address in the history.**
+  37 commits on `main` carry the founder's personal email as their
+  author: the first commit, and the merges and squash merges made
+  through GitHub on the founder's account. The founder's decision of
+  2026-11-23 covered the first commit only. Recommendation: switch on GitHub's setting that
+  keeps the founder's email address private now, so that later merges
+  carry GitHub's no-reply address; and before the repository is
+  published, decide whether to rewrite those commits (that rewrites the
+  history of `main`, which only the founder can approve) or to accept
+  them. The same goes for closed pull requests: their commits stay
+  viewable once the repository is public. #37 was closed unmerged and
+  replaced by a clean single commit because its first commit published
+  the original hashes the evidence index now withholds.
 
 - **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
   carries only the circuit files; whether the licence asks for its
@@ -181,6 +208,21 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 
 ## Decided
 
+- 2026-11-24, founder, on a possible write-up: "The paper shouldn't
+  steer anything. It just frames things to make us more careful and
+  meticulous now, that is all. It is to motivate good bookkeeping. We
+  may never write anything up. But we want to be prepared, in case that
+  decision is made." And: "the goal is to be prepared in case something
+  happens, not to assume or predict what is going to happen, just
+  prepare for possibilities." (The founder corrected "should" to
+  "shouldn't" in the first sentence.) Earlier the same day: the
+  competition is "something that may be written up later and described
+  for some scientific reasons". Hence `evidence/` and
+  `docs/paper/QUESTIONS.md`.
+- 2026-11-24, founder, on running the 59 days as a course: daily
+  reading known in advance and shared by the whole team, assignments
+  and a final, the knowledge stored as it is gained. Recorded in
+  `docs/course/`.
 - 2026-11-24, founder, on two tracks: "We should keep two entries: one
   built from a public portfolio and one not. We can run two parallel
   tracks and only submit the one that is eligible." Recorded in
@@ -275,7 +317,11 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   - **Settings:** squash merges only and head branches deleted after
     merging, as P9 asks. The founder sets these: Claude has no access to
     the repository's settings, and their attempts to delete merged
-    branches were refused (HTTP 403).
+    branches were refused (HTTP 403). Changed 2026-11-24: the merge
+    method is now merge commits (`AGENTS.md`; P9 lets each repository
+    choose its method), so that a prediction's commit stays on `main`;
+    most merges since #10 already used them. For the founder: set the
+    repository to allow only merge commits.
   - **The first commit's email address** stays as it is.
   - Also: the parallel study read next, and the public best `invsqrt`
     circuit taken apart. The question of a standing go-ahead for
@@ -342,6 +388,12 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: the evidence behind the ledger moved into `evidence/`
+  (20 files, with an index of hashes); the course (`docs/course/`); the
+  questions a write-up might answer, with the claims and prediction
+  logs (`docs/paper/QUESTIONS.md`); the founder's words on preparing
+  for possibilities.
 
 - 2026-11-24, a lapse, recorded: a notebook site that ChatGPT's Sites
   feature built from the founder's account, from a starter prompt the

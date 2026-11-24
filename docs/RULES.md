@@ -239,7 +239,7 @@ lead's reading of what that takes, until 2027-01-20:
   sharing features, such as a public site or a public link (a lapse on
   2026-11-24, `STATUS.md`, "Log");
 - what we learn from public work is credited, by title, in
-  `docs/LEDGER.md` and in the write-up when this repository opens; a
+  `docs/LEDGER.md`, and in a write-up if one is made; a
   name appears only where a licence requires it (the founder: "no names,
   unless necessary");
 - a consequence, for the founder to confirm (`STATUS.md`): with no public

@@ -45,9 +45,12 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   reference's own h1', so the one-body rows pass down to 8 bits; what
   stops fewer bits is error_2 from the rounded two-body rows (303 mHa
   at 7 bits); rounding also raises E_gap and with it λ_eff (49.3 to 62.4
-  at 7 bits). Next: the refit with the
-  two-body rows frozen (Kaggle run "fit 1", waiting for a GPU since
-  12:02 UTC; its CPU version, one shape, running since 15:10 UTC)
+  at 7 bits). Fit 1 (both runs done) found that training is the first
+  obstacle: no shape reached the 20 mHa limit even before rounding (the
+  best, (9, 127, 46), 52.2 mHa), and λ_eff came out at 62 to 74, not 47.
+  Fit 2 is not run. Next: Kaggle run "fit 1b" (started 02:05 UTC on
+  2026-11-24): whether L-BFGS, a new Adam schedule, or the larger shape
+  (12, 127, 46) gets below the limit
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference
   measured (1,893 qubits, 5.73 million Toffolis), the public best 80 times
   better (900 qubits, 316k Toffolis, decoding in place in the syndrome
@@ -254,6 +257,9 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: `dfthcsos` fit 1's results; fit 2 not run; the fit 1b run
+  (L-BFGS, schedules, a larger shape) and its tools.
 
 - 2026-11-24: a brief for ChatGPT after their packet 034 (`docs/briefs/`): the in-place
   `dqi` schedule, round by round.

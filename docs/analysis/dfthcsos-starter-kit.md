@@ -192,7 +192,62 @@ with longer time boxes, on a CPU. Two runs, read only:
   device-aware (SHA-256 22368c79…); started at 15:10 UTC, because the GPU
   run had waited three hours.
 
-Results to follow.
+Both ended by 01:40 UTC on 2026-11-24; the GPU run did start after all.
+Part A on both is the reference sweep above. Part B, the trained
+factorizations, before any rounding (the trainer's own figures; error_2
+is this same ε_fro):
+
+| (R, B, C) | Run | Steps | ε_fro, mHa | Λ (Ha) | λ_eff (Ha) | E_gap (Ha) |
+|---|---|---:|---:|---:|---:|---:|
+| (9, 127, 46) | GPU | 200,000 | 52.2 | 589 | 68.0 | 3.94 |
+| (8, 127, 52) | GPU | 184,000 | 60.5 | 609 | 69.1 | 3.93 |
+| (18, 63, 30) | GPU | 139,000 | 91.3 | 492 | 62.2 | 3.94 |
+| (9, 63, 60) | GPU | 136,000 | 178.8 | 487 | 61.8 | 3.93 |
+| (9, 127, 46) | CPU | 33,000 | 125.0 | 609 | 73.5 | 4.45 |
+| (65, 60, 60), the reference | | | 18.6 at 12 bits | 308 | 49.3 | 3.97 |
+
+(The limit is 20 mHa.) Encoded at 10 down to 7 bits, every one fails:
+at 7 bits error_2 is 368 to 476 mHa. The 7-bit refit of the weights,
+with the two-body rows frozen, brings it down to 261 to 408 mHa, and
+E_gap back towards its floor, but nowhere near the limit. What it shows:
+
+- **Training, not rounding, is the first obstacle.** No shape reached the
+  limit even before rounding. The best, (9, 127, 46), is 2.6 times over
+  it. At the end its error was still falling, but slowly: 53.6 to 52.2
+  mHa over the last 30,000 steps.
+- **The bases per rank, B, matter most.** In the GPU runs, at B = 127
+  the error is 52 to 61 mHa; at B = 63 it is 91 to 179, whatever R and C.
+- **λ_eff is higher than our cost model assumed.** It is 62 to 74 Ha, not
+  47, because Λ is about 490 to 610 Ha against the reference's 308. The
+  trainer weighs λ_eff by ρ = 10⁻⁴, so while the error is above its
+  target the cost is almost all error. A factorization at these values
+  would score 24 to 36% below the ratios in the table above.
+
+**Fit 2 is not run.** It starts from these factorizations and can only
+lose accuracy by moving their rows onto the 7-bit grid. Its question
+comes back once a factorization passes before rounding.
+
+## Kaggle run "Involute dfthcsos fit 1b" (`tools/kaggle/dfthcsos_fit1b.py`)
+
+Whether the optimizer or the start holds (9, 127, 46) at 52 mHa. The
+hosts' trainer offers L-BFGS besides Adam. Fit 1 used Adam, its rate
+decaying from 10⁻³ to 10⁻⁴, from one random start. On Kaggle's two GPUs
+at once, with a worker per GPU (`tools/kaggle/dfthcsos_fit1b_worker.py`,
+embedded in the launcher and checked by its SHA-256):
+
+| Arm | Shape | Start | Phases (minutes) |
+|---|---|---|---|
+| a | (9, 127, 46) | fit 1's trained | L-BFGS (50) |
+| b | (9, 127, 46) | fit 1's trained | Adam 10⁻³ → 10⁻⁶ (70), then L-BFGS (20) |
+| c | (9, 127, 46) | fit 1's random start | Adam 3 × 10⁻³ → 10⁻⁵ (70), then L-BFGS (20) |
+| d | (12, 127, 46) | random, seed 0 | Adam 10⁻³ → 10⁻⁵ (70), then L-BFGS (20) |
+
+L-BFGS runs in chunks of about five minutes and stops when a chunk gains
+less than 0.5%. Each arm's best factorization is judged by the verifier
+at 12 bits (where error_2 is close to the unrounded error) and at 7, with
+the hosts' encoder. The script is as at 43d5950 (SHA-256 2ce985fa…). It
+was dry-run here end to end, with stand-ins for the kit and the verifier,
+and started at 02:05 UTC on 2026-11-24.
 
 ## Credit
 
@@ -200,4 +255,4 @@ The trainer, the encoder and the verifier are the hosts' (the starter
 kit, Apache 2.0). The shape (9, 127, 46) and the idea of loaders compiled
 as Boolean functions come from the best public submission, credited as
 in `docs/LEDGER.md`. The correction, the cost model, the one-body
-optimizer, the two runs and the plan are Claude's.
+optimizer, the runs and the plan are Claude's.

@@ -27,6 +27,16 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- Claude: **starting from the public best** (the founder, 2026-11-24).
+  Kaggle run "Involute portfolio rebuild 1" (started 05:14 UTC) rebuilds
+  the three circuits of the public dataset "VQCC Own-Circuit Portfolio"
+  (v17, Apache 2.0; 28.71 on its own receipts, against our 3.47) from
+  its generators, checks them byte for byte against the published hashes,
+  and gates them. If they pass, they are submitted as our new base, and
+  our work moves to improving them. Our own `invsqrt` v2, `dqi` design B
+  and the A0 failure hunt are dropped: the public circuits are 5 to 11
+  times better on every task (28.67, 72.55 and 11.38 against our 5.91,
+  7.08 and 1)
 - Claude: a working entry of our own on day 1. Our `invsqrt` v1 passed
   the official verifiers under two salts (364,974.73, equal to our
   checker's figure) and scored 1.78529 on the public board. v1.1, the
@@ -145,6 +155,18 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 ## Decided
 
+- 2026-11-24, founder, on starting from the public best: "Yes, start from
+  the public best. Or do whatever you need to ensure we take advantage of
+  all information available." The technical lead's reading, for prize
+  eligibility: public generator code under an open licence is used, run
+  by our own code and credited; public circuit files are not used as
+  inputs (the hosts' ruling, `docs/RULES.md`). The first use: the public
+  dataset "VQCC Own-Circuit Portfolio" (Apache 2.0) rebuilt from its
+  generators, Kaggle run "Involute portfolio rebuild 1".
+- 2026-11-24, founder, on names: "no names, unless necessary." A licence
+  that requires a name (the NOTICE of an Apache 2.0 work we build on) is
+  such a case; the NOTICE is carried unchanged beside the code it covers,
+  and our own writing still credits by title.
 - 2026-11-23, founder: "I have switched off the learning-from-my-data
   feature." This answers the open question on the setting that lets each
   AI app train on the founder's conversations. Our designs may now go
@@ -261,6 +283,10 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: starting from the public best: the founder's decisions
+  (public generator code, names only where necessary), the rules that
+  follow, and the Kaggle run that rebuilds the public portfolio.
 
 - 2026-11-24: `dfthcsos` fit 1b's results (no arm passes; the best,
   (12, 127, 46), 35.8 mHa unrounded) and the fit 1c run (R = 15 and 18).

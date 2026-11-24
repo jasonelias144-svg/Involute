@@ -125,7 +125,11 @@ decision 0009 records them the same way). Every submission:
    metric's file checks above, then all three official verifiers under
    two salts, the empty one and one of ours, with every result kept;
 2. is built from code in this repository (the generator rule above),
-   or is the competition's own sample, said so;
+   or by public generator code under an open licence that code in this
+   repository runs and checks, credited by title in `docs/LEDGER.md` with
+   the licence's NOTICE carried beside it (the founder, 2026-11-24,
+   `STATUS.md`); a public circuit file is never an input; or it is the
+   competition's own sample, said so;
 3. is reported to the founder the same day, and recorded in
    `docs/LEDGER.md` with its archive's SHA-256 and its scores.
 
@@ -156,7 +160,9 @@ lead's reading of what that takes, until 2027-01-20:
   `STATUS.md`, "Decided"); every brief marks what is ours and private,
   and is kept in `docs/briefs/`;
 - what we learn from public work is credited, by title, in
-  `docs/LEDGER.md` and in the write-up when this repository opens;
+  `docs/LEDGER.md` and in the write-up when this repository opens; a
+  name appears only where a licence requires it (the founder: "no names,
+  unless necessary");
 - a consequence, for the founder to confirm (`STATUS.md`): with no public
   notebook of ours, we cannot win the longest-leader prize, which needs
   public notebooks and counts until 2027-01-04.

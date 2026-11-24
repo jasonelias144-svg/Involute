@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Twenty-two files are byte-identical to the originals.
+Nothing here is competition data. Twenty-three files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -24,6 +24,7 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 |---|---|---|---|
 | `audits/gemini-claims-register.md` | Our register of Gemini's `invsqrt` claims (2026-11-23) | `63ef729ad4c9e825aa1b9b3d097785913e2991c507d5f31694061a782e6b4ed7` | none: byte-identical to the original |
 | `audits/packet040-check.json` | Our check of ChatGPT's packet 040, the output of `tools/check_packet040.py` (2026-11-24) | `11ca4c81b86490244d0a765630e83fbdb8243df6a68f55b6be5034f67ff1efbe` | none: byte-identical to the original |
+| `audits/packet041-check.json` | Our checks for ChatGPT's packet 041: the statevector simulation (`tools/check_packet041.py`) and the product's erasure phase (`tools/check_packet041_product.py`) (2026-11-24) | `4bb07ee259441b3eacda87b70cf9064a78a0dfd5184c9e21de9d3bd9caf4d044` | none: byte-identical to the original |
 | `audits/lean/ComplementCarry.lean` | Lean proofs for register items 1 and 2 | `18ebcd0415ceb136ce3bb4d2afd190c1ca0f06e4315696dcf9be096224962736` | none: byte-identical to the original |
 | `audits/lean/GeminiInvsqrt.lean` | Lean proofs for register items 5 to 7 | `ef73526f149cdaebb765b544088fe20a9073954e90a1aba8bb817bc32ffea8bb` | none: byte-identical to the original |
 | `audits/newton_feistel.py` | The exhaustive check for register item 3 | `bba9621438d7574d5dd1995b433bc4e5f2a82dd6a9b356d9c50fe8cc0dc94063` | none: byte-identical to the original |

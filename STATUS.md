@@ -449,6 +449,10 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   derived from the verifier's code beside the predictions committed
   first (4c0749e); four prediction-log rows; the reading script.
 
+- 2026-11-24: a brief for ChatGPT after their packet 039, from stage 4's
+  measurements (`docs/briefs/2026-11-24-4-brief-for-ChatGPT.md`); given
+  to the founder. Gemini's follows ChatGPT's answers (the founder).
+
 - 2026-11-24: stage 4 measured: the portfolio's `dqi` decoder traced at
   function entry and exit on Kaggle (the tags change nothing else),
   beside the predictions committed first (0f3bafd); four prediction-log

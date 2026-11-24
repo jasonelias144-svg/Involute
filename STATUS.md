@@ -165,8 +165,11 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
    so building on them the gains are in Toffolis and qubits. Our own fits
    are 27 to 57% above it, so fit 3 at (8, 143, 44) on Kaggle's GPU
    should also penalise the positive eigenvalues of h⁽¹⁾′ and sign
-   mixing. Still to learn: why (8, 143, 44); how the public best passes
-   at 7 bits.
+   mixing. Stage 6 priced loaders: our generic compile costs 704 a
+   loader on the portfolio's table, against its own 268.5. The table is
+   built for its loaders: in every word, bit 7 = bit 6 XOR a product of two
+   address bits. Next: read the public loader compiler as text. Still to
+   learn: why (8, 143, 44); how the public best passes at 7 bits.
 3. `invsqrt`: Gemini's Theorem 19 checked by an exhaustive model, and
    built into the portfolio's generator if it holds.
 4. The record of this spiral's lessons starts in
@@ -447,6 +450,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: stage 6 measured: one `dfthcsos` loader priced with our own
+  compile (704 Toffolis against the public's 268.5), and a structure in
+  the public table found (bit 7 = bit 6 XOR one product of address bits),
+  beside the predictions committed first (72ba8a3); four prediction-log
+  rows; two ledger rows.
 
 - 2026-11-24: ChatGPT's packet 040 checked here on every input (the
   42-product table, its circuit, the 66-AND inverse; no saving on the

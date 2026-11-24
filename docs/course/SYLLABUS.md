@@ -1,7 +1,10 @@
 # Syllabus
 
-Day 1 is Monday 2026-11-23; day 2, the 24th, went to setting the course
-up. Every link in this file was checked against its arXiv page on
+Stages are numbered by the day of the plan they are planned for: day 1
+is Monday 2026-11-23, and stages 1 and 2 (the 23rd and 24th) went to the
+first entry and to setting the course up. A stage starts as soon as the
+one before it is done (`README.md`, "Stages, not days"); the table keeps
+the planned date, and gains the actual dates as stages finish. Every link in this file was checked against its arXiv page on
 2026-11-24: the page's title against the title cited. Later weeks get
 their readings, checked the same way, by the end of the week before.
 
@@ -13,14 +16,14 @@ Background for every week: our notes on the competition's own papers,
 `docs/references/`, starting with the competition's paper,
 arXiv:2610.23832.
 
-## Week 1 (spiral 1, days 2 to 8): understand the frontier
+## Week 1 (spiral 1, stages 2 to 8): understand the frontier
 
 Each assignment predicts something not yet measured, so that the
 prediction can be wrong, and says what is already known. Where a known
-figure is given (days 3, 5, 6 and 8), the prediction is of what explains
+figure is given (stages 3, 5, 6 and 8), the prediction is of what explains
 it, and the prediction log marks the figure "Known beforehand".
 
-| Day | Date | Topic | Core reading | Assignment |
+| Stage | Planned for | Topic | Core reading | Assignment |
 |---|---|---|---|---|
 | 3 | Wed 2026-11-25 | `dqi` I: the problem, and why decoding matters | *Optimization by Decoded Quantum Interferometry*, https://arxiv.org/abs/2408.08292; *Verifiable Quantum Advantage via Optimized DQI Circuits*, https://arxiv.org/abs/2510.10967 | The portfolio decoder runs on 890 qubits, 840 of them syndromes (known). Predict what the other 50 hold, and the share of its Toffolis in each stage, before tracing it |
 | 4 | Thu 2026-11-26 | `dqi` II: decoding in reversible circuits; undoing work cheaply | *Quantum Circuit Design for Decoded Quantum Interferometry*, https://arxiv.org/abs/2504.18334; *Halving the cost of quantum addition*, https://arxiv.org/abs/1709.06648 (measurement-based uncomputation) | Predict the Toffolis of one decoder round inside the 840 syndrome qubits; then trace it |
@@ -40,7 +43,7 @@ Optional this week: *Halving the cost of QROM*, https://arxiv.org/abs/2605.20334
   separates the portfolio from the frontier on each task.
 - Weeks 4 to 6 (spirals 4 to 6): the main attack's subject, chosen at
   the day-14 review.
-- Breadth days, among them: error correction and the surface code
+- Breadth stages, among them: error correction and the surface code
   (*Surface codes: Towards practical large-scale quantum computation*,
   https://arxiv.org/abs/1208.0928); AI search for algorithms
   (*AlphaEvolve: A coding agent for scientific and algorithmic

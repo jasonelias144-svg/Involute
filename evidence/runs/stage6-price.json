@@ -1,0 +1,1202 @@
+{
+ "loaders": [
+  {
+   "k": 0,
+   "public_toffoli": 291,
+   "distinct_per_column": [
+    215,
+    233,
+    237,
+    234,
+    241
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 608.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 654,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 583,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 604.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 1,
+   "public_toffoli": 286,
+   "distinct_per_column": [
+    237,
+    237,
+    238,
+    227,
+    228
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 603.0,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 675,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 604,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 612.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 2,
+   "public_toffoli": 286,
+   "distinct_per_column": [
+    239,
+    234,
+    232,
+    241,
+    240
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 613.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 689,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 618,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 605.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 3,
+   "public_toffoli": 286,
+   "distinct_per_column": [
+    239,
+    233,
+    243,
+    244,
+    244
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 607.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 692,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 621,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 605.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 4,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    225,
+    231,
+    230,
+    239,
+    238
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 613.0,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 683,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 612,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 610.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 5,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    242,
+    238,
+    240,
+    222,
+    221
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 601.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 683,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 612,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 610.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 6,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    229,
+    232,
+    243,
+    237,
+    242
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 611.0,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 699,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 628,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 615.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 7,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    235,
+    229,
+    235,
+    236,
+    241
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 604.0,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 697,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 626,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 607.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 8,
+   "public_toffoli": 261,
+   "distinct_per_column": [
+    233,
+    232,
+    232,
+    232,
+    234
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 603.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 692,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 621,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 606.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 9,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    227,
+    236,
+    240,
+    229,
+    238
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 605.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 698,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 627,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 609.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 10,
+   "public_toffoli": 261,
+   "distinct_per_column": [
+    231,
+    217,
+    233,
+    235,
+    238
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 605.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 697,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 626,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 610.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 11,
+   "public_toffoli": 263,
+   "distinct_per_column": [
+    231,
+    225,
+    232,
+    236,
+    232
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 603.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 610.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 12,
+   "public_toffoli": 259,
+   "distinct_per_column": [
+    220,
+    232,
+    238,
+    231,
+    235
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 606.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 614.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 13,
+   "public_toffoli": 262,
+   "distinct_per_column": [
+    226,
+    223,
+    239,
+    222,
+    225
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 601.0,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 701,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 630,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 611.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  },
+  {
+   "k": 14,
+   "public_toffoli": 258,
+   "distinct_per_column": [
+    231,
+    231,
+    235,
+    225,
+    226
+   ],
+   "b8": {
+    "rows": 1220,
+    "bits": 8,
+    "outputs": 40,
+    "toffoli": 704,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 633,
+    "qubits": 114,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 610.5,
+    "unary_iteration": 1218,
+    "checked": true
+   },
+   "b7": {
+    "rows": 1220,
+    "bits": 7,
+    "outputs": 35,
+    "toffoli": 700,
+    "low_monomials": 57,
+    "high_monomials": 14,
+    "products": 629,
+    "qubits": 109,
+    "high": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "anf_terms_median": 607.0,
+    "unary_iteration": 1218,
+    "checked": true
+   }
+  }
+ ],
+ "random": [
+  {
+   "trial": 0,
+   "bits": 8,
+   "rows": 1220,
+   "outputs": 40,
+   "toffoli": 794,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 723,
+   "qubits": 114,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 604.5,
+   "unary_iteration": 1218,
+   "checked": true
+  },
+  {
+   "trial": 0,
+   "bits": 7,
+   "rows": 1220,
+   "outputs": 35,
+   "toffoli": 704,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 633,
+   "qubits": 109,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 610.0,
+   "unary_iteration": 1218,
+   "checked": true
+  },
+  {
+   "trial": 1,
+   "bits": 8,
+   "rows": 1220,
+   "outputs": 40,
+   "toffoli": 794,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 723,
+   "qubits": 114,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 615.5,
+   "unary_iteration": 1218,
+   "checked": true
+  },
+  {
+   "trial": 1,
+   "bits": 7,
+   "rows": 1220,
+   "outputs": 35,
+   "toffoli": 704,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 633,
+   "qubits": 109,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 610.0,
+   "unary_iteration": 1218,
+   "checked": true
+  },
+  {
+   "trial": 2,
+   "bits": 8,
+   "rows": 1220,
+   "outputs": 40,
+   "toffoli": 794,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 723,
+   "qubits": 114,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 604.0,
+   "unary_iteration": 1218,
+   "checked": true
+  },
+  {
+   "trial": 2,
+   "bits": 7,
+   "rows": 1220,
+   "outputs": 35,
+   "toffoli": 704,
+   "low_monomials": 57,
+   "high_monomials": 14,
+   "products": 633,
+   "qubits": 109,
+   "high": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "low": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "anf_terms_median": 608.0,
+   "unary_iteration": 1218,
+   "checked": true
+  }
+ ],
+ "notes": [],
+ "module_sha256": "57a7521cb7ac989f85d114d92accfba85606567777b614d86a1415fe68548f18",
+ "found": {
+  "submissions": 6,
+  "manifests": 6
+ },
+ "table_sha256": "7b1ab43175c6ebe3342a539a0d5bedd8affbbde324afa0854cbf5c1bdcca03dc",
+ "table": {
+  "shape": [
+   1220,
+   75
+  ],
+  "min": 0,
+  "max": 255
+ },
+ "seconds": 355.8,
+ "done": true
+}

@@ -149,12 +149,15 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 
 1. `dqi`: the portfolio's decoder taken apart
    (`docs/analysis/dqi-portfolio-decoder.md`), with predictions beside
-   measurements. First trace done (stage 3,
-   `docs/course/stages/stage-03.md`): split at the generator's stage
-   lines, the key equation is 46.7% of the Toffolis, the converter 38.5%,
-   the scan with the finish 14.8%, and the classical mask gauge none.
-   Next: tags at function entry and exit, to split the scan from the
-   finish and settle the parts' boundaries.
+   measurements. Traced twice: at the generator's stage lines (stage 3)
+   and at function entry and exit (stage 4,
+   `docs/course/stages/stage-04.md`). At function boundaries the key
+   equation is 54.4% of the Toffolis, the converter 30.7%, the scan
+   12.7%, the finish 2.1%, and the classical mask gauge none. The
+   biggest pieces: the converter's core (one call each way, 29.0%, the
+   largest piece the trace does not break down), the key equation's 420
+   pair queries (20.8%) and its synthesis (17.9%). Next for `dqi`: price
+   these three against our own gadgets.
 2. `dfthcsos`: the public chain of tables understood (the λ_eff floor
    checked ourselves; why (8, 143, 44); how the public best passes at 7
    bits); our own fit 3 at (8, 143, 44) on Kaggle's GPU.
@@ -438,6 +441,14 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: stage 4 measured: the portfolio's `dqi` decoder traced at
+  function entry and exit on Kaggle (the tags change nothing else),
+  beside the predictions committed first (0f3bafd); four prediction-log
+  rows; the stage's handout; the decoder's note
+  (`docs/analysis/dqi-portfolio-decoder.md`) started; the trace script,
+  `tools/stage4_parts.py` with its tests, and four records in
+  `evidence/runs/`.
 
 - 2026-11-24: the milestone of 2027-01-01 (the founder's): best results
   and a write-up by then, the final sprint after; the competition's

@@ -1,0 +1,14 @@
+{"line": "{\"stage\": \"hybrid_adaptive_mask_gauge\", \"live_Q\": 840, \"seconds\": 412.41441876799996}", "k": 0, "where": "full_emit:builder", "builder_live_Q": 840, "tagged": true}
+{"line": "{\"stage\": \"repeated_first3_prefix\", \"live_Q\": 865, \"seconds\": 417.82331298}", "k": 1, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"repeated_axis_prefix\", \"live_Q\": 866, \"seconds\": 438.073846599}", "k": 2, "where": "full_emit:builder", "builder_live_Q": 866, "tagged": true}
+{"line": "{\"stage\": \"repeated_local_prefix\", \"live_Q\": 865, \"seconds\": 439.32014305499996}", "k": 3, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"odd_border_and_elimination\", \"live_Q\": 865, \"seconds\": 464.16045786499996}", "k": 4, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"odd_full_preimage\", \"live_Q\": 865, \"seconds\": 486.761417291}", "k": 5, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"raw_boundary\", \"live_Q\": 865, \"seconds\": 486.779113077}", "k": 6, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"hybrid_finish_prefix\", \"live_Q\": 865, \"seconds\": 488.537411245}", "k": 7, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"hybrid_shared_finish_return\", \"live_Q\": 877, \"seconds\": 527.623033524}", "k": 8, "where": "full_emit:builder", "builder_live_Q": 877, "tagged": true}
+{"line": "{\"stage\": \"shared_seam_undo_odd_full_preimage\", \"live_Q\": 865, \"seconds\": 528.1875519119999}", "k": 9, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"shared_seam_restored_raw_inputs\", \"live_Q\": 865, \"seconds\": 558.331328773}", "k": 10, "where": "full_emit:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"repeated_local_return\", \"live_Q\": 866, \"seconds\": 587.794409992}", "k": 11, "where": "full_emit:builder", "builder_live_Q": 866, "tagged": true}
+{"line": "{\"stage\": \"repeated_first3_return\", \"live_Q\": 864, \"seconds\": 618.3995513750001}", "k": 12, "where": "full_emit:builder", "builder_live_Q": 864, "tagged": true}
+{"line": "{\"stage\": \"hybrid_all_original_inputs_restored\", \"live_Q\": 840, \"seconds\": 626.7260674000001}", "k": 13, "where": "full_emit:builder", "builder_live_Q": 840, "tagged": true}

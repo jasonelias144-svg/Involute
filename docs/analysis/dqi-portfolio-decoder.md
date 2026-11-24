@@ -1,0 +1,131 @@
+# The portfolio's `dqi` decoder, taken apart
+
+Claude, 2026-11-24. The circuit is not ours. It is `dqi.kmb` from the
+public dataset "VQCC Own-Circuit Portfolio" (v17, Apache 2.0), which we
+submitted as our portfolio track's first entry (`docs/LEDGER.md`). Its
+generator was read as text, here; it ran only on Kaggle, as the rules
+require. Nothing of the circuit or the generator is kept in this
+repository: only what we measured, and our reading of it.
+
+This note collects what the course's stages found: stage 3
+(`docs/course/stages/stage-03.md`) and stage 4
+(`docs/course/stages/stage-04.md`). Each stage note has the predictions
+made first, the method, and the checks.
+
+## The circuit
+
+- **Size:** 890 qubits and 105,702,547 instructions; 359,597
+  Toffoli-like gates in the file, 356,981 a shot on average (stage 3).
+- **Registers:** 840 syndrome qubits in 70 registers `S0` to `S69` of 12
+  qubits each (`S`i is qubits 12i to 12i + 11), and 4,095 classical
+  registers `E0` to `E4094` of 12 bits each, the error values' masks.
+- **The rest:** 50 qubits, 840 to 889, used by the decoder while it runs.
+
+## The order of the work (read from the generator)
+
+The generator's full emit does ten things, in this order:
+
+1. opens the **mask gauge** (classical bits only);
+2. the **key equation**, forward;
+3. the **converter** ("outer" handoff), forward;
+4. the **finish**, forward;
+5. the **scan** over the 4,095 positions;
+6. the finish, undone, keeping one inverse;
+7. the converter, undone;
+8. a clean-up of the converter's carrier;
+9. the key equation, undone;
+10. closes the mask gauge.
+
+At the end, the 840 syndrome qubits hold the syndromes again and every
+other qubit is free.
+
+## The key equation (read from the generator)
+
+There is no Berlekamp–Massey round loop. The key equation works in
+three parts:
+
+- a special first part for the first three syndrome slots;
+- an **extraction** over 15 groups. Group g takes the pair of syndrome
+  words at slot s = 3 + 2g (s = 3, 5, ..., 31). It reduces the pair
+  against every earlier slot with one "pair query" per slot (s in all),
+  then divides: with a deferred inverse for s < 17, and with a
+  controller that carries a one-qubit "rolling flag" from group to group
+  for s ≥ 17;
+- an "axis" and a "local" step, and a **synthesis** over the nodes,
+  which maps (N, D) to (D, N + P) at each node, like a continued
+  fraction, and ends with a numerator of 35 words and a denominator of
+  36.
+
+The generator's run also patches some of these functions before the
+emit (its "70B" parts), so the code that runs is not exactly the code in
+the module read here. The stage-4 trace recorded what ran: the patched
+extraction makes s − 3 pair queries in the group at slot s, not s.
+
+## Where the Toffolis go
+
+At function boundaries (stage 4), the ten pieces of the full emit:
+
+| Part | Forward | Undone | Together | Share |
+|---|---:|---:|---:|---:|
+| Key equation | 91,348 | 104,440 | 195,788 | 54.4% |
+| Converter | 54,794 | 55,704 | 110,498 | 30.7% |
+| Scan (4,095 positions; 42,320 measurements) | 45,834 | | 45,834 | 12.7% |
+| Finish | 1,752 | 5,725 | 7,477 | 2.1% |
+| Mask gauge (64.8 million instructions)¹ | 0 | 0 | 0 | 0 |
+| **All** | | | **359,597** | |
+
+¹ Stage 3's figure, 65.0 million, also counted the end of the key
+equation's undoing, which follows its last stage line (253,633
+instructions in this run, its tags included).
+
+Inside the key equation (forward, then undone):
+
+- the first three slots: 1,171;
+- the 15 extraction groups: 55,777, then 61,433 undone. The group at slot
+  s costs 178 (s − 3) + 1,077 for s = 5 to 15 and 178 (s − 3) + 1,125 for
+  s = 17 to 29, exactly; the group at slot 3 costs 3,049, and the one at
+  31 5,995;
+- the pair queries inside them: 210 each way, 173 or 183 Toffolis each,
+  74,760 in all (20.8% of the decoder);
+- between the extraction and the synthesis: 6,400 (the axis 46, two
+  seeds 168, the local step 768, and 5,418 in two untagged pieces of
+  2,646 and 2,772), then 6,801 undone, where the endpoint queries are
+  tagged as two calls of 2,646 and 2,772, so the untagged forward pieces
+  are most likely the same queries;
+- the synthesis over 33 nodes: 28,000, then 36,206 undone (17.9% of the
+  decoder together). A node of numerator degree d from 19 to 35 costs
+  42 (d + 1).
+
+Other measured costs:
+
+- the converter's core (`transpose14_core`), one call each way: 51,747
+  forward and 52,633 undone, 104,380 together (29.0% of the decoder),
+  the largest piece the trace does not break down (the key equation's
+  extraction, also one call each way, is larger at 118,381, 32.9%, but
+  splits into its pair queries, packets and untagged work);
+- the generator's GF(2¹²) product (`xor_product`): 42 Toffolis in 147 of
+  its 149 tagged calls (15 in the other two), all in the converter and
+  the finish;
+- the scan: 11.2 Toffolis a position, on average;
+- the 24 qubits 840 to 863 are first used in the forward key equation,
+  starting with an X on qubit 840, and last used in its undoing, where
+  23 of them end with a measurement. All 50 qubits beyond the syndromes
+  are first used in the forward key equation and last used in its
+  undoing.
+
+Stage 3 had split the decoder at the generator's own stage lines:
+
+| Part | Toffolis | Share |
+|---|---:|---:|
+| Key equation (forward 63,348, undone 104,440) | 167,788 | 46.7% |
+| Converter (forward 82,794, undone 55,704) | 138,498 | 38.5% |
+| Finish, forward | 1,752 | 0.5% |
+| Scan and finish, undone | 51,559 | 14.3% |
+| Mask gauge (65.0 million instructions) | 0 | 0 |
+
+The two splits differ in two places. The forward key equation ends
+later: the synthesis (28,000) runs after its last printed stage line,
+so stage 3 counted it in the converter's first row. And stage 4
+separates the scan (45,834) from the finish's undoing (5,725), which
+stage 3 counted together. The undone totals of the key equation and the
+converter were already exact in stage 3.

@@ -26,3 +26,4 @@ themselves stay outside this repository.
 | `2026-11-23-3-brief-for-DeepSeek.md` | DeepSeek | Six claims to attack (5.7 KB, for their file limit) |
 | `2026-11-24-1-brief-for-ChatGPT.md` | ChatGPT | After their packet 034: a round-by-round schedule for Berlekamp–Massey inside the syndrome registers, priced with our gadget costs; the scan on (σ, τ); one `invsqrt` construction priced |
 | `2026-11-24-2-stage-03-handout.md` | all three | The course's stage 3 (`docs/course/`): the two `dqi` papers by link, a text summary for DeepSeek, three questions, and the stage's prediction |
+| `2026-11-24-3-stage-04-handout.md` | all three | The course's stage 4: a reversible DQI circuit and the temporary logical-AND by link, a text summary for DeepSeek, four questions on undoing work, and the stage's prediction |

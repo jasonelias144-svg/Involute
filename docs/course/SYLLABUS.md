@@ -4,7 +4,9 @@ Stages are numbered by the day of the plan they are planned for: day 1
 is Monday 2026-11-23, and stages 1 and 2 (the 23rd and 24th) went to the
 first entry and to setting the course up. A stage starts as soon as the
 one before it is done (`README.md`, "Stages, not days"); the table keeps
-the planned date, and gains the actual dates as stages finish. Every link in this file was checked against its arXiv page on
+the planned date, and gains the actual dates as stages finish.
+
+Every link in this file was checked against its arXiv page on
 2026-11-24: the page's title against the title cited. Later weeks get
 their readings, checked the same way, by the end of the week before.
 
@@ -25,7 +27,7 @@ it, and the prediction log marks the figure "Known beforehand".
 
 | Stage | Planned for | Topic | Core reading | Assignment |
 |---|---|---|---|---|
-| 3 | Wed 2026-11-25 | `dqi` I: the problem, and why decoding matters | *Optimization by Decoded Quantum Interferometry*, https://arxiv.org/abs/2408.08292; *Verifiable Quantum Advantage via Optimized DQI Circuits*, https://arxiv.org/abs/2510.10967 | The portfolio decoder runs on 890 qubits, 840 of them syndromes (known). Predict what the other 50 hold, and the share of its Toffolis in each stage, before tracing it |
+| 3 | Wed 2026-11-25 (done 2026-11-24) | `dqi` I: the problem, and why decoding matters | *Optimization by Decoded Quantum Interferometry*, https://arxiv.org/abs/2408.08292; *Verifiable Quantum Advantage via Optimized DQI Circuits*, https://arxiv.org/abs/2510.10967 | The portfolio decoder runs on 890 qubits, 840 of them syndromes (known). Predict what the other 50 hold, and the share of its Toffolis in each stage, before tracing it |
 | 4 | Thu 2026-11-26 | `dqi` II: decoding in reversible circuits; undoing work cheaply | *Quantum Circuit Design for Decoded Quantum Interferometry*, https://arxiv.org/abs/2504.18334; *Halving the cost of quantum addition*, https://arxiv.org/abs/1709.06648 (measurement-based uncomputation) | Predict the Toffolis of one decoder round inside the 840 syndrome qubits; then trace it |
 | 5 | Fri 2026-11-27 | Chemistry I: block encodings, factorizations, λ | *Quantum computing enhanced computational catalysis*, https://arxiv.org/abs/2007.14460; *Even more efficient quantum computations of chemistry through tensor hypercontraction*, https://arxiv.org/abs/2011.03494 | Derive the λ_eff floor ourselves (the public portfolio's notes give 46.786) and check it against the official verifier's formula |
 | 6 | Sat 2026-11-28 | Chemistry II: angle loading, table lookup, Givens rotations | *Encoding Electronic Spectra in Quantum Circuits with Linear T Complexity*, https://arxiv.org/abs/1805.03662; *Trading T gates for dirty qubits in state preparation and unitary synthesis*, https://arxiv.org/abs/1812.00954; *Exact verification of Givens rotation circuits for efficient quantum phase estimation of iron-sulfur clusters*, https://arxiv.org/abs/2610.37847 | The portfolio's 15 loaders cost 4,028 Toffolis per pass (known: the sum of `toffoli_per_call` in `evidence/runs/portfolio-rebuild-2.json`). Predict what one loader would cost at 7-bit words, before pricing it; start fit 3 when the GPU quota renews |

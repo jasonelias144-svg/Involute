@@ -60,6 +60,8 @@ steered by it.
 | Date committed | What is predicted | Known beforehand? | Prediction | Measured | Gap |
 |---|---|---|---|---|---|
 | 2026-11-24 07:19 UTC, commit 7c582ca on `main` | The portfolio's public score, from the gate's figures | No | "28.71 together"; the remark that one failed `dqi` shot in the hidden evaluation would lower it was made in conversation, not committed (the exact figures, 28.708 and 28.664 with one failure, were worked out afterwards) | 28.70796 (submitted 11:03, scored 11:34) | within the stated rounding |
+| 2026-11-24 13:11 UTC, commit 506f999 on `claude/stage-03` | The portfolio's `dqi` decoder: the share of its Toffolis in each part (`docs/course/stages/stage-03.md`) | Partly: the total (359,597 static, 356,981 a shot) and, from an earlier version's notes, the converter's share (about 33%) | key equation about 35%, converter about 33%, scan and phase about 25%, the rest about 7% | key equation 46.7%, converter 38.5%, scan and finish 14.8%, the rest 0 (Kaggle trace, 2026-11-24; the split at the parts' own stage lines) | the ranking right; the three free shares off by 7 to 12 points |
+| 2026-11-24 13:11 UTC, commit 506f999 on `claude/stage-03` | What the decoder's 50 qubits beyond the syndromes hold | Yes: that there are 50 | three field words (36), a round counter and a length (13), a flag (1) | no fixed roles: 24 to 26 allocated through the key equation and the converter, 37 when the finish ends, 890 at the peak; no round counter (the rounds are fixed when the circuit is built) | the round counter wrong; the rest not identified by this trace |
 
 The log starts properly from spiral 1: from then on, a prediction is
 committed before its measurement.

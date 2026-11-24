@@ -1,0 +1,14 @@
+{"line": "{\"stage\": \"hybrid_adaptive_mask_gauge\", \"live_Q\": 840, \"seconds\": 236.59176179600001}", "k": 0, "where": "stage:builder", "builder_live_Q": 840, "tagged": true}
+{"line": "{\"stage\": \"repeated_first3_prefix\", \"live_Q\": 865, \"seconds\": 241.15427304899993}", "k": 1, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"repeated_axis_prefix\", \"live_Q\": 866, \"seconds\": 259.856363663}", "k": 2, "where": "stage:builder", "builder_live_Q": 866, "tagged": true}
+{"line": "{\"stage\": \"repeated_local_prefix\", \"live_Q\": 865, \"seconds\": 260.96110014199996}", "k": 3, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"odd_border_and_elimination\", \"live_Q\": 865, \"seconds\": 284.1253587099999}", "k": 4, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"odd_full_preimage\", \"live_Q\": 865, \"seconds\": 298.85899086300003}", "k": 5, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"raw_boundary\", \"live_Q\": 865, \"seconds\": 298.866459748}", "k": 6, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"hybrid_finish_prefix\", \"live_Q\": 865, \"seconds\": 300.46102789300005}", "k": 7, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"hybrid_shared_finish_return\", \"live_Q\": 877, \"seconds\": 332.796964385}", "k": 8, "where": "stage:builder", "builder_live_Q": 877, "tagged": true}
+{"line": "{\"stage\": \"shared_seam_undo_odd_full_preimage\", \"live_Q\": 865, \"seconds\": 333.0905866479999}", "k": 9, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"shared_seam_restored_raw_inputs\", \"live_Q\": 865, \"seconds\": 352.97989830899985}", "k": 10, "where": "stage:builder", "builder_live_Q": 865, "tagged": true}
+{"line": "{\"stage\": \"repeated_local_return\", \"live_Q\": 866, \"seconds\": 381.18602169100006}", "k": 11, "where": "stage:builder", "builder_live_Q": 866, "tagged": true}
+{"line": "{\"stage\": \"repeated_first3_return\", \"live_Q\": 864, \"seconds\": 410.11835256899997}", "k": 12, "where": "stage:builder", "builder_live_Q": 864, "tagged": true}
+{"line": "{\"stage\": \"hybrid_all_original_inputs_restored\", \"live_Q\": 840, \"seconds\": 418.59221162899996}", "k": 13, "where": "stage:builder", "builder_live_Q": 840, "tagged": true}

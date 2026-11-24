@@ -1,0 +1,253 @@
+{
+ "started": "2026-11-24T13:28:31Z",
+ "published": {
+  "path_tail": "dqi.kmb",
+  "sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "sha256_listed": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+  "num_qubits": 890,
+  "num_bits": 97519,
+  "num_registers": 4165,
+  "num_instructions": 105702547,
+  "num_toffoli_like": 359597,
+  "kinds": {
+   "NEG": 64,
+   "BIT_INVERT": 46522528,
+   "BIT_STORE0": 12708475,
+   "BIT_STORE1": 91616,
+   "X": 115916,
+   "Z": 57226,
+   "R": 49285,
+   "HMR": 72073,
+   "CX": 31964756,
+   "CZ": 556447,
+   "SWAP": 587288,
+   "CCX": 353337,
+   "CCZ": 6260,
+   "POP_CONDITION": 6308638,
+   "PUSH_CONDITION": 6308638
+  },
+  "registers_summary": "4,165 registers (the full lists are left out of this copy): S0..S69, 12 qubits each, S_i holding qubits 12i..12i+11 (qubits 0..839); E0..E4094, 12 classical bits each (the masks)"
+ },
+ "archive": {
+  "repacked": true,
+  "members": 630
+ },
+ "sources_checked": 630,
+ "emit": {
+  "code": 0,
+  "seconds": 431.8
+ },
+ "events": {
+  "count": 14,
+  "tagged": 14,
+  "live_Q_agree": 14,
+  "where": [
+   "stage:builder"
+  ],
+  "errors": []
+ },
+ "receipt": {
+  "status": "EMITTED_MERGED_RAW_PENDING_FINISH_AND_CHECKS",
+  "raw_static_T": 359597,
+  "Q": 890,
+  "parts": [
+   "61A",
+   "62A",
+   "62B",
+   "62C",
+   "63A",
+   "65A",
+   "66A",
+   "66B",
+   "67A",
+   "67B",
+   "68A",
+   "68B",
+   "P4B",
+   "P4O",
+   "P4P",
+   "P4R",
+   "P4S",
+   "P4V",
+   "P4AD",
+   "P4AE",
+   "P4AI",
+   "P4BL",
+   "P4BM",
+   "P4BN",
+   "69H",
+   "69I",
+   "ALL183",
+   "70B1",
+   "70B2",
+   "70B3",
+   "70B4",
+   "70B5",
+   "70B6"
+  ]
+ },
+ "tagged_raw": {
+  "num_qubits": 890,
+  "num_instructions": 105681921,
+  "num_toffoli_like": 359597,
+  "kinds": {
+   "NEG": 64,
+   "BIT_INVERT": 46522528,
+   "BIT_STORE0": 12708475,
+   "BIT_STORE1": 91616,
+   "X": 115916,
+   "Z": 57226,
+   "R": 49285,
+   "HMR": 72073,
+   "CX": 31944116,
+   "CZ": 556447,
+   "SWAP": 587288,
+   "CSWAP": 10320,
+   "CCX": 343017,
+   "CCZ": 6260,
+   "INFO_TAG": 14,
+   "POP_CONDITION": 6308638,
+   "PUSH_CONDITION": 6308638
+  },
+  "registers_equal_published": true
+ },
+ "identity": {
+  "tags": 14,
+  "cswap_in_raw": 10320,
+  "instructions_without_tags_plus_lowering": 105702547,
+  "published_instructions": 105702547,
+  "toffoli_like_raw": 359597,
+  "generator_raw_static_T": 359597,
+  "published_toffoli_like": 359597,
+  "holds": true
+ },
+ "profile": {
+  "code": 0,
+  "seconds": 296.2,
+  "stdout": "instructions 105681921 toffoli-like 359597 tags 14\n",
+  "stderr": ""
+ },
+ "stages": [
+  {
+   "segment": 0,
+   "ends_at_tag": "@stage:0:hybrid_adaptive_mask_gauge",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 59772595,
+   "hmr": 0
+  },
+  {
+   "segment": 1,
+   "ends_at_tag": "@stage:1:repeated_first3_prefix",
+   "toffoli_like": 1171,
+   "conditioned": 0,
+   "instructions": 390403,
+   "hmr": 421
+  },
+  {
+   "segment": 2,
+   "ends_at_tag": "@stage:2:repeated_axis_prefix",
+   "toffoli_like": 55823,
+   "conditioned": 0,
+   "instructions": 3817187,
+   "hmr": 3638
+  },
+  {
+   "segment": 3,
+   "ends_at_tag": "@stage:3:repeated_local_prefix",
+   "toffoli_like": 6354,
+   "conditioned": 0,
+   "instructions": 212342,
+   "hmr": 257
+  },
+  {
+   "segment": 4,
+   "ends_at_tag": "@stage:4:odd_border_and_elimination",
+   "toffoli_like": 29577,
+   "conditioned": 0,
+   "instructions": 4969021,
+   "hmr": 1028
+  },
+  {
+   "segment": 5,
+   "ends_at_tag": "@stage:5:odd_full_preimage",
+   "toffoli_like": 53217,
+   "conditioned": 0,
+   "instructions": 2997013,
+   "hmr": 6218
+  },
+  {
+   "segment": 6,
+   "ends_at_tag": "@stage:6:raw_boundary",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 1918,
+   "hmr": 0
+  },
+  {
+   "segment": 7,
+   "ends_at_tag": "@stage:7:hybrid_finish_prefix",
+   "toffoli_like": 1752,
+   "conditioned": 0,
+   "instructions": 421923,
+   "hmr": 408
+  },
+  {
+   "segment": 8,
+   "ends_at_tag": "@stage:8:hybrid_shared_finish_return",
+   "toffoli_like": 51559,
+   "conditioned": 0,
+   "instructions": 10231942,
+   "hmr": 44078
+  },
+  {
+   "segment": 9,
+   "ends_at_tag": "@stage:9:shared_seam_undo_odd_full_preimage",
+   "toffoli_like": 1470,
+   "conditioned": 0,
+   "instructions": 52291,
+   "hmr": 24
+  },
+  {
+   "segment": 10,
+   "ends_at_tag": "@stage:10:shared_seam_restored_raw_inputs",
+   "toffoli_like": 54234,
+   "conditioned": 0,
+   "instructions": 4041469,
+   "hmr": 6750
+  },
+  {
+   "segment": 11,
+   "ends_at_tag": "@stage:11:repeated_local_return",
+   "toffoli_like": 37193,
+   "conditioned": 0,
+   "instructions": 5372240,
+   "hmr": 3876
+  },
+  {
+   "segment": 12,
+   "ends_at_tag": "@stage:12:repeated_first3_return",
+   "toffoli_like": 67247,
+   "conditioned": 0,
+   "instructions": 8159114,
+   "hmr": 5375
+  },
+  {
+   "segment": 13,
+   "ends_at_tag": "@stage:13:hybrid_all_original_inputs_restored",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 5242463,
+   "hmr": 0
+  },
+  {
+   "segment": 14,
+   "ends_at_tag": "(after the last stage line)",
+   "toffoli_like": 0,
+   "conditioned": 0,
+   "instructions": 0,
+   "hmr": 0
+  }
+ ],
+ "finished": "2026-11-24T13:42:22Z"
+}

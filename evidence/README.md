@@ -5,8 +5,9 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Seventeen files are byte-identical to the originals.
-In three, account handles and one embedded name notice were replaced by placeholders,
+Nothing here is competition data. Eighteen files are byte-identical to the originals.
+In one (`runs/stage3-dqi-trace.json`), a long list was replaced by its summary, as its
+row says. In three, account handles and one embedded name notice were replaced by placeholders,
 so that the repository keeps no Kaggle usernames and no names it does not need
 (`AGENTS.md`, `docs/RULES.md`); nothing else in them was changed, and every JSON line
 embedded in them still parses. The independent review of #37 compared those three with
@@ -38,3 +39,5 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `runs/portfolio-rebuild-2-dqi-build.json` | The `dqi` generator's build record, run 2 | `fd33dbd18a8d571735015ac446e74eb224e28c2687639f6bb6969a775aa0aa82` | none: byte-identical to the original |
 | `runs/portfolio-rebuild-2-invsqrt-receipt.json` | The `invsqrt` generator's build receipt, run 2 | `9a253718c754d308bb37a5027944ff5e025f6755e88e539d81c00bdc9434d272` | none: byte-identical to the original |
 | `runs/portfolio-rebuild-2.json` | Record of "Involute portfolio rebuild 2" (`complete: true`) | `6bac0189f4c13abb2af24027d62cfb80199ecab023c6afcd94b94e7961da17e1` | the public dataset owner's Kaggle handle replaced by `<dataset-owner>`; the generator's embedded copyright and credits notice (one string value) replaced by a placeholder |
+| `runs/stage3-dqi-stage-events.jsonl` | The 14 stage lines of the portfolio's `dqi` generator, as our wrapper saw and tagged them ("Involute stage 3 dqi trace", 2026-11-24) | `d2c91031fd5055328e4fe3ccab2d73fa824f6e9a88ab2b8ac9c31701523b8f97` | none: byte-identical to the original |
+| `runs/stage3-dqi-trace.json` | Record of "Involute stage 3 dqi trace": the identity checks and the Toffolis between stage lines | `7e8bc3f4db8d462f1959e90446e41045bb7414c699525be32af15f10b6fdcef7` | the published circuit's register lists (4,165 registers) replaced by a one-line summary of them, checked against them by script, and a final newline added; nothing else changed |

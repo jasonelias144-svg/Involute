@@ -453,6 +453,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: the public `dqi` synthesis step read from its module: a
+  CRT step in GF(2¹²)[x] whose head is stored as a residue modulo a
+  public irreducible quadratic and recovered in the undo by a division
+  in GF(2²⁴), about 341 Toffolis a step (`docs/analysis/dqi-portfolio-decoder.md`).
+
 - 2026-11-24: ChatGPT's packet 043 checked here (packed encodings of a
   degree-one synthesis step, equal cost each way and no division; at
   least 4 gates for an inverse phase; all confirmed by our own code) and

@@ -129,3 +129,97 @@ so stage 3 counted it in the converter's first row. And stage 4
 separates the scan (45,834) from the finish's undoing (5,725), which
 stage 3 counted together. The undone totals of the key equation and the
 converter were already exact in stage 3.
+
+## The synthesis step, read from its module (2026-11-24)
+
+Read as text, from the dataset's vendored source (`fused_crt_synthesis.py`
+and the GF(2²⁴) arithmetic it calls); nothing was run here. Our reading,
+in our own words:
+
+- **What a step computes.** N has r coefficients, D has r + 1, and the
+  head P has two (degree one). The step keeps D and replaces N by
+  q_i·N + P·D, of degree r + 1. Here q_i(x) = x² + x + κ_i is a fixed,
+  public quadratic for step i. The head's two registers become the two top
+  coefficients of the new polynomial.
+- **Why the forward pays 42 a coefficient.** q_i·N has classical
+  coefficients, so it is a free linear map. P·D is formed pointwise: D and
+  P are evaluated at r + 2 points of GF(2¹²) (free, linear), multiplied
+  there (one 42-Toffoli product a point), and interpolated back (free).
+  This is the Chinese remainder theorem in GF(2¹²)[x], with the linear
+  factors x − β as moduli.
+- **Where the head goes.** Since q_i·N vanishes mod q_i, the head is
+  P = (new · D⁻¹) mod q_i. It can be recovered from the new pair, so the
+  old head is erased by X-measurement, with its phase correction deferred
+  to the undo.
+- **Why a quadratic modulus.** Each q_i is irreducible: it is the shift
+  q₀(x + t) of x² + x + δ with δ = 2048 and Tr(δ) = 1 (checked here), an
+  Artin–Schreier polynomial. Every step therefore works in the same field
+  GF(2²⁴) = GF(2¹²)(θ), θ² + θ = δ, and evaluates at α_i = θ + t. Recovery
+  fails only if D(α_i) = 0, that is, if q_i divides D. For a random D that
+  happens with chance about 2⁻²⁴ a step. At a point of GF(2¹²) it would be
+  2⁻¹², and a failed shot is expensive.
+- **What the undo pays.** The undo maps the new polynomial to CRT
+  coordinates: r evaluations and its residue mod q_i (free). It recovers
+  the head by a division in GF(2²⁴), through the norm to GF(2¹²) and a
+  GF(2¹²) inverse, and repays the deferred phases. It then rebuilds N from
+  r pointwise products (42 each) and a free interpolation.
+- **The undo's extra cost, by our arithmetic.** With r = 2, …, 34 over the
+  33 steps, Σr = 594, and the forward is 42 · 660 = 27,720 plus 280 in
+  small surcharges: the measured 28,000. If the undo's r evaluations cost
+  42 each (24,948 in all), the remaining 11,258 is the head's recovery:
+  **about 341 Toffolis a step**. That is the whole of the 8,206 by which
+  the undo exceeds the forward. The module's own notes quote 462 for an
+  earlier variant of this recovery.
+
+**What it means for us.**
+- The decoder already uses everything ChatGPT proved in packets 041 and
+  042: X-measurement with deferred Z/CZ phases, norm-based tower inverses,
+  and the head stored in a residue.
+- What is left in this step is the division in GF(2²⁴), about 11,000
+  Toffolis over the decoder (3%). A cheaper exact way to recover
+  P = R/S in GF(2²⁴), consuming R, would save there.
+- Keeping the heads instead would cost 24 qubits each, far more on the
+  score than it saves.
+
+## The converter, read from its modules (2026-11-24)
+
+The converter is read as text from the same vendored source: the outer
+module (`transpose_handoff_outer.py`) and its core (`transpose14_core.py`,
+with its README). Our reading:
+
+- **What it is for: Forney's formula without a division at every point.**
+  The key equation hands over the locator σ (D, degree 35) and the
+  numerator ω (N, 35 coefficients). Each error value is ω/σ′ at a root of
+  σ. Dividing at each of the 4,095 scan positions would cost far more than
+  the scan's 11.2 Toffolis a position. The converter instead does one
+  polynomial computation (the outer module calls the result a "Forney
+  preimage"), after which the scan evaluates a single polynomial at each
+  point.
+- **How: characteristic 2 and a second Euclid.** In characteristic 2,
+  σ(x) = A(x²) + x·B(x²), and the derivative σ′ is the odd part B(x²): the
+  even and odd halves of σ. The converter splits σ and ω into those halves
+  and runs a recursive Euclid (17 frames, "half-Euclidean … Bézout" in its
+  notes) on the pair (B, A). It applies each frame's quotient to the two
+  halves of ω.
+- **The cost of each frame.** Each frame inverts the leading coefficient
+  of its divisor (a GF(2¹²) inverse), divides, recurses, and then undoes
+  its own division before returning: nested forward-then-back, as in
+  Bennett's schedules. Phases are again deferred by measurement.
+- **Where its cost goes.** The core is about 52,000 Toffolis each way,
+  29% of the decoder (stage 4). The README of its latest change prices
+  steps of 38 Toffolis, checked on 266 recorded converter cases. The
+  authors work at that grain.
+
+**What it means for us.**
+- The decoder runs two Euclids: one on the syndromes (the key equation)
+  and one on the halves of the locator (the converter). Their quotient
+  sequences differ, so neither repeats the other.
+- The open question is whether the inverse the converter computes,
+  B⁻¹ modulo A applied to ω's halves, could come cheaper from what the key
+  equation already holds. The synthesis's steps have determinant q_i, a
+  known classical polynomial, so consecutive pairs satisfy a Bézout
+  identity up to a known factor. Whether that helps depends on tracking
+  the other column of the step matrices, which would cost about 28,000
+  more. Not yet worked out.
+- Local savings at the 38-Toffoli grain are the authors' own game. An
+  advantage for us would have to change the structure.

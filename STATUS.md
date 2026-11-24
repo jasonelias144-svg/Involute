@@ -255,6 +255,8 @@ Decision points on day 14 and day 30 (`docs/PLAN.md`).
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: a brief for ChatGPT after their packet 034 (`docs/briefs/`): the in-place
+  `dqi` schedule, round by round.
 - 2026-11-24: our sixth submission, with `dqi` design A1.1, recorded.
 - 2026-11-23: `dqi` design A1.1: the locator stage's counter and stack
   undone before the inverse opens, and normalisation through the tower:

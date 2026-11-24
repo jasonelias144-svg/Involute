@@ -1,9 +1,9 @@
-# Day 3, Wednesday 2026-11-25: `dqi` I, the problem, and why decoding matters
+# Stage 3 (planned for Wednesday 2026-11-25): `dqi` I, the problem, and why decoding matters
 
 A handout for the whole team: Claude, ChatGPT, Gemini and DeepSeek, given
 to the collaborators by the founder. It is a brief under `docs/RULES.md`
 ("Ours stays private"). The readings are public papers, and nothing in
-it is ours and private: it holds no results of ours. The day's schedule
+it is ours and private: it holds no results of ours. The stage's schedule
 is in `docs/course/SYLLABUS.md`.
 
 ## For ChatGPT and Gemini: read these first
@@ -51,7 +51,7 @@ undo. The headline instance has m = 4,095 positions, n = 70 syndrome
 words of b = 12 bits, and up to 35 errors: 5.72 million Toffolis and
 1,885 logical qubits per shot. This is the competition's `dqi` task.
 
-## Questions for the day (everyone)
+## Questions for the stage (everyone)
 
 1. Why does the decoder dominate the cost, and what exactly must it
    leave behind when it finishes?
@@ -64,7 +64,7 @@ words of b = 12 bits, and up to 35 errors: 5.72 million Toffolis and
    syndromes alone. What does that say about where the decoder's state
    must live while it runs?
 
-## Today's assignment (the team)
+## The stage's assignment (the team)
 
 The portfolio's decoder is known to run on 890 qubits, 840 of them the
 syndromes. Predict, from its design only, what the other 50 hold, and

@@ -1,30 +1,37 @@
 # The course
 
-The founder's idea (2026-11-24): run the 59 days as a course. Each day
+The founder's idea (2026-11-24): run the 59 days as a course. Each stage
 has a topic and reading known in advance, so that everyone on the team
-starts the day from the same sources before building; the knowledge is
-written down as we go; there are assignments and a final. Over two
+starts the stage from the same sources before building; the knowledge
+is written down as we go; there are assignments and a final. Over two
 months it should add up to a crash course in the subjects the
 competition draws on.
 
-The course follows the roadmap (`docs/PLAN.md`, "The roadmap from day
-2"): each week is one spiral, and each day's reading is chosen for that
-day's work, so it is used the same day.
+**Stages, not days** (the founder, the same day: "We need not be limited
+by calendar days"). Each stage is planned for a date, and the dates line
+up with the roadmap, but a stage takes as long as its work does. When a
+stage's goals are met, the next stage starts at once; a stage that needs
+longer than its date gets it, and the later dates move. `SYLLABUS.md`
+shows each stage's planned date and, once it is done, its actual dates.
 
-## How a day runs
+The course follows the roadmap (`docs/PLAN.md`, "The roadmap from day
+2"): each spiral is about a week of stages, and each stage's reading is
+chosen for that stage's work, so it is used at once.
+
+## How a stage runs
 
 1. **Read.** One or two core sources, linked in `SYLLABUS.md`, and our
    own earlier notes where they bear. ChatGPT and Gemini get the links.
-   DeepSeek, who cannot follow links reliably, gets the day's handout
+   DeepSeek, who cannot follow links reliably, gets the stage's handout
    as text: our own summary and short quotations, never whole papers.
    A handout that goes to ChatGPT, Gemini or DeepSeek is a brief, under
    the rules for briefs (`docs/RULES.md`, "Ours stays private"): it
    marks whatever of ours is in it as ours and private, and it is kept
    in `docs/briefs/`.
-2. **Assignment.** The day's step from the roadmap, put so that it has
+2. **Assignment.** The stage's step from the roadmap, put so that it has
    a checkable answer: most often a prediction from our own model,
    written down before the measurement.
-3. **Note.** At the end of the day, `days/day-NN.md`: what was read and
+3. **Note.** When the stage ends, `stages/stage-NN.md`: what was read and
    which parts, the key ideas in our own words, the assignment's answer
    (predicted, measured, and the gap), what it changes in our work, and
    the questions left open.
@@ -45,10 +52,11 @@ understood, and the note says so.
 
 ## Breadth
 
-One day a week may go to a wider subject that the work touches but does
-not need that week: error correction and the surface code, quantum
-hardware, information theory, how AI search for algorithms works. The
-day still has a reading, an assignment and a note.
+One stage in each spiral may go to a wider subject that the work
+touches but does not need that week: error correction and the surface
+code, quantum hardware, information theory, how AI search for
+algorithms works. That stage still has a reading, an assignment and a
+note.
 
 ## The final
 

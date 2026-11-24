@@ -158,7 +158,7 @@ Spiral 1, days 2 to 8 (to 2026-11-30): understand the frontier.
 4. The record of this spiral's lessons starts in
    `docs/analysis/spirals.md` on its last day.
 5. The course: each day's reading and assignment in
-   `docs/course/SYLLABUS.md`, a note per day in `docs/course/days/`;
+   `docs/course/SYLLABUS.md`, a note per stage in `docs/course/stages/`;
    predictions committed before their measurements and logged in
    `docs/paper/QUESTIONS.md`, with the claims checked.
 6. Standing, to 2027-01-20: **the unit's quantum form,** built from the
@@ -219,6 +219,16 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
   competition is "something that may be written up later and described
   for some scientific reasons". Hence `evidence/` and
   `docs/paper/QUESTIONS.md`.
+- 2026-11-24, founder, on pacing: "can we change day to cycle or stage.
+  We need not be limited by calendar days. If we can get through three
+  "days" worth of actions in one day, or, conversely, if we take three
+  days to cover one "day" of the plan, this should be fine. So let's
+  call them stages and let them align with the days according to our
+  plan, but we should continue working. So finishing the goals for the
+  day does not mean go home and come in tomorrow morning, it means
+  moving to the next stage. We need to build flexibility into the
+  timing, pacing, planning, and scheduling." Recorded in `docs/PLAN.md`,
+  "Pacing", and `docs/course/`.
 - 2026-11-24, founder, on running the 59 days as a course: daily
   reading known in advance and shared by the whole team, assignments
   and a final, the knowledge stored as it is gained. Recorded in
@@ -388,6 +398,10 @@ Decision points on day 14 (2026-12-06) and day 30 (2026-12-22)
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-24: stages, not days: the course's days renamed stages, each
+  with a planned date; finishing a stage starts the next; the plan's
+  pacing section (the founder's words).
 
 - 2026-11-24: the evidence behind the ledger moved into `evidence/`
   (20 files, with an index of hashes); the course (`docs/course/`); the

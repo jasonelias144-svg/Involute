@@ -40,8 +40,12 @@ and to record it here, one file per day: `YYYY-MM-DD.md`.
   instructions.
 - **Credit by title.** Public work is named by its notebook, dataset or
   topic title; no account names or personal names are written here.
-- **Ideas, not code.** We learn the approach and write our own; nothing
-  of anyone's code or circuits is copied into this repository.
+- **Code only by the rule for submissions.** Since 2026-11-24 (the
+  founder, `STATUS.md`) public generator code under an open licence may
+  be built on, as `docs/RULES.md` ("Our submissions", item 2) says: run
+  on Kaggle by our own code, credited by title, its NOTICE carried. It
+  is still not copied into this repository, and the watch itself only
+  reads.
 - **A ruling that changes our rules** goes to the founder with the next
   report, and into `docs/RULES.md` through a reviewed pull request.
 - Each digest is a documentation-only pull request with a self-review

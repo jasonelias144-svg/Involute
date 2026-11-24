@@ -74,9 +74,11 @@ stays the authority.
   practice in the meantime": "prize-winning submissions are expected to
   include the complete code and generators needed to reproduce the
   submitted circuits and verify their open-source license lineage".
-  Hence every circuit we enter for a prize is built by code in this
-  repository; the competition's own sample, submitted only as a test, is
-  the one exception ("Our submissions", item 2).
+  Hence every circuit we enter for a prize is built by a generator: our
+  own code in this repository, or, since 2026-11-24, public generator code
+  that our code runs and checks ("Our submissions", item 2). The
+  competition's own sample, submitted only as a test, is the one circuit
+  built by neither.
 - **No public circuit files as inputs** (topic 756131; a host's reply
   dated "4 days ago" on the page, read 2026-11-23): "As mentioned before,
   to be eligible for prizes, the submission must contain the logic that
@@ -125,7 +127,35 @@ decision 0009 records them the same way). Every submission:
    metric's file checks above, then all three official verifiers under
    two salts, the empty one and one of ours, with every result kept;
 2. is built from code in this repository (the generator rule above),
-   or is the competition's own sample, said so;
+   or by public generator code under an open licence that code in this
+   repository runs and checks, or it is the competition's own sample,
+   said so. For public generator code (the technical lead's reading of
+   the founder's decision of 2026-11-24, `STATUS.md`, and of the hosts'
+   ruling above):
+   - each circuit file in the submission is produced by the generator in
+     our run, and a circuit file the public work publishes is never
+     copied into a submission in its place; where the generator should
+     reproduce that file, the run checks it does, byte for byte;
+   - the generator's own inputs are used as it ships them, not listed one
+     by one: the run's record pins the two re-packed archives and the
+     chemistry table by their hashes; the other files (the chemistry
+     generator's plans and compiler, for one) are pinned only by the
+     dataset's version and checked by their outputs. Some are more than
+     source code: fitted tables
+     (the chemistry table, `submission.npz`, taken as fitted and not
+     refitted by us) and, in one case, a 45-operation arithmetic macro
+     inside the source. Whether the hosts count such inputs as part of
+     the generator is not yet answered (topic 761020);
+   - it is credited by title in `docs/LEDGER.md`. Its licence's NOTICE
+     file stays unchanged with the code, and goes with any package of it
+     we pass on (a prize package; this repository if the code ever enters
+     it); where the licence asks for the original builder to be named in
+     the credit, the name appears there and only there (the founder: "no
+     names, unless necessary"). A Kaggle submission carries only the
+     files the metric reads, so it carries no NOTICE; whether the licence
+     asks for one there is not settled (open question in `STATUS.md`),
+     and no extra file goes into a submission until the metric has been
+     seen to accept it;
 3. is reported to the founder the same day, and recorded in
    `docs/LEDGER.md` with its archive's SHA-256 and its scores.
 
@@ -156,7 +186,9 @@ lead's reading of what that takes, until 2027-01-20:
   `STATUS.md`, "Decided"); every brief marks what is ours and private,
   and is kept in `docs/briefs/`;
 - what we learn from public work is credited, by title, in
-  `docs/LEDGER.md` and in the write-up when this repository opens;
+  `docs/LEDGER.md` and in the write-up when this repository opens; a
+  name appears only where a licence requires it (the founder: "no names,
+  unless necessary");
 - a consequence, for the founder to confirm (`STATUS.md`): with no public
   notebook of ours, we cannot win the longest-leader prize, which needs
   public notebooks and counts until 2027-01-04.

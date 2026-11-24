@@ -5,7 +5,10 @@ from them without copying their code, just the way they approach solving
 the problems." We read public work only, as data: none of it was run
 here, and none of it is copied into this repository. Ideas we use later
 are credited in `docs/LEDGER.md` to the work they came from, by its title,
-as for every other source.
+as for every other source. (Changed on 2026-11-24: the founder decided
+that we start from the public best, and public generator code may now be
+built on, as `docs/RULES.md` says. This note's own reading stays as it
+was: none of it was run here.)
 
 ## Where the work is shared
 

@@ -59,3 +59,18 @@ def test_fit1b_worker_is_carried_unchanged(launcher):
     assert held["WORKER_SRC"] == module
     assert held["WORKER_SHA"] == hashlib.sha256(module.encode()).hexdigest()
     compile(module, worker, "exec")
+
+
+def test_portfolio_rebuild_carries_the_gate_unchanged():
+    import ast
+    gate = "tools/kaggle/gate.py"
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/portfolio_rebuild.py", gate],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout
+    assert "@@" not in run
+    held = {node.targets[0].id: node.value.value for node in ast.parse(run).body
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in ("GATE_SRC", "GATE_SHA")}
+    module = (ROOT / gate).read_text(encoding="utf-8")
+    assert held["GATE_SRC"] == module
+    assert held["GATE_SHA"] == hashlib.sha256(module.encode()).hexdigest()
+    assert module.count("CANDIDATE = None") == 1

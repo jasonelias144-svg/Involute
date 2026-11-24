@@ -448,6 +448,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-24: ChatGPT's packet 040 checked here on every input (the
+  42-product table, its circuit, the 66-AND inverse; no saving on the
+  product itself) and the next brief for ChatGPT, Question 2 on erasing
+  work by measurement (`docs/briefs/2026-11-24-5-brief-for-ChatGPT.md`).
+
 - 2026-11-24: stage 5 measured: the `dfthcsos` λ_eff floor (46.786), a
   forum commenter's bound via the public notes, checked step by step
   against the verifier's code beside the predictions committed first

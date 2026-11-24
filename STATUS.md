@@ -248,6 +248,14 @@ application due 2027-01-07; then the final sprint to 2027-01-20
      to the limits and abilities of its reader, and a small file stays
      the common form for the others. On choice: "even precise
      instructions should leave some room for choice to enter."
+  3. Then, each collaborator's work: ChatGPT continues as now. Gemini:
+     "I would rather keep Gemini focused on more limited tasks that are
+     not as open ended and also have a fixed bound on output", since long
+     answers fail; yet "Gemini has a capacity for mathematical development
+     that is worth pursuing", so Gemini takes small mathematical
+     explorations, theorems and proofs, one step at a time. DeepSeek, once
+     a day, uses their two or three turns for an audit or critical
+     analysis of the day's work. "This leaves you to write the code."
      (`docs/briefs/README.md`)
 
 - 2026-11-24, founder, on the calendar, in order:
@@ -466,8 +474,9 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 - 2026-11-24: briefs fitted to each collaborator: for ChatGPT, longer
   files with linked sources, one reading and avenues to choose from; for
-  Gemini and DeepSeek, small files that stand alone; room to choose in
-  every brief (`docs/briefs/README.md`).
+  Gemini, small bounded mathematical questions; for DeepSeek, a daily
+  audit of the day's work; room to choose in every brief
+  (`docs/briefs/README.md`).
 
 - 2026-11-24: the public `dqi` synthesis step read from its module: a
   CRT step in GF(2¹²)[x] whose head is stored as a residue modulo a

@@ -34,11 +34,16 @@ the founder. A brief:
 
 ## What each collaborator can take
 
-| Collaborator | Links | Input | Form of their brief |
+| Collaborator | Links | Limits | Form of their brief |
 |---|---|---|---|
-| ChatGPT | Opens them (the founder, 2026-11-24) | No limit found | Longer: background, linked sources, avenues to choose from, one reading |
-| Gemini | Not yet recorded | Limited file reading (the founder) | Short and self-contained; avenues in a sentence each |
-| DeepSeek | Not relied on: papers are summarised in the text | Small files: 5.7 KB worked (`2026-11-23-3`) | Shortest; claims to attack; avenues in a sentence each |
+| ChatGPT | Opens them (the founder, 2026-11-24) | No limit found | The main line, one step at a time: longer files, linked sources, avenues to choose from, one reading |
+| Gemini | Opens them; not tested at length (the founder) | Long or slow answers fail and must be started again | Small mathematical explorations: a choice of two or three bounded questions (a theorem and its proof), a fixed limit on the answer, the statement before the proof so that an answer cut short keeps it, in LaTeX |
+| DeepSeek | Not relied on: papers are summarised in the text | Small files: 5.7 KB worked (`2026-11-23-3`); two or three turns a day | Once a day, an audit of the day's work: every claim of the day in one line, the few that matter most with their evidence; DeepSeek chooses what to attack |
+
+The code is written here (Claude). A collaborator's code is read and its
+claims rebuilt with our own; it is not run as given. Proofs are checked by
+reading, by exhaustive computation on small cases, and in Lean where that
+is worth its cost.
 
 ## Answers, and the briefs so far
 

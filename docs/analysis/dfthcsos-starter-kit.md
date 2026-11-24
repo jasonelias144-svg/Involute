@@ -247,7 +247,7 @@ less than 0.5%. Each arm's best factorization is judged by the verifier
 at 12 bits (where error_2 is close to the unrounded error) and at 7, with
 the hosts' encoder. The script is as at 43d5950 (SHA-256 2ce985fa…). It
 was dry-run here end to end, with stand-ins for the kit and the verifier,
-and started at 02:20 UTC on 2026-11-24.
+and started at 02:05 UTC on 2026-11-24.
 
 ## Credit
 

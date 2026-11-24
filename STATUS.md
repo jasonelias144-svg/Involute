@@ -48,7 +48,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   at 7 bits). Fit 1 (both runs done) found that training is the first
   obstacle: no shape reached the 20 mHa limit even before rounding (the
   best, (9, 127, 46), 52.2 mHa), and λ_eff came out at 62 to 74, not 47.
-  Fit 2 is not run. Next: Kaggle run "fit 1b" (started 02:20 UTC on
+  Fit 2 is not run. Next: Kaggle run "fit 1b" (started 02:05 UTC on
   2026-11-24): whether L-BFGS, a new Adam schedule, or the larger shape
   (12, 127, 46) gets below the limit
 - Claude: `dqi`, scoped (`docs/analysis/dqi-scope.md`): the reference

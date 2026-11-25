@@ -29,7 +29,12 @@ undone, the key equation is 195,788 Toffolis, 54% of the decoder
   about 4,096 times rarer. The decoder's authors knew this ground: its
   modules are called `confluent_reference` and `covariant_jet_query`.
 - **Four questions, with predictions committed before any test.** They
-  are below and in `docs/paper/QUESTIONS.md`.
+  are below and in `docs/paper/QUESTIONS.md`. Three are answered (see
+  "Results"):
+  - the decoder's double-knot step is the confluent step with a shifted
+    derivative, the trick that keeps it cheap;
+  - triple knots cost more;
+  - a superfast elimination needs far more qubits than it could repay.
 
 ## The object, in its textbook form
 
@@ -282,9 +287,86 @@ The direction without a question yet: knots of degree 4, and so a
 different continued fraction. We will come back to it if questions 1 and 2
 show the confluent machinery working.
 
+## Results
+
+Worked on 2026-11-25, after the predictions above were pushed (commit
+15a3000, 07:23 UTC).
+
+**Question 1: yes, as predicted** (derivation; checked on samples).
+- **The derivation.**
+  - Write v = D/N for the value and w = Z/N² + s·v for the derivative,
+    where s is a running shift.
+  - Then the step φ ↦ q/(φ − P) gives N′ = D + xN, D′ = cN and
+    Z′ = c[Z + (s·x + P′)N²], provided the shift moves on as
+    s ↦ s + 1/c.
+  - So the decoder's h is this shift. It is 0 at a node pair's first
+    word and 1/c at its second, and 1/c + 1/c = 0 brings it back to 0.
+- **Why the shift is the decoder's trick.**
+  - Without it, Z′ = cZ + cP′N² + N(D + xN). The last term is a full
+    product of two data words, about 126 Toffolis a query.
+  - The shift replaces that term with h·x·N², which joins a product the
+    query makes anyway: the h ≠ 0 tables cost only 10 Toffolis more than
+    h = 0.
+  - So the "basis" we expected is a shift, and it saves, by our estimate,
+    about 120 Toffolis on each of the 420 queries.
+- **The check.** Our code (`tools/confluent_knots.py`) computes the heads
+  with exactly the pair query's map. It checks that the continued
+  fraction matches value and derivative at every double knot:
+  - 100 of 100 random cases held with 8 nodes, and 30 of 30 with 17
+    (seeds 1 and 2);
+  - with h = 0 everywhere (a planted fault), all 100 fail.
+
+**Question 2: no, and worse than predicted** (a cost model; the
+construction checked on samples).
+- **The decoder's coordinates do not extend.** Written the same way, the
+  second-derivative coordinate's update has a term c(DY + Z²)/N, so it is
+  not even polynomial. We found this by symbolic computation in
+  characteristic 2. The repair we worked through, rescaling the jet by N
+  at each step, costs at least two more products of data words (N·N′ and
+  N²·Z′). We did not find a cheaper one.
+- **A working triple-knot construction.** It uses projective jets: two
+  3-jets A/B, with no division inside a query. It needs 13 products in K
+  a query. Checked: 60 of 60 cases held with 6 nodes, and 10 of 10 with 11.
+- **The counts,** for the 33 conditions the decoder's nodes hold:
+
+  | Layout | Queries | Products in K | Toffolis (× 42) |
+  |---|---:|---:|---:|
+  | Multiplicity 1, the decoder's form (3 a query) | 528 | 1,584 | 66,528 |
+  | Multiplicity 2, the decoder: 210 pair queries (measured) and 45 single queries (3 each, our estimate) | 255 | about 1,025 | about 43,050 |
+  | Multiplicity 2, projective jets (8 a query) | 255 | 1,815 | 76,230 |
+  | Multiplicity 3, projective jets (13 a query) | 165 | 2,145 | 90,090 |
+
+- **The ratio** is about 2.1 against the decoder, and about 1.2 like for
+  like (both with projective jets). Our prediction, 0.85 to 1.10, was
+  wrong: multiplicity 3 loses.
+- **Local steps are not counted.** Triple knots need 11 nodes instead of
+  18, each with three heads. Even free, those local steps could not close
+  a gap of 47,000 Toffolis.
+- **Not ruled out:** a cleverer coordinate for triple knots that we did
+  not find.
+- **What it teaches.**
+  - With projective jets, multiplicity 1 is the cheapest of the three.
+  - Multiplicity 2 pays only because of the shifted derivative.
+  - The decoder sits at the one point on the dial where we know a cheap
+    coordinate exists.
+
+**Question 3: closed, as predicted** (a count).
+- A divide-and-conquer elimination applies the left half's 2×2 transfer
+  matrix to the right half.
+- Held as polynomials over K, the matrix's four entries of degree about 16
+  take 4 × 17 × 12 = 816 qubits at the top level, and more in evaluation
+  form.
+- That is sixteen times the decoder's 50 working qubits. At about 800
+  Toffolis a qubit, it is worth more than the whole key equation
+  (195,788).
+- The most it could save is the queries themselves: the pair queries
+  cost 74,760 forward and undone.
+
+**Question 4: open.** It needs a tagged run on Kaggle.
+
 ## Where this note stopped
 
 Well inside the time box: about 20 minutes of reading the saved source and
-checking, plus the writing. Questions 1 to 4 are open. Next on the dial is
-question 1. Next in `docs/contexts/` is object 2, products in GF(2¹²) and
-its extensions.
+checking, plus the writing, then about 25 minutes for questions 1 to 3.
+Question 4 is open. Next in `docs/contexts/` is object 2, products in
+GF(2¹²) and its extensions.

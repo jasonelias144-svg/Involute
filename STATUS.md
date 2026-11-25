@@ -45,7 +45,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   `docs/contexts/`). Note 1, the key equation: the decoder's key equation
   is Thiele's confluent continued-fraction interpolation with knots in
   GF(2²⁴); four questions with predictions committed (`docs/paper/QUESTIONS.md`).
-  Next: question 1 (derive the double-knot step), then object 2
+  Answered the same morning: the double-knot step is the confluent step
+  with a shifted derivative (the decoder's trick); triple knots cost more;
+  a superfast elimination needs far more qubits than it repays. Open:
+  question 4 (a tagged Kaggle run). Next: object 2
 - Claude: **the portfolio track** (the founder, 2026-11-24: start from
   the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
@@ -522,7 +525,10 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   founder's suggestion): note 1 finds the `dqi` key equation to be
   Thiele's confluent continued-fraction interpolation with knots in
   GF(2²⁴) (checked in our own code, `tools/thiele_knots.py`), with four
-  predictions committed; the Qwen2.5-Coder probe finished (14B and 32B
+  predictions committed and three answered (the decoder's shifted
+  derivative, `tools/confluent_knots.py`; triple knots cost more; a
+  superfast elimination needs too many qubits); the Qwen2.5-Coder probe
+  finished (14B and 32B
   no better than the 7B), so the Qwen search loop is dropped.
 
 - 2026-11-25: the `dqi` pair query read and solved for: every Toffoli is

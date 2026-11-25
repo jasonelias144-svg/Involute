@@ -533,6 +533,10 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: engineering item 2, second measurement (`evidence/runs/dqi-compare-2.json`): the public decoder works in place in the syndrome registers and clears temporaries by measurement (31,596 measurements of syndrome qubits outside the scan, against our 84; half to a third of our Toffoli touches on work qubits); on our side the key equation leans hardest on work qubits (71% and 72% of its Toffolis against the converter's 52% and 50%), so it is the first candidate; next, a costed design read from the generator's key-equation code.
+
+- 2026-11-25: engineering item 2, first measurement (`evidence/runs/dqi-compare.json`): the public decoder's 41,000-Toffoli saving lies in the parts computed before the scan and undone after it (21,028 and 17,939), not in the scan; it measures more there; key equation or converter still to settle; its ten approximate rewrites save 8 Toffolis and cost 4 value errors at the default salt, so they are not for our track.
+
 - 2026-11-25: engineering item 1 (`docs/analysis/engineering-1-public-best.md`): the public best (33.21180) rests on published circuit files in every task, so none of it can join our portfolio track; the gap (1.157 on the score) is `invsqrt` 1.059, `dfthcsos` 1.056, `dqi` 1.034; our order: an eight-salt gate, then `dqi`'s 41,000 Toffolis, then a loader compiler after the public layout, `invsqrt` as a collaborator brief.
 
 - 2026-11-25: our flip-graph search over F₄ for a 13-product algorithm for F_{4⁶} (`evidence/audits/f4-flip-search.txt`): calibrated (5, 8 and 11 terms at n = 3, 4, 5, against bounds 5, 8, 10), it found nothing below 14 in two 40-minute runs, and the F₂ walk nothing below 42; the walks' plus move replaced by Kauers and Moosbauer's (ours had been undone by the merge rule); every algorithm found checked by separate code (`tools/check_f4_algorithm.py`). The line is parked (`docs/PLAN.md`); Gemini's brief -14 holds the lower side.

@@ -96,3 +96,105 @@ their ideas, credited by title.
 **Our order:** 1, then 2, then 3, with 4 as a collaborator brief. Item 2 is
 the change to take through the first engineering checkpoint (2026-12-01):
 measured, built, checked under the eight-salt gate, and decided.
+
+## Item 2, first measurement: where the 41,000 Toffolis are (2026-11-25)
+
+The Kaggle run "Involute dqi compare" (`tools/kaggle/dqi_compare.py` at
+9587f0e; reduced record `evidence/runs/dqi-compare.json`) read three
+decoders as data. It found each by its SHA-256, profiled it along its
+instructions with `tools/dqi_profile.py`, and ran the official verifier at
+the default salt.
+
+| Decoder | Qubits | Instructions | Toffoli-like, unconditioned | Conditioned | Mean Toffolis (verifier) | Value errors | Cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The portfolio's (our rebuild) | 890 | 93.1 M | 308,328 | 51,269 | 356,981 | 0 | 3.368 × 10¹¹ |
+| The public `4b572141` | 900 | 68.4 M | 267,942 | 51,030 | 316,131 | 0 | 3.050 × 10¹¹ |
+| The same with ten rewrites (`6f78ecdd`) | 900 | 68.4 M | 267,934 | 51,028 | 316,123 | 4 | 3.097 × 10¹¹ |
+
+**Split at the scan** (the run of bins where conditioned gates dominate,
+`dqi_profile.phases`):
+
+| Phase | Portfolio: Toffolis (HMR) | Public: Toffolis (HMR) | Difference |
+|---|---:|---:|---:|
+| Before the scan (forward) | 147,874 + 20 conditioned (11,970) | 126,759 + 107 conditioned (15,854) | 21,028 |
+| The scan (conditioned) | 45,834 (42,320) | 44,176 (40,160) | 1,658 |
+| After the scan (backward) | 160,454 + 5,415 conditioned (17,783) | 141,183 + 6,747 conditioned (24,618) | 17,939 |
+
+What it shows:
+- **The saving is in what is computed before the scan and undone after
+  it,** about half each way. The scan costs about the same in both. The
+  three differences add up to the static gap, 40,625; the verifier's mean
+  gap is 40,850, since conditioned gates run only on some shots.
+- **The public decoder measures more** in those two parts: 3,884 more
+  measurements forward and 6,835 more backward. That fits measurement-based
+  clean-up taking the place of Toffolis, but it is not yet shown.
+- **Which part saves,** the key equation (54% of the portfolio's
+  decoder) or the converter (31%), is not settled by this profile. The
+  public file names no internal registers, so its parts can only be told
+  apart by their pattern. A second run mapped them onto qubit groups
+  (below).
+- **The ten rewrites are a loss at an unknown salt.** They save 8 Toffolis
+  a shot (0.003%). At the default salt they cost 4 value errors, which
+  raise the repetition factor from 1.1913 to 1.2095 (+1.5% on the cost).
+  The notebook that ships them reports value errors at eight of ten salts.
+  Approximate rewrites of this kind are therefore not for our track,
+  where the final entries must hold at a salt nobody knows.
+
+### Second run: where the work is done (2026-11-25)
+
+The Kaggle run "Involute dqi compare 2" (`tools/kaggle/dqi_compare.py` at
+fd2a9e0 with `VERIFY = False`, `HEAT_BINS = 200`; reduced record
+`evidence/runs/dqi-compare-2.json`, by `tools/dqi_profile.py reduce-heat`).
+It counted each decoder's Toffoli-like gates and measurements by the group
+of qubits they touch, in 200 bins: the 70 named syndrome registers (S0 to
+S69, which both files name), and every other qubit as work space. A gate
+is counted once in each group it touches, so these are touches, not gates.
+Phases are those of the first run, to within one bin.
+
+| Phase | Portfolio: touches on syndrome / work | Public: syndrome / work | Portfolio: measurements of syndrome / work qubits | Public: syndrome / work |
+|---|---:|---:|---:|---:|
+| Before the scan | 323,553 / 108,569 | 319,309 / 53,052 | 48 / 12,974 | 12,290 / 5,304 |
+| The scan | 27,163 / 61,161 | 48,195 / 77,717 | 0 / 40,810 | 378 / 38,144 |
+| After the scan | 343,304 / 139,280 | 376,924 / 55,814 | 36 / 17,747 | 19,306 / 4,830 |
+
+What it shows:
+- **The two decoders lay out their space differently.** The portfolio's
+  syndrome registers are qubits 0 to 839 and its 50 work qubits 840 to
+  889. The public decoder scatters its 70 registers among 60 work qubits
+  across indices 0 to 899.
+- **The public decoder does its temporary work inside the syndrome
+  registers and clears it by measurement.**
+  - Before and after the scan, its Toffolis touch work qubits about half as
+    often (53,052 against 108,569) and a third as often (55,814 against
+    139,280).
+  - It measures syndrome-register qubits 31,596 times outside the scan.
+    The portfolio measures them 84 times: it works in its work qubits and
+    clears them there.
+- **That is a mechanism, not yet a part.** The paper at the root of both
+  lines writes the evaluator ω over the syndromes in place
+  (`docs/analysis/dqi-scope.md`), so the key equation is a likely place;
+  but the two decoders have since diverged, and which of their parts
+  differ is not read off this profile.
+
+**Our side, by stage.** Our stage-3 trace (Kaggle run "Involute stage 3 dqi
+trace"; its `profile.npz`, kept with the run's output, lists every
+Toffoli-like gate with its three qubits) gives, for each part of our
+decoder (`docs/course/stages/stage-03.md`), the share of its Toffolis that
+touch one of the work qubits 840 to 889:
+
+| Part (stages) | Toffolis | Touching a work qubit | Share |
+|---|---:|---:|---:|
+| Key equation, forward (first3, axis, local prefixes) | 63,348 | 45,062 | 71% |
+| Converter, forward (odd border and elimination, odd full preimage) | 82,794 | 43,272 | 52% |
+| Finish and scan (prefix, shared finish return) | 53,311 | 53,185 | 100% |
+| Converter, undone (seam undo, restored raw inputs) | 55,704 | 27,606 | 50% |
+| Key equation, undone (local and first3 returns) | 104,440 | 74,730 | 72% |
+
+The stage boundaries carry the shifts stage 3 describes (a row may hold the
+end of its neighbour). Our key equation leans hardest on the work qubits,
+and the root paper writes ω in place in the syndrome registers. So the key
+equation is the first candidate for the public decoder's way of working:
+temporaries kept in the syndrome space and cleared by measurement. The next
+step is a design, read from the generator's key-equation code as text. It
+should name the temporaries it moves, say where they go and how they are
+cleared, and give its cost before anything is built.

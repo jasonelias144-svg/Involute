@@ -179,8 +179,17 @@ field code. Six planted faults in the checker were each caught.
   - **7B.** On bilinear multiplication from schoolbook it gave 1 correct
     answer in 32 for GF(8) (no fewer terms), and 6 in 32 for GF(16) (none
     below 16): it does not find even Karatsuba.
-  - **14B and 32B** did not start: the 7B process hung at exit and held
-    the GPUs. Run 2 measures them.
+  - **14B and 32B** (run 2, 4-bit AWQ, `evidence/runs/qwen-probe-2.json`):
+    - the 14B gave 3 correct answers in 64 for GF(8) and 8 in 64 for
+      GF(16), every one schoolbook (9 and 16 products);
+    - the 32B gave 1 correct answer in 128, also schoolbook;
+    - the speeds were about 104 and 54 tokens a second for 32 samples at
+      once.
+  - **Neither model finds even Karatsuba**, and the probe kept no wrong
+    answers, so we cannot tell how they failed (a gap in the probe's
+    design). Our flip walk finds both proven minima in under a second.
+  - **The search loop with Qwen on this task is dropped** (`docs/LEDGER.md`).
+    Its GPU hours go to other runs.
 
 ## Files
 

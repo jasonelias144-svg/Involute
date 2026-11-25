@@ -33,13 +33,23 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Claude: **Kaggle's GPU, used before its weekly renewal** (the founder,
   2026-11-25: "we should maximize every resource provided to us"). 22 h
   58 min were left that day; the budget is in `docs/PLAN.md`, "Limits".
-  Two runs are queued: the Qwen2.5-Coder probe (speed and skill at 7B,
-  14B and 32B, `tools/kaggle/qwen_probe.py`) and `dfthcsos` fit 3a at
-  (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`). The pair query is
-  solved for (`docs/analysis/dqi-pair-query.md`): one bilinear list of 173
-  or 183 terms, and any shorter list we are sent is checked on all 576
-  basis pairs. The first probe found the 7B unable to find even
-  Karatsuba; run 2 measures the 14B and 32B
+  The Qwen2.5-Coder probe is done: no model size (7B, 14B, 32B) found
+  even Karatsuba, so the search loop with Qwen on bilinear lists is
+  dropped and its hours go to other runs (`docs/LEDGER.md`). `dfthcsos`
+  fit 3a at (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`) has run since
+  05:47 UTC, about 5 hours. The pair query is solved for
+  (`docs/analysis/dqi-pair-query.md`): one bilinear list of 173 or 183
+  terms, and any shorter list we are sent is checked on all 576 basis
+  pairs
+- Claude: **the main objects, seen elsewhere** (the founder, 2026-11-25;
+  `docs/contexts/`). Note 1, the key equation: the decoder's key equation
+  is Thiele's confluent continued-fraction interpolation with knots in
+  GF(2²⁴); four questions with predictions committed (`docs/paper/QUESTIONS.md`).
+  Answered the same morning: the double-knot step is the confluent step
+  with a shifted derivative (the decoder's trick); triple knots cost more;
+  a superfast elimination needs far more qubits than it repays; a double
+  node's local step is half divisions (two inverses, 384 of 780). Next:
+  object 2
 - Claude: **the portfolio track** (the founder, 2026-11-24: start from
   the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
@@ -249,6 +259,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on looking for new ideas: "There is no guaranteed
+  saving. You dig for gold not because it is guaranteed to be there, but
+  because it might be there. And if it isn't, you move to the next
+  promising location. ... I'm looking for new ideas, new perspectives,
+  new avenues of approach, not guarantees of saving. We learn along the
+  way and therefore no time or effort is lost, much is gained even when
+  nothing is saved." So the study of our objects in other contexts
+  (`docs/contexts/`) is judged by what it teaches; a time box only says
+  when to move to the next location.
 - 2026-11-25, founder, on models: "we should stick with Qwen2.5 Coder,
   since that was provided for the competition. ... we use what they give
   and stay limited to Qwen2.5 Coder." So the only model inside our
@@ -502,6 +521,16 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: the main objects, seen elsewhere (`docs/contexts/`, the
+  founder's suggestion): note 1 finds the `dqi` key equation to be
+  Thiele's confluent continued-fraction interpolation with knots in
+  GF(2²⁴) (checked in our own code, `tools/thiele_knots.py`), with four
+  predictions committed and three answered (the decoder's shifted
+  derivative, `tools/confluent_knots.py`; triple knots cost more; a
+  superfast elimination needs too many qubits); the Qwen2.5-Coder probe
+  finished (14B and 32B
+  no better than the 7B), so the Qwen search loop is dropped.
 
 - 2026-11-25: the `dqi` pair query read and solved for: every Toffoli is
   in one bilinear list (173 or 183 terms), D ⊕= x·N and Z ⊕= (h·x + tr x)·N²

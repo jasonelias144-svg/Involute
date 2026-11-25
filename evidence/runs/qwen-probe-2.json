@@ -1,0 +1,137 @@
+{
+ "started_utc": "2026-11-25T06:36:58Z",
+ "models": {
+  "14b_awq": {
+   "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-AWQ",
+   "download_s": 51,
+   "load_s": 109,
+   "rounds": [
+    {
+     "n": 3,
+     "round": 1,
+     "samples": 32,
+     "valid": 0,
+     "valid_counts": [],
+     "best_after": 9,
+     "tokens": 4793,
+     "seconds": 53.0,
+     "tok_per_s": 90.5
+    },
+    {
+     "n": 3,
+     "round": 2,
+     "samples": 32,
+     "valid": 3,
+     "valid_counts": [
+      9,
+      9,
+      9
+     ],
+     "best_after": 9,
+     "tokens": 5436,
+     "seconds": 77.8,
+     "tok_per_s": 69.9
+    },
+    {
+     "n": 4,
+     "round": 1,
+     "samples": 32,
+     "valid": 4,
+     "valid_counts": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "best_after": 16,
+     "tokens": 11704,
+     "seconds": 109.5,
+     "tok_per_s": 106.9
+    },
+    {
+     "n": 4,
+     "round": 2,
+     "samples": 32,
+     "valid": 4,
+     "valid_counts": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "best_after": 16,
+     "tokens": 10610,
+     "seconds": 73.8,
+     "tok_per_s": 143.8
+    }
+   ],
+   "overall_tok_per_s": 103.6,
+   "wall_s": 530,
+   "gpu_after": "0 MiB\n0 MiB\n"
+  },
+  "32b_awq": {
+   "repo": "Qwen/Qwen2.5-Coder-32B-Instruct-AWQ",
+   "download_s": 89,
+   "load_s": 163,
+   "rounds": [
+    {
+     "n": 3,
+     "round": 1,
+     "samples": 32,
+     "valid": 1,
+     "valid_counts": [
+      9
+     ],
+     "best_after": 9,
+     "tokens": 8424,
+     "seconds": 219.6,
+     "tok_per_s": 38.4
+    },
+    {
+     "n": 3,
+     "round": 2,
+     "samples": 32,
+     "valid": 0,
+     "valid_counts": [],
+     "best_after": 9,
+     "tokens": 9553,
+     "seconds": 255.0,
+     "tok_per_s": 37.5
+    },
+    {
+     "n": 4,
+     "round": 1,
+     "samples": 32,
+     "valid": 0,
+     "valid_counts": [],
+     "best_after": 16,
+     "tokens": 18091,
+     "seconds": 249.6,
+     "tok_per_s": 72.5
+    },
+    {
+     "n": 4,
+     "round": 2,
+     "samples": 32,
+     "valid": 0,
+     "valid_counts": [],
+     "best_after": 16,
+     "tokens": 16440,
+     "seconds": 252.3,
+     "tok_per_s": 65.2
+    }
+   ],
+   "overall_tok_per_s": 53.8,
+   "wall_s": 1271,
+   "gpu_after": "0 MiB\n0 MiB\n"
+  }
+ },
+ "gpus": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB\n",
+ "vllm_install": {
+  "rc": 0,
+  "seconds": 259,
+  "tail": "gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\ngoogle-adk 2.7.1 requires opentelemetry-api<=1.42.1,>=1.39, but you have opentelemetry-api 1.45.2 which is incompatible.\ngoogle-adk 2.7.1 requires opentelemetry-sdk<=1.42.1,>=1.39, but you have opentelemetry-sdk 1.45.2 which is incompatible.\n"
+ },
+ "versions": "0.34.0 2.14.0+cu130",
+ "total_s": 2067
+}

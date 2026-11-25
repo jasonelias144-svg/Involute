@@ -1,0 +1,34 @@
+{
+ "A_psi": {
+  "file_sha256": "4f1f57ec7789f7e707cd36abab3e756868f6f1bbb7421b85e9689666dac0a1fc",
+  "trace_formula_all_64": true,
+  "local27_terms": 27,
+  "local27_equals_our_psi": true,
+  "baseline173_terms": 173,
+  "baseline173_equals_our_closed_form": true,
+  "remainder146_plus_block27_equals_closed_form": true,
+  "their_block27_is_lift_of_their_local27": true,
+  "lift_of_psi_tensor_equals_block_tensor": true,
+  "any_r_term_psi_gives_146_plus_r": true,
+  "map_ranks": [
+   6,
+   12,
+   12
+  ]
+ },
+ "B_local_dictionaries": {
+  "file_sha256": "d9f72df35aefe29f0b472a251ee145799ab0a29d346a33f25d95e53c2e4a3293",
+  "phi_terms": 25,
+  "phi25_equals_our_phi": true,
+  "b_terms": 19,
+  "b19_equals_our_b": true
+ },
+ "C_integral_enumerators": {
+  "file_sha256": "0a9137ef146c9833d24a0aa2d62c159387a3e8e95970e778c84b51c3430b84f5",
+  "distributions": 36,
+  "verified_integral_nonnegative": 36,
+  "pass_gauss_condition_ours": 28,
+  "mismatches": [],
+  "completeness_of_36": "not checked here (their enumeration over the stated parameter bounds)"
+ }
+}

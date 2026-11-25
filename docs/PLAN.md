@@ -234,6 +234,45 @@ founder that we join a stronger team before the merger deadline
 founder's decision; and until a merger is complete, no code may be
 shared with another team (rules C5(d) and C6(a)).
 
+### From mathematics to engineering (2026-11-25)
+
+The founder: "I also favor a pivot to engineering now, keeping our
+mathematical work in the background" (`STATUS.md`, "Decided"). The rule,
+taken from ChatGPT's answer (packet 050's last turn) and Claude's to the
+same question:
+
+- **Now:** engineering is the main work, about 80% of effort; mathematics
+  keeps about 20%, for questions with a direct route back to a circuit.
+- **2026-11-27:** open-ended mathematical exploration ends. A line still
+  without a constructive route is recorded and parked, unless the
+  engineering work needs its answer. The lines open today close sooner
+  when their landmark comes: the F4 search for μ₄(6) ≤ 13 when its runs
+  are in, Gemini's answer to brief -14 when it is checked, and the Ψ
+  search of packet 050 after one run of our own walk.
+- **A line moves to engineering at once** when it can say: what it
+  replaces (operation, insertion point, inputs, outputs, restoration);
+  how it is built; why it might help, with preparation, cleanup and
+  workspace priced; and which experiment decides it.
+- **A line stops** at the first of: a proved obstruction covers it; its
+  complete cost loses with no mechanism to close the gap; the next attempt
+  would repeat an earlier search without new structure; its best case
+  falls below about 0.1% of the score. A search that finds nothing is
+  recorded with its coverage, not as impossibility.
+- **2026-12-01, the first engineering checkpoint:** one reproducible
+  retained entry; one proposed change taken through a complete cost
+  comparison and its correctness checks; a decision to integrate, revise
+  or stop it; and the time that first cycle took.
+- **What a change is worth.** The score is the geometric mean of three
+  ratios, so a 10% cut in one task's cost raises the score by about 3.6%.
+  `dqi`'s cost goes as Q² × T: one peak qubit fewer (of 890) is worth
+  about 0.22% of the task, 0.075% of the score; 210 Toffolis fewer (of
+  about 357,000), 0.059% and 0.020%.
+- **Where engineering goes first:** which newer public works ship
+  generator code under an open licence (the portfolio track's rule); the
+  `dfthcsos` loaders (703 Toffolis a loader in our generic compile against
+  268.5); robustness under many salts; `dqi`'s peak width and its
+  converter (31% of the decoder).
+
 ### What counts as progress
 
 - **Learning:** a note for each public piece we run, with our

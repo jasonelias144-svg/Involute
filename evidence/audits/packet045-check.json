@@ -1,0 +1,59 @@
+{
+ "lower_bound_33": {
+  "systematic_13_5_6_codes_found": 0,
+  "search_nodes": 35024,
+  "pair_count_needed_8_choose": 624,
+  "pair_count_A6_20_A8_11": 608,
+  "sphere_packing_19_9_radius3": 593920,
+  "space_2_19": 524288,
+  "griesmer_12_13": 34,
+  "griesmer_12_12": 31
+ },
+ "packed_rate": {
+  "head_pairs": 65536,
+  "singular": 3840,
+  "criterion_agrees": 65536,
+  "formula_(q-1)q^2": 3840,
+  "rate": 0.05859375,
+  "(q-1)/q^2": 0.05859375
+ },
+ "pfaffian": {
+  "forms": 4095,
+  "nonzero_rank_at_most_2": 15,
+  "all_multiples_of_ab": true
+ },
+ "interpolation": {
+  "elliptic_B1_plus_B2_by_trace": {
+   "-2": 5,
+   "-1": 6,
+   "0": 6,
+   "1": 5,
+   "2": 3
+  },
+  "max_elliptic": 6,
+  "bound_2g_plus_4_g1": 6,
+  "genus0_B1_plus_B2": 4,
+  "bound_g0": 4,
+  "genus0_max_dimension_budget_41": 22,
+  "needed": 23,
+  "local_lb_examples": {
+   "F2[t]/t^2": 3,
+   "F4": 3,
+   "F8": 6
+  }
+ },
+ "division": {
+  "base_42_66_126_84": 318,
+  "rows": [
+   318,
+   327,
+   336,
+   339,
+   354
+  ],
+  "numerator_stage_V_g1_P0_P1_bits": 48,
+  "rebuild_T_J_H": 21,
+  "f4_route": 42,
+  "f8_route": 42
+ }
+}

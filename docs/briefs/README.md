@@ -40,6 +40,11 @@ the founder. A brief:
 | Gemini | Opens them; not tested at length (the founder) | Long or slow answers fail and must be started again | Small mathematical explorations: a choice of two or three bounded questions (a theorem and its proof), a fixed limit on the answer, the statement before the proof so that an answer cut short keeps it, in LaTeX |
 | DeepSeek | Not relied on: papers are summarised in the text | Small files: 5.7 KB worked (`2026-11-23-3`); two or three turns a day | Once a day, an audit of the day's work: every claim of the day in one line, the few that matter most with their evidence; DeepSeek chooses what to attack |
 
+**Pace.** A ChatGPT round takes much longer than a Gemini one, so we plan
+a few Gemini rounds for each ChatGPT round (the founder, 2026-11-25):
+ChatGPT's briefs carry the larger questions, and Gemini's the small steps
+that can be checked in between.
+
 The code is written here (Claude). A collaborator's code is read and its
 claims rebuilt with our own; it is not run as given. Proofs are checked by
 reading, by exhaustive computation on small cases, and in Lean where that
@@ -69,3 +74,4 @@ themselves stay outside this repository.
 | `2026-11-25-2-brief-for-Gemini.md` | Gemini | The first bounded file (4 KB): one theorem of three, statement first, about two pages: a lower bound on μ₂(12) by codes (our recommendation, with one link and a quotation to test it), inversion through a tower of subfields, derivatives of the inverse's trace |
 | `2026-11-25-3-brief-for-Gemini.md` | Gemini | After their answer to Question 1 (μ₂(12) ≥ 34 by codes; confirmed where finite by our own code): the check, the survey's statement they could not open (Corollary 4.3, quoted), and a choice of the next step: tower inversion, the inverse's trace derivatives, or a step toward their conjecture μ₂(12) ≥ 35 |
 | `2026-11-25-4-brief-for-Gemini.md` | Gemini | After their theorem on the derivatives of Tr(βx⁻¹) (exceptions only at n = 2, 3, 4; confirmed against our computation made beforehand): the check, and a choice of the next step: tower inversion, a step toward μ₂(12) ≥ 35, or a bounded question of their own |
+| `2026-11-25-5-brief-for-ChatGPT.md` | ChatGPT | After their packet 045 (the product's bounds 33/34 to 42, the interpolation obstruction, division schedules; no saving; confirmed by our own checks, with their correction of our wording accepted): from arithmetic to structure. Reading: the DQI circuits paper (Khattar et al., arXiv:2510.10967). Avenues: the converter, a second Euclid that might not be needed (our recommendation); the pair queries; another task; their own |

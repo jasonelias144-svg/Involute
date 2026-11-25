@@ -239,6 +239,17 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on results that close an avenue: "Deepening of
+  understanding is an investment worth making, even if we find nothing, we
+  gain by looking, by searching, by investigating, by making the attempt.
+  No save is fine. Each time we rule out one possible avenue, we gain a
+  clearer picture of the whole territory."
+
+- 2026-11-25, founder, on pace: "it takes ChatGPT much longer to reply
+  for each turn. That is fine, it means work is being done, but it also
+  means we should plan for a few Gemini cycles for every one ChatGPT
+  cycle." (`docs/briefs/README.md`, "Pace")
+
 - 2026-11-24, founder, on briefs:
   1. Reading: "please continue to provide ChatGPT with some reading
      material, maybe one paper per turn".
@@ -471,6 +482,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: ChatGPT's packet 045 checked here (34 ≤ μ₂(12) ≤ 42 stands;
+  curve interpolation cannot beat 42; division schedules trade gates for
+  qubits; no saving; their correction of our wording accepted) and the
+  next brief, from arithmetic to structure: the converter, 29% of the
+  decoder (`docs/briefs/2026-11-25-5-brief-for-ChatGPT.md`).
 
 - 2026-11-25: Gemini's theorem checked here (for n ≥ 5 no derivative of
   Tr(βx⁻¹) is affine, so the inverse phase has full nullity; the

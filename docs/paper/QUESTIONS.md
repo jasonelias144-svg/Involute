@@ -10,7 +10,7 @@ steered by it.
 
 | # | Question | Data we keep for it | Where |
 |---|---|---|---|
-| 1 | How far can one person with general-purpose AI assistants get on verified circuit compilation, at about $150 a month? | Every submission and verified result; resources and effort by week | `docs/LEDGER.md` |
+| 1 | How far can one person with general-purpose AI assistants get on verified circuit compilation, at about $150 a month (about $335 from 2026-11-25; `docs/LEDGER.md`, "Resources")? | Every submission and verified result; resources and effort by week | `docs/LEDGER.md` |
 | 2 | How reliable are the AI collaborators' technical claims? | Every claim checked: its source, how it was checked, and whether it held, failed or could not be checked | the claims log below |
 | 3 | Does understanding first work? | Every prediction, written down and committed before its measurement, with the measurement and the gap | the prediction log below |
 | 4 | What did each task teach that carried over to the others? | The course's stage notes and the spirals' look-backs | `docs/course/`, `docs/analysis/spirals.md` |

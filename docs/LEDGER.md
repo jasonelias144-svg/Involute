@@ -8,7 +8,7 @@ the final account is honest whatever the result.
 | Resource | Amount | Notes |
 |---|---|---|
 | People | one (the founder) | |
-| AI apps | $150 a month | Claude, ChatGPT, DeepSeek and Gemini, through their apps |
+| AI apps | $150 a month to 2026-11-24; about $335 a month from 2026-11-25 | Claude, ChatGPT, DeepSeek and Gemini, through their apps. As the founder reported on 2026-11-25, ChatGPT's top plan ($200 a month, with Codex) renewed itself; with other changes the total is about $335 a month (the founder's figures) |
 | Compute | free | Kaggle's free CPU sessions and GPU hours; this session's machine |
 | Paid compute | none | |
 

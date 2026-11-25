@@ -3,8 +3,11 @@ with the competition's data attached (docs/RULES.md, "Our submissions").
 
 Packs a candidate into submission.zip in the competition's layout, re-reads
 the zip with the same file checks the published Kaggle metric makes, and
-runs the three official verifiers on it under two salts. It writes
-gate_report.json; the zip is submitted only if every check passed.
+runs the three official verifiers on it under two salts, or eight for a
+final submission (EXTRA_SALTS below; the private board reruns every verifier
+with a salt nobody knows, and one failed task scores the whole submission
+zero). It writes gate_report.json; the zip is submitted only if every check
+passed.
 
 CANDIDATE is a folder in the competition's layout. Files it lacks are taken
 from the competition's own sample submission, so a candidate may replace
@@ -34,6 +37,9 @@ def note(kind, name, ok, detail=""):
 
 CANDIDATE = None
 SALTS = ["", "involute-gate-2026-11-23-second-salt"]
+EXTRA_SALTS = 0   # 6 for a final submission's gate: eight salts in all
+SALTS += [f"involute-gate-extra-{i}" for i in range(1, EXTRA_SALTS + 1)]
+report["salts"] = SALTS
 
 # 1. The candidate, in the competition's layout, over the sample.
 SRC = ROOT / "sample_submission"
@@ -121,7 +127,7 @@ with np.load(npz_path, allow_pickle=False) as z:
     npz = {k: np.array(z[k]) for k in spec}
 tree = npz.pop("tree_edges")
 
-# 3. The official verifiers, the metric's own calls, under two salts.
+# 3. The official verifiers, the metric's own calls, under every salt in SALTS.
 runs = {
     "invsqrt": lambda s: vi.verify(inv, vi.ProblemSpecInvSqrt.for_n_p(10), salt=s),
     "dfthcsos": lambda s: vf.verify(angles, npz, tree, salt=s, shots_per_address=vf.SHOTS_PER_ADDRESS),

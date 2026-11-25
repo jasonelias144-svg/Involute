@@ -642,9 +642,10 @@ def part3(sample_g2_f4=40000, seed=5):
 
 
 # ---------------------------------------------------------------- part 4
-def chudnovsky_p1_f4():
+def p1_f4_outer():
     """F_{4^6} over F4 on P^1: 4 finite rational points, infinity, and 3 places of degree 2
-    (Karatsuba's 3 each): 5 + 9 = 14 products in F4; deg G = 5 + 6 = 11."""
+    (Karatsuba's 3 each): 5 + 9 = 14 products in F4; deg G = 5 + 6 = 11.
+    Returns (K, P, quads, Q, outer), outer as (phi, psi, w) lists of F4-coefficients."""
     K = Field(2, MODS[2])
     P = first_irreducible(K, 6)
     quads = [[c0, c1, 1] for c1 in range(4) for c0 in range(4)
@@ -687,6 +688,12 @@ def chudnovsky_p1_f4():
         r_p1 = padd([K.mul(q0, c) for c in E], [K.mul(1 ^ q1, c) for c in XE])
         r_p2 = XE
         outer += [(f0, f0, red(r_p0)), (f1, f1, red(r_p1)), (f01, f01, red(r_p2))]
+    return K, P, quads, Q, outer
+
+
+def chudnovsky_p1_f4():
+    """The 14-product algorithm of p1_f4_outer, checked, and composed with Karatsuba's 3 for F4."""
+    K, P, quads, Q, outer = p1_f4_outer()
     inner = karatsuba_field(K)
     terms = compose(inner, outer, K, 6)
     return dict(sextic=P, sextic_irreducible=irreducible(K, P), degree2_places_used=Q,

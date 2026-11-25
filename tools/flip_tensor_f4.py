@@ -21,7 +21,8 @@ Vectors over F4 are packed two bits a coordinate (coordinate i in bits 2i,
 
     python3 tools/flip_tensor_f4.py N START OUT SEED SECONDS [PLATEAU]
 
-N is the extension degree; START is "schoolbook" or a JSON file with
+N is the extension degree; START is "schoolbook", "p1" (for N = 6: the
+14-product algorithm on P^1/F4 of tools/check_gemini_towers42.py) or a JSON file with
 {"terms": [[a, b, c], ...]} in this packing; the target is multiplication
 in F4[X]/P for the first irreducible P of degree N (as in
 tools/check_gemini_towers42.py).
@@ -181,7 +182,8 @@ class Walk:
         """Kauers and Moosbauer's plus transition: two terms become three,
         a(x)b(x)c + a'(x)b'(x)c' = (a + a')(x)b(x)c + a'(x)(b + b')(x)c + a'(x)b'(x)(c + c')
         (characteristic 2), with the three factors taken in a random order. (Splitting one
-        term in two would be undone at once: the halves agree in two factors and merge.)"""
+        term in two is almost always undone at once: the halves agree in two factors and
+        merge; see plus() in tools/flip_tensor.py.)"""
         if len(self.terms) < 2:
             return
         i, j = self.rng.sample(sorted(self.terms), 2)
@@ -214,7 +216,16 @@ def field_setup(n):
     return P, terms
 
 
-def run(n, start_terms, seed, seconds, plateau=50000, log=print):
+def p1_start():
+    """The 14-product algorithm for F_{4^6} on P^1/F4 (tools/check_gemini_towers42.py), packed."""
+    import check_gemini_towers42 as C
+    K, P, quads, Q, outer = C.p1_f4_outer()
+    assert P == field_setup(6)[0]
+    pack = lambda v: sum(x << (2 * i) for i, x in enumerate(v))     # noqa: E731
+    return [(pack(a), pack(b), pack(c)) for a, b, c in outer]
+
+
+def run(n, start_terms, seed, seconds, plateau=50000, log=print, max_steps=None):
     V = Vec(n)
     P, school = field_setup(n)
     target = target_tensor(school, n, V)
@@ -226,7 +237,7 @@ def run(n, start_terms, seed, seconds, plateau=50000, log=print):
     assert target_tensor(best_terms, n, V) == target
     t0, steps, since = time.time(), 0, 0
     history = [(0.0, 0, best)]
-    while time.time() - t0 < seconds:
+    while time.time() - t0 < seconds and (max_steps is None or steps < max_steps):
         if not w.flip():
             w.plus()
         steps += 1
@@ -254,7 +265,13 @@ def run(n, start_terms, seed, seconds, plateau=50000, log=print):
 def main():
     n, start, out, seed, seconds = int(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5])
     plateau = int(sys.argv[6]) if len(sys.argv) > 6 else 50000
-    terms = None if start == "schoolbook" else [tuple(t) for t in json.load(open(start))["terms"]]
+    if start == "schoolbook":
+        terms = None
+    elif start == "p1":
+        assert n == 6, "the P^1 start is for n = 6"
+        terms = p1_start()
+    else:
+        terms = [tuple(t) for t in json.load(open(start))["terms"]]
     res = run(n, terms, seed, seconds, plateau, log=lambda s: print(s, flush=True))
     json.dump(res, open(out, "w"))
     print(json.dumps({k: v for k, v in res.items() if k != "terms"}))

@@ -533,7 +533,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
-- 2026-11-25: engineering item 2, second measurement (`evidence/runs/dqi-compare-2.json`): the public decoder works in place in the syndrome registers and clears temporaries by measurement (31,596 measurements of syndrome qubits outside the scan, against our 84; half to a third of our Toffoli touches on work qubits); next, the same grouping on our own tagged trace, to pick the function to rebuild.
+- 2026-11-25: engineering item 2, second measurement (`evidence/runs/dqi-compare-2.json`): the public decoder works in place in the syndrome registers and clears temporaries by measurement (31,596 measurements of syndrome qubits outside the scan, against our 84; half to a third of our Toffoli touches on work qubits); on our side the key equation leans hardest on work qubits (71% and 72% of its Toffolis against the converter's 52% and 50%), so it is the first candidate; next, a costed design read from the generator's key-equation code.
 
 - 2026-11-25: engineering item 2, first measurement (`evidence/runs/dqi-compare.json`): the public decoder's 41,000-Toffoli saving lies in the parts computed before the scan and undone after it (21,028 and 17,939), not in the scan; it measures more there; key equation or converter still to settle; its ten approximate rewrites save 8 Toffolis and cost 4 value errors at the default salt, so they are not for our track.
 

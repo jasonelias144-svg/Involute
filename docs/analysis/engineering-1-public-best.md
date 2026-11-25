@@ -174,9 +174,27 @@ What it shows:
   lines writes the evaluator ω over the syndromes in place
   (`docs/analysis/dqi-scope.md`), so the key equation is a likely place;
   but the two decoders have since diverged, and which of their parts
-  differ is not read off this profile. The step that decides it is the same
-  grouping on our own tagged trace (stage 4's wrapper), so that each of our
-  functions shows how many of its Toffolis touch work qubits. A function
-  that keeps temporaries in work qubits and clears them with Toffolis,
-  where the syndrome space is free at that time, is the candidate to
-  rebuild.
+  differ is not read off this profile.
+
+**Our side, by stage.** Our stage-3 trace (Kaggle run "Involute stage 3 dqi
+trace"; its `profile.npz`, kept with the run's output, lists every
+Toffoli-like gate with its three qubits) gives, for each part of our
+decoder (`docs/course/stages/stage-03.md`), the share of its Toffolis that
+touch one of the work qubits 840 to 889:
+
+| Part (stages) | Toffolis | Touching a work qubit | Share |
+|---|---:|---:|---:|
+| Key equation, forward (first3, axis, local prefixes) | 63,348 | 45,062 | 71% |
+| Converter, forward (odd border and elimination, odd full preimage) | 82,794 | 43,272 | 52% |
+| Finish and scan (prefix, shared finish return) | 53,311 | 53,185 | 100% |
+| Converter, undone (seam undo, restored raw inputs) | 55,704 | 27,606 | 50% |
+| Key equation, undone (local and first3 returns) | 104,440 | 74,730 | 72% |
+
+The stage boundaries carry the shifts stage 3 describes (a row may hold the
+end of its neighbour). Our key equation leans hardest on the work qubits,
+and the root paper writes ω in place in the syndrome registers. So the key
+equation is the first candidate for the public decoder's way of working:
+temporaries kept in the syndrome space and cleared by measurement. The next
+step is a design, read from the generator's key-equation code as text. It
+should name the temporaries it moves, say where they go and how they are
+cleared, and give its cost before anything is built.

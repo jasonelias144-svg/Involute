@@ -1,0 +1,538 @@
+{
+ "1_4_lemma_and_packing_on_real_algorithms": [
+  {
+   "n": 3,
+   "length": 6,
+   "x_checked": 7,
+   "idempotent": 7,
+   "rank_P_n": 7,
+   "rank_Q_k": 7,
+   "exact_identity": 4,
+   "exact_cases": 4,
+   "defect1_ok": 3,
+   "defect1_cases": 3,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    4,
+    7
+   ]
+  },
+  {
+   "n": 3,
+   "length": 7,
+   "x_checked": 7,
+   "idempotent": 7,
+   "rank_P_n": 7,
+   "rank_Q_k": 7,
+   "exact_identity": 2,
+   "exact_cases": 2,
+   "defect1_ok": 3,
+   "defect1_cases": 3,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    4,
+    7
+   ]
+  },
+  {
+   "n": 3,
+   "length": 8,
+   "x_checked": 7,
+   "idempotent": 7,
+   "rank_P_n": 7,
+   "rank_Q_k": 7,
+   "exact_identity": 3,
+   "exact_cases": 3,
+   "defect1_ok": 1,
+   "defect1_cases": 1,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    5,
+    7
+   ]
+  },
+  {
+   "n": 3,
+   "length": 9,
+   "x_checked": 7,
+   "idempotent": 7,
+   "rank_P_n": 7,
+   "rank_Q_k": 7,
+   "exact_identity": 3,
+   "exact_cases": 3,
+   "defect1_ok": 0,
+   "defect1_cases": 0,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    7,
+    7
+   ]
+  },
+  {
+   "n": 3,
+   "length": 7,
+   "x_checked": 7,
+   "idempotent": 7,
+   "rank_P_n": 7,
+   "rank_Q_k": 7,
+   "exact_identity": 2,
+   "exact_cases": 2,
+   "defect1_ok": 3,
+   "defect1_cases": 3,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    7,
+    7
+   ],
+   "symmetric": true,
+   "code_intersecting": true,
+   "weights": [
+    3,
+    4,
+    5
+   ],
+   "weights_within_n_to_r_minus_n_plus_1": true
+  },
+  {
+   "n": 4,
+   "length": 9,
+   "x_checked": 15,
+   "idempotent": 15,
+   "rank_P_n": 15,
+   "rank_Q_k": 15,
+   "exact_identity": 9,
+   "exact_cases": 9,
+   "defect1_ok": 0,
+   "defect1_cases": 0,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    15,
+    15
+   ]
+  },
+  {
+   "n": 4,
+   "length": 10,
+   "x_checked": 15,
+   "idempotent": 15,
+   "rank_P_n": 15,
+   "rank_Q_k": 15,
+   "exact_identity": 4,
+   "exact_cases": 4,
+   "defect1_ok": 6,
+   "defect1_cases": 6,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    8,
+    15
+   ]
+  },
+  {
+   "n": 4,
+   "length": 11,
+   "x_checked": 15,
+   "idempotent": 15,
+   "rank_P_n": 15,
+   "rank_Q_k": 15,
+   "exact_identity": 3,
+   "exact_cases": 3,
+   "defect1_ok": 0,
+   "defect1_cases": 0,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    6,
+    15
+   ]
+  },
+  {
+   "n": 4,
+   "length": 12,
+   "x_checked": 15,
+   "idempotent": 15,
+   "rank_P_n": 15,
+   "rank_Q_k": 15,
+   "exact_identity": 1,
+   "exact_cases": 1,
+   "defect1_ok": 5,
+   "defect1_cases": 5,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    7,
+    15
+   ]
+  },
+  {
+   "n": 4,
+   "length": 9,
+   "x_checked": 15,
+   "idempotent": 15,
+   "rank_P_n": 15,
+   "rank_Q_k": 15,
+   "exact_identity": 9,
+   "exact_cases": 9,
+   "defect1_ok": 0,
+   "defect1_cases": 0,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    15,
+    15
+   ],
+   "symmetric": true,
+   "code_intersecting": true,
+   "weights": [
+    4,
+    6
+   ],
+   "weights_within_n_to_r_minus_n_plus_1": true
+  },
+  {
+   "n": 5,
+   "length": 14,
+   "x_checked": 31,
+   "idempotent": 31,
+   "rank_P_n": 31,
+   "rank_Q_k": 31,
+   "exact_identity": 1,
+   "exact_cases": 1,
+   "defect1_ok": 10,
+   "defect1_cases": 10,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    10,
+    31
+   ]
+  },
+  {
+   "n": 5,
+   "length": 15,
+   "x_checked": 31,
+   "idempotent": 31,
+   "rank_P_n": 31,
+   "rank_Q_k": 31,
+   "exact_identity": 3,
+   "exact_cases": 3,
+   "defect1_ok": 6,
+   "defect1_cases": 6,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    11,
+    31
+   ]
+  },
+  {
+   "n": 5,
+   "length": 16,
+   "x_checked": 31,
+   "idempotent": 31,
+   "rank_P_n": 31,
+   "rank_Q_k": 31,
+   "exact_identity": 3,
+   "exact_cases": 3,
+   "defect1_ok": 5,
+   "defect1_cases": 5,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    12,
+    31
+   ]
+  },
+  {
+   "n": 5,
+   "length": 17,
+   "x_checked": 31,
+   "idempotent": 31,
+   "rank_P_n": 31,
+   "rank_Q_k": 31,
+   "exact_identity": 0,
+   "exact_cases": 0,
+   "defect1_ok": 2,
+   "defect1_cases": 2,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    1,
+    31
+   ]
+  },
+  {
+   "n": 5,
+   "length": 17,
+   "x_checked": 31,
+   "idempotent": 31,
+   "rank_P_n": 31,
+   "rank_Q_k": 31,
+   "exact_identity": 0,
+   "exact_cases": 0,
+   "defect1_ok": 8,
+   "defect1_cases": 8,
+   "packing_disjoint": true,
+   "packing_dim_bound": true,
+   "pair_bound": true,
+   "sum_bound": [
+    31,
+    31
+   ],
+   "symmetric": true,
+   "code_intersecting": true,
+   "weights": [
+    6,
+    8,
+    10,
+    12
+   ],
+   "weights_within_n_to_r_minus_n_plus_1": true
+  }
+ ],
+ "1_4_all_hold": true,
+ "2_overlaps": {
+  "GF(2^3)": {
+   "max": 3,
+   "min": 1,
+   "claimed_max": 3,
+   "holds": true
+  },
+  "GF(2^4)": {
+   "max": 6,
+   "min": 3,
+   "claimed_max": 6,
+   "holds": true
+  },
+  "GF(2^12)": {
+   "max": 1056,
+   "min": 993,
+   "claimed_max": 1056,
+   "holds": true
+  }
+ },
+ "2_counting": {
+  "excess": 20492,
+  "excess_claimed": 20492,
+  "s_min": 1103,
+  "s_claimed": 1103,
+  "A12_max": 2992,
+  "A12_claimed": 2992,
+  "holds": true
+ },
+ "3_part2": {
+  "trace_of_powers": {
+   "0": 1,
+   "1": 0,
+   "2": 0,
+   "3": 1,
+   "4": 0,
+   "5": 1,
+   "6": 1
+  },
+  "S1": [
+   0,
+   3,
+   5,
+   6
+  ],
+  "S1_claimed": [
+   0,
+   3,
+   5,
+   6
+  ],
+  "max_overlap_GF8": 3,
+  "R34_count": [
+   84,
+   84
+  ],
+  "R43_counts": {
+   "lhs": 180,
+   "rhs": 184,
+   "m0_case": 176,
+   "excess": 4,
+   "double_count_min": 46,
+   "s_min": 4
+  },
+  "odd_weight_count_is_0_or_half": true,
+  "coset_ceilings_at_34": [
+   7,
+   10,
+   12
+  ],
+  "holds": true
+ },
+ "5_answer2_part1": {
+  "lemmas": {
+   "codes": 3897,
+   "intersecting": 1407,
+   "d_ge_k": true,
+   "max_wt_le": true,
+   "window_implies_intersecting": true
+  },
+  "griesmer_11_11": 29,
+  "B3_bounds": [
+   45,
+   22
+  ],
+  "holds": true
+ },
+ "6_doubly_even": {
+  "table_matches": true,
+  "solution_and_contradiction": true
+ },
+ "7_lp_barrier": {
+  "total": 4096,
+  "B0": "1",
+  "B1": "0",
+  "B2": "0",
+  "B3": "23/16",
+  "all_nonnegative": true,
+  "positive_from_3_to_31": true,
+  "symmetric": true,
+  "listed_K12": [
+   1,
+   10,
+   33,
+   0,
+   -264,
+   -528,
+   440,
+   1980
+  ],
+  "listed_K16": [
+   1,
+   2,
+   -15,
+   -32,
+   104,
+   240,
+   -440,
+   1260
+  ],
+  "holds": true
+ },
+ "8_integral_dual_search": {
+  "weights 12..23": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "solution": {
+    "0": 1,
+    "12": 510,
+    "13": 128,
+    "15": 384,
+    "16": 879,
+    "17": 384,
+    "18": 400,
+    "19": 896,
+    "20": 146,
+    "22": 112,
+    "23": 256
+   },
+   "exact_check": {
+    "integral": true,
+    "nonnegative": true,
+    "B1": "0",
+    "B2": "0",
+    "B3": "0",
+    "total": 4096,
+    "weights_in_window": true
+   }
+  },
+  "weights 12..23, B3 <= 45 (Griesmer, self-contained)": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "solution": {
+    "0": 1,
+    "12": 510,
+    "13": 128,
+    "15": 384,
+    "16": 879,
+    "17": 384,
+    "18": 400,
+    "19": 896,
+    "20": 146,
+    "22": 112,
+    "23": 256
+   },
+   "exact_check": {
+    "integral": true,
+    "nonnegative": true,
+    "B1": "0",
+    "B2": "0",
+    "B3": "0",
+    "total": 4096,
+    "weights_in_window": true
+   }
+  },
+  "weights 12..23, B3 <= 22 (with the survey's m(11, 2) >= 31)": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "solution": {
+    "0": 1,
+    "12": 510,
+    "13": 128,
+    "15": 384,
+    "16": 879,
+    "17": 384,
+    "18": 400,
+    "19": 896,
+    "20": 146,
+    "22": 112,
+    "23": 256
+   },
+   "exact_check": {
+    "integral": true,
+    "nonnegative": true,
+    "B1": "0",
+    "B2": "0",
+    "B3": "0",
+    "total": 4096,
+    "weights_in_window": true
+   }
+  },
+  "even weights 12..22, B3 <= 22": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "solution": {
+    "0": 1,
+    "12": 686,
+    "14": 64,
+    "16": 975,
+    "18": 1808,
+    "20": 2,
+    "22": 560
+   },
+   "exact_check": {
+    "integral": true,
+    "nonnegative": true,
+    "B1": "0",
+    "B2": "0",
+    "B3": "7",
+    "total": 4096,
+    "weights_in_window": true
+   }
+  }
+ }
+}

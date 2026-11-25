@@ -96,3 +96,47 @@ their ideas, credited by title.
 **Our order:** 1, then 2, then 3, with 4 as a collaborator brief. Item 2 is
 the change to take through the first engineering checkpoint (2026-12-01):
 measured, built, checked under the eight-salt gate, and decided.
+
+## Item 2, first measurement: where the 41,000 Toffolis are (2026-11-25)
+
+The Kaggle run "Involute dqi compare" (`tools/kaggle/dqi_compare.py` at
+9587f0e; reduced record `evidence/runs/dqi-compare.json`) read three
+decoders as data. It found each by its SHA-256, profiled it along its
+instructions with `tools/dqi_profile.py`, and ran the official verifier at
+the default salt.
+
+| Decoder | Qubits | Instructions | Toffoli-like, unconditioned | Conditioned | Mean Toffolis (verifier) | Value errors | Cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The portfolio's (our rebuild) | 890 | 93.1 M | 308,328 | 51,269 | 356,981 | 0 | 3.368 × 10¹¹ |
+| The public `4b572141` | 900 | 68.4 M | 267,942 | 51,030 | 316,131 | 0 | 3.050 × 10¹¹ |
+| The same with ten rewrites (`6f78ecdd`) | 900 | 68.4 M | 267,934 | 51,028 | 316,123 | 4 | 3.097 × 10¹¹ |
+
+**Split at the scan** (the run of bins where conditioned gates dominate,
+`dqi_profile.phases`):
+
+| Phase | Portfolio: Toffolis (HMR) | Public: Toffolis (HMR) | Difference |
+|---|---:|---:|---:|
+| Before the scan (forward) | 147,874 + 20 conditioned (11,970) | 126,759 + 107 conditioned (15,854) | 21,028 |
+| The scan (conditioned) | 45,834 (42,320) | 44,176 (40,160) | 1,658 |
+| After the scan (backward) | 160,454 + 5,415 conditioned (17,783) | 141,183 + 6,747 conditioned (24,618) | 17,939 |
+
+What it shows:
+- **The saving is in what is computed before the scan and undone after
+  it,** about half each way. The scan costs about the same in both. The
+  three differences add up to the static gap, 40,625; the verifier's mean
+  gap is 40,850, since conditioned gates run only on some shots.
+- **The public decoder measures more** in those two parts: 3,884 more
+  measurements forward and 6,835 more backward. That fits measurement-based
+  clean-up taking the place of Toffolis, but it is not yet shown.
+- **Which part saves,** the key equation (54% of the portfolio's
+  decoder) or the converter (31%), is not settled by this profile. The
+  public file names no internal registers, so its parts can only be told
+  apart by their pattern. The next run maps Toffolis to qubit groups (the
+  70 syndrome registers and the work qubits) bin by bin, for both
+  decoders.
+- **The ten rewrites are a loss at an unknown salt.** They save 8 Toffolis
+  a shot (0.003%). At the default salt they cost 4 value errors, which
+  raise the repetition factor from 1.1913 to 1.2095 (+1.5% on the cost).
+  The notebook that ships them reports value errors at eight of ten salts.
+  Approximate rewrites of this kind are therefore not for our track,
+  where the final entries must hold at a salt nobody knows.

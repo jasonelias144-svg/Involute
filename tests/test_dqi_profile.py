@@ -55,3 +55,44 @@ def test_unbalanced_blocks_are_refused():
         P.profile(["PUSH_CONDITION if b0", "X q0"])
     with pytest.raises(ValueError):
         P.profile(["X q0", "POP_CONDITION"])
+
+
+def _bins(spec):
+    return {"bins": [{"toffoli": t, "toffoli_conditioned": c, "hmr": h, "instructions": 10} for t, c, h in spec]}
+
+
+def test_phases_split_at_the_scan():
+    spec = [(0, 0, 0)] * 3 + [(500, 0, 5)] * 4 + [(0, 900, 800)] * 3 + [(10, 0, 0)] + [(0, 700, 600)] + [(400, 50, 9)] * 5
+    ph = P.phases(_bins(spec))
+    assert ph["setup"]["bins"] == [0, 2] and ph["setup"]["toffoli"] == 0
+    assert ph["forward"]["bins"] == [3, 6] and ph["forward"]["toffoli"] == 2000
+    assert ph["scan"]["bins"] == [7, 11] and ph["scan"]["toffoli_conditioned"] == 3400   # a one-bin gap is bridged
+    assert ph["backward"]["bins"] == [12, 16] and ph["backward"]["toffoli"] == 2000
+    total = sum(sum(r[k] for k in ("toffoli", "toffoli_conditioned")) for r in _bins(spec)["bins"])
+    assert sum(v["toffoli"] + v["toffoli_conditioned"] for v in ph.values()) == total
+
+
+def test_phases_need_a_scan():
+    with pytest.raises(ValueError):
+        P.phases(_bins([(5, 0, 0)] * 10))
+
+
+def test_heat_groups_by_register_and_by_tens():
+    lines = TEXT.splitlines() + ["CCX q0 q12 q13", "HMR q12 b1"]
+    h = P.heat(lines, P.profile(lines)["instructions"], bins=2)
+    assert h["groups"][0] == "syndrome"            # q0 is in the register named "syndrome"
+    t = [sum(r.get(g, 0) for r in h["toffoli"]) for g in h["groups"]]
+    by = dict(zip(h["groups"], t))
+    assert by["syndrome"] == 4                     # CCX, CCZ, CSWAP and the new CCX all touch q0
+    assert by["work:0"] == 3                       # q1..q4 (not in a register): CCX, CCZ, CSWAP, each once
+    assert by["work:10"] == 1                      # q12, q13: the new CCX, counted once
+    assert sum(sum(r.values()) for r in h["hmr"]) == 2
+
+
+def test_heat_checks_its_count_and_late_registers():
+    lines = TEXT.splitlines()
+    with pytest.raises(ValueError):
+        P.heat(lines, 5)
+    late = ["X q0", "APPEND_TO_REGISTER q0 r", "REGISTER r \"s\"", "CCX q0 q1 q2"]
+    h = P.heat(late, 2, bins=1)
+    assert h["registers_after_gates"] and h["toffoli"][0] == {"s": 1, "work:0": 1}

@@ -18,6 +18,7 @@ Everything is reported per bin of equal instruction counts, so that two
 circuits of different lengths can be laid side by side.
 
     python3 tools/dqi_profile.py CIRCUIT.kmx [BINS] > profile.json
+    python3 tools/dqi_profile.py reduce COMPARE.json > summary.json   (the run's report, reduced)
 """
 import json
 import sys
@@ -99,7 +100,116 @@ def profile(lines, bins=1000):
             "bins": rows}
 
 
+def heat(lines, n, bins=200, work_group=10):
+    """Toffoli-like gates and measurements per qubit group, bin by bin, in one
+    streaming pass; n is the number of kept instructions (profile()'s count).
+
+    A qubit's group is the named register it belongs to (APPEND_TO_REGISTER
+    qN r, then REGISTER r "name"); qubits in no register are grouped by tens
+    of their index ("work:840" holds 840 to 849). A gate is counted once in
+    each group it touches. Bins are of equal instruction counts, as in
+    profile(). If a register is named after a gate has used its qubits, that
+    gate was counted under "work" and registers_after_gates says so."""
+    bins = max(1, min(bins, n)) if n else 1
+    edge = [n * k // bins for k in range(bins + 1)]
+    pending, name_of, index = {}, {}, {}
+    rows_t = [dict() for _ in range(bins)]
+    rows_h = [dict() for _ in range(bins)]
+    late = False
+    i = b = 0
+
+    def group(q):
+        g = name_of.get(q) or f"work:{q - q % work_group}"
+        if g not in index:
+            index[g] = len(index)
+        return index[g]
+    for line in lines:
+        t = line.split()
+        if not t or t[0].startswith("#") or t[0] == "INFO_TAG":
+            continue
+        if t[0] == "APPEND_TO_REGISTER":
+            if len(t) == 3 and t[1].startswith("q"):
+                pending.setdefault(t[2], []).append(int(t[1][1:]))
+            continue
+        if t[0] == "REGISTER":
+            if len(t) >= 3:
+                late = late or (i > 0 and bool(pending.get(t[1])))
+                for q in pending.get(t[1], []):
+                    name_of[q] = " ".join(t[2:]).strip('"')
+            continue
+        if t[0] in ("PUSH_CONDITION", "POP_CONDITION"):
+            continue
+        if i >= n:
+            raise ValueError("more instructions than n")
+        while i >= edge[b + 1]:
+            b += 1
+        name = t[0]
+        if name in TOFFOLI_LIKE or name == "HMR":
+            body = t[1:-2] if (len(t) >= 3 and t[-2] == "if") else t[1:]
+            row = rows_t[b] if name != "HMR" else rows_h[b]
+            for g in {group(int(a[1:])) for a in body if a.startswith("q")}:
+                row[g] = row.get(g, 0) + 1
+        i += 1
+    if i != n:
+        raise ValueError(f"{i} instructions, not {n}")
+    groups = sorted(index, key=index.get)
+    return {"groups": groups, "bin_starts": edge[:-1], "registers_after_gates": late,
+            "toffoli": [{groups[g]: c for g, c in sorted(r.items())} for r in rows_t],
+            "hmr": [{groups[g]: c for g, c in sorted(r.items())} for r in rows_h]}
+
+
+def phases(prof):
+    """Split a decoder's profile at its scan: the longest run of bins where
+    conditioned Toffoli-like gates outnumber the others (gaps of up to two
+    bins allowed). Returns totals for the setup (before the first Toffoli),
+    the forward part, the scan and the backward part."""
+    B = prof["bins"]
+    cond = [i for i, r in enumerate(B) if r["toffoli_conditioned"] > 200 and r["toffoli_conditioned"] > r["toffoli"]]
+    if not cond:
+        raise ValueError("no scan found")
+    runs, cur = [], [cond[0]]
+    for i in cond[1:]:
+        if i - cur[-1] <= 3:
+            cur.append(i)
+        else:
+            runs.append(cur)
+            cur = [i]
+    runs.append(cur)
+    scan = max(runs, key=len)
+    first = next(i for i, r in enumerate(B) if r["toffoli"] + r["toffoli_conditioned"] > 0)
+
+    def total(lo, hi):
+        rows = B[lo:hi]
+        return {"bins": [lo, hi - 1], "toffoli": sum(r["toffoli"] for r in rows),
+                "toffoli_conditioned": sum(r["toffoli_conditioned"] for r in rows),
+                "hmr": sum(r["hmr"] for r in rows), "instructions": sum(r["instructions"] for r in rows)}
+    return {"setup": total(0, first), "forward": total(first, scan[0]), "scan": total(scan[0], scan[-1] + 1),
+            "backward": total(scan[-1] + 1, len(B))}
+
+
+def reduce_report(report):
+    """The compare run's report without per-qubit tables: hashes, verifier
+    results, instruction kinds, phases, and per-bin Toffoli and HMR counts."""
+    out = {"started": report.get("started"), "finished": report.get("finished"), "found": report.get("found"),
+           "missing": report.get("missing"), "decoders": {}}
+    for label, e in report["decoders"].items():
+        p = e["profile"]
+        out["decoders"][label] = {
+            "verifier": e.get("verifier"), "num_qubits": e.get("num_qubits"),
+            "instructions": p["instructions"], "kinds": p["kinds"], "toffoli_static": p["toffoli_static"],
+            "toffoli_conditioned_static": p["toffoli_conditioned_static"], "qubits_used": p["qubits_used"],
+            "peak_live": p["peak_live"], "peak_live_at": p["peak_live_at"], "phases": phases(p),
+            "bins_toffoli": [r["toffoli"] for r in p["bins"]],
+            "bins_toffoli_conditioned": [r["toffoli_conditioned"] for r in p["bins"]],
+            "bins_hmr": [r["hmr"] for r in p["bins"]]}
+    return out
+
+
 def main():
+    if sys.argv[1] == "reduce":
+        with open(sys.argv[2]) as f:
+            print(json.dumps(reduce_report(json.load(f)), indent=1))
+        return
     bins = int(sys.argv[2]) if len(sys.argv) > 2 else 1000
     with open(sys.argv[1]) as f:
         print(json.dumps(profile(f, bins)))

@@ -17,6 +17,11 @@ official verifier runs on it at the default salt. The public files are
 read here as data only: nothing of them is copied into a submission or
 into our repository.
 
+Settings for a rerun (one place each, so a launch can change them):
+VERIFY (False skips the verifier), HEAT_BINS (200 adds Toffoli-like gates and
+measurements per register group, bin by bin: dqi_profile.heat) and LABELS
+(the decoders to read).
+
 Output: /kaggle/working/compare.json.
 """
 import glob, hashlib, io, json, os, pathlib, sys, time, zipfile
@@ -33,6 +38,9 @@ assert hashlib.sha256(PROFILE_SRC.encode()).hexdigest() == PROFILE_SHA, "embedde
 prof = {"__name__": "dqi_profile"}
 exec(compile(PROFILE_SRC, "dqi_profile.py", "exec"), prof)
 
+VERIFY = True
+HEAT_BINS = 0
+LABELS = None   # None: all of WANT
 WANT = {  # label: SHA-256 (a prefix where only that is published)
     "portfolio": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
     "public_4b57": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
@@ -93,7 +101,7 @@ say("found:", {k: v[0] for k, v in found.items()}, "missing:", REPORT["missing"]
 # 2. Profile each, then the official verifier at the default salt.
 batches = max(1, vd.DEFAULT_NUM_SHOTS // vd.DEFAULT_BATCH_SIZE)
 spec = vd.ProblemSpecDQI.benchmark_instance(num_shots=batches * vd.DEFAULT_BATCH_SIZE)
-for label in WANT:
+for label in (LABELS or list(WANT)):
     if label not in found:
         continue
     where, fmt, data, sha = found[label]
@@ -104,7 +112,11 @@ for label in WANT:
     c.to_file(str(kmx), format="kmx")
     with open(kmx) as f:
         p = prof["profile"](f, 1000)
-    entry = {"num_qubits": c.num_qubits, "operation_statistics": {str(k): int(v) for k, v in c.operation_statistics().items()},
+    heat = None
+    if HEAT_BINS:
+        with open(kmx) as f:
+            heat = prof["heat"](f, p["instructions"], HEAT_BINS)
+    entry = {"heat": heat, "num_qubits": c.num_qubits, "operation_statistics": {str(k): int(v) for k, v in c.operation_statistics().items()},
              "profile": p}
     REPORT["decoders"][label] = entry
     save()
@@ -112,6 +124,8 @@ for label in WANT:
         "conditioned Toffoli-like; peak live", p["peak_live"])
     t = time.time()
     try:
+        if not VERIFY:
+            raise RuntimeError("verifier skipped (VERIFY = False)")
         r = vd.verify(c, spec, salt="")
         entry["verifier"] = {k: r.get(k) for k in ("status", "score", "num_qubits", "toffoli_count", "repetition_factor",
                                                  "value_errors", "phase_errors", "verified_shots")}

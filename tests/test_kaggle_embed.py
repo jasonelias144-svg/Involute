@@ -74,3 +74,21 @@ def test_portfolio_rebuild_carries_the_gate_unchanged():
     assert held["GATE_SRC"] == module
     assert held["GATE_SHA"] == hashlib.sha256(module.encode()).hexdigest()
     assert module.count("CANDIDATE = None") == 1
+
+
+def test_the_gate_runs_two_salts_or_eight():
+    module = (ROOT / "tools/kaggle/gate.py").read_text(encoding="utf-8")
+    assert module.count("EXTRA_SALTS = 0 ") == 1
+    lines = [l for l in module.splitlines() if l.startswith(("SALTS =", "SALTS +=", "EXTRA_SALTS ="))]
+    assert len(lines) == 3
+    for extra, n in ((0, 2), (6, 8)):
+        ns = {}
+        exec("\n".join(lines).replace("EXTRA_SALTS = 0 ", f"EXTRA_SALTS = {extra} "), ns)
+        assert len(ns["SALTS"]) == len(set(ns["SALTS"])) == n
+        assert ns["SALTS"][:2] == ["", "involute-gate-2026-11-23-second-salt"]
+
+
+def test_portfolio_rebuild_sets_the_gates_extra_salts():
+    src = (ROOT / "tools/kaggle/portfolio_rebuild.py").read_text(encoding="utf-8")
+    assert src.count("GATE_EXTRA_SALTS = 0 ") == 1
+    assert 'gate.replace("EXTRA_SALTS = 0 ", f"EXTRA_SALTS = {int(GATE_EXTRA_SALTS)} ", 1)' in src

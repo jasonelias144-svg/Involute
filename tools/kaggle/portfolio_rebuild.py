@@ -5,9 +5,10 @@ Portfolio" (version 17, Apache 2.0) from the generators it ships, with the
 rebuild commands its README gives, and checks every output against the
 dataset's own SHA256SUMS. Then it runs our gate (tools/kaggle/gate.py,
 embedded below and checked by its SHA-256) on the rebuilt files: the
-metric's file checks and the three official verifiers under two salts. The
-gate writes /kaggle/working/submission.zip; whether to submit it is decided
-afterwards, from gate_report.json.
+metric's file checks and the three official verifiers under two salts, or
+eight with GATE_EXTRA_SALTS = 6 (the gate's check for a final submission).
+The gate writes /kaggle/working/submission.zip; whether to submit it is
+decided afterwards, from gate_report.json.
 
 Kaggle unpacks the archives inside a dataset, and two of the generators
 expect theirs: the inverse square root's source archive (named in its
@@ -53,6 +54,8 @@ GATE_SRC = r'''@@SRC:tools/kaggle/gate.py@@'''
 GATE_SHA = "@@SHA256:tools/kaggle/gate.py@@"
 assert hashlib.sha256(GATE_SRC.encode()).hexdigest() == GATE_SHA, "embedded gate changed"
 assert GATE_SRC.count("CANDIDATE = None") == 1, "the gate no longer sets its candidate in one place"
+assert GATE_SRC.count("EXTRA_SALTS = 0 ") == 1, "the gate no longer sets its extra salts in one place"
+GATE_EXTRA_SALTS = 0   # 6 to run the gate under eight salts
 
 
 def say(*a):
@@ -271,5 +274,6 @@ say("REBUILD COMPLETE: all three tasks identical" if LOG["complete"] else "REBUI
 
 # 4. The gate, on whatever was rebuilt identically (anything missing comes from the sample).
 if os.environ.get("REBUILD_SKIP_GATE") != "1":
-    exec(compile(GATE_SRC.replace("CANDIDATE = None", f"CANDIDATE = {str(CAND)!r}", 1), "gate.py", "exec"),
-         {"__name__": "__main__"})
+    gate = GATE_SRC.replace("CANDIDATE = None", f"CANDIDATE = {str(CAND)!r}", 1)
+    gate = gate.replace("EXTRA_SALTS = 0 ", f"EXTRA_SALTS = {int(GATE_EXTRA_SALTS)} ", 1)
+    exec(compile(gate, "gate.py", "exec"), {"__name__": "__main__"})

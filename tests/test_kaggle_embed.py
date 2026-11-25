@@ -92,3 +92,17 @@ def test_portfolio_rebuild_sets_the_gates_extra_salts():
     src = (ROOT / "tools/kaggle/portfolio_rebuild.py").read_text(encoding="utf-8")
     assert src.count("GATE_EXTRA_SALTS = 0 ") == 1
     assert 'gate.replace("EXTRA_SALTS = 0 ", f"EXTRA_SALTS = {int(GATE_EXTRA_SALTS)} ", 1)' in src
+
+
+def test_dqi_compare_carries_the_profile_unchanged():
+    import ast
+    tool = "tools/dqi_profile.py"
+    run = subprocess.run([sys.executable, "tools/kaggle/embed.py", "tools/kaggle/dqi_compare.py", tool],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout
+    assert "@@" not in run
+    held = {node.targets[0].id: node.value.value for node in ast.parse(run).body
+            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in ("PROFILE_SRC", "PROFILE_SHA")}
+    module = (ROOT / tool).read_text(encoding="utf-8")
+    assert held["PROFILE_SRC"] == module
+    assert held["PROFILE_SHA"] == hashlib.sha256(module.encode()).hexdigest()

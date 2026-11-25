@@ -1,0 +1,28 @@
+{
+ "R62_code_bound": {
+  "griesmer_g(5,12)": 24,
+  "griesmer_g(6,12)": 25,
+  "no_[13,5,6]_code": "packet045-check.json (exhaustive)",
+  "residual_of_[25,6,12]": [
+   13,
+   5,
+   6
+  ]
+ },
+ "planted_instances_found": [
+  true,
+  true,
+  true
+ ],
+ "search": {
+  "X_passing_the_rank_filter": 588,
+  "length_11_algorithms_found": 0,
+  "matrices_rank_le1": 3970,
+  "matrices_rank_le2": 2546776
+ },
+ "shape": {
+  "all_have_gemini_shape": true,
+  "multiplicity_vectors_tried": 31824,
+  "valid": 7
+ }
+}

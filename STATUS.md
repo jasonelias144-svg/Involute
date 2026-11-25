@@ -483,6 +483,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's next answer checked here (R(3, 2) = 12, confirmed
+  by our exhaustive search, so a shared factor saves nothing in GF(8);
+  26 ≤ R(6, 2) ≤ 30) and their next file
+  (`docs/briefs/2026-11-25-7-brief-for-Gemini.md`).
+
 - 2026-11-25: Gemini's tower theorem checked here (with its step recipes,
   no chain of subfields inverts in GF(2¹²) below 66 by norms; ours is the
   unique cheapest; two corrections), a flip-graph search on the smallest shared-factor

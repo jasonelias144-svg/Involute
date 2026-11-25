@@ -22,3 +22,8 @@ python3 tools/flip_shared_factor.py 3 2 1 1500000 schoolbook
   d=3 m=2 seed=1 start=schoolbook (18 terms) steps=1500000: shortest found 12
 python3 tools/flip_shared_factor.py 3 2 2 1500000 schoolbook
   d=3 m=2 seed=2 start=schoolbook (18 terms) steps=1500000: shortest found 12
+
+# Added later the same day: a check on GF(16). The search does not find the known
+# mu_2(4) = 9 for one product, so it is too weak to say anything about R(4, 2).
+python3 tools/flip_shared_factor.py 4 1 1 1000000 schoolbook
+  d=4 m=1 seed=1 start=schoolbook (16 terms) steps=1000000: shortest found 10

@@ -1,0 +1,19 @@
+{
+ "griesmer_12_12": 31,
+ "code_34_12": {
+  "min_distance": 12,
+  "weights": [
+   12,
+   16,
+   20,
+   24,
+   28
+  ],
+  "contains_all_ones": false
+ },
+ "codes_8_4_4": {
+  "distinct_codes": 30,
+  "all_contain_all_ones": true,
+  "all_even_weight": true
+ }
+}

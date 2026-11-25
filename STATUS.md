@@ -472,6 +472,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's first bounded answer checked here (μ₂(12) ≥ 34 by
+  codes, so at most 8 products below our 42; the finite parts confirmed by
+  our own code) and their next file, a choice of three
+  (`docs/briefs/2026-11-25-3-brief-for-Gemini.md`). Their share link kept
+  every formula as LaTeX; read here by rendering it in a headless browser.
+
 - 2026-11-25: ChatGPT's packet 044 checked here (the packed synthesis chain
   does not compose; its repair costs one product more a step; closed, with
   our own count of how often it fails), the shared field module

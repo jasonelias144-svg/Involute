@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Forty-five files are byte-identical to the originals.
+Nothing here is competition data. Forty-six files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -59,6 +59,7 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `gates/05-dqi-a1-f6d536e7.json` | Gate report of submission 5 (58797193): our `dqi` design A1 | `36ea95ad89e2d2efc4f457baeea584e8b2ee74de0e436d3e6d1a19d683d87d97` | none: byte-identical to the original |
 | `gates/06-dqi-a1.1-25176a6b.json` | Gate report of submission 6 (58801095): our `dqi` design A1.1 | `5f48362dead98cc3d942e4c900b2eacf0d18835ff3d22c2b9abb1bde949975e3` | none: byte-identical to the original |
 | `gates/07-portfolio-582d0acb.json` | Gate report of submission 7 (58825842): the public portfolio rebuilt from its generators | `4f11d7d7093b419713d6f57f601884a07f6476f704167d3a4acb163896f8abb5` | none: byte-identical to the original |
+| `gates/portfolio-eight-salts-735d9320.json` | Gate report of Kaggle run "Involute portfolio eight salts" (2026-11-25, `tools/kaggle/portfolio_rebuild.py` at 9651bdd with `GATE_EXTRA_SALTS = 6`): the public portfolio rebuilt again from its generators (every output identical to the published file), and the gate under eight salts; all 100 file checks and all 24 verifications pass. Not submitted; its zip differs from submission 7's only in the archive's own metadata, the circuits being the same published files | `cea39f5d708d7b60bad3ea2e2ba917e2f2d8dbffe687dc8232c55af9cccef0b7` | none: byte-identical to the original |
 | `gates/portfolio-run1-partial-c9621c6f.json` | Gate report of "Involute portfolio rebuild 1" (partial: `invsqrt` stopped at stage 17); not submitted | `bc84bf11b0b480c7d18d00d1165f38c33f608a42d883018ff10f5eee18e01e85` | none: byte-identical to the original |
 | `runs/portfolio-rebuild-1.json` | Record of "Involute portfolio rebuild 1" | `aad7522e6017add95ad6ad6537afe5d40a470c50cfe7cc6c8c1b557b1e6aa250` | the public dataset owner's Kaggle handle replaced by `<dataset-owner>`; the generator's embedded copyright and credits notice (one string value) replaced by a placeholder |
 | `runs/portfolio-rebuild-2-dqi-build.json` | The `dqi` generator's build record, run 2 | `fd33dbd18a8d571735015ac446e74eb224e28c2687639f6bb6969a775aa0aa82` | none: byte-identical to the original |

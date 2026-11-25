@@ -1,0 +1,124 @@
+{
+ "1_small_codes": {
+  "8-subsets_without (control: these exist)": 15,
+  "9-subsets_of_F2^4_without_a_zero_3-sum": 0,
+  "[13,5,6]": "none: evidence/audits/packet045-check.json (exhaustive)",
+  "distinct_nonzero_columns_F2^3_F2^2": [
+   7,
+   3
+  ],
+  "griesmer": {
+   "g(4,6)": 12,
+   "g(5,5)": 12,
+   "g(5,6)": 13,
+   "g(6,12)": 25,
+   "g(6,13)": 28
+  },
+  "their_[13,5,6]_counts": {
+   "16*13": 208,
+   "20*C(6,2)+11*C(8,2)": 608,
+   "6*20+8*11": 208,
+   "8*C(13,2)": 624,
+   "A6,A8": [
+    20,
+    11
+   ]
+  }
+ },
+ "2_kloosterman": {
+  "GF(16)": {
+   "N_range": [
+    3,
+    6
+   ],
+   "identity_4N=q+1+S": true,
+   "max|S|": 7,
+   "weil_2sqrtq": 8
+  },
+  "GF(256)": {
+   "N_range": [
+    57,
+    72
+   ],
+   "identity_4N=q+1+S": true,
+   "max|S|": 31,
+   "weil_2sqrtq": 32
+  },
+  "GF(64)": {
+   "N_range": [
+    13,
+    20
+   ],
+   "identity_4N=q+1+S": true,
+   "max|S|": 15,
+   "weil_2sqrtq": 16
+  }
+ },
+ "3_real_[26,6,12]_codes": {
+  "codes_found": 145,
+  "has_coordinate_with_>=21": true,
+  "identity_ok": true,
+  "lemma1_condition_fails_somewhere": true,
+  "length_25_best_distance_found": 11,
+  "s_max": 18,
+  "weights_seen": [
+   12,
+   16,
+   20
+  ]
+ },
+ "4_length_27_code": {
+  "overlaps_W12_H": [
+   12
+  ],
+  "s": 36,
+  "weight_distribution": {
+   "12": 27,
+   "14": 27,
+   "18": 9
+  }
+ },
+ "5_counting": {
+  "26*12": 312,
+  "excess_26": 76,
+  "excess_27": 108,
+  "overlap_bound": [
+   13,
+   20
+  ],
+  "s<=": 19,
+  "s>=": 20,
+  "s>=_at_27": 18
+ },
+ "6_lemma1_at_27_sampled": {
+  "identifications_each": 50,
+  "max_passing_seen": 13,
+  "needed": 27,
+  "other_codes_found": 200,
+  "other_codes_passing_histogram": {
+   "0": 7848,
+   "1": 1081,
+   "2": 467,
+   "3": 228,
+   "4": 123,
+   "5": 84,
+   "6": 66,
+   "7": 43,
+   "8": 26,
+   "9": 18,
+   "10": 6,
+   "11": 5,
+   "12": 4,
+   "13": 1
+  },
+  "part4_code_20000_identifications": {
+   "0": 17413,
+   "1": 2506,
+   "2": 62,
+   "3": 15,
+   "4": 1,
+   "5": 3
+  },
+  "part4_code_standard_basis": 0
+ }
+}

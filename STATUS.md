@@ -483,6 +483,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's next answer checked here (27 ≤ R(6, 2) ≤ 30,
+  confirmed by our checks, among them 145 real [26, 6, ≥ 12] codes) and
+  their next file, which recommends μ₂(12) ≥ 35
+  (`docs/briefs/2026-11-25-11-brief-for-Gemini.md`); their record,
+  updated from a whole-window share, is kept privately.
+
 - 2026-11-25: ChatGPT's packet 048 checked here (no saving; a 76-gate
   local phase from one dual-number product, the converter's 17-word
   modular core priced, Cartier closed as a converter, a global norm

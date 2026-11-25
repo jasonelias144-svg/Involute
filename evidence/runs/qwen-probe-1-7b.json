@@ -1,0 +1,69 @@
+{
+ "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "download_s": 73,
+ "load_s": 124,
+ "rounds": [
+  {
+   "n": 3,
+   "round": 1,
+   "samples": 32,
+   "valid": 1,
+   "valid_counts": [
+    9
+   ],
+   "best_after": 9,
+   "tokens": 5749,
+   "seconds": 31.4,
+   "tok_per_s": 183.2
+  },
+  {
+   "n": 3,
+   "round": 2,
+   "samples": 32,
+   "valid": 1,
+   "valid_counts": [
+    10
+   ],
+   "best_after": 9,
+   "tokens": 6733,
+   "seconds": 34.6,
+   "tok_per_s": 194.5
+  },
+  {
+   "n": 4,
+   "round": 1,
+   "samples": 32,
+   "valid": 6,
+   "valid_counts": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    19
+   ],
+   "best_after": 16,
+   "tokens": 10406,
+   "seconds": 53.7,
+   "tok_per_s": 193.9
+  },
+  {
+   "n": 4,
+   "round": 2,
+   "samples": 32,
+   "valid": 5,
+   "valid_counts": [
+    16,
+    16,
+    16,
+    16,
+    20
+   ],
+   "best_after": 16,
+   "tokens": 11571,
+   "seconds": 50.9,
+   "tok_per_s": 227.4
+  }
+ ],
+ "overall_tok_per_s": 202.0
+}

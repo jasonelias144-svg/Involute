@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Thirty-eight files are byte-identical to the originals.
+Nothing here is competition data. Forty files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -59,6 +59,8 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `runs/portfolio-rebuild-2-dqi-build.json` | The `dqi` generator's build record, run 2 | `fd33dbd18a8d571735015ac446e74eb224e28c2687639f6bb6969a775aa0aa82` | none: byte-identical to the original |
 | `runs/portfolio-rebuild-2-invsqrt-receipt.json` | The `invsqrt` generator's build receipt, run 2 | `9a253718c754d308bb37a5027944ff5e025f6755e88e539d81c00bdc9434d272` | none: byte-identical to the original |
 | `runs/portfolio-rebuild-2.json` | Record of "Involute portfolio rebuild 2" (`complete: true`) | `6bac0189f4c13abb2af24027d62cfb80199ecab023c6afcd94b94e7961da17e1` | the public dataset owner's Kaggle handle replaced by `<dataset-owner>`; the generator's embedded copyright and credits notice (one string value) replaced by a placeholder |
+| `runs/qwen-probe-1-7b.json` | Qwen2.5-Coder probe, run 1 ("Involute Qwen probe", 2026-11-25): the 7B model's speed and its answers' validity and size on bilinear multiplication in GF(8) and GF(16) | `f1cfa50ee80c44c1d6f24fb754713fa0cd587baea0f57d7e3a947425d9f6a913` | none: byte-identical to the original |
+| `runs/qwen-probe-2.json` | Qwen2.5-Coder probe, run 2 ("Involute Qwen probe 2", 2026-11-25): the same for the 14B and 32B models (4-bit AWQ), with the vLLM install record | `9c9310e8cef5e766ffc666e883cb650da5001dea65a1116957b9dfd639358d92` | none: byte-identical to the original |
 | `runs/stage3-dqi-qubits.json` | Per-qubit use of the 50 qubits beyond the syndromes, by stage, from the run's `profile.npz` ("Involute stage 3 dqi trace") | `ed5cd342b6884ca69155077b77e33a08c2d1407fa1dc40937fe36ae6fa418b6d` | not a copy: drawn from `profile.npz` (2.0 MB, kept with the Kaggle run's output) |
 | `runs/stage3-dqi-stage-events.jsonl` | The 14 stage lines of the portfolio's `dqi` generator, as our wrapper saw and tagged them ("Involute stage 3 dqi trace", 2026-11-24) | `d2c91031fd5055328e4fe3ccab2d73fa824f6e9a88ab2b8ac9c31701523b8f97` | none: byte-identical to the original |
 | `runs/stage3-dqi-trace.json` | Record of "Involute stage 3 dqi trace": the identity checks and the Toffolis between stage lines (its field `conditioned` counts only Toffolis with an inline `if` guard, not those inside `PUSH_CONDITION` blocks) | `7e8bc3f4db8d462f1959e90446e41045bb7414c699525be32af15f10b6fdcef7` | the published circuit's register lists (4,165 registers, key `registers`) replaced by a one-line summary of them under the key `registers_summary`, checked against them by script, and a final newline added; nothing else changed |

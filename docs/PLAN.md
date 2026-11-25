@@ -267,7 +267,10 @@ Theorem 19), DeepSeek on `dfthcsos` numerics (fitting and rounding).
   - the Qwen2.5-Coder probe, speed and skill by model size: about 1;
   - `dfthcsos` fit 3a, started now rather than after the renewal: 5 to 6;
   - a search with Qwen2.5-Coder on the `dqi` pair query, every candidate
-    verified: about 10;
+    verified: about 10. Dropped on 2026-11-25 after the probe: no model
+    size found even Karatsuba (`docs/LEDGER.md`). These hours go to the
+    `dfthcsos` fits that follow 3a, and to any Kaggle runs the
+    `docs/contexts/` questions need;
   - a reserve for reruns, or for whichever of these is paying: about 5.
 - Kaggle's AI quota: $10 a day and $100 a month, for Kaggle's Community
   Benchmarks. Not used: the founder decided on 2026-11-25 that the only

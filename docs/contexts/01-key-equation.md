@@ -284,6 +284,7 @@ show the confluent machinery working.
 
 ## Where this note stopped
 
-At the time box, about two hours, with questions 1 to 4 open. Next on the
-dial is question 1. Next in `docs/contexts/` is object 2, products in
-GF(2¹²) and its extensions.
+Well inside the time box: about 20 minutes of reading the saved source and
+checking, plus the writing. Questions 1 to 4 are open. Next on the dial is
+question 1. Next in `docs/contexts/` is object 2, products in GF(2¹²) and
+its extensions.

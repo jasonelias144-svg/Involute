@@ -522,6 +522,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's answer to brief -13 checked here (`tools/check_gemini_towers42.py`): no GF(2¹²) algorithm of length 41 or less in the subfield towers or among Chudnovsky-type algorithms with non-special divisors, over F₂ or through F₄; every part holds, and both 42-term constructions were built and checked; the open door is 12 ≤ μ₄(6) ≤ 14 (39 binary products at 13); Gemini's next brief (`docs/briefs/2026-11-25-14-brief-for-Gemini.md`) asks for μ₄(6) ≥ 13.
+
 - 2026-11-25: Gemini's answers on μ₂(12) ≥ 35 checked here (`tools/check_gemini_mu12.py`): every part holds, the goal is still a conjecture; integral dual counts do not settle it either (ours); the survey's μ₂^sym(12) ≤ 42 is the decoder's length; Gemini's next brief (`docs/briefs/2026-11-25-13-brief-for-Gemini.md`) asks first for a length-41 algorithm.
 
 - 2026-11-25: the main objects, seen elsewhere (`docs/contexts/`, the

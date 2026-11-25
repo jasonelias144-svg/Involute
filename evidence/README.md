@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Twenty-nine files are byte-identical to the originals.
+Nothing here is competition data. Thirty-one files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -31,6 +31,8 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `audits/gemini-q1-check.json` | Our check of Gemini's answer to Question 1 of brief 2026-11-25 (2), the output of `tools/check_gemini_q1.py` (2026-11-25) | `ab6fe183e88b01275f4d61cd71adf4539f2d89e0e009ba5d02ef810215ff1b28` | none: byte-identical to the original |
 | `audits/gemini-trace-check.json` | Our check of Gemini's theorem on the derivatives of Tr(βx⁻¹), answer (b) to brief 2026-11-25 (3); the output of `tools/check_gemini_trace.py` (2026-11-25) | `9302757a455cd4a7a96e5f382e44bc6642923dadb2f9eeada478887abaa4a342` | none: byte-identical to the original |
 | `audits/packet045-check.json` | Our check of ChatGPT's packet 045, the output of `tools/check_packet045.py` (2026-11-25) | `f9c001d856173e49beffc78d5647079a7033fd1211d8312c9bf78a5a5577a67c` | none: byte-identical to the original |
+| `audits/gemini-towers-check.json` | Our check of Gemini's theorem on inversion through towers of subfields, answer (a) to brief 2026-11-25 (4); the output of `tools/check_gemini_towers.py` (2026-11-25) | `4aec437450a49d1d57441a1f8d72d93878844116b61d009746b8c7be4a740323` | none: byte-identical to the original |
+| `audits/shared-factor-search.txt` | Our flip-graph search for one factor in GF(8) times two (`tools/flip_shared_factor.py`): the commands and their results, nothing below 12 (2026-11-25) | `30489427cc162e2f7792f940deb124fd9bad0aa92b0956ba9d937233e482938e` | none: byte-identical to the original |
 | `audits/lean/ComplementCarry.lean` | Lean proofs for register items 1 and 2 | `18ebcd0415ceb136ce3bb4d2afd190c1ca0f06e4315696dcf9be096224962736` | none: byte-identical to the original |
 | `audits/lean/GeminiInvsqrt.lean` | Lean proofs for register items 5 to 7 | `ef73526f149cdaebb765b544088fe20a9073954e90a1aba8bb817bc32ffea8bb` | none: byte-identical to the original |
 | `audits/newton_feistel.py` | The exhaustive check for register item 3 | `bba9621438d7574d5dd1995b433bc4e5f2a82dd6a9b356d9c50fe8cc0dc94063` | none: byte-identical to the original |

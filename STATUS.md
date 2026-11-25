@@ -483,6 +483,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's tower theorem checked here (with its step recipes,
+  no chain of subfields inverts in GF(2¹²) below 66 by norms; ours is the
+  unique cheapest; two corrections), a flip-graph search on the smallest shared-factor
+  case (nothing below 12), and their next file
+  (`docs/briefs/2026-11-25-6-brief-for-Gemini.md`).
+
 - 2026-11-25: ChatGPT's packet 045 checked here (34 ≤ μ₂(12) ≤ 42 stands;
   curve interpolation cannot beat 42; division schedules trade gates for
   qubits; no saving; their correction of our wording accepted) and the

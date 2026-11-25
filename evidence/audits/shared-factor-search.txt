@@ -1,0 +1,24 @@
+# Flip-graph search: one factor in GF(2^d), m products (2026-11-25, Claude)
+#
+# Each line: the command, then its last line of output. Seeds fixed, so every run
+# reproduces exactly (Python's random.Random). Finding nothing below a length is
+# evidence, not proof. The first two runs are checks of the search itself: it
+# reaches the known minima 6 = 3m for d = 2, m = 2 (the Griesmer bound) and
+# 6 = mu_2(3) for one product in GF(8), from the schoolbook form.
+
+python3 tools/flip_shared_factor.py 2 2 1 300000 schoolbook
+  d=2 m=2 seed=1 start=schoolbook (8 terms) steps=300000: shortest found 6
+python3 tools/flip_shared_factor.py 3 1 1 300000 schoolbook
+  d=3 m=1 seed=1 start=schoolbook (9 terms) steps=300000: shortest found 6
+python3 tools/flip_shared_factor.py 3 2 1 3000000 karatsuba
+  d=3 m=2 seed=1 start=karatsuba (12 terms) steps=3000000: shortest found 12
+python3 tools/flip_shared_factor.py 3 2 2 3000000 karatsuba
+  d=3 m=2 seed=2 start=karatsuba (12 terms) steps=3000000: shortest found 12
+python3 tools/flip_shared_factor.py 3 2 3 3000000 karatsuba
+  d=3 m=2 seed=3 start=karatsuba (12 terms) steps=3000000: shortest found 12
+python3 tools/flip_shared_factor.py 3 2 4 3000000 karatsuba
+  d=3 m=2 seed=4 start=karatsuba (12 terms) steps=3000000: shortest found 12
+python3 tools/flip_shared_factor.py 3 2 1 1500000 schoolbook
+  d=3 m=2 seed=1 start=schoolbook (18 terms) steps=1500000: shortest found 12
+python3 tools/flip_shared_factor.py 3 2 2 1500000 schoolbook
+  d=3 m=2 seed=2 start=schoolbook (18 terms) steps=1500000: shortest found 12

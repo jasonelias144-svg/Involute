@@ -178,6 +178,10 @@ in our own words:
 - What is left in this step is the division in GF(2²⁴), about 11,000
   Toffolis over the decoder (3%). A cheaper exact way to recover
   P = R/S in GF(2²⁴), consuming R, would save there.
+- A packed replacement for the whole chain was tried and closed
+  (ChatGPT's packets 043 and 044, checked here): the packed step does not
+  compose, and its repair costs one product more a step than the public
+  one (`docs/LEDGER.md`, 2026-11-25).
 - Keeping the heads instead would cost 24 qubits each, far more on the
   score than it saves.
 

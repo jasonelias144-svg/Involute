@@ -15,6 +15,9 @@ people's articles. Each is freely available at the link given.
 | 0 | Khattar, Rubin, Gidney, Broughton, Low & Babbush (2026). Leveraging verifiable structure in quantum circuits to find more efficient compilations with agentic AI. arXiv:2610.23832 | all three | CC BY 4.0 | `agentic-compilation-2026.md` |
 | 6 | Gu, Kemeny, Yelin & Lukin (2026). Discovering state-of-the-art quantum circuits with large language models. arXiv:2610.22367 | all three | CC BY-NC-SA 4.0 | `llm-circuits-2026.md` |
 
+Papers given to our collaborators, one with each brief, are logged
+separately in `reading-log.md`.
+
 Each note gives: what the paper does, what bears on our task, numbers to
 check against, and open questions. Claims are the papers'; our readings
 are labelled **Our reading**.

@@ -483,6 +483,13 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: ChatGPT's packet 048 checked here (no saving; a 76-gate
+  local phase from one dual-number product, the converter's 17-word
+  modular core priced, Cartier closed as a converter, a global norm
+  identity; every finite claim we rebuilt holds), and their brief
+  `docs/briefs/2026-11-25-10-brief-for-ChatGPT.md`, which replaces -9
+  (not sent). Their record, updated, is kept privately.
+
 - 2026-11-25: ChatGPT's packets 046 and 047 checked here (no saving; the
   first-Euclid shortcuts refuted, the converter an exact Bézout/Hankel
   operator, the 64-against-12 degree separation, a 79-gate controlled

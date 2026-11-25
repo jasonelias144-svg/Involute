@@ -5,7 +5,7 @@ scratch space of the session that made them, which a cloud machine deletes when 
 reclaimed (`docs/paper/QUESTIONS.md`, "How the data is kept"). Large outputs, such as
 circuit files and fitted arrays, stay on Kaggle; the ledger names the run.
 
-Nothing here is competition data. Thirty-four files are byte-identical to the originals.
+Nothing here is competition data. Thirty-five files are byte-identical to the originals.
 In two (`runs/stage3-dqi-trace.json` and `runs/stage4-dqi-trace.json`), a long list was
 replaced by its summary, as their rows say. Three (`runs/stage3-dqi-qubits.json`,
 `runs/stage4-dqi-calls.jsonl` and `runs/stage4-dqi-parts.json`) are drawn from larger
@@ -36,6 +36,7 @@ The register's ideas are Gemini's; its statements, checks and proofs are ours.
 | `audits/gemini-shared-check.json` | Our check of Gemini's theorem R(3, 2) = 12, answer (a) to brief 2026-11-25 (6): the forced code shape and an exhaustive search for length 11; the output of `tools/check_gemini_shared.py` (2026-11-25) | `30f076c26f0c974b6ded9e53cbe1de6fce434c3f74e2ac8a2961e7a3a8493aaf` | none: byte-identical to the original |
 | `audits/gemini-gf16-check.json` | Our check of Gemini's theorem 17 ≤ R(4, 2) ≤ 18, answer (a) to brief 2026-11-25 (7): Lemma 1 on four real algorithms, Lemma 2 on every pair of forms, every shape of length 15 and 16, the barrier at 17, and the same overlap in GF(64); the output of `tools/check_gemini_gf16.py` (2026-11-25) | `cf4580e4296b24e6d85dadd75e6a19de10455c50d0cfb03e064f4710c72e3d2b` | none: byte-identical to the original |
 | `audits/packets046-047-check.json` | Our check of ChatGPT's packets 046 (the structural converter) and 047 (phase coordinates, a controlled inverse): the GF(8) population of 13,083 patterns, the Frobenius, Cartier and Bézout/Hankel identities, the degree lemma for w = 1 to 128, repetition codes, every GF(8) radius-2 mask, the coefficient identity, whole truth tables for the degree bound, the degree-12 witness, the cubic counterexample and the five-AND inverse; the output of `tools/check_packets046_047.py` (2026-11-25) | `257ae0e82870afdffb352f9d6da85021b5c4929057cee0a78be1d941bdfe7c2b` | none: byte-identical to the original |
+| `audits/packet048-check.json` | Our check of ChatGPT's packet 048 (norm derivatives and the modular bottleneck): the dual-number algebra and a 42-AND product on every basis pair, the tower descent of the phase on 49,140 cases, the J-slice ranks, the Bézout, modular and fused identities, Cartier fixing σ′, the global norm identity on 60 GF(16) locators and their GF(4) example; the output of `tools/check_packet048.py` (2026-11-25) | `5bca24b83d2bd0421b81410a1b835b8f50ab6938dc81fc0b24d9581cf9e5c994` | none: byte-identical to the original |
 | `audits/lean/ComplementCarry.lean` | Lean proofs for register items 1 and 2 | `18ebcd0415ceb136ce3bb4d2afd190c1ca0f06e4315696dcf9be096224962736` | none: byte-identical to the original |
 | `audits/lean/GeminiInvsqrt.lean` | Lean proofs for register items 5 to 7 | `ef73526f149cdaebb765b544088fe20a9073954e90a1aba8bb817bc32ffea8bb` | none: byte-identical to the original |
 | `audits/newton_feistel.py` | The exhaustive check for register item 3 | `bba9621438d7574d5dd1995b433bc4e5f2a82dd6a9b356d9c50fe8cc0dc94063` | none: byte-identical to the original |

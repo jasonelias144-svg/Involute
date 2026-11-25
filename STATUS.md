@@ -239,6 +239,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on results that close an avenue: "Deepening of
+  understanding is an investment worth making, even if we find nothing, we
+  gain by looking, by searching, by investigating, by making the attempt.
+  No save is fine. Each time we rule out one possible avenue, we gain a
+  clearer picture of the whole territory."
+
 - 2026-11-25, founder, on pace: "it takes ChatGPT much longer to reply
   for each turn. That is fine, it means work is being done, but it also
   means we should plan for a few Gemini cycles for every one ChatGPT

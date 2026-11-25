@@ -335,16 +335,20 @@ construction checked on samples).
   | Layout | Queries | Products in K | Toffolis (× 42) |
   |---|---:|---:|---:|
   | Multiplicity 1, the decoder's form (3 a query) | 528 | 1,584 | 66,528 |
-  | Multiplicity 2, the decoder: 210 pair queries (measured) and 45 single queries (3 each, our estimate) | 255 | about 1,025 | about 43,050 |
-  | Multiplicity 2, projective jets (8 a query) | 255 | 1,815 | 76,230 |
+  | Multiplicity 2, the decoder: 210 pair queries and 45 single queries at 99 Toffolis (both measured; see question 4) | 255 | about 996 | 41,835 |
+  | Multiplicity 2, projective jets (8 a query; the same 45 single queries) | 255 | about 1,786 | 75,015 |
   | Multiplicity 3, projective jets (13 a query) | 165 | 2,145 | 90,090 |
 
-- **The ratio** is about 2.1 against the decoder, and about 1.2 like for
+- **One caveat on the first row.** The decoder's single queries cost 99,
+  less than one product in L (126), for a reason we have not read. If
+  every simple-knot query cost 99, multiplicity 1 would be 52,272: still
+  above the decoder's 41,835.
+- **The ratio** is about 2.15 against the decoder, and about 1.2 like for
   like (both with projective jets). Our prediction, 0.85 to 1.10, was
   wrong: multiplicity 3 loses.
 - **Local steps are not counted.** Triple knots need 11 nodes instead of
   18, each with three heads. Even free, those local steps could not close
-  a gap of 47,000 Toffolis.
+  a gap of 48,000 Toffolis.
 - **Not ruled out:** a cleverer coordinate for triple knots that we did
   not find.
 - **What it teaches.**
@@ -371,7 +375,8 @@ every call with a Toffoli).
 - **The early groups' local step** (7 groups) costs 780 Toffolis forward:
   - two inverses of 192 each (`inverse_deferred`), 384 in all: 49%;
   - 396 in other products.
-- **The three single queries** cost 99 each, so the group's fixed part is
+- **The three single queries** cost 99 each (the record's 99-Toffoli calls,
+  by our matching), so the group's fixed part is
   780 + 3 × 99 = 1,077, the stage-4 figure exactly.
 - **Two inverses per double node** is what our derivation says a double
   knot needs: one for the value's head, 1/N, and one for the derivative's,

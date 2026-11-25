@@ -483,6 +483,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: ChatGPT's packets 046 and 047 checked here (no saving; the
+  first-Euclid shortcuts refuted, the converter an exact Bézout/Hankel
+  operator, the 64-against-12 degree separation, a 79-gate controlled
+  quotient phase; every finite claim we rebuilt holds, their counts
+  exactly), our brief's mixed totals corrected (359,597 in our entry's
+  file; 316,000 is the public best's), and their next brief
+  (`docs/briefs/2026-11-25-9-brief-for-ChatGPT.md`). Their conversation
+  record is kept in the private records repository.
+
 - 2026-11-25: Gemini's next answer checked here (17 ≤ R(4, 2) ≤ 18,
   confirmed by our exhaustive check of every shape of length 15 and 16)
   and their next file, with the GF(64) overlap table

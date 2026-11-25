@@ -533,6 +533,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: engineering item 1 (`docs/analysis/engineering-1-public-best.md`): the public best (33.21180) rests on published circuit files in every task, so none of it can join our portfolio track; the gap (1.157 on the score) is `invsqrt` 1.059, `dfthcsos` 1.056, `dqi` 1.034; our order: an eight-salt gate, then `dqi`'s 41,000 Toffolis, then a loader compiler after the public layout, `invsqrt` as a collaborator brief.
+
 - 2026-11-25: our flip-graph search over F₄ for a 13-product algorithm for F_{4⁶} (`evidence/audits/f4-flip-search.txt`): calibrated (5, 8 and 11 terms at n = 3, 4, 5, against bounds 5, 8, 10), it found nothing below 14 in two 40-minute runs, and the F₂ walk nothing below 42; the walks' plus move replaced by Kauers and Moosbauer's (ours had been undone by the merge rule); every algorithm found checked by separate code (`tools/check_f4_algorithm.py`). The line is parked (`docs/PLAN.md`); Gemini's brief -14 holds the lower side.
 
 - 2026-11-25: ChatGPT's packet 050 checked here (`tools/check_packet050.py`): the 27-term Ψ block inside the 173-term query holds exactly, so a 26-term Ψ would give 172; no saving; one run of our own walk found nothing below 27, and the Ψ target is parked. The founder's turn to engineering recorded ("Decided"; `docs/PLAN.md`, "From mathematics to engineering").

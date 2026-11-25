@@ -28,8 +28,8 @@ estimate on day 1**; the bar will rise as other teams improve.
 
 Whatever the place, the write-up (decided by the founder, 2026-11-24:
 "The milestone of 2027-01-01", below) tells what one person with a small
-team of AIs and $150 a month did in 59 days, with every number verified
-and every failure kept (`docs/LEDGER.md`).
+team of AIs and $150 a month (about $335 from 2026-11-25) did in 59 days,
+with every number verified and every failure kept (`docs/LEDGER.md`).
 
 ## Where things stood on day 1
 

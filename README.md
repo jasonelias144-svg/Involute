@@ -36,10 +36,11 @@ others publish is in `docs/watch/`.
 
 ## Who
 
-One person and a small team of AIs, on $150 a month in AI apps and free
-compute: the founder decides what the project is for; Claude (technical
-lead) decides the code; ChatGPT, DeepSeek and Gemini contribute through
-the founder. Every contribution is credited in `docs/LEDGER.md`.
+One person and a small team of AIs, on $150 a month in AI apps (about
+$335 from 2026-11-25, `docs/LEDGER.md`) and free compute: the founder
+decides what the project is for; Claude (technical lead) decides the code;
+ChatGPT, DeepSeek and Gemini contribute through the founder. Every
+contribution is credited in `docs/LEDGER.md`.
 
 This repository follows the handbook at
 https://github.com/jasonelias144-svg/policy-handbook (`AGENTS.md`).

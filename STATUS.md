@@ -261,6 +261,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on the budget: "the auto-renew somehow reactivated" ChatGPT's
+  most expensive plan, which includes Codex; "Since the month is already paid for, we
+  might as well get the most of it. It does change the ChatGPT cost to $200/month, which
+  means we can no longer claim a $150/month budget. Now, with other changes too, to around
+  $335/month. For the record." Recorded in `docs/LEDGER.md` ("Resources"), the README,
+  `docs/PLAN.md` and the paper's question 1. The founder's idea: give ChatGPT in Codex
+  coding tasks, and assess how far its code works. Claude's proposal went to the founder
+  the same day; the setup waits on the founder's answer.
+
 - 2026-11-25, founder, on turning to engineering: "I also favor a pivot to
   engineering now, keeping our mathematical work in the background, it
   should help with the engineering design now, even if it didn't provide
@@ -532,6 +541,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: the budget recorded as changed: about $335 a month in AI apps from 2026-11-25 (ChatGPT's top plan, $200 a month with Codex, renewed itself), the founder's figures ("Decided", `docs/LEDGER.md`).
 
 - 2026-11-25: the portfolio under eight salts (Kaggle run "Involute portfolio eight salts", `evidence/gates/portfolio-eight-salts-735d9320.json`): rebuilt again from its generators, every file check and all 24 verifications pass; `dqi` has one value error in 102,400 at two of eight salts (+0.46% on its cost there), `invsqrt` and `dfthcsos` vary by less than 0.0002% and not at all. Evidence, not a guarantee: the private salt is none of these.
 

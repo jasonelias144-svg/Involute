@@ -1,0 +1,503 @@
+{
+ "part1": {
+  "cases": [
+   {
+    "d": 3,
+    "outer_field": 8,
+    "outer_degree": 4,
+    "winograd_equality": true,
+    "outer_mu": 7,
+    "inner_mu": 6,
+    "inner_source": "Griesmer g_2(3,3) = 6 and Karatsuba's 6 (here)",
+    "product": 42
+   },
+   {
+    "d": 4,
+    "outer_field": 16,
+    "outer_degree": 3,
+    "winograd_equality": true,
+    "outer_mu": 5,
+    "inner_mu": 9,
+    "inner_source": "the survey's Table 1, mu_2(4) = 9",
+    "product": 45
+   },
+   {
+    "d": 6,
+    "outer_field": 64,
+    "outer_degree": 2,
+    "winograd_equality": true,
+    "outer_mu": 3,
+    "inner_mu": 15,
+    "inner_source": "the survey's Table 1, mu_2(6) = 15",
+    "product": 45
+   },
+   {
+    "d": 2,
+    "outer_field": 4,
+    "outer_degree": 6,
+    "winograd_equality": false,
+    "outer_mu": "2m-1 = 11 is not reached; 12 <= mu_4(6) <= 14",
+    "inner_mu": 3,
+    "inner_source": "Karatsuba's 3",
+    "product": [
+     36,
+     42
+    ]
+   }
+  ],
+  "tower_8_4_built": {
+   "modulus_F8": 11,
+   "quartic": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "quartic_irreducible": true,
+   "outer_length": 7,
+   "outer_exact": true,
+   "inner_length": 6,
+   "inner_exact": true,
+   "length": 42,
+   "exact": true
+  },
+  "griesmer_g4_6_6": 12
+ },
+ "part2": {
+  "table": [
+   {
+    "d": 1,
+    "u": 2,
+    "dim": 2,
+    "gemini_bound": 3,
+    "alder_strassen": 3,
+    "walk_shortest": 3,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 3,
+    "consistent": true
+   },
+   {
+    "d": 1,
+    "u": 3,
+    "dim": 3,
+    "gemini_bound": 5,
+    "alder_strassen": 5,
+    "walk_shortest": 5,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 5,
+    "consistent": true
+   },
+   {
+    "d": 1,
+    "u": 4,
+    "dim": 4,
+    "gemini_bound": 7,
+    "alder_strassen": 7,
+    "walk_shortest": 8,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 8,
+    "consistent": true
+   },
+   {
+    "d": 2,
+    "u": 2,
+    "dim": 4,
+    "gemini_bound": 7,
+    "alder_strassen": 7,
+    "walk_shortest": 9,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 9,
+    "consistent": true
+   },
+   {
+    "d": 2,
+    "u": 3,
+    "dim": 6,
+    "gemini_bound": 11,
+    "alder_strassen": 11,
+    "walk_shortest": 15,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 15,
+    "consistent": true
+   },
+   {
+    "d": 3,
+    "u": 2,
+    "dim": 6,
+    "gemini_bound": 12,
+    "alder_strassen": 11,
+    "walk_shortest": 18,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 16,
+    "consistent": true
+   },
+   {
+    "d": 4,
+    "u": 2,
+    "dim": 8,
+    "gemini_bound": 17,
+    "alder_strassen": 15,
+    "walk_shortest": 29,
+    "walk_steps": 400000,
+    "rambaud_sym_upper": 24,
+    "consistent": true
+   }
+  ],
+  "reductions": {
+   "runs": 28,
+   "ok": 28,
+   "failures": [],
+   "starts_checked": 50,
+   "starts_valid": 50
+  },
+  "exhaustive": {
+   "algebra": "F2[t]/t^3",
+   "rank_at_most_4": false,
+   "algebra2": "F2[t]/t^2",
+   "rank_at_most_2": false
+  },
+  "griesmer_ge_2d": [
+   {
+    "d": 3,
+    "griesmer": 6,
+    "two_d": 6
+   },
+   {
+    "d": 4,
+    "griesmer": 8,
+    "two_d": 8
+   },
+   {
+    "d": 5,
+    "griesmer": 12,
+    "two_d": 10
+   },
+   {
+    "d": 6,
+    "griesmer": 14,
+    "two_d": 12
+   },
+   {
+    "d": 7,
+    "griesmer": 17,
+    "two_d": 14
+   },
+   {
+    "d": 8,
+    "griesmer": 19,
+    "two_d": 16
+   },
+   {
+    "d": 9,
+    "griesmer": 24,
+    "two_d": 18
+   },
+   {
+    "d": 10,
+    "griesmer": 26,
+    "two_d": 20
+   },
+   {
+    "d": 11,
+    "griesmer": 29,
+    "two_d": 22
+   },
+   {
+    "d": 12,
+    "griesmer": 31,
+    "two_d": 24
+   }
+  ],
+  "all_griesmer_ge_2d": true
+ },
+ "part3": {
+  "trig": {
+   "f1": {
+    "identity": true,
+    "q": 2,
+    "c0": "17",
+    "w": {
+     "1": "8",
+     "2": "8"
+    }
+   },
+   "f2": {
+    "identity": true,
+    "q": 2,
+    "c0": "15",
+    "w": {
+     "1": "18",
+     "2": "17/2",
+     "3": "3",
+     "4": "1/2"
+    }
+   },
+   "f3": {
+    "identity": true,
+    "q": 4,
+    "c0": "3/2",
+    "w": {
+     "1": "1",
+     "2": "1/8"
+    }
+   }
+  },
+  "explicit": {
+   "f1_B_coeffs": {
+    "1": "16",
+    "2": "16"
+   },
+   "f1_rhs": "34g + 64",
+   "f2_B_coeffs": {
+    "1": "30",
+    "2": "18",
+    "3": "9",
+    "4": "2"
+   },
+   "f2_rhs": "30g + 132",
+   "f3_B_coeffs": {
+    "1": "9/8",
+    "2": "1/4"
+   },
+   "f3_rhs": "3g + 57/8",
+   "B1_plus_B2_le_2g_plus_4_for_every_g_below": 400,
+   "f1_alone_enough_up_to_g": 7,
+   "f3_gives_8g_plus_19_over_3": true
+  },
+  "counting_selftest": {
+   "curves": 60,
+   "agree": 60
+  },
+  "curves": [
+   {
+    "base": "F2",
+    "genus": 1,
+    "smooth_models": 96,
+    "max_B1": 5,
+    "max_B1_plus_B2": 6,
+    "bound": 6,
+    "violations": 0,
+    "example": {
+     "h": [
+      1,
+      0,
+      0
+     ],
+     "f": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "B1": 3,
+     "B2": 3
+    }
+   },
+   {
+    "base": "F2",
+    "genus": 2,
+    "smooth_models": 768,
+    "max_B1": 6,
+    "max_B1_plus_B2": 7,
+    "bound": 8,
+    "violations": 0,
+    "example": {
+     "h": [
+      1,
+      0,
+      0,
+      0
+     ],
+     "f": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "B1": 5,
+     "B2": 2
+    }
+   },
+   {
+    "base": "F2",
+    "genus": 3,
+    "smooth_models": 6144,
+    "max_B1": 6,
+    "max_B1_plus_B2": 8,
+    "bound": 10,
+    "violations": 0,
+    "example": {
+     "h": [
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "f": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B1": 6,
+     "B2": 2
+    }
+   },
+   {
+    "base": "F2",
+    "genus": 4,
+    "smooth_models": 49152,
+    "max_B1": 6,
+    "max_B1_plus_B2": 8,
+    "bound": 12,
+    "violations": 0,
+    "example": {
+     "h": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "f": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "B1": 6,
+     "B2": 2
+    }
+   },
+   {
+    "base": "F4",
+    "genus": 1,
+    "models": "all",
+    "smooth_models": 46080,
+    "max_B1": 9,
+    "bound": "9",
+    "violations": 0,
+    "example": {
+     "h": [
+      0,
+      0,
+      1
+     ],
+     "f": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "B1": 9,
+     "B2": 0
+    }
+   },
+   {
+    "base": "F4",
+    "genus": 2,
+    "models": "sample",
+    "smooth_models": 28158,
+    "max_B1": 10,
+    "bound": "35/3",
+    "violations": 0,
+    "example": {
+     "h": [
+      7,
+      7,
+      7,
+      1
+     ],
+     "f": [
+      6,
+      6,
+      7,
+      7,
+      0,
+      0,
+      0
+     ],
+     "B1": 10,
+     "B2": 4
+    }
+   }
+  ],
+  "y2_plus_y_eq_x3_over_F4": {
+   "B1": 9,
+   "B2": 0,
+   "omega": 6
+  },
+  "P1_over_F2": {
+   "B1": 3,
+   "B2": 1
+  }
+ },
+ "part4": {
+  "F2_bound_is_42_for_every_g": true,
+  "F4_bound_identity": true,
+  "F4_min_at_g0": "40/3",
+  "per_place_inequality": true,
+  "clifford_ranges": {
+   "F2": true,
+   "F4": true
+  },
+  "p1_f4_built": {
+   "sextic": [
+    1,
+    0,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   "sextic_irreducible": true,
+   "degree2_places_used": [
+    [
+     2,
+     1,
+     1
+    ],
+    [
+     3,
+     1,
+     1
+    ],
+    [
+     1,
+     2,
+     1
+    ]
+   ],
+   "degree2_places_on_P1": 6,
+   "rational_places": 5,
+   "deg_G": 11,
+   "F4_products": 14,
+   "outer_exact": true,
+   "inner_length": 3,
+   "inner_exact": true,
+   "F2_length": 42,
+   "F2_exact": true
+  }
+ }
+}

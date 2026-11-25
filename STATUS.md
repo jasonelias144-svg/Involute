@@ -472,6 +472,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's theorem checked here (for n ≥ 5 no derivative of
+  Tr(βx⁻¹) is affine, so the inverse phase has full nullity; the
+  exceptions n = 2, 3, 4 match our computation made beforehand) and their
+  next file (`docs/briefs/2026-11-25-4-brief-for-Gemini.md`).
+
 - 2026-11-25: Gemini's first bounded answer checked here (μ₂(12) ≥ 34 by
   codes, so at most 8 products below our 42; the finite parts confirmed by
   our own code) and their next file, a choice of three

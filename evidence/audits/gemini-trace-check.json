@@ -1,0 +1,84 @@
+{
+ "classification": {
+  "counts": {
+   "2": {
+    "affine_derivatives": 3,
+    "only_a_equals_1": false
+   },
+   "3": {
+    "affine_derivatives": 7,
+    "only_a_equals_1": false
+   },
+   "4": {
+    "affine_derivatives": 1,
+    "only_a_equals_1": true
+   },
+   "5": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "6": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "7": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "8": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "9": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "10": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "11": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   },
+   "12": {
+    "affine_derivatives": 0,
+    "only_a_equals_1": false
+   }
+  },
+  "matches_gemini": true
+ },
+ "lemma2": {
+  "3": {
+   "a_values": 7,
+   "coefficients_each": 8,
+   "mismatches": 0
+  },
+  "4": {
+   "a_values": 15,
+   "coefficients_each": 16,
+   "mismatches": 0
+  },
+  "5": {
+   "a_values": 31,
+   "coefficients_each": 32,
+   "mismatches": 0
+  },
+  "6": {
+   "a_values": 63,
+   "coefficients_each": 64,
+   "mismatches": 0
+  },
+  "7": {
+   "a_values": 127,
+   "coefficients_each": 128,
+   "mismatches": 0
+  }
+ },
+ "explicit_derivatives": {
+  "n3_cases": 392,
+  "n3_mismatches": 0,
+  "n4_cases": 240,
+  "n4_mismatches": 0
+ }
+}

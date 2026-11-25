@@ -1,5 +1,6 @@
 """Design A's stages after the locator, traced: sigma normalised and omega in
 place agree with the classical model, and everything undoes cleanly."""
+import io
 import random
 
 import numpy as np
@@ -44,8 +45,14 @@ def test_normalise_and_omega_then_undo(inverse):
     reverse(b, L, deferred)
     b.x(L.sigma[0][0])
     b.x(L.tau[0][0])
-    ops = parse_lines(b.to_kmx().splitlines())
-    ops_mid = parse_lines(b.to_kmx().splitlines()[: len(b.to_kmx().splitlines()) - (len(b.lines) - mid)])
+    # CI's memory: parsing the 13 to 15 million lines twice, from lists of
+    # lines, took this test to 7.3 GB. parse_lines reads each line on its
+    # own, so the ops of the text cut before the last len(b.lines) - mid
+    # lines are a prefix of all the ops, and the text can be read as a
+    # stream. Both were checked equal to the old way on these circuits.
+    tail = len(parse_lines(b.lines[mid:]))
+    ops = parse_lines(io.StringIO(b.to_kmx()))
+    ops_mid = ops[: len(ops) - tail]
     rng = np.random.default_rng(5)
     for w in (3, 30, 35):
         s = batch_syndromes(gf, rng, w, 1)[0]

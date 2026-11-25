@@ -38,6 +38,13 @@ $ python3 flip_tensor.py start_f4.json f2_42_km_s1.json 1 2400
 start 42; best 42; 162,305,505 steps in 2,400 s (67,627 steps a second)
 The start is the 42-term list of check_gemini_towers42.chudnovsky_p1_f4(), compared term by term.
 
+And the F2 walk's own calibration at GF(64), rerun with the new plus (from a scratch copy whose code
+differs from tools/flip_tensor.py in docstrings only):
+$ python3 flip_tensor_km.py gf64_school.json gf64_km.json 1 120
+start 36; best 19 at 0.1 s; 12,482,641 steps in 120 s      -> 19, against mu_2(6) = 15
+So the new plus did not cure the F2 walk's stall at GF(64): over F2 the walk is weak at this size,
+and its silence at GF(4096) is weak evidence.
+
 4. Our separate check
 
 $ python3 tools/check_f4_algorithm.py evidence/runs/f4-n5-11-terms.json f4_n6_p1_s1.json f4_n6_p1_s2.json

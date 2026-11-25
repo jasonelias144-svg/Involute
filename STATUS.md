@@ -47,8 +47,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   GF(2²⁴); four questions with predictions committed (`docs/paper/QUESTIONS.md`).
   Answered the same morning: the double-knot step is the confluent step
   with a shifted derivative (the decoder's trick); triple knots cost more;
-  a superfast elimination needs far more qubits than it repays. Open:
-  question 4 (a tagged Kaggle run). Next: object 2
+  a superfast elimination needs far more qubits than it repays; a double
+  node's local step is half divisions (two inverses, 384 of 780). Next:
+  object 2
 - Claude: **the portfolio track** (the founder, 2026-11-24: start from
   the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from

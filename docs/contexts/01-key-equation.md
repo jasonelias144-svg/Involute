@@ -36,6 +36,9 @@ undone, the key equation is 195,788 Toffolis, 54% of the decoder
   - triple knots cost more;
   - a superfast elimination needs far more qubits than it could repay.
 
+  The fourth is partly answered: a double node's local step is half
+  divisions.
+
 ## The object, in its textbook form
 
 - **The code.** A Reed–Solomon code over K. Its positions are the 4,095
@@ -362,11 +365,29 @@ construction checked on samples).
 - The most it could save is the queries themselves: the pair queries
   cost 74,760 forward and undone.
 
-**Question 4: open.** It needs a tagged run on Kaggle.
+**Question 4: partly answered from a record we already had**
+(`evidence/runs/stage4-dqi-calls.jsonl`, the stage-4 trace, which keeps
+every call with a Toffoli).
+- **The early groups' local step** (7 groups) costs 780 Toffolis forward:
+  - two inverses of 192 each (`inverse_deferred`), 384 in all: 49%;
+  - 396 in other products.
+- **The three single queries** cost 99 each, so the group's fixed part is
+  780 + 3 × 99 = 1,077, the stage-4 figure exactly.
+- **Two inverses per double node** is what our derivation says a double
+  knot needs: one for the value's head, 1/N, and one for the derivative's,
+  1/(w + P′). The two are sequential, so the batch-inversion trick from
+  cryptography (one inverse for two) does not apply directly.
+- **In the undoing,** each group's inverse costs 268 or 270
+  (`inverse_closed`, 15 calls, 4,036 in all).
+- **Against the prediction:**
+  - "more than half" is wrong by a hair: 49% forward;
+  - its second part, an inversion-free step, is not priced yet;
+  - the late groups' local step (about 828 by subtraction) is not broken
+    down in the record.
 
 ## Where this note stopped
 
 Well inside the time box: about 20 minutes of reading the saved source and
-checking, plus the writing, then about 25 minutes for questions 1 to 3.
-Question 4 is open. Next in `docs/contexts/` is object 2, products in
+checking, plus the writing, then about 25 minutes for questions 1 to 3,
+and question 4 partly from a record already kept. Next in `docs/contexts/` is object 2, products in
 GF(2¹²) and its extensions.

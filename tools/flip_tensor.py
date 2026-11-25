@@ -8,8 +8,11 @@ Moosbauer's flip graphs:
   a(x)b(x)c + a(x)b'(x)c' = a(x)(b + b')(x)c + a(x)b'(x)(c + c');
 - when a flip makes a factor zero, the term disappears (a reduction), and two
   terms that agree in two factors merge into one;
-- after many steps without a reduction, a term is split in two (a "plus"
-  move), so the walk can leave a plateau.
+- after many steps without a reduction, or when no flip exists, two terms
+  are rewritten as three (Kauers and Moosbauer's "plus" transition), so the
+  walk can leave a plateau. (Until 2026-11-25 the command line split one
+  term in two instead, which the merge rule almost always undid at once;
+  see plus().)
 Every shorter algorithm found is checked against the target tensor before it
 is kept; the run ends with a final check. Finding nothing is evidence, not
 proof, that no shorter algorithm exists.
@@ -113,7 +116,15 @@ class Walk:
         return True
 
     def plus(self):
-        """Split a random term in two along a random factor."""
+        """Split a random term in two along a random factor.
+
+        Found 2026-11-25: the two halves agree in two factors, so add() merges
+        them back at once, unless the first half has merged with another term
+        first. Measured: the move changed the walk's state in 7 of 2,000 calls
+        at a GF(64) plateau and in none of 2,000 on the 42-term GF(4096)
+        algorithm. It is kept unchanged because recorded audits
+        (tools/check_gemini_mu12.py, tools/check_gemini_towers42.py) replay
+        walks that call it; new searches use plus_km."""
         i = self.rng.choice(list(self.terms))
         t = self.terms[i]
         k = self.rng.randrange(3)
@@ -126,6 +137,24 @@ class Walk:
         u[k], v[k] = r, t[k] ^ r
         self.add(*u)
         self.add(*v)
+
+    def plus_km(self):
+        """Kauers and Moosbauer's plus transition: two terms become three,
+        a(x)b(x)c + a'(x)b'(x)c' = (a + a')(x)b(x)c + a'(x)(b + b')(x)c + a'(x)b'(x)(c + c'),
+        with the three factors taken in a random order."""
+        if len(self.terms) < 2:
+            return
+        i, j = self.rng.sample(sorted(self.terms), 2)
+        t1, t2 = list(self.terms[i]), list(self.terms[j])
+        x, y, z = self.rng.sample([0, 1, 2], 3)
+        self.remove(i)
+        self.remove(j)
+        u, v, w = [0] * 3, [0] * 3, [0] * 3
+        u[x], u[y], u[z] = t1[x] ^ t2[x], t1[y], t1[z]
+        v[x], v[y], v[z] = t2[x], t1[y] ^ t2[y], t1[z]
+        w[x], w[y], w[z] = t2[x], t2[y], t1[z] ^ t2[z]
+        for t in (u, v, w):
+            self.add(*t)
 
     def __len__(self):
         return len(self.terms)
@@ -147,7 +176,7 @@ def main():
     history = [(0.0, 0, best)]
     while time.time() - t0 < seconds:
         if not w.flip():
-            w.plus()
+            w.plus_km()
             flips_failed += 1
         steps += 1
         since += 1
@@ -161,7 +190,7 @@ def main():
             else:
                 raise SystemExit("walk produced a wrong algorithm; stopping")
         if since > plateau and n <= best + 2:
-            w.plus()
+            w.plus_km()
             since = 0
         if n > best + 12:          # wandered too far: restart from the best
             w = Walk([tuple(t) for t in best_terms], rng)

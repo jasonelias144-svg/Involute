@@ -1,0 +1,67 @@
+Our flip-graph search for a 13-product algorithm for F_{4^6} over F4, and its calibration (2026-11-25).
+Why: 13 products over F4 would give 39 binary products for GF(4096) = F_{4^6}, below the 42 that
+Gemini's theorem makes the floor of the standard families (evidence/audits/gemini-towers42-check.json).
+Known: 12 <= mu_4(6) <= 14 (the lower bound is the classical 2n; 14 is the P^1/F4 algorithm).
+
+Tools: tools/flip_tensor_f4.py (the walk over F4, with Kauers and Moosbauer's plus transition) and
+tools/flip_tensor.py (the walk over F2, plus_km). Every algorithm the walks report was checked again by
+tools/check_f4_algorithm.py, which shares no code with them (its own F4 table and polynomial arithmetic,
+all basis pairs, and the modulus tried for factors one by one).
+
+Classical bound used below: mu_q(n) = 2n - 1 exactly when n <= q/2 + 1, and mu_q(n) >= 2n otherwise.
+For q = 4: mu_4(3) = 5, and mu_4(n) >= 2n for n >= 4.
+
+1. Calibration, from schoolbook (seed 1, plateau 50000)
+
+$ python3 flip_tensor_f4.py 3 schoolbook cal_f4_3.json 1 45
+start 9; best 5 at 6.8 s; 4,101,458 steps in 45 s          -> 5 = mu_4(3), the known value
+$ python3 flip_tensor_f4.py 4 schoolbook cal_f4_4.json 1 45
+start 16; best 8 at 39.0 s; 3,949,826 steps in 45 s        -> 8 = 2n, so mu_4(4) = 8
+$ python3 flip_tensor_f4.py 5 schoolbook f4_n5_s1.json 1 2400
+start 25; best 11; 164,020,372 steps in 2,400 s            -> 11, one above the bound 10
+history (seconds, terms): 0.3 s 20; 21.5 s 19; 42.1 s 18; 47.0 s 17; 77.0 s 16; 221.2 s 15;
+                          336.7 s 14; 462.0 s 13; 1,107.1 s 12; 1,565.1 s 11
+The 11-term algorithm: evidence/runs/f4-n5-11-terms.json (the walk's output, byte for byte).
+
+2. The target: F_{4^6}, from the 14-product P^1/F4 algorithm
+
+$ python3 flip_tensor_f4.py 6 p1 f4_n6_p1_s1.json 1 2400
+start 14; best 14; 149,455,724 steps in 2,400 s
+$ python3 flip_tensor_f4.py 6 p1 f4_n6_p1_s2.json 2 2400
+start 14; best 14; 149,669,346 steps in 2,400 s
+sha256 f4_n6_p1_s1.json 52b954425e7e3dccfcf3708fe8c6fbb32e094c751825ac77606b6711f8a7673f
+sha256 f4_n6_p1_s2.json 841b3c114d794e8f5f3e5038865174b074f16ae544602d262a0b1c02e945072f
+
+3. Over F2, GF(4096) from the 42-term algorithm (the P^1/F4 algorithm written over F2), with plus_km
+
+$ python3 flip_tensor.py start_f4.json f2_42_km_s1.json 1 2400
+start 42; best 42; 162,305,505 steps in 2,400 s (67,627 steps a second)
+The start is the 42-term list of check_gemini_towers42.chudnovsky_p1_f4(), compared term by term.
+
+And the F2 walk's own calibration at GF(64), rerun with the new plus (from a scratch copy whose code
+differs from tools/flip_tensor.py in docstrings only):
+$ python3 flip_tensor_km.py gf64_school.json gf64_km.json 1 120
+start 36; best 19 at 0.1 s; 12,482,641 steps in 120 s      -> 19, against mu_2(6) = 15
+So the new plus did not cure the F2 walk's stall at GF(64): over F2 the walk is weak at this size,
+and its silence at GF(4096) is weak evidence.
+
+4. Our separate check
+
+$ python3 tools/check_f4_algorithm.py evidence/runs/f4-n5-11-terms.json f4_n6_p1_s1.json f4_n6_p1_s2.json
+f4-n5-11-terms.json {"n": 5, "terms": 11, "modulus_monic": true, "modulus_irreducible": true, "exact_on_all_basis_pairs": true}
+f4_n6_p1_s1.json    {"n": 6, "terms": 14, "modulus_monic": true, "modulus_irreducible": true, "exact_on_all_basis_pairs": true}
+f4_n6_p1_s2.json    {"n": 6, "terms": 14, "modulus_monic": true, "modulus_irreducible": true, "exact_on_all_basis_pairs": true}
+A fault planted in any one of the 11 terms is caught (tests/test_check_f4_algorithm.py).
+
+Result
+- The walk is calibrated: it finds the known optimum at n = 3 and the bound at n = 4, and comes within
+  one of the bound at n = 5.
+- From the 14-product algorithm for F_{4^6} it found nothing shorter in about 300 million steps (two
+  seeds). Over F2 it did not move below 42 in 162 million steps.
+- A search that finds nothing is not a proof: whether mu_4(6) is 12, 13 or 14 stays open. Under
+  docs/PLAN.md the line is parked. Brief -14 asks Gemini for the lower side (mu_4(6) >= 13 or 14, or a
+  finite search that would decide it), with a 13-term construction as their option (b).
+
+Note on versions: the calibration runs at n = 3 and 4 used tools/flip_tensor_f4.py at commit 2372c95,
+the others at 723804b. The walk's moves are the same in both; 723804b added the "p1" start, a step
+limit and a docstring change only.

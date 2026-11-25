@@ -1,0 +1,127 @@
+{
+ "C1_dual_numbers": {
+  "42_AND_product_on_basis_pairs": [
+   144,
+   144
+  ],
+  "ANDs": [
+   42
+  ],
+  "e^2=0": true,
+  "encoding_bijective": true,
+  "ring_iso_on_samples": true,
+  "u^2+u+1=0": true
+ },
+ "C2_descent": {
+  "checked": 49140,
+  "dual_product_gives_d0d1_and_Delta": true,
+  "hold": 49140,
+  "trace_nondegenerate": true
+ },
+ "C3_tensor_bound": {
+  "J_slice_ranks": [
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ],
+  "r_at_least": 11
+ },
+ "C4_bez_equals_M_H": [
+  100,
+  100
+ ],
+ "C5_fused_bezout": [
+  100,
+  100
+ ],
+ "C5_modular_recursion": [
+  100,
+  100
+ ],
+ "C6_cartier_fixes_ds": [
+  true,
+  true,
+  true
+ ],
+ "C7_gf4_example": {
+  "fixed_operand_norm": [
+   1,
+   2
+  ],
+  "is_1_plus_alpha_e": true,
+  "joint_is_1": true,
+  "joint_variation": [
+   1,
+   0
+  ],
+  "trace_of_alpha": 1
+ },
+ "C7_global_probe_gf16": {
+  "D_is_Res_b_a^4": 60,
+  "D_is_Res_s_ds": 60,
+  "E_is_D_top_h": 60,
+  "cases": 60,
+  "nonsplit": 54
+ },
+ "C8_costs": {
+  "289x42": 12138,
+  "34x42": 1428,
+  "L_threshold": 1600.0,
+  "allowance": 39862,
+  "break_even_per_site": 36.4,
+  "core_split": 60726,
+  "dual_vs_separate": [
+   42,
+   45
+  ],
+  "excess_76": 162175,
+  "family_G+W": [
+   107
+  ],
+  "family_W": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "fused": [
+   69756,
+   139512
+  ],
+  "fused_surround": 7602,
+  "half": 19931.0,
+  "leaf_63": 63,
+  "leaf_peak_18": 18,
+  "literal": [
+   135780,
+   271560
+  ],
+  "local_76": 76,
+  "peak_31": 31,
+  "saving_vs_79": 12285,
+  "scalar_33x66+42x578": 26454,
+  "scans": {
+   "76": 311220,
+   "77": 315315,
+   "78": 319410,
+   "82": 335790,
+   "86": 352170,
+   "87": 356265,
+   "88": 360360
+  },
+  "surround_289": 289
+ }
+}

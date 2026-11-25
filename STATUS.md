@@ -35,12 +35,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   58 min were left that day; the budget is in `docs/PLAN.md`, "Limits".
   Two runs are queued: the Qwen2.5-Coder probe (speed and skill at 7B,
   14B and 32B, `tools/kaggle/qwen_probe.py`) and `dfthcsos` fit 3a at
-  (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`). On a CPU, "Involute
-  pair query read" (`tools/kaggle/pairq_read.py`) tags inside every
-  `dqi` pair query (420 calls, 20.8% of the decoder's Toffolis) and cuts
-  four of them out as text, with their source: the harness for a search
-  with Qwen2.5-Coder on it, every candidate verified (`docs/LEDGER.md`,
-  the idea row of 2026-11-25)
+  (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`). The pair query is
+  solved for (`docs/analysis/dqi-pair-query.md`): one bilinear list of 173
+  or 183 terms, and any shorter list we are sent is checked on all 576
+  basis pairs. The first probe found the 7B unable to find even
+  Karatsuba; run 2 measures the 14B and 32B
 - Claude: **the portfolio track** (the founder, 2026-11-24: start from
   the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
@@ -503,6 +502,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: the `dqi` pair query read and solved for: every Toffoli is
+  in one bilinear list (173 or 183 terms), D ⊕= x·N and Z ⊕= (h·x + tr x)·N²
+  in GF(2²⁴) (`docs/analysis/dqi-pair-query.md`); ChatGPT's packet 049
+  checked here (the same map from the source; their tables equal our own
+  trace's term for term; the current recipe is at its floor; no saving), and
+  their next brief (`docs/briefs/2026-11-25-12-brief-for-ChatGPT.md`); the
+  first Qwen probe: the 7B cannot find Karatsuba; a flip-graph walk of ours
+  found nothing shorter.
 
 - 2026-11-25: this week's GPU hours planned and two runs sent to Kaggle
   (the Qwen2.5-Coder probe and `dfthcsos` fit 3a); the founder's note on

@@ -1,0 +1,8 @@
+{
+ "swap output halves in the closed form": true,
+ "wrong extension constant (alpha^10)": "caught: the checker stops at its own assertion (a norm outside K)",
+ "second query multiplies by N, not U": true,
+ "conjugation theta -> theta (identity)": "caught: the checker stops at its own assertion (a norm outside K)",
+ "no half swap of our traced terms": true,
+ "slice formula without the square root of beta": "caught by the h != 0 tensor's check (the F_0 check alone misses it: there the rank is 23 for almost every slice)"
+}

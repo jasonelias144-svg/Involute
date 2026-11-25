@@ -11,8 +11,10 @@ T4s, for each size we might use:
   terms (ANDs). Two rounds: the best verified answer of round 1 seeds round 2,
   as in an evolutionary search, so the probe also shows whether feedback helps.
 
-Each model runs in its own process, so its GPU memory is freed before the
-next. Results go to /kaggle/working/probe.json; nothing here touches the
+Each model runs in its own process group, killed whole when it is done, so its
+GPU memory is freed before the next. (Run 1 measured the 7B: its process hung at
+exit for 33 minutes and kept the GPUs, so the 14B and 32B failed to start. Run 2
+measures those two, PROBE_SIZES selecting them.) Results go to /kaggle/working/probe.json; nothing here touches the
 competition's data.
 """
 import json
@@ -148,25 +150,41 @@ for n in (3, 4):
         print(label, res["rounds"][-1], flush=True)
 res["overall_tok_per_s"] = round(total_tok / total_s, 1)
 json.dump(res, open(f"/kaggle/working/probe_{label}.json", "w"), indent=1)
+sys.stdout.flush()
+os._exit(0)          # vLLM can hang at interpreter exit; leave at once (run 1's 7B child hung 33 minutes)
 ''')
 open("/kaggle/working/probe_child.py", "w").write(CHILD)
 
-PLAN = [("Qwen/Qwen2.5-Coder-7B-Instruct", "7b"),
-        ("Qwen/Qwen2.5-Coder-14B-Instruct-AWQ", "14b_awq"),
-        ("Qwen/Qwen2.5-Coder-32B-Instruct-AWQ", "32b_awq")]
+# Run 1 (2026-11-25) measured the 7B; its child hung at exit and held the GPUs, so the 14B and 32B
+# never started. Run 2 measures those two only, each in its own process group, killed whole when done.
+PLAN = [(m, l) for m, l in (("Qwen/Qwen2.5-Coder-7B-Instruct", "7b"),
+                            ("Qwen/Qwen2.5-Coder-14B-Instruct-AWQ", "14b_awq"),
+                            ("Qwen/Qwen2.5-Coder-32B-Instruct-AWQ", "32b_awq"))
+        if l in os.environ.get("PROBE_SIZES", "14b_awq,32b_awq").split(",")]
+import signal  # noqa: E402
 for repo, label in PLAN:
-    if time.time() - START > 50 * 60:
+    if time.time() - START > 70 * 60:
         R["models"][label] = {"skipped": "time"}
         continue
     t = time.time()
+    log = open(f"/kaggle/working/probe_{label}.log", "w")
+    p = subprocess.Popen([sys.executable, "/kaggle/working/probe_child.py", repo, label], stdout=log,
+                         stderr=subprocess.STDOUT, start_new_session=True)
     try:
-        p = subprocess.run([sys.executable, "/kaggle/working/probe_child.py", repo, label],
-                           capture_output=True, text=True, timeout=40 * 60)
-        f = f"/kaggle/working/probe_{label}.json"
-        R["models"][label] = json.load(open(f)) if os.path.exists(f) else {"failed": True, "tail": (p.stdout + p.stderr)[-3000:]}
-    except Exception as e:
-        R["models"][label] = {"failed": True, "error": repr(e)}
+        p.wait(timeout=35 * 60)
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        os.killpg(p.pid, signal.SIGKILL)       # the child and every worker it started
+    except ProcessLookupError:
+        pass
+    time.sleep(10)
+    log.close()
+    f = f"/kaggle/working/probe_{label}.json"
+    R["models"][label] = json.load(open(f)) if os.path.exists(f) else {
+        "failed": True, "tail": open(f"/kaggle/working/probe_{label}.log").read()[-6000:]}
     R["models"][label]["wall_s"] = round(time.time() - t)
+    R["models"][label]["gpu_after"] = sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader")[1]
     save()
 R["total_s"] = round(time.time() - START)
 save()

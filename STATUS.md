@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-24 by Claude
+**Updated:** 2026-11-25 by Claude
 
 ## Live
 
@@ -30,6 +30,17 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- Claude: **Kaggle's GPU, used before its weekly renewal** (the founder,
+  2026-11-25: "we should maximize every resource provided to us"). 22 h
+  58 min were left that day; the budget is in `docs/PLAN.md`, "Limits".
+  Two runs are queued: the Qwen2.5-Coder probe (speed and skill at 7B,
+  14B and 32B, `tools/kaggle/qwen_probe.py`) and `dfthcsos` fit 3a at
+  (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`). On a CPU, "Involute
+  pair query read" (`tools/kaggle/pairq_read.py`) tags inside every
+  `dqi` pair query (420 calls, 20.8% of the decoder's Toffolis) and cuts
+  four of them out as text, with their source: the harness for a search
+  with Qwen2.5-Coder on it, every candidate verified (`docs/LEDGER.md`,
+  the idea row of 2026-11-25)
 - Claude: **the portfolio track** (the founder, 2026-11-24: start from
   the public best; then two tracks).
   Kaggle run "Involute portfolio rebuild 2" (06:14 to 07:17 UTC, from
@@ -482,6 +493,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: this week's GPU hours planned and two runs sent to Kaggle
+  (the Qwen2.5-Coder probe and `dfthcsos` fit 3a); the founder's note on
+  a second Kaggle account, deleted the day it was opened, in
+  `docs/RULES.md`.
 
 - 2026-11-25: Gemini's next answer checked here (27 ≤ R(6, 2) ≤ 30,
   confirmed by our checks, among them 145 real [26, 6, ≥ 12] codes) and

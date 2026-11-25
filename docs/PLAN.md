@@ -256,8 +256,23 @@ Theorem 19), DeepSeek on `dfthcsos` numerics (fitting and rounding).
 
 ### Limits
 
-- Kaggle's GPU: 30 hours a week (108,000 seconds), renewed on
-  Saturdays; 25,312 seconds used this week, as last read on 2026-11-24.
+- Kaggle's GPU: 30 hours a week (108,000 seconds), renewed weekly,
+  around the start of Saturday UTC by our reading; unused hours do not
+  carry over. On 2026-11-25 Kaggle showed 22 h 58 min left (the
+  founder's screenshot), so 7 h 02 min used, which matches our own
+  25,312 seconds of 2026-11-24. The founder, 2026-11-25: "we should
+  maximize every resource provided to us, which means finding ways to
+  use the available GPU time before it resets." This week's budget, in
+  GPU hours:
+  - the Qwen2.5-Coder probe, speed and skill by model size: about 1;
+  - `dfthcsos` fit 3a, started now rather than after the renewal: 5 to 6;
+  - a search with Qwen2.5-Coder on the `dqi` pair query, every candidate
+    verified: about 10;
+  - a reserve for reruns, or for whichever of these is paying: about 5.
+- Kaggle's AI quota: $10 a day and $100 a month, for Kaggle's Community
+  Benchmarks. Not used yet: its terms are read first. If we use it, only
+  public code and our own designs go to its models, never competition
+  data.
 - Five submissions a day.
 - The founder's time, for relays and decisions; every question goes
   with a recommendation.

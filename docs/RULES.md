@@ -8,6 +8,11 @@ The rules page is the authority; this is our summary of what we must keep.
 
 - **One account.** Only one Kaggle account per person may enter or submit.
   The founder's account that accepted the rules is the only one we use.
+  A second account, opened by the founder on 2026-11-23 in the belief
+  that a new email address allowed it, was deleted about ten minutes
+  later, when its phone check pointed to the first; nothing was done on
+  it. Kaggle's "Multiple Accounts" notice from that day still shows (the
+  founder, 2026-11-25).
 - **Team:** at most five members. AIs are tools, not members. Teams may
   merge until 2027-01-13 (the team merger deadline), if their combined
   submissions fit the limit; prize money is split evenly unless the team

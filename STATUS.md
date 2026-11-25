@@ -472,6 +472,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: ChatGPT's packet 044 checked here (the packed synthesis chain
+  does not compose; its repair costs one product more a step; closed, with
+  our own count of how often it fails), the shared field module
+  `tools/gfield.py`, and two briefs: ChatGPT's first in the longer form,
+  with one reading and four avenues, and Gemini's first bounded file
+  (`docs/briefs/2026-11-25-1-brief-for-ChatGPT.md`,
+  `docs/briefs/2026-11-25-2-brief-for-Gemini.md`); the reading log
+  (`docs/references/reading-log.md`).
+
 - 2026-11-24: briefs fitted to each collaborator: for ChatGPT, longer
   files with linked sources, one reading and avenues to choose from; for
   Gemini, small bounded mathematical questions; for DeepSeek, a daily

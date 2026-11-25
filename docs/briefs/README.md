@@ -30,7 +30,7 @@ the founder. A brief:
   it, that it is free to read), with the sections that matter. The answer
   starts with a short reading note: what applies, what does not, one idea
   to test, or a plain statement that they could not read it. The readings
-  will be logged in `docs/references/reading-log.md`.
+  are logged in `docs/references/reading-log.md`.
 
 ## What each collaborator can take
 
@@ -65,3 +65,5 @@ themselves stay outside this repository.
 | `2026-11-24-6-brief-for-ChatGPT.md` | ChatGPT | After their packet 041 (Question 2(a): erasing work by measurement, proved; confirmed by our own statevector simulation): 2(b) derived and checked here, so skipped; 2(d), the in-place step, with our reading to prove or refute; then 2(c) |
 | `2026-11-24-7-brief-for-ChatGPT.md` | ChatGPT | After their packet 042 (2(d) and 2(c): the step with a live quotient, the information a computed quotient carries, the inverse's schedules; all confirmed by our own checks): Question 3, a step that stores a degree-one quotient in place, with what we know of the public synthesis step |
 | `2026-11-24-8-brief-for-ChatGPT.md` | ChatGPT | After their packet 043 (packed encodings of a degree-one step, confirmed by our own checks): the public synthesis step as read from its module, and Question 4, a packed chain to replace it, with the conversion at its end |
+| `2026-11-25-1-brief-for-ChatGPT.md` | ChatGPT | After their packet 044 (the packed chain does not compose; confirmed by our own checks, with our count of how often it fails): the first brief in the longer form, with one reading (Ballet et al., arXiv:1906.07456) and four avenues to choose from: a GF(2¹²) product below 42 (our recommendation), a cheaper GF(2²⁴) division, a joint encoding, their own |
+| `2026-11-25-2-brief-for-Gemini.md` | Gemini | The first bounded file (4 KB): one theorem of three, statement first, about two pages: a lower bound on μ₂(12) by codes (our recommendation, with one link and a quotation to test it), inversion through a tower of subfields, derivatives of the inverse's trace |

@@ -1,0 +1,2918 @@
+{
+ "started": "2026-11-25T11:40:01Z",
+ "finished": "2026-11-25T12:04:41Z",
+ "found": {
+  "portfolio": {
+   "where": "involute-portfolio-rebuild-2/submission.zip!dqi.kmb",
+   "format": "kmb",
+   "sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+   "bytes": 828975592
+  },
+  "public_4b57": {
+   "where": "quantum-ai-32-85306-ready/submission.zip!dqi.kmb",
+   "format": "kmb",
+   "sha256": "4b5721411adc239f61fc11c773a2358b75dfe7cb15586efae4f0459c77d77e52",
+   "bytes": 617641621
+  }
+ },
+ "decoders": {
+  "portfolio": {
+   "groups": 75,
+   "named_groups": 70,
+   "registers_after_gates": false,
+   "phases": {
+    "setup": {
+     "toffoli_syndrome": 3224,
+     "toffoli_work": 3300,
+     "hmr_syndrome": 0,
+     "hmr_work": 458,
+     "heat_bins": [
+      0,
+      105
+     ]
+    },
+    "forward": {
+     "toffoli_syndrome": 323553,
+     "toffoli_work": 108569,
+     "hmr_syndrome": 48,
+     "hmr_work": 12974,
+     "heat_bins": [
+      106,
+      132
+     ]
+    },
+    "scan": {
+     "toffoli_syndrome": 27163,
+     "toffoli_work": 61161,
+     "hmr_syndrome": 0,
+     "hmr_work": 40810,
+     "heat_bins": [
+      133,
+      147
+     ]
+    },
+    "backward": {
+     "toffoli_syndrome": 343304,
+     "toffoli_work": 139280,
+     "hmr_syndrome": 36,
+     "hmr_work": 17747,
+     "heat_bins": [
+      148,
+      199
+     ]
+    }
+   },
+   "bins": [
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 3224,
+     "toffoli_work": 3300,
+     "hmr_syndrome": 0,
+     "hmr_work": 458,
+     "registers_touched": 11
+    },
+    {
+     "toffoli_syndrome": 9682,
+     "toffoli_work": 6182,
+     "hmr_syndrome": 0,
+     "hmr_work": 750,
+     "registers_touched": 17
+    },
+    {
+     "toffoli_syndrome": 15017,
+     "toffoli_work": 6865,
+     "hmr_syndrome": 0,
+     "hmr_work": 666,
+     "registers_touched": 26
+    },
+    {
+     "toffoli_syndrome": 15511,
+     "toffoli_work": 6048,
+     "hmr_syndrome": 0,
+     "hmr_work": 467,
+     "registers_touched": 32
+    },
+    {
+     "toffoli_syndrome": 15942,
+     "toffoli_work": 5524,
+     "hmr_syndrome": 0,
+     "hmr_work": 356,
+     "registers_touched": 34
+    },
+    {
+     "toffoli_syndrome": 15877,
+     "toffoli_work": 5539,
+     "hmr_syndrome": 0,
+     "hmr_work": 382,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 16169,
+     "toffoli_work": 4996,
+     "hmr_syndrome": 0,
+     "hmr_work": 246,
+     "registers_touched": 43
+    },
+    {
+     "toffoli_syndrome": 15613,
+     "toffoli_work": 6087,
+     "hmr_syndrome": 0,
+     "hmr_work": 492,
+     "registers_touched": 50
+    },
+    {
+     "toffoli_syndrome": 19433,
+     "toffoli_work": 5922,
+     "hmr_syndrome": 0,
+     "hmr_work": 290,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 16652,
+     "toffoli_work": 6600,
+     "hmr_syndrome": 48,
+     "hmr_work": 563,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 8700,
+     "toffoli_work": 2186,
+     "hmr_syndrome": 0,
+     "hmr_work": 166,
+     "registers_touched": 33
+    },
+    {
+     "toffoli_syndrome": 7014,
+     "toffoli_work": 2184,
+     "hmr_syndrome": 0,
+     "hmr_work": 72,
+     "registers_touched": 40
+    },
+    {
+     "toffoli_syndrome": 6468,
+     "toffoli_work": 1344,
+     "hmr_syndrome": 0,
+     "hmr_work": 72,
+     "registers_touched": 45
+    },
+    {
+     "toffoli_syndrome": 5544,
+     "toffoli_work": 1512,
+     "hmr_syndrome": 0,
+     "hmr_work": 48,
+     "registers_touched": 50
+    },
+    {
+     "toffoli_syndrome": 5544,
+     "toffoli_work": 1260,
+     "hmr_syndrome": 0,
+     "hmr_work": 48,
+     "registers_touched": 52
+    },
+    {
+     "toffoli_syndrome": 6174,
+     "toffoli_work": 1512,
+     "hmr_syndrome": 0,
+     "hmr_work": 24,
+     "registers_touched": 57
+    },
+    {
+     "toffoli_syndrome": 3528,
+     "toffoli_work": 1512,
+     "hmr_syndrome": 0,
+     "hmr_work": 48,
+     "registers_touched": 38
+    },
+    {
+     "toffoli_syndrome": 5628,
+     "toffoli_work": 1428,
+     "hmr_syndrome": 0,
+     "hmr_work": 24,
+     "registers_touched": 55
+    },
+    {
+     "toffoli_syndrome": 4452,
+     "toffoli_work": 336,
+     "hmr_syndrome": 0,
+     "hmr_work": 48,
+     "registers_touched": 36
+    },
+    {
+     "toffoli_syndrome": 7613,
+     "toffoli_work": 2251,
+     "hmr_syndrome": 0,
+     "hmr_work": 138,
+     "registers_touched": 54
+    },
+    {
+     "toffoli_syndrome": 17999,
+     "toffoli_work": 3793,
+     "hmr_syndrome": 0,
+     "hmr_work": 717,
+     "registers_touched": 67
+    },
+    {
+     "toffoli_syndrome": 21466,
+     "toffoli_work": 5650,
+     "hmr_syndrome": 0,
+     "hmr_work": 1050,
+     "registers_touched": 59
+    },
+    {
+     "toffoli_syndrome": 22900,
+     "toffoli_work": 10989,
+     "hmr_syndrome": 0,
+     "hmr_work": 1871,
+     "registers_touched": 47
+    },
+    {
+     "toffoli_syndrome": 19593,
+     "toffoli_work": 5791,
+     "hmr_syndrome": 0,
+     "hmr_work": 1062,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 16068,
+     "toffoli_work": 4549,
+     "hmr_syndrome": 0,
+     "hmr_work": 797,
+     "registers_touched": 55
+    },
+    {
+     "toffoli_syndrome": 13258,
+     "toffoli_work": 3775,
+     "hmr_syndrome": 0,
+     "hmr_work": 522,
+     "registers_touched": 65
+    },
+    {
+     "toffoli_syndrome": 9950,
+     "toffoli_work": 2068,
+     "hmr_syndrome": 0,
+     "hmr_work": 449,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 1758,
+     "toffoli_work": 2666,
+     "hmr_syndrome": 0,
+     "hmr_work": 1606,
+     "registers_touched": 64
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2706,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2698,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1878,
+     "toffoli_work": 4236,
+     "hmr_syndrome": 0,
+     "hmr_work": 2818,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1937,
+     "toffoli_work": 4353,
+     "hmr_syndrome": 0,
+     "hmr_work": 2910,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2698,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1802,
+     "toffoli_work": 4060,
+     "hmr_syndrome": 0,
+     "hmr_work": 2708,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1923,
+     "toffoli_work": 4335,
+     "hmr_syndrome": 0,
+     "hmr_work": 2888,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1880,
+     "toffoli_work": 4224,
+     "hmr_syndrome": 0,
+     "hmr_work": 2818,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2698,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1810,
+     "toffoli_work": 4096,
+     "hmr_syndrome": 0,
+     "hmr_work": 2721,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1894,
+     "toffoli_work": 4254,
+     "hmr_syndrome": 0,
+     "hmr_work": 2835,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1907,
+     "toffoli_work": 4283,
+     "hmr_syndrome": 0,
+     "hmr_work": 2870,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2698,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1796,
+     "toffoli_work": 4044,
+     "hmr_syndrome": 0,
+     "hmr_work": 2698,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 1356,
+     "toffoli_work": 3056,
+     "hmr_syndrome": 0,
+     "hmr_work": 2046,
+     "registers_touched": 62
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 5376,
+     "toffoli_work": 7442,
+     "hmr_syndrome": 0,
+     "hmr_work": 1498,
+     "registers_touched": 29
+    },
+    {
+     "toffoli_syndrome": 12858,
+     "toffoli_work": 3771,
+     "hmr_syndrome": 0,
+     "hmr_work": 672,
+     "registers_touched": 60
+    },
+    {
+     "toffoli_syndrome": 14167,
+     "toffoli_work": 3524,
+     "hmr_syndrome": 0,
+     "hmr_work": 530,
+     "registers_touched": 65
+    },
+    {
+     "toffoli_syndrome": 16521,
+     "toffoli_work": 5031,
+     "hmr_syndrome": 0,
+     "hmr_work": 792,
+     "registers_touched": 53
+    },
+    {
+     "toffoli_syndrome": 16906,
+     "toffoli_work": 6314,
+     "hmr_syndrome": 0,
+     "hmr_work": 1138,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 10752,
+     "toffoli_work": 4724,
+     "hmr_syndrome": 0,
+     "hmr_work": 1033,
+     "registers_touched": 31
+    },
+    {
+     "toffoli_syndrome": 14535,
+     "toffoli_work": 3813,
+     "hmr_syndrome": 0,
+     "hmr_work": 907,
+     "registers_touched": 47
+    },
+    {
+     "toffoli_syndrome": 14937,
+     "toffoli_work": 3531,
+     "hmr_syndrome": 0,
+     "hmr_work": 809,
+     "registers_touched": 59
+    },
+    {
+     "toffoli_syndrome": 12349,
+     "toffoli_work": 2874,
+     "hmr_syndrome": 0,
+     "hmr_work": 613,
+     "registers_touched": 56
+    },
+    {
+     "toffoli_syndrome": 16183,
+     "toffoli_work": 2320,
+     "hmr_syndrome": 0,
+     "hmr_work": 540,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 3483,
+     "toffoli_work": 2594,
+     "hmr_syndrome": 0,
+     "hmr_work": 192,
+     "registers_touched": 38
+    },
+    {
+     "toffoli_syndrome": 5871,
+     "toffoli_work": 1458,
+     "hmr_syndrome": 0,
+     "hmr_work": 129,
+     "registers_touched": 52
+    },
+    {
+     "toffoli_syndrome": 5424,
+     "toffoli_work": 1167,
+     "hmr_syndrome": 0,
+     "hmr_work": 107,
+     "registers_touched": 48
+    },
+    {
+     "toffoli_syndrome": 4686,
+     "toffoli_work": 2523,
+     "hmr_syndrome": 0,
+     "hmr_work": 214,
+     "registers_touched": 45
+    },
+    {
+     "toffoli_syndrome": 4668,
+     "toffoli_work": 1864,
+     "hmr_syndrome": 0,
+     "hmr_work": 107,
+     "registers_touched": 48
+    },
+    {
+     "toffoli_syndrome": 6171,
+     "toffoli_work": 2390,
+     "hmr_syndrome": 0,
+     "hmr_work": 214,
+     "registers_touched": 55
+    },
+    {
+     "toffoli_syndrome": 6135,
+     "toffoli_work": 2787,
+     "hmr_syndrome": 0,
+     "hmr_work": 309,
+     "registers_touched": 51
+    },
+    {
+     "toffoli_syndrome": 7935,
+     "toffoli_work": 2242,
+     "hmr_syndrome": 0,
+     "hmr_work": 226,
+     "registers_touched": 46
+    },
+    {
+     "toffoli_syndrome": 6414,
+     "toffoli_work": 3574,
+     "hmr_syndrome": 0,
+     "hmr_work": 321,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 7896,
+     "toffoli_work": 3864,
+     "hmr_syndrome": 0,
+     "hmr_work": 430,
+     "registers_touched": 35
+    },
+    {
+     "toffoli_syndrome": 9840,
+     "toffoli_work": 6084,
+     "hmr_syndrome": 0,
+     "hmr_work": 860,
+     "registers_touched": 27
+    },
+    {
+     "toffoli_syndrome": 17759,
+     "toffoli_work": 8162,
+     "hmr_syndrome": 36,
+     "hmr_work": 836,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 11502,
+     "toffoli_work": 4151,
+     "hmr_syndrome": 0,
+     "hmr_work": 288,
+     "registers_touched": 42
+    },
+    {
+     "toffoli_syndrome": 9209,
+     "toffoli_work": 3918,
+     "hmr_syndrome": 0,
+     "hmr_work": 340,
+     "registers_touched": 36
+    },
+    {
+     "toffoli_syndrome": 9006,
+     "toffoli_work": 3905,
+     "hmr_syndrome": 0,
+     "hmr_work": 340,
+     "registers_touched": 35
+    },
+    {
+     "toffoli_syndrome": 10138,
+     "toffoli_work": 3935,
+     "hmr_syndrome": 0,
+     "hmr_work": 261,
+     "registers_touched": 40
+    },
+    {
+     "toffoli_syndrome": 11318,
+     "toffoli_work": 4348,
+     "hmr_syndrome": 0,
+     "hmr_work": 334,
+     "registers_touched": 40
+    },
+    {
+     "toffoli_syndrome": 10467,
+     "toffoli_work": 4190,
+     "hmr_syndrome": 0,
+     "hmr_work": 334,
+     "registers_touched": 37
+    },
+    {
+     "toffoli_syndrome": 9630,
+     "toffoli_work": 4005,
+     "hmr_syndrome": 0,
+     "hmr_work": 340,
+     "registers_touched": 34
+    },
+    {
+     "toffoli_syndrome": 8724,
+     "toffoli_work": 3868,
+     "hmr_syndrome": 0,
+     "hmr_work": 340,
+     "registers_touched": 31
+    },
+    {
+     "toffoli_syndrome": 7906,
+     "toffoli_work": 3626,
+     "hmr_syndrome": 0,
+     "hmr_work": 323,
+     "registers_touched": 28
+    },
+    {
+     "toffoli_syndrome": 7008,
+     "toffoli_work": 3408,
+     "hmr_syndrome": 0,
+     "hmr_work": 300,
+     "registers_touched": 25
+    },
+    {
+     "toffoli_syndrome": 7406,
+     "toffoli_work": 3495,
+     "hmr_syndrome": 0,
+     "hmr_work": 328,
+     "registers_touched": 22
+    },
+    {
+     "toffoli_syndrome": 8037,
+     "toffoli_work": 4735,
+     "hmr_syndrome": 0,
+     "hmr_work": 511,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 3880,
+     "toffoli_work": 2923,
+     "hmr_syndrome": 0,
+     "hmr_work": 337,
+     "registers_touched": 14
+    },
+    {
+     "toffoli_syndrome": 4801,
+     "toffoli_work": 3456,
+     "hmr_syndrome": 0,
+     "hmr_work": 365,
+     "registers_touched": 13
+    },
+    {
+     "toffoli_syndrome": 3406,
+     "toffoli_work": 3264,
+     "hmr_syndrome": 0,
+     "hmr_work": 529,
+     "registers_touched": 8
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    }
+   ]
+  },
+  "public_4b57": {
+   "groups": 106,
+   "named_groups": 70,
+   "registers_after_gates": false,
+   "phases": {
+    "setup": {
+     "toffoli_syndrome": 2365,
+     "toffoli_work": 1394,
+     "hmr_syndrome": 259,
+     "hmr_work": 121,
+     "heat_bins": [
+      0,
+      57
+     ]
+    },
+    "forward": {
+     "toffoli_syndrome": 319309,
+     "toffoli_work": 53052,
+     "hmr_syndrome": 12290,
+     "hmr_work": 5304,
+     "heat_bins": [
+      58,
+      108
+     ]
+    },
+    "scan": {
+     "toffoli_syndrome": 48195,
+     "toffoli_work": 77717,
+     "hmr_syndrome": 378,
+     "hmr_work": 38144,
+     "heat_bins": [
+      109,
+      122
+     ]
+    },
+    "backward": {
+     "toffoli_syndrome": 376924,
+     "toffoli_work": 55814,
+     "hmr_syndrome": 19306,
+     "hmr_work": 4830,
+     "heat_bins": [
+      123,
+      199
+     ]
+    }
+   },
+   "bins": [
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 2365,
+     "toffoli_work": 1394,
+     "hmr_syndrome": 259,
+     "hmr_work": 121,
+     "registers_touched": 65
+    },
+    {
+     "toffoli_syndrome": 1419,
+     "toffoli_work": 319,
+     "hmr_syndrome": 59,
+     "hmr_work": 1,
+     "registers_touched": 47
+    },
+    {
+     "toffoli_syndrome": 1094,
+     "toffoli_work": 256,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 36
+    },
+    {
+     "toffoli_syndrome": 1049,
+     "toffoli_work": 232,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 16
+    },
+    {
+     "toffoli_syndrome": 1051,
+     "toffoli_work": 233,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 16
+    },
+    {
+     "toffoli_syndrome": 6100,
+     "toffoli_work": 927,
+     "hmr_syndrome": 525,
+     "hmr_work": 48,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 11067,
+     "toffoli_work": 395,
+     "hmr_syndrome": 1296,
+     "hmr_work": 25,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 7967,
+     "toffoli_work": 1639,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 12147,
+     "toffoli_work": 717,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 12303,
+     "toffoli_work": 248,
+     "hmr_syndrome": 1012,
+     "hmr_work": 17,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 9677,
+     "toffoli_work": 95,
+     "hmr_syndrome": 642,
+     "hmr_work": 13,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 1509,
+     "toffoli_work": 281,
+     "hmr_syndrome": 21,
+     "hmr_work": 0,
+     "registers_touched": 38
+    },
+    {
+     "toffoli_syndrome": 1879,
+     "toffoli_work": 386,
+     "hmr_syndrome": 113,
+     "hmr_work": 5,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 2895,
+     "toffoli_work": 240,
+     "hmr_syndrome": 348,
+     "hmr_work": 32,
+     "registers_touched": 50
+    },
+    {
+     "toffoli_syndrome": 3397,
+     "toffoli_work": 31,
+     "hmr_syndrome": 416,
+     "hmr_work": 12,
+     "registers_touched": 58
+    },
+    {
+     "toffoli_syndrome": 1437,
+     "toffoli_work": 484,
+     "hmr_syndrome": 72,
+     "hmr_work": 0,
+     "registers_touched": 41
+    },
+    {
+     "toffoli_syndrome": 1278,
+     "toffoli_work": 588,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 21
+    },
+    {
+     "toffoli_syndrome": 1264,
+     "toffoli_work": 595,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 15
+    },
+    {
+     "toffoli_syndrome": 1295,
+     "toffoli_work": 621,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 2083,
+     "toffoli_work": 510,
+     "hmr_syndrome": 126,
+     "hmr_work": 10,
+     "registers_touched": 45
+    },
+    {
+     "toffoli_syndrome": 13305,
+     "toffoli_work": 258,
+     "hmr_syndrome": 378,
+     "hmr_work": 13,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 12576,
+     "toffoli_work": 531,
+     "hmr_syndrome": 1143,
+     "hmr_work": 62,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 2683,
+     "toffoli_work": 2376,
+     "hmr_syndrome": 137,
+     "hmr_work": 209,
+     "registers_touched": 16
+    },
+    {
+     "toffoli_syndrome": 2280,
+     "toffoli_work": 2721,
+     "hmr_syndrome": 250,
+     "hmr_work": 222,
+     "registers_touched": 23
+    },
+    {
+     "toffoli_syndrome": 2280,
+     "toffoli_work": 2748,
+     "hmr_syndrome": 250,
+     "hmr_work": 223,
+     "registers_touched": 23
+    },
+    {
+     "toffoli_syndrome": 2721,
+     "toffoli_work": 2837,
+     "hmr_syndrome": 226,
+     "hmr_work": 194,
+     "registers_touched": 23
+    },
+    {
+     "toffoli_syndrome": 4367,
+     "toffoli_work": 3294,
+     "hmr_syndrome": 320,
+     "hmr_work": 388,
+     "registers_touched": 26
+    },
+    {
+     "toffoli_syndrome": 3301,
+     "toffoli_work": 4527,
+     "hmr_syndrome": 387,
+     "hmr_work": 526,
+     "registers_touched": 23
+    },
+    {
+     "toffoli_syndrome": 9561,
+     "toffoli_work": 4117,
+     "hmr_syndrome": 322,
+     "hmr_work": 488,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 35176,
+     "toffoli_work": 422,
+     "hmr_syndrome": 542,
+     "hmr_work": 7,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 30459,
+     "toffoli_work": 881,
+     "hmr_syndrome": 213,
+     "hmr_work": 3,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 15507,
+     "toffoli_work": 2745,
+     "hmr_syndrome": 95,
+     "hmr_work": 38,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 2047,
+     "toffoli_work": 490,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 49
+    },
+    {
+     "toffoli_syndrome": 1877,
+     "toffoli_work": 397,
+     "hmr_syndrome": 12,
+     "hmr_work": 70,
+     "registers_touched": 19
+    },
+    {
+     "toffoli_syndrome": 2172,
+     "toffoli_work": 779,
+     "hmr_syndrome": 72,
+     "hmr_work": 53,
+     "registers_touched": 22
+    },
+    {
+     "toffoli_syndrome": 1870,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 8
+    },
+    {
+     "toffoli_syndrome": 3211,
+     "toffoli_work": 428,
+     "hmr_syndrome": 89,
+     "hmr_work": 29,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 2405,
+     "toffoli_work": 176,
+     "hmr_syndrome": 122,
+     "hmr_work": 21,
+     "registers_touched": 65
+    },
+    {
+     "toffoli_syndrome": 1568,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 8
+    },
+    {
+     "toffoli_syndrome": 4502,
+     "toffoli_work": 481,
+     "hmr_syndrome": 308,
+     "hmr_work": 47,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 2585,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 16
+    },
+    {
+     "toffoli_syndrome": 14500,
+     "toffoli_work": 1717,
+     "hmr_syndrome": 482,
+     "hmr_work": 84,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 21305,
+     "toffoli_work": 3130,
+     "hmr_syndrome": 994,
+     "hmr_work": 222,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 20319,
+     "toffoli_work": 1182,
+     "hmr_syndrome": 603,
+     "hmr_work": 39,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 16214,
+     "toffoli_work": 683,
+     "hmr_syndrome": 336,
+     "hmr_work": 8,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 3861,
+     "toffoli_work": 1003,
+     "hmr_syndrome": 167,
+     "hmr_work": 25,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 1502,
+     "toffoli_work": 1476,
+     "hmr_syndrome": 114,
+     "hmr_work": 30,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 1777,
+     "toffoli_work": 541,
+     "hmr_syndrome": 98,
+     "hmr_work": 20,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 0,
+     "toffoli_work": 0,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 0
+    },
+    {
+     "toffoli_syndrome": 2467,
+     "toffoli_work": 4315,
+     "hmr_syndrome": 0,
+     "hmr_work": 2120,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3261,
+     "toffoli_work": 5699,
+     "hmr_syndrome": 0,
+     "hmr_work": 2800,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3297,
+     "toffoli_work": 5759,
+     "hmr_syndrome": 0,
+     "hmr_work": 2830,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3296,
+     "toffoli_work": 5728,
+     "hmr_syndrome": 0,
+     "hmr_work": 2820,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3309,
+     "toffoli_work": 5779,
+     "hmr_syndrome": 0,
+     "hmr_work": 2840,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3285,
+     "toffoli_work": 5739,
+     "hmr_syndrome": 0,
+     "hmr_work": 2820,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3297,
+     "toffoli_work": 5759,
+     "hmr_syndrome": 0,
+     "hmr_work": 2830,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3321,
+     "toffoli_work": 5799,
+     "hmr_syndrome": 0,
+     "hmr_work": 2850,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3297,
+     "toffoli_work": 5759,
+     "hmr_syndrome": 0,
+     "hmr_work": 2830,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3285,
+     "toffoli_work": 5739,
+     "hmr_syndrome": 0,
+     "hmr_work": 2820,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3333,
+     "toffoli_work": 5819,
+     "hmr_syndrome": 0,
+     "hmr_work": 2860,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3321,
+     "toffoli_work": 5799,
+     "hmr_syndrome": 0,
+     "hmr_work": 2850,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3297,
+     "toffoli_work": 5759,
+     "hmr_syndrome": 0,
+     "hmr_work": 2830,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 3345,
+     "toffoli_work": 5839,
+     "hmr_syndrome": 0,
+     "hmr_work": 2870,
+     "registers_touched": 63
+    },
+    {
+     "toffoli_syndrome": 5251,
+     "toffoli_work": 2741,
+     "hmr_syndrome": 378,
+     "hmr_work": 1294,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 11570,
+     "toffoli_work": 100,
+     "hmr_syndrome": 818,
+     "hmr_work": 10,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 5773,
+     "toffoli_work": 177,
+     "hmr_syndrome": 112,
+     "hmr_work": 0,
+     "registers_touched": 66
+    },
+    {
+     "toffoli_syndrome": 2198,
+     "toffoli_work": 112,
+     "hmr_syndrome": 16,
+     "hmr_work": 0,
+     "registers_touched": 55
+    },
+    {
+     "toffoli_syndrome": 591,
+     "toffoli_work": 4,
+     "hmr_syndrome": 60,
+     "hmr_work": 0,
+     "registers_touched": 39
+    },
+    {
+     "toffoli_syndrome": 6755,
+     "toffoli_work": 245,
+     "hmr_syndrome": 206,
+     "hmr_work": 3,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 1918,
+     "toffoli_work": 119,
+     "hmr_syndrome": 18,
+     "hmr_work": 0,
+     "registers_touched": 57
+    },
+    {
+     "toffoli_syndrome": 6603,
+     "toffoli_work": 225,
+     "hmr_syndrome": 245,
+     "hmr_work": 5,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 1726,
+     "toffoli_work": 73,
+     "hmr_syndrome": 31,
+     "hmr_work": 0,
+     "registers_touched": 58
+    },
+    {
+     "toffoli_syndrome": 5674,
+     "toffoli_work": 383,
+     "hmr_syndrome": 245,
+     "hmr_work": 15,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 3346,
+     "toffoli_work": 116,
+     "hmr_syndrome": 164,
+     "hmr_work": 16,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 4489,
+     "toffoli_work": 215,
+     "hmr_syndrome": 134,
+     "hmr_work": 8,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 10802,
+     "toffoli_work": 520,
+     "hmr_syndrome": 620,
+     "hmr_work": 29,
+     "registers_touched": 67
+    },
+    {
+     "toffoli_syndrome": 7579,
+     "toffoli_work": 995,
+     "hmr_syndrome": 351,
+     "hmr_work": 36,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 4440,
+     "toffoli_work": 360,
+     "hmr_syndrome": 185,
+     "hmr_work": 11,
+     "registers_touched": 64
+    },
+    {
+     "toffoli_syndrome": 3437,
+     "toffoli_work": 130,
+     "hmr_syndrome": 144,
+     "hmr_work": 7,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 2165,
+     "toffoli_work": 7,
+     "hmr_syndrome": 86,
+     "hmr_work": 6,
+     "registers_touched": 48
+    },
+    {
+     "toffoli_syndrome": 5886,
+     "toffoli_work": 294,
+     "hmr_syndrome": 188,
+     "hmr_work": 12,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 4151,
+     "toffoli_work": 306,
+     "hmr_syndrome": 139,
+     "hmr_work": 9,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 3042,
+     "toffoli_work": 102,
+     "hmr_syndrome": 88,
+     "hmr_work": 4,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 7440,
+     "toffoli_work": 636,
+     "hmr_syndrome": 301,
+     "hmr_work": 20,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 3168,
+     "toffoli_work": 210,
+     "hmr_syndrome": 82,
+     "hmr_work": 5,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 6269,
+     "toffoli_work": 358,
+     "hmr_syndrome": 139,
+     "hmr_work": 7,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 2977,
+     "toffoli_work": 123,
+     "hmr_syndrome": 130,
+     "hmr_work": 8,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 3047,
+     "toffoli_work": 170,
+     "hmr_syndrome": 209,
+     "hmr_work": 17,
+     "registers_touched": 67
+    },
+    {
+     "toffoli_syndrome": 3920,
+     "toffoli_work": 1993,
+     "hmr_syndrome": 154,
+     "hmr_work": 96,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 11515,
+     "toffoli_work": 1919,
+     "hmr_syndrome": 205,
+     "hmr_work": 35,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 33738,
+     "toffoli_work": 2465,
+     "hmr_syndrome": 889,
+     "hmr_work": 71,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 21145,
+     "toffoli_work": 1496,
+     "hmr_syndrome": 778,
+     "hmr_work": 38,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 17739,
+     "toffoli_work": 826,
+     "hmr_syndrome": 831,
+     "hmr_work": 40,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 16345,
+     "toffoli_work": 2717,
+     "hmr_syndrome": 1013,
+     "hmr_work": 445,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 2652,
+     "toffoli_work": 2328,
+     "hmr_syndrome": 240,
+     "hmr_work": 218,
+     "registers_touched": 36
+    },
+    {
+     "toffoli_syndrome": 1991,
+     "toffoli_work": 1667,
+     "hmr_syndrome": 94,
+     "hmr_work": 268,
+     "registers_touched": 40
+    },
+    {
+     "toffoli_syndrome": 2404,
+     "toffoli_work": 3172,
+     "hmr_syndrome": 256,
+     "hmr_work": 496,
+     "registers_touched": 22
+    },
+    {
+     "toffoli_syndrome": 2526,
+     "toffoli_work": 2324,
+     "hmr_syndrome": 234,
+     "hmr_work": 232,
+     "registers_touched": 18
+    },
+    {
+     "toffoli_syndrome": 2815,
+     "toffoli_work": 1607,
+     "hmr_syndrome": 180,
+     "hmr_work": 140,
+     "registers_touched": 46
+    },
+    {
+     "toffoli_syndrome": 2167,
+     "toffoli_work": 1207,
+     "hmr_syndrome": 239,
+     "hmr_work": 238,
+     "registers_touched": 19
+    },
+    {
+     "toffoli_syndrome": 2798,
+     "toffoli_work": 1584,
+     "hmr_syndrome": 212,
+     "hmr_work": 133,
+     "registers_touched": 24
+    },
+    {
+     "toffoli_syndrome": 2526,
+     "toffoli_work": 2259,
+     "hmr_syndrome": 240,
+     "hmr_work": 224,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 1857,
+     "toffoli_work": 1691,
+     "hmr_syndrome": 168,
+     "hmr_work": 182,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 2343,
+     "toffoli_work": 2238,
+     "hmr_syndrome": 218,
+     "hmr_work": 194,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 2114,
+     "toffoli_work": 1772,
+     "hmr_syndrome": 190,
+     "hmr_work": 175,
+     "registers_touched": 18
+    },
+    {
+     "toffoli_syndrome": 210,
+     "toffoli_work": 174,
+     "hmr_syndrome": 0,
+     "hmr_work": 23,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 230,
+     "toffoli_work": 184,
+     "hmr_syndrome": 0,
+     "hmr_work": 23,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 68,
+     "toffoli_work": 34,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 2
+    },
+    {
+     "toffoli_syndrome": 168,
+     "toffoli_work": 153,
+     "hmr_syndrome": 0,
+     "hmr_work": 23,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 224,
+     "toffoli_work": 181,
+     "hmr_syndrome": 0,
+     "hmr_work": 23,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 84,
+     "toffoli_work": 42,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 2
+    },
+    {
+     "toffoli_syndrome": 184,
+     "toffoli_work": 161,
+     "hmr_syndrome": 0,
+     "hmr_work": 23,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 192,
+     "toffoli_work": 165,
+     "hmr_syndrome": 0,
+     "hmr_work": 35,
+     "registers_touched": 5
+    },
+    {
+     "toffoli_syndrome": 2094,
+     "toffoli_work": 1188,
+     "hmr_syndrome": 0,
+     "hmr_work": 227,
+     "registers_touched": 12
+    },
+    {
+     "toffoli_syndrome": 2663,
+     "toffoli_work": 1768,
+     "hmr_syndrome": 239,
+     "hmr_work": 188,
+     "registers_touched": 49
+    },
+    {
+     "toffoli_syndrome": 2248,
+     "toffoli_work": 1611,
+     "hmr_syndrome": 28,
+     "hmr_work": 240,
+     "registers_touched": 43
+    },
+    {
+     "toffoli_syndrome": 11337,
+     "toffoli_work": 626,
+     "hmr_syndrome": 1108,
+     "hmr_work": 63,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 9069,
+     "toffoli_work": 584,
+     "hmr_syndrome": 535,
+     "hmr_work": 36,
+     "registers_touched": 69
+    },
+    {
+     "toffoli_syndrome": 6773,
+     "toffoli_work": 465,
+     "hmr_syndrome": 210,
+     "hmr_work": 21,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 1263,
+     "toffoli_work": 597,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 15
+    },
+    {
+     "toffoli_syndrome": 1297,
+     "toffoli_work": 618,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 20
+    },
+    {
+     "toffoli_syndrome": 1315,
+     "toffoli_work": 587,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 22
+    },
+    {
+     "toffoli_syndrome": 1195,
+     "toffoli_work": 595,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 15
+    },
+    {
+     "toffoli_syndrome": 3663,
+     "toffoli_work": 253,
+     "hmr_syndrome": 361,
+     "hmr_work": 10,
+     "registers_touched": 61
+    },
+    {
+     "toffoli_syndrome": 2989,
+     "toffoli_work": 31,
+     "hmr_syndrome": 417,
+     "hmr_work": 8,
+     "registers_touched": 56
+    },
+    {
+     "toffoli_syndrome": 3363,
+     "toffoli_work": 265,
+     "hmr_syndrome": 402,
+     "hmr_work": 27,
+     "registers_touched": 52
+    },
+    {
+     "toffoli_syndrome": 2434,
+     "toffoli_work": 278,
+     "hmr_syndrome": 195,
+     "hmr_work": 14,
+     "registers_touched": 52
+    },
+    {
+     "toffoli_syndrome": 1432,
+     "toffoli_work": 287,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 18
+    },
+    {
+     "toffoli_syndrome": 1209,
+     "toffoli_work": 164,
+     "hmr_syndrome": 99,
+     "hmr_work": 0,
+     "registers_touched": 43
+    },
+    {
+     "toffoli_syndrome": 8702,
+     "toffoli_work": 758,
+     "hmr_syndrome": 653,
+     "hmr_work": 64,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 10593,
+     "toffoli_work": 712,
+     "hmr_syndrome": 1346,
+     "hmr_work": 102,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 8690,
+     "toffoli_work": 510,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 12046,
+     "toffoli_work": 554,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 10140,
+     "toffoli_work": 490,
+     "hmr_syndrome": 600,
+     "hmr_work": 47,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 11627,
+     "toffoli_work": 751,
+     "hmr_syndrome": 1335,
+     "hmr_work": 102,
+     "registers_touched": 70
+    },
+    {
+     "toffoli_syndrome": 4306,
+     "toffoli_work": 637,
+     "hmr_syndrome": 308,
+     "hmr_work": 34,
+     "registers_touched": 68
+    },
+    {
+     "toffoli_syndrome": 1063,
+     "toffoli_work": 224,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 23
+    },
+    {
+     "toffoli_syndrome": 1049,
+     "toffoli_work": 235,
+     "hmr_syndrome": 0,
+     "hmr_work": 0,
+     "registers_touched": 16
+    },
+    {
+     "toffoli_syndrome": 1105,
+     "toffoli_work": 315,
+     "hmr_syndrome": 60,
+     "hmr_work": 0,
+     "registers_touched": 29
+    },
+    {
+     "toffoli_syndrome": 2648,
+     "toffoli_work": 172,
+     "hmr_syndrome": 196,
+     "hmr_work": 9,
+     "registers_touched": 61
+    },
+    {
+     "toffoli_syndrome": 3610,
+     "toffoli_work": 200,
+     "hmr_syndrome": 362,
+     "hmr_work": 35,
+     "registers_touched": 64
+    }
+   ]
+  }
+ }
+}

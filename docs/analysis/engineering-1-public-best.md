@@ -131,12 +131,52 @@ What it shows:
 - **Which part saves,** the key equation (54% of the portfolio's
   decoder) or the converter (31%), is not settled by this profile. The
   public file names no internal registers, so its parts can only be told
-  apart by their pattern. The next run maps Toffolis to qubit groups (the
-  70 syndrome registers and the work qubits) bin by bin, for both
-  decoders.
+  apart by their pattern. A second run mapped them onto qubit groups
+  (below).
 - **The ten rewrites are a loss at an unknown salt.** They save 8 Toffolis
   a shot (0.003%). At the default salt they cost 4 value errors, which
   raise the repetition factor from 1.1913 to 1.2095 (+1.5% on the cost).
   The notebook that ships them reports value errors at eight of ten salts.
   Approximate rewrites of this kind are therefore not for our track,
   where the final entries must hold at a salt nobody knows.
+
+### Second run: where the work is done (2026-11-25)
+
+The Kaggle run "Involute dqi compare 2" (`tools/kaggle/dqi_compare.py` at
+fd2a9e0 with `VERIFY = False`, `HEAT_BINS = 200`; reduced record
+`evidence/runs/dqi-compare-2.json`, by `tools/dqi_profile.py reduce-heat`).
+It counted each decoder's Toffoli-like gates and measurements by the group
+of qubits they touch, in 200 bins: the 70 named syndrome registers (S0 to
+S69, which both files name), and every other qubit as work space. A gate
+is counted once in each group it touches, so these are touches, not gates.
+Phases are those of the first run, to within one bin.
+
+| Phase | Portfolio: touches on syndrome / work | Public: syndrome / work | Portfolio: measurements of syndrome / work qubits | Public: syndrome / work |
+|---|---:|---:|---:|---:|
+| Before the scan | 323,553 / 108,569 | 319,309 / 53,052 | 48 / 12,974 | 12,290 / 5,304 |
+| The scan | 27,163 / 61,161 | 48,195 / 77,717 | 0 / 40,810 | 378 / 38,144 |
+| After the scan | 343,304 / 139,280 | 376,924 / 55,814 | 36 / 17,747 | 19,306 / 4,830 |
+
+What it shows:
+- **The two decoders lay out their space differently.** The portfolio's
+  syndrome registers are qubits 0 to 839 and its 50 work qubits 840 to
+  889. The public decoder scatters its 70 registers among 60 work qubits
+  across indices 0 to 899.
+- **The public decoder does its temporary work inside the syndrome
+  registers and clears it by measurement.**
+  - Before and after the scan, its Toffolis touch work qubits about half as
+    often (53,052 against 108,569) and a third as often (55,814 against
+    139,280).
+  - It measures syndrome-register qubits 31,596 times outside the scan.
+    The portfolio measures them 84 times: it works in its work qubits and
+    clears them there.
+- **That is a mechanism, not yet a part.** The paper at the root of both
+  lines writes the evaluator ω over the syndromes in place
+  (`docs/analysis/dqi-scope.md`), so the key equation is a likely place;
+  but the two decoders have since diverged, and which of their parts
+  differ is not read off this profile. The step that decides it is the same
+  grouping on our own tagged trace (stage 4's wrapper), so that each of our
+  functions shows how many of its Toffolis touch work qubits. A function
+  that keeps temporaries in work qubits and clears them with Toffolis,
+  where the syndrome space is free at that time, is the candidate to
+  rebuild.

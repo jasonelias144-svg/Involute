@@ -96,3 +96,16 @@ def test_heat_checks_its_count_and_late_registers():
     late = ["X q0", "APPEND_TO_REGISTER q0 r", "REGISTER r \"s\"", "CCX q0 q1 q2"]
     h = P.heat(late, 2, bins=1)
     assert h["registers_after_gates"] and h["toffoli"][0] == {"s": 1, "work:0": 1}
+
+
+def test_reduce_heat_by_phase():
+    heat = {"groups": ["S0", "work:840"], "registers_after_gates": False,
+            "toffoli": [{"S0": 2, "work:840": 1}, {}, {"work:840": 3}, {"S0": 1}],
+            "hmr": [{"work:840": 1}, {}, {"S0": 2}, {}]}
+    report = {"decoders": {"d": {"heat": heat}}}
+    phase_bins = {"d": {"forward": [0, 499], "backward": [500, 999]}}   # heat bin b covers profile bins 250b..250b+249
+    r = P.reduce_heat(report, phase_bins)["decoders"]["d"]
+    assert r["bins"][0] == {"toffoli_syndrome": 2, "toffoli_work": 1, "hmr_syndrome": 0, "hmr_work": 1, "registers_touched": 1}
+    assert r["phases"]["forward"]["toffoli_work"] == 1 and r["phases"]["forward"]["heat_bins"] == [0, 1]
+    assert r["phases"]["backward"]["toffoli_work"] == 3 and r["phases"]["backward"]["hmr_syndrome"] == 2
+    assert r["named_groups"] == 1

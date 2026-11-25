@@ -19,6 +19,7 @@ circuits of different lengths can be laid side by side.
 
     python3 tools/dqi_profile.py CIRCUIT.kmx [BINS] > profile.json
     python3 tools/dqi_profile.py reduce COMPARE.json > summary.json   (the run's report, reduced)
+    python3 tools/dqi_profile.py reduce-heat HEAT.json summary.json   (the heat run's report, by phase)
 """
 import json
 import sys
@@ -205,7 +206,44 @@ def reduce_report(report):
     return out
 
 
+def reduce_heat(report, phase_bins):
+    """The heat run's report reduced to what our notes use: per heat bin,
+    Toffoli-like touches and measurements on named registers ("syndrome",
+    in a dqi decoder) and on unnamed ("work") qubits, the number of named
+    registers touched; and totals per phase. phase_bins maps each decoder to
+    its phases as profile bins (phases()); a heat bin b covers profile bins
+    [b * k, (b + 1) * k), k = profile bins / heat bins, and goes to the phase
+    holding its first profile bin."""
+    out = {"started": report.get("started"), "finished": report.get("finished"), "found": report.get("found"), "decoders": {}}
+    for label, e in report["decoders"].items():
+        h = e["heat"]
+        k = 1000 // len(h["toffoli"])
+        rows = []
+        for t, m in zip(h["toffoli"], h["hmr"]):
+            rows.append({"toffoli_syndrome": sum(v for g, v in t.items() if not g.startswith("work:")),
+                         "toffoli_work": sum(v for g, v in t.items() if g.startswith("work:")),
+                         "hmr_syndrome": sum(v for g, v in m.items() if not g.startswith("work:")),
+                         "hmr_work": sum(v for g, v in m.items() if g.startswith("work:")),
+                         "registers_touched": sum(1 for g in t if not g.startswith("work:"))})
+        totals = {}
+        for name, (lo, hi) in phase_bins[label].items():
+            sel = [r for b, r in enumerate(rows) if lo <= b * k <= hi]
+            totals[name] = {f: sum(r[f] for r in sel) for f in ("toffoli_syndrome", "toffoli_work", "hmr_syndrome", "hmr_work")}
+            totals[name]["heat_bins"] = [min(b for b in range(len(rows)) if lo <= b * k <= hi), max(b for b in range(len(rows)) if lo <= b * k <= hi)]
+        out["decoders"][label] = {"groups": len(h["groups"]), "named_groups": sum(1 for g in h["groups"] if not g.startswith("work:")),
+                                  "registers_after_gates": h["registers_after_gates"], "phases": totals, "bins": rows}
+    return out
+
+
 def main():
+    if sys.argv[1] == "reduce-heat":
+        with open(sys.argv[2]) as f:
+            report = json.load(f)
+        with open(sys.argv[3]) as f:
+            summary = json.load(f)
+        bins = {label: {k: v["bins"] for k, v in d["phases"].items()} for label, d in summary["decoders"].items()}
+        print(json.dumps(reduce_heat(report, bins), indent=1))
+        return
     if sys.argv[1] == "reduce":
         with open(sys.argv[2]) as f:
             print(json.dumps(reduce_report(json.load(f)), indent=1))

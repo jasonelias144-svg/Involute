@@ -261,6 +261,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on turning to engineering: "I also favor a pivot to
+  engineering now, keeping our mathematical work in the background, it
+  should help with the engineering design now, even if it didn't provide
+  any saving." The founder asked ChatGPT and Claude the same question;
+  their answers agree, and the working rule taken from both is in
+  `docs/PLAN.md`, "From mathematics to engineering": engineering is the
+  main work from now (about 80% of effort), open-ended mathematics ends on
+  2026-11-27, a first engineering checkpoint on 2026-12-01, and day 14
+  (2026-12-06) as planned.
 - 2026-11-25, founder, on looking for new ideas: "There is no guaranteed
   saving. You dig for gold not because it is guaranteed to be there, but
   because it might be there. And if it isn't, you move to the next
@@ -523,6 +532,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: ChatGPT's packet 050 checked here (`tools/check_packet050.py`): the 27-term Ψ block inside the 173-term query holds exactly, so a 26-term Ψ would give 172; no saving; one run of our own walk found nothing below 27, and the Ψ target is parked. The founder's turn to engineering recorded ("Decided"; `docs/PLAN.md`, "From mathematics to engineering").
 
 - 2026-11-25: `dfthcsos` fit 3a recorded (`evidence/runs/fit3a.json`): the hosts' trainer at the public shape (8, 143, 44), two starts on two GPUs, fails at 12, 8 and 7 bits; both starts end at λ_eff 65.7, 40% above the floor, so the public table was not made by the plain trainer.
 

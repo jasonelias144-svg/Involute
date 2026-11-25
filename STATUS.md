@@ -542,6 +542,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.
+
 - 2026-11-25: the budget recorded as changed: about $335 a month in AI apps from 2026-11-25 (ChatGPT's top plan, $200 a month with Codex, renewed itself), the founder's figures ("Decided", `docs/LEDGER.md`).
 
 - 2026-11-25: the portfolio under eight salts (Kaggle run "Involute portfolio eight salts", `evidence/gates/portfolio-eight-salts-735d9320.json`): rebuilt again from its generators, every file check and all 24 verifications pass; `dqi` has one value error in 102,400 at two of eight salts (+0.46% on its cost there), `invsqrt` and `dfthcsos` vary by less than 0.0002% and not at all. Evidence, not a guarantee: the private salt is none of these.

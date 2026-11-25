@@ -36,8 +36,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   The Qwen2.5-Coder probe is done: no model size (7B, 14B, 32B) found
   even Karatsuba, so the search loop with Qwen on bilinear lists is
   dropped and its hours go to other runs (`docs/LEDGER.md`). `dfthcsos`
-  fit 3a at (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`) has run since
-  05:47 UTC, about 5 hours. The pair query is solved for
+  fit 3a at (8, 143, 44) (`tools/kaggle/dfthcsos_fit3a.py`) ran from
+  05:47 to 08:32 UTC and fails: both starts reach the same point,
+  λ_eff 65.7 (40% above the floor; the public tables 0.3%), and error_2
+  41.4 mHa at 12 bits against the limit 20 (`docs/LEDGER.md`). The pair query is solved for
   (`docs/analysis/dqi-pair-query.md`): one bilinear list of 173 or 183
   terms, and any shorter list we are sent is checked on all 576 basis
   pairs
@@ -259,6 +261,15 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on turning to engineering: "I also favor a pivot to
+  engineering now, keeping our mathematical work in the background, it
+  should help with the engineering design now, even if it didn't provide
+  any saving." The founder asked ChatGPT and Claude the same question;
+  their answers agree, and the working rule taken from both is in
+  `docs/PLAN.md`, "From mathematics to engineering": engineering is the
+  main work from now (about 80% of effort), open-ended mathematics ends on
+  2026-11-27, a first engineering checkpoint on 2026-12-01, and day 14
+  (2026-12-06) as planned.
 - 2026-11-25, founder, on looking for new ideas: "There is no guaranteed
   saving. You dig for gold not because it is guaranteed to be there, but
   because it might be there. And if it isn't, you move to the next
@@ -521,6 +532,10 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 <!-- Newest first. One line per merged change. -->
+
+- 2026-11-25: ChatGPT's packet 050 checked here (`tools/check_packet050.py`): the 27-term Ψ block inside the 173-term query holds exactly, so a 26-term Ψ would give 172; no saving; one run of our own walk found nothing below 27, and the Ψ target is parked. The founder's turn to engineering recorded ("Decided"; `docs/PLAN.md`, "From mathematics to engineering").
+
+- 2026-11-25: `dfthcsos` fit 3a recorded (`evidence/runs/fit3a.json`): the hosts' trainer at the public shape (8, 143, 44), two starts on two GPUs, fails at 12, 8 and 7 bits; both starts end at λ_eff 65.7, 40% above the floor, so the public table was not made by the plain trainer.
 
 - 2026-11-25: Gemini's answer to brief -13 checked here (`tools/check_gemini_towers42.py`): no GF(2¹²) algorithm of length 41 or less in the subfield towers or among Chudnovsky-type algorithms with non-special divisors, over F₂ or through F₄; every part holds, and both 42-term constructions were built and checked; the open door is 12 ≤ μ₄(6) ≤ 14 (39 binary products at 13); Gemini's next brief (`docs/briefs/2026-11-25-14-brief-for-Gemini.md`) asks for μ₄(6) ≥ 13.
 

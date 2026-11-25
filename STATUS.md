@@ -533,7 +533,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
-- 2026-11-25: ChatGPT's packet 050 checked here (`tools/check_packet050.py`): the 27-term Ψ block inside the 173-term query holds exactly, so a 26-term Ψ would give 172; no saving, and the Ψ target is parked after one run of our own walk. The founder's turn to engineering recorded ("Decided"; `docs/PLAN.md`, "From mathematics to engineering").
+- 2026-11-25: ChatGPT's packet 050 checked here (`tools/check_packet050.py`): the 27-term Ψ block inside the 173-term query holds exactly, so a 26-term Ψ would give 172; no saving; one run of our own walk found nothing below 27, and the Ψ target is parked. The founder's turn to engineering recorded ("Decided"; `docs/PLAN.md`, "From mathematics to engineering").
 
 - 2026-11-25: `dfthcsos` fit 3a recorded (`evidence/runs/fit3a.json`): the hosts' trainer at the public shape (8, 143, 44), two starts on two GPUs, fails at 12, 8 and 7 bits; both starts end at λ_eff 65.7, 40% above the floor, so the public table was not made by the plain trainer.
 

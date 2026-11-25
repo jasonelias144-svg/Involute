@@ -1,0 +1,14 @@
+Our flip walk on packet 050's Psi(X; Y, Z) = (XY, Tr(X) Z), a 6 x 12 -> 12 binary tensor (2026-11-25).
+Tool: tools/flip_tensor.py with Kauers and Moosbauer's plus transition (plus_km; branch claude/f4-flip-search),
+run from a scratch copy identical in its walk. Starts: the 27 local terms of packet 050
+(alt_tensor/psi-run-001/baseline27.json, read as data) and Psi's 54-term schoolbook list from our own tensor.
+
+$ python3 flip_tensor.py psi27.json psi_from27_s1.json 1 900
+start 27 terms; best 27; valid True; 89,342,787 steps in 900.0 s (seed 1, plateau 50000)
+history (seconds, step, terms): 0.0, 0, 27
+
+$ python3 flip_tensor.py psi_school.json psi_school_s1.json 1 900
+start 54 terms; best 30; valid True; 89,392,677 steps in 900.0 s (seed 1, plateau 50000)
+history (seconds, step, terms): 0.0, 0, 54; 0.0, 15, 53; 0.0, 29, 52; 0.0, 32, 51; 0.0, 39, 50; 0.0, 56, 49; 0.0, 141, 48; 0.0, 1628, 47; 0.1, 5914, 46; 0.1, 6283, 45; 0.5, 36791, 44; 0.5, 41693, 43; 0.7, 54502, 42; 0.8, 70597, 41; 0.9, 74210, 40; 1.2, 105927, 39; 1.9, 179222, 38; 2.6, 251175, 37; 2.8, 267677, 36; 3.0, 290793, 35; 3.2, 306414, 34; 3.5, 341408, 33; 5.3, 521875, 32; 17.1, 1696874, 31; 472.8, 46448297, 30
+
+Result: nothing below 27. A search that finds nothing is not a proof; the target is parked (docs/PLAN.md).

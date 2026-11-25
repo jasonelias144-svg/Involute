@@ -483,6 +483,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's next answer checked here (17 ≤ R(4, 2) ≤ 18,
+  confirmed by our exhaustive check of every shape of length 15 and 16)
+  and their next file, with the GF(64) overlap table
+  (`docs/briefs/2026-11-25-8-brief-for-Gemini.md`).
+
 - 2026-11-25: Gemini's next answer checked here (R(3, 2) = 12, confirmed
   by our exhaustive search, so a shared factor saves nothing in GF(8);
   26 ≤ R(6, 2) ≤ 30) and their next file

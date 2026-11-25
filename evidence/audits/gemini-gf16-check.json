@@ -1,0 +1,94 @@
+{
+ "barrier_17": {
+  "all_pass_lemma1_condition": true,
+  "pairs": 105,
+  "weight_counts_A8_A9_A10": [
+   [
+    3,
+    8,
+    4
+   ]
+  ]
+ },
+ "gf64_overlap": {
+  "half_space": 32,
+  "log_g_at_max": [
+   27,
+   45,
+   54
+  ],
+  "max": 20,
+  "sum_over_g": 1024,
+  "values": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ]
+ },
+ "lemma1_on_real_algorithms": {
+  "d=2,m=1": {
+   "checked": 6,
+   "held": 6,
+   "terms": 3
+  },
+  "d=2,m=2": {
+   "checked": 12,
+   "held": 12,
+   "terms": 6
+  },
+  "d=3,m=1": {
+   "checked": 12,
+   "held": 12,
+   "terms": 6
+  },
+  "d=3,m=2": {
+   "checked": 24,
+   "held": 24,
+   "terms": 12
+  }
+ },
+ "lemma2": {
+  "N_by_g": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 5,
+   "4": 4,
+   "5": 6,
+   "6": 5,
+   "7": 3,
+   "8": 4,
+   "9": 5,
+   "10": 6,
+   "11": 3,
+   "12": 5,
+   "13": 3,
+   "14": 3
+  },
+  "gemini_table_matches": true,
+  "max_overlap": 6,
+  "missing_pair_sum_in_{a^5,a^10}": true,
+  "reached_when_log(c*b)_in": [
+   5,
+   10
+  ],
+  "sum_over_g": 64
+ },
+ "shapes": {
+  "15": {
+   "all_weights_ge_8": 1,
+   "pass_lemma1_condition": 0,
+   "vectors_with_sum_r": 1787607
+  },
+  "16": {
+   "all_weights_ge_8": 240,
+   "pass_lemma1_condition": 0,
+   "vectors_with_sum_r": 1704510
+  }
+ }
+}

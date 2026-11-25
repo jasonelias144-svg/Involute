@@ -522,6 +522,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-25: Gemini's answers on μ₂(12) ≥ 35 checked here (`tools/check_gemini_mu12.py`): every part holds, the goal is still a conjecture; integral dual counts do not settle it either (ours); the survey's μ₂^sym(12) ≤ 42 is the decoder's length; Gemini's next brief (`docs/briefs/2026-11-25-13-brief-for-Gemini.md`) asks first for a length-41 algorithm.
+
 - 2026-11-25: the main objects, seen elsewhere (`docs/contexts/`, the
   founder's suggestion): note 1 finds the `dqi` key equation to be
   Thiele's confluent continued-fraction interpolation with knots in

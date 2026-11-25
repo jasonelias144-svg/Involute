@@ -133,3 +133,13 @@ on it.
 Check every claim with our own code and report what holds. A construction
 that holds and saves gates goes into the decoder with its evidence;
 anything that does not is recorded as closed, with the reason.
+
+## Correction (2026-11-25, after packet 046)
+
+Section 2 gives the decoder as "about 316,000 Toffolis", and section 4
+gives shares (29%, 20.8%) of another total: the 359,597 Toffoli-like
+gates in the file of our portfolio entry's `dqi` circuit. The 316,000 is
+the forum's figure for the public best. ChatGPT found the mismatch
+(packet 046); the correction is in
+`docs/briefs/2026-11-25-9-brief-for-ChatGPT.md`, section 1. The text
+above is left as it was sent.

@@ -270,9 +270,9 @@ Theorem 19), DeepSeek on `dfthcsos` numerics (fitting and rounding).
     verified: about 10;
   - a reserve for reruns, or for whichever of these is paying: about 5.
 - Kaggle's AI quota: $10 a day and $100 a month, for Kaggle's Community
-  Benchmarks. Not used yet: its terms are read first. If we use it, only
-  public code and our own designs go to its models, never competition
-  data.
+  Benchmarks. Not used: the founder decided on 2026-11-25 that the only
+  model in our loops is Qwen2.5-Coder, the one the competition provides
+  (`STATUS.md`, "Decided").
 - Five submissions a day.
 - The founder's time, for relays and decisions; every question goes
   with a recommendation.

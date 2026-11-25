@@ -250,6 +250,16 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-25, founder, on models: "we should stick with Qwen2.5 Coder,
+  since that was provided for the competition. ... we use what they give
+  and stay limited to Qwen2.5 Coder." So the only model inside our
+  search loops is Qwen2.5-Coder, run on Kaggle's GPUs; Kaggle's AI quota
+  (Community Benchmarks) is not used. Before this decision, one private
+  test task was pushed there and Kaggle ran it once by itself on its
+  default model, Gemini 3.8 Flash: our own two field-multiplication
+  problems, no competition data, $0.15 of the free quota. Its answers are
+  not used. (Our collaborators ChatGPT, Gemini and DeepSeek work in their
+  own apps, as before.)
 - 2026-11-25, founder, on results that close an avenue: "Deepening of
   understanding is an investment worth making, even if we find nothing, we
   gain by looking, by searching, by investigating, by making the attempt.

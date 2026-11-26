@@ -187,6 +187,13 @@ then simulated 256 inputs at a time by `tools/dqi_temporaries.py`.
 - **Version 3** added the occupancy measure (section 7) and tags inside
   every converter frame (section 4), and agrees with version 2 on every
   count they share.
+- **Version 4** sampled occupancy over time (section 7).
+- **Version 5** follows from the independent review of this work, which
+  found the tool blind to Toffolis on qubits that stay zero on every sample,
+  and its inputs not the verifier's. It follows each work qubit's exact
+  terms and runs on shots drawn as the verifier draws them (sections 5, 7
+  and 7a). Where its numbers differ from earlier versions', version 5's
+  stand.
 
 ## 4. Dividing down: the converter's core by level
 
@@ -259,49 +266,71 @@ not products are taken out, so a cheaper product would pay here up to that
 many times. The gap between 35 and 42 stays the largest open question in
 this chunk.
 
-## 5. The temporaries, at the gate level: closed
+## 5. The temporaries, at the gate level: closed on the verifier's inputs
 
 The question meeting 4 asked: is there a register that is cleared by
-Toffolis but could be measured out instead, at no Toffoli cost? The tool
-follows every qubit's lifetime on the inputs it keeps, from the write that
-makes it nonzero to the write that makes it zero, and counts the Toffolis
-that act on it after its last use (`tools/dqi_temporaries.py` has the exact
-conditions).
+Toffolis but could be measured out instead, at no Toffoli cost?
+`tools/dqi_temporaries.py` follows every qubit's lifetime and counts the
+Toffolis that act on it after its last use (the tool's docstring has the
+exact rules).
 
-Every input was kept in both configurations (256 of 256): the syndromes
-came back and every other qubit was cleared.
+**Corrected after the independent review.** Versions 1 and 2 of the run
+reported at most 17 such Toffolis. That bound was not sound:
+- the tool only followed a qubit while it was nonzero on some sampled
+  input, so it could not see Toffolis on qubits that stay zero on every
+  sample (the upper rungs of zero-test ladders, flags that are rarely set);
+- its inputs were uniform syndromes with every mask zero, not the
+  verifier's.
 
-| Lifetimes | Key equation | Key equation, converter and finish |
+Version 5 fixes both:
+- the tool follows, for every work qubit, the exact set of terms written
+  into it, so an exact uncomputation is seen whatever the samples show;
+- it counts every Toffoli it cannot place in a lifetime;
+- it runs on 256 shots drawn as the verifier draws them, by our
+  `vqcc/dqi_model.py` (error weights 24 to 35, masks uniform).
+
+The 17 is withdrawn; the numbers below replace it.
+
+**Result** (version 5, the whole emit; `evidence/runs/census2-v5.json`).
+Every input was kept on both input sets (256 of 256), and every one of the
+decoder's 343,017 CCX gates is accounted for:
+
+| Toffolis (lifetimes) | Drawn shots | Uniform, masks zero |
 |---|---:|---:|
-| Ended by a measurement | 13,913 (185,527 Toffolis) | 25,177 (280,073) |
-| Ended by gates, qualifying | 9,454 (0) | 18,097 (24) |
-| Ended by gates, a control changed | 142 (312) | 552 (282) |
-| Ended by gates, content swapped in | 708 (2,269) | 1,332 (11,174) |
-| **Toffolis after the last use** | **1** (0 qualifying) | **17** (16 qualifying) |
-
-The second configuration covers 313,763 of the decoder's 359,597
-Toffolis: all but the scan's 45,834.
+| In lifetimes ended by a measurement | 290,724 (27,903) | 292,658 (27,885) |
+| In lifetimes ended by gates, qualifying | 30 (17,430) | 40 (18,079) |
+| In lifetimes ended by gates, a control changed | 431 (271) | 302 (126) |
+| In lifetimes with content swapped in | 45,194 (44,301) | 21,506 (22,241) |
+| In qubits still in use at the end (the syndromes) | 4,978 | 4,978 |
+| In no lifetime (unplaced) | 1,660 | 23,533 |
+| **Acting after a qubit's last use** | **29** (18 qualifying) | **25** (24 qualifying) |
 
 **What it says.**
-- **The decoder already measures out almost every product.** 280,073 of
-  the Toffolis simulated write into qubits whose lifetime ends in a
-  measurement, and none of those lifetimes has a Toffoli between its last
-  use and its measurement.
-- **Nothing is cleared by Toffolis after its last use.** Whatever ends a
-  lifetime, at most 17 Toffolis in these parts act on a qubit after its
-  last use. The 16 that qualify are in the converter's level 2, one each
-  on 8 qubits each way. That is 16 Toffolis a shot, against the 2,000 bar.
-- **So part 1's reading holds, with a refinement.** The key equation's
-  undo is paid in Toffolis because its registers hold live data, as part 1
-  said. At the gate level, those registers are written by CX gates from
-  products computed for one use and then measured away. Undoing them means
-  computing the products again.
+- **On the verifier's inputs, at most 1,689 Toffolis a shot could go.**
+  29 act on a qubit after its last use, and 1,660 could not be placed in
+  any lifetime. Even counting every unplaced one as savable, the total is
+  1,689, under the 2,000 bar. The margin is 311, and the count is for
+  these 256 shots.
+- **The unplaced Toffolis sit in the converter's local steps** (`Step.local`,
+  `apply_factor`, `_apply_div`): writes to qubits whose terms the tool lost
+  (after a controlled swap, or a swap with a syndrome qubit) and that were
+  zero on every shot. On uniform inputs with zero masks, 23,533 are
+  unplaced, which is why the drawn shots matter.
+- **No lifetime ended by a measurement has a Toffoli between its last use
+  and the measurement.** The decoder already measures out almost every
+  product.
+- **Part 1's reading holds, with a refinement.** The key equation's undo is
+  paid in Toffolis because its registers hold live data. At the gate level,
+  those registers are written by CX gates from products computed for one
+  use and then measured away. Undoing them means computing the products
+  again.
 
-**The prediction, scored.** We wrote, before the run, that it would find
-less than 2,000 Toffolis a shot in the key equation (it found none that
-qualify, and 1 in all), and gave below one half to 2,000 or more in the key
-equation and the converter together (it found 16). Both came out on the side we predicted. The
-avenue, as meeting 4 named it, is closed.
+**Part 1's prediction, scored on version 5.** We wrote, before any run,
+that the run would find less than 2,000 Toffolis a shot in the key
+equation, and gave below one half to 2,000 or more in the key equation and
+the converter together. On the verifier's inputs the whole decoder has at
+most 1,689, counting every unplaced Toffoli. Both came out on the side we
+predicted, though with a smaller margin than the withdrawn 17 suggested.
 
 ## 6. The scan's cell: at its floor for one CCZ, and already combined up
 
@@ -340,7 +369,7 @@ section 7's occupancy profile bears on: if qubits are free during the
 scan, a larger cache budget would buy more predictions (no plan for more
 than 15 exists in the source, so that would be new work).
 
-## 7. Combining up qubits: the next run
+## 7. Combining up qubits
 
 The founder's indexing, applied to qubits instead of Toffolis. Each work
 qubit's uses are intervals in time. Two uses that never overlap can share
@@ -350,8 +379,9 @@ qubit is worth about 800 Toffolis (section "The method"), so three fewer
 would pass the 2,000 bar with no change to any gate. Only the 50 work
 qubits (840 to 889) would be renamed; the syndromes stay where they are.
 
-The next version of the run measures the peak over the whole emit, three
-ways (`tools/dqi_temporaries.py` has the exact rules):
+Version 3 of the run measured the peak over the whole emit, three ways
+(`tools/dqi_temporaries.py` has the exact rules; version 5 added a fourth,
+the value measure over all 890 qubits):
 - **value:** a qubit is in use while it is nonzero on some input kept (the
   most optimistic);
 - **touched:** from the first gate that acts on it to a measurement, a
@@ -392,13 +422,23 @@ All 50 work qubits are touched.
 
 All four came out on the side we gave the most weight.
 
-**What it says.** Renaming alone can't free more than one qubit, since 49
-qubits are nonzero at once on the inputs simulated, and a sample can only
-undercount. One qubit is worth about 800 Toffolis, under the 2,000 bar, and
-the practical measure frees none. This avenue is closed too. The peaks are
-in the key equation, where the extraction keeps a cache of values in
-whatever qubits are free. The scan does the same with its cache budget
-(section 6), so the decoder trades free qubits for Toffolis by design.
+**What it says** (version 3, on uniform inputs with zero masks; see
+version 5 below). 49 work qubits were nonzero at once, so renaming could
+free at most one qubit on those inputs, about 800 Toffolis, under the
+2,000 bar. That bound counted the work qubits only, and held only for the
+inputs simulated.
+
+**Version 5, on the verifier's inputs** (drawn shots; `census2-v5.json`):
+- **all 50 work qubits are nonzero at once,** at instruction 92,528,396, in
+  the key equation's undo;
+- **at that same moment all 890 qubits are nonzero,** syndromes included;
+- touched and reset only both peak at 50 again.
+
+So renaming frees no qubit, among the work qubits or across the whole
+circuit: on these shots every one of the 890 qubits holds a value at the
+same time. This avenue is closed outright. The decoder fills free qubits
+with caches by design: the extraction keeps a cache in the key equation,
+and the scan has its cache budget (section 6).
 
 **The next question** is the reverse one: where qubits sit idle. A qubit
 free for a stretch could hold a value that is otherwise computed again, at
@@ -422,8 +462,8 @@ part (lowest, mean and highest over the samples):
 | The converter, undone | 24 / 31.1 / 49 | 25 / 39.6 / 50 |
 | The key equation, undone | 0 / 33.2 / 49 | 0 / 37.2 / 50 |
 
-These are on uniform syndromes with every mask zero (section 7a says why
-that matters).
+These are on uniform syndromes with every mask zero; section 7a has the
+same profile on the verifier's inputs.
 
 **What it says** (corrected after the independent review; the first
 version of this paragraph overstated it):
@@ -458,22 +498,55 @@ first version scored it from the means, "half right"). By its own words:
 
 One part in four right.
 
+## 7a. The profile on the verifier's inputs
+
+Version 5 sampled the same counts on the 256 drawn shots
+(`evidence/runs/census2-v5-profile.json`). Work qubits in use, by part
+(lowest, mean and highest over the samples), and the share of samples at
+49 or 50 (touched):
+
+| Part | Value | Touched | At 49 or 50 |
+|---|---|---|---:|
+| The key equation, forward | 0 / 37.6 / 49 | 0 / 38.4 / 50 | 53.5% |
+| The converter, forward | 24 / 32.3 / 49 | 25 / 40.7 / 50 | 47.8% |
+| The finish, forward | 24 / 30.8 / 48 | 25 / 31.8 / 49 | 21.4% |
+| The scan | 24 / 35.8 / 49 | 25 / 39.4 / 50 | 9.7% |
+| The finish, undone | 24 / 33.9 / 49 | 31 / 38.4 / 50 | 24.6% |
+| The converter, undone | 24 / 30.8 / 49 | 25 / 39.6 / 50 | 34.7% |
+| The key equation, undone | 0 / 33.5 / 50 | 0 / 37.1 / 50 | 33.6% |
+
+**What it says.**
+- **With the masks drawn, the scan's cells run,** and the scan reaches 49
+  on the value measure (44 with zero masks).
+- **There is one stretch with room.** For about 2.0 million instructions,
+  at the end of the scan and the start of the finish's undo (samples
+  80,165,000 to 82,210,000), at most 35 work qubits are in use (touched),
+  so at least 15 are free. Outside the gauge, no stretch with at least 20
+  free lasts longer than 0.4 million instructions.
+- **A value from before the scan cannot use that room.** It would have to
+  be held through the scan, which is at 49 or 50 in 9.7% of its samples.
+- **The room sits where the finish's undo begins,** and that undo costs
+  5,725 Toffolis against its forward's 1,752: 3,973 more (stage-4 trace).
+  Why the undo costs more, and whether the room could hold what it computes
+  again, is not settled here. It is the census's one open lead.
+
 ## The census's outcome
 
 Avenue 1 asked for a saving of 2,000 Toffolis a shot or more that needs
 no new construction: a reordering, a measurement in place of an undo, or
-qubits used better. The census found none, and each closure has its
-reason:
+qubits used better. Four ideas are closed, each with its reason, and one
+lead is open:
 
 | Chunk or idea | Outcome | Why |
 |---|---|---|
 | The pair queries' order | closed | already at the most h = 0 queries any order allows (section 3) |
-| Temporaries a measurement could clear | closed | at most 17 Toffolis a shot (section 5) |
-| The scan's cell | closed | at its floor, and already cached across points (section 6) |
-| Fewer qubits by renaming | closed | 49 nonzero at once, at most one qubit (section 7) |
-| Idle qubits holding values | closed | full or nearly full in every part; one long-idle qubit (section 7) |
+| Temporaries a measurement could clear | closed on the verifier's inputs | 29 Toffolis after a last use, at most 1,689 counting every unplaced one (section 5) |
+| The scan's cell | closed for cells with one CCZ | at that floor, and already cached across points (section 6; an argument, not a proof) |
+| Fewer qubits by renaming | closed | on the verifier's inputs all 50 work qubits, and all 890, are nonzero at once (section 7) |
+| Idle qubits holding values | open, one lead | at least 15 work qubits free for 2 million instructions where the finish's undo begins, and that undo costs 3,973 more than its forward (section 7a) |
 
-What remains needs a new construction, each a design question:
+What remains beyond these needs a new construction, each a design
+question:
 - **a cheaper GF(2¹²) product** (42 now, lower bounds 33 to 35), which
   would pay up to about 2,485 times in the converter alone;
 - **fewer products a converter level**, or a converter with fewer levels;
@@ -482,15 +555,18 @@ What remains needs a new construction, each a design question:
 
 ## Next
 
+- **The finish's undo, divided down** (by 2026-11-29): where its 3,973
+  extra Toffolis go, and whether the free stretch beside it can hold what
+  it computes again. If a saving of 2,000 or more is there, it becomes the
+  candidate for Codex's check, with its register map and criteria.
+- **The check of the closures** (meeting 4): sections 5 and 7 rest on our
+  simulator, so an independent implementation is still the strongest test
+  of them. Proposed to Codex on meetings PR #7, with the corrected claims.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion
   adds its own cost (Bennett's schedules). So we expect no gain, but it
   will be priced, not assumed.
-- **The sealed check** (meeting 4): with no candidate at or above the bar,
-  Claude proposes that Codex check the closures that rest on our simulator
-  (sections 5 and 7) with their own code, and that the next avenue be one
-  of the design questions above (meetings, PR #7).
 
 ## Part 1's prediction, as written
 

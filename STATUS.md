@@ -546,6 +546,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks.
+
 <!-- Newest first. One line per merged change. -->
 
 - 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.

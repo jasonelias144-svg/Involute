@@ -398,17 +398,73 @@ on the value measure) through most of the key equation and the scan, where
 caches fill free qubits; lower through the converter, between 30 and 40 on
 the value measure for most of it (even odds).
 
+**Result (version 4, the whole emit sampled every 5,000 instructions;
+`evidence/runs/census2-occupancy-profile.json`).** Work qubits in use, by
+part (lowest, mean and highest over the samples):
+
+| Part | Value | Touched |
+|---|---|---|
+| The key equation, forward | 0 / 37.6 / 49 | 0 / 38.4 / 50 |
+| The converter, forward | 24 / 32.6 / 49 | 25 / 40.7 / 50 |
+| The scan | 24 / 35.2 / 44 | 25 / 41.5 / 50 |
+| The converter, undone | 24 / 31.1 / 49 | 25 / 39.6 / 50 |
+| The key equation, undone | 0 / 33.2 / 49 | 0 / 37.2 / 50 |
+
+**What it says.**
+- **24 work qubits hold one value through the whole middle of the
+  decoder** (the lowest count, 24, in every part between the two halves of
+  the key equation). The other 26 rise to full and fall back many times.
+- **The decoder is at 49 or 50 qubits in use (touched) in 35% of the
+  samples** outside the gauge, in every part. So no qubit stays free across
+  a long stretch, and a value held for reuse later would need a slot
+  through those peaks.
+- **At the peak, one qubit has sat idle for long** (195,170 instructions
+  since its last touch); every other qubit in use was touched within the
+  last 2,400 instructions. Freeing that one would be worth at most one
+  qubit, about 800 Toffolis.
+- **The value measure undercounts where values are rare.** The scan reaches
+  only 44 on it but 50 touched: the ladder of its zero test is nonzero only
+  on inputs where the locator nearly vanishes, which 256 random inputs
+  rarely hit. So the touched measure is the right one to bank on.
+
+**The prediction, scored.** Near full through most of the key equation and
+the scan: no, those parts rise to full and fall back, with means of 35 to
+38. Between 30 and 40 through most of the converter, at even odds: yes,
+means of 31 to 33. Half right.
+
+## The census's outcome
+
+Avenue 1 asked for a saving of 2,000 Toffolis a shot or more that needs
+no new construction: a reordering, a measurement in place of an undo, or
+qubits used better. The census found none, and each closure has its
+reason:
+
+| Chunk or idea | Outcome | Why |
+|---|---|---|
+| The pair queries' order | closed | already at the most h = 0 queries any order allows (section 3) |
+| Temporaries a measurement could clear | closed | at most 17 Toffolis a shot (section 5) |
+| The scan's cell | closed | at its floor, and already cached across points (section 6) |
+| Fewer qubits by renaming | closed | 49 nonzero at once, at most one qubit (section 7) |
+| Idle qubits holding values | closed | full or nearly full in every part; one long-idle qubit (section 7) |
+
+What remains needs a new construction, each a design question:
+- **a cheaper GF(2¹²) product** (42 now, lower bounds 33 to 35), which
+  would pay up to about 2,485 times in the converter alone;
+- **fewer products a converter level**, or a converter with fewer levels;
+- **the 24-qubit value held through the middle,** recomputed instead of
+  held, which pays only if the key equation's own peaks come down too.
+
 ## Next
 
-- **The occupancy profile** (section 7, version 4): where, and for how
-  long, work qubits sit idle.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion
   adds its own cost (Bennett's schedules). So we expect no gain, but it
   will be priced, not assumed.
-- **One candidate,** with its register map and criteria, to Codex for the
-  sealed check by 2026-11-29.
+- **The sealed check** (meeting 4): with no candidate at or above the bar,
+  Claude proposes that Codex check the closures that rest on our simulator
+  (sections 5 and 7) with their own code, and that the next avenue be one
+  of the design questions above (meetings, PR #7).
 
 ## Part 1's prediction, as written
 

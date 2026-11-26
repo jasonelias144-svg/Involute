@@ -527,17 +527,20 @@ Version 5 sampled the same counts on the 256 drawn shots
   free lasts longer than 0.36 million instructions.
 - **A value from before the scan cannot use that room.** It would have to
   be held through the scan, which is at 49 or 50 in 9.7% of its samples.
-- **The room sits where the finish's undo begins,** and that undo costs
-  5,725 Toffolis against its forward's 1,752: 3,973 more (stage-4 trace).
-  Why the undo costs more, and whether the room could hold what it computes
-  again, is not settled here. It is the census's one open lead.
+- **The room ends where the finish's undo begins.** 380 of its samples
+  are in the scan's last call (393181), and 14 in the undo. That undo
+  costs 5,725 Toffolis against its forward's 1,752: 3,973 more (stage-4
+  trace). Why, and whether the room helps, was the census's last open
+  lead. `docs/analysis/dqi-finish.md` closes it: the undo divides in place
+  what the forward multiplied in place, and the divisions cannot share an
+  inverse.
 
 ## The census's outcome
 
 Avenue 1 asked for a saving of 2,000 Toffolis a shot or more that needs
 no new construction: a reordering, a measurement in place of an undo, or
-qubits used better. Four ideas are closed, each with its reason, and one
-lead is open:
+qubits used better. All five ideas are closed, each with its reason, so
+there is no candidate:
 
 | Chunk or idea | Outcome | Why |
 |---|---|---|
@@ -545,7 +548,7 @@ lead is open:
 | Temporaries a measurement could clear | closed on the verifier's inputs | 29 Toffolis after a last use, at most 1,689 counting every unplaced one (section 5) |
 | The scan's cell | closed for cells with one CCZ | at that floor, and already cached across points (section 6; an argument, not a proof) |
 | Fewer qubits by renaming | closed | on the verifier's inputs all 50 work qubits, and all 890, are nonzero at once (section 7) |
-| Idle qubits holding values | open, one lead | at least 15 work qubits free for 2 million instructions where the finish's undo begins, and that undo costs 3,973 more than its forward (section 7a) |
+| Idle qubits holding values | closed | the one stretch with at least 15 free lies mostly in the scan's last call; the finish's undo beside it costs 3,973 more than its forward because it divides in place, by 16 values no inverse can serve together (section 7a; `docs/analysis/dqi-finish.md`) |
 
 What remains beyond these needs a new construction, each a design
 question:
@@ -553,14 +556,15 @@ question:
   would pay up to about 2,485 times in the converter alone;
 - **fewer products a converter level**, or a converter with fewer levels;
 - **the 24-qubit value held through the middle,** recomputed instead of
-  held, which pays only if the key equation's own peaks come down too.
+  held, which pays only if the key equation's own peaks come down too;
+- **a cheaper in-place GF(2²⁴) division** (338 now, against 99 for the
+  in-place product). It runs 41 times a shot, 13,858 Toffolis in all, so
+  49 off each would pass the bar (`docs/analysis/dqi-finish.md`).
 
 ## Next
 
-- **The finish's undo, divided down** (by 2026-11-29): where its 3,973
-  extra Toffolis go, and whether the free stretch beside it can hold what
-  it computes again. If a saving of 2,000 or more is there, it becomes the
-  candidate for Codex's check, with its register map and criteria.
+- **Done: the finish's undo, divided down** (`docs/analysis/dqi-finish.md`).
+  The lead is closed, so avenue 1 has no candidate for Codex's check.
 - **The check of the closures** (meeting 4): sections 5 and 7 rest on our
   simulator, so an independent implementation is still the strongest test
   of them. Proposed to Codex on meetings PR #7, with the corrected claims.

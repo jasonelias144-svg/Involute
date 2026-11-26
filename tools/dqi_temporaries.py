@@ -1,57 +1,84 @@
-"""Temporaries that are cleared by Toffolis but could be measured out (written by Claude).
+"""Temporaries that are cleared by Toffolis but could be measured out, and how many
+qubits are in use at once (written by Claude).
 
 Census part 2 (docs/analysis/dqi-census.md). Reads a tagged kmx text circuit
 (the stage-4 build) and simulates chosen slices of it on many inputs at
 once, each qubit a Python integer with one bit per input (lane). Slices are
 tagged calls, named by their sequence number s (the tags "@e:s" and "@x:s");
 everything outside them is skipped, and a skipped stretch counts as a use
-of every qubit live across it.
+of every qubit live across it. The call 0 is the whole emit.
 
-A qubit's lifetime runs from a write that makes it nonzero (on the lanes
-kept) to the write that makes it zero again. For a lifetime ended by a gate,
-not by a measurement or a reset, the tool asks whether the qubit could have
-been measured out after its last use instead:
-- every write to it in the lifetime is an X, a CX or a CCX (a CSWAP mixes
-  in content from elsewhere, and disqualifies; a SWAP moves a lifetime,
+**Inputs.** Without SHOTS, the syndrome qubits are uniform random and every
+classical bit starts at 0 (so blocks conditioned on a mask never run).
+With SHOTS (a JSON file of {"syndromes": [[70 values] per lane], "masks":
+[[4095 values] per lane]}, drawn as the verifier draws shots by
+vqcc/dqi_model.py), the registers S0 to S69 and E0 to E4094 declared in the
+circuit are loaded from them, bit i of a value on the register's i-th qubit
+or bit.
+
+**Terms.** Besides its value on each lane, every work qubit (SYNDROME_QUBITS
+and above) carries the set of terms XORed into it since it was last known
+to be clear. A term is a product of factors, each a qubit or classical bit
+at a given version (a version counts the writes to it so far), including
+the classical conditions the write ran under. The same term written twice
+cancels, so an empty set means the qubit is exactly clear on every input,
+whatever the lanes show. A measurement or reset empties the set. A
+controlled or conditioned swap, a conditioned measurement or reset, a swap
+with a syndrome qubit, a clear seen only on the lanes, or more than TERM_CAP
+terms makes the set unknown until the next measurement or reset. Syndrome
+qubits are not followed by terms.
+
+**Lifetimes.** A work qubit's lifetime starts with a write after which its
+terms are not empty (or, with the terms unknown, after which it is nonzero
+on a lane kept). A syndrome qubit's starts when a write leaves it nonzero.
+A lifetime ends when the terms become empty (an exact clear), when the
+qubit is zero on every lane kept after being nonzero on one (a clear seen
+on the lanes), or with a measurement or reset. For each lifetime the tool
+counts the Toffolis that act on the qubit after its last use (a read as a
+control, a phase, or a skipped stretch). Their total over lifetimes not
+ended by a reset ("after_last_use_any") bounds what measuring out instead
+of uncomputing could save. A lifetime qualifies (its Toffolis after the
+last use are "savable") when:
+- every write to it in the lifetime is an X, a CX or a CCX (a CSWAP, a
+  conditioned SWAP or a conditioned measurement mixes in content from
+  elsewhere, and disqualifies; an unconditioned SWAP moves a lifetime,
   whole, to the other qubit);
 - every control of every such write is unchanged from that write to the
-  last use.
-Then the qubit holds a polynomial of degree two or less in qubits that
-still hold the values it was computed from, so an X-basis measurement with
-a phase fix of CZ and Z gates conditioned on its outcome (no Toffolis)
-could replace the writes after the last use. The Toffolis among those
-writes are counted as savable. A lifetime that already ends in a
-measurement is asked the same question about the Toffolis between its
-last use and the measurement ("measured, savable before"). Qubits still
-live at the end (the syndromes) are counted with their Toffolis. This is a sufficient condition, checked
-per qubit; the official verifier, on a rewritten circuit, is the judge.
+  last use (conditions on classical bits are not checked).
+Then an X-basis measurement with a phase fix of CZ and Z gates could
+replace the writes after the last use. A lifetime that already ends in a
+measurement is asked the same question about the Toffolis between its last
+use and the measurement ("measured, savable before"). A Toffoli after
+which its target has no lifetime is counted as "unseen". This is a
+sufficient condition, checked per qubit; the official verifier, on a
+rewritten circuit, is the judge.
 
-The same pass measures how many work qubits (SYNDROME_QUBITS and above) are
-in use at once, three ways, from the most to the least optimistic:
+**Occupancy**, three ways for the work qubits, from the most to the least
+optimistic, and one way for all qubits:
 - "value": nonzero on some lane kept;
 - "touched": from the first gate that acts on the qubit to the next gate
-  that clears it, a measurement or reset, or a write after which it is zero
-  on every lane kept where it was nonzero on some lane just before (so a
-  flag that is rarely set, and zero on every lane, stays in use);
-- "touched, reset only": the same, but only a measurement or a reset ends
-  the use (a qubit cleared by gates stays in use until its next reset).
-Qubits can be renamed between uses at no cost in gates, so if the peak is
-below the number of work qubits, the circuit could declare fewer qubits.
-Each peak is reported with the stack of calls running when it was first
-reached, and the work qubits in use then, each with how long since it was
-last touched. With SAMPLE_EVERY, the counts are also sampled every that many
-instructions (just before the instruction runs), with the stack of calls,
-for a profile over time.
+  that clears it: a measurement or reset, a write that empties its terms,
+  or a write after which it is zero on every lane kept where it was nonzero
+  on one just before;
+- "reset_only": the same, but only a measurement or a reset ends the use;
+- "value_all": the value measure over every qubit, syndromes included.
+Qubits can be renamed between uses at no cost in gates, so a peak below the
+number of qubits would let the circuit declare fewer. Each peak is reported
+with the stack of calls running when it was first reached, and the qubits
+in use then, each with how long since it was last touched. With
+SAMPLE_EVERY, the counts are also sampled every that many instructions
+(just before the instruction runs), with the stack of calls, for a profile
+over time: (instruction, value, touched, stack, value_all).
 
 Semantics are vqcc/kmx.py's. Usage:
 
-    python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED [CALLS.jsonl [SAMPLE_EVERY]] > out.json
+    python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED [CALLS.jsonl|- [SAMPLE_EVERY [SHOTS.json]]] > out.json
 
-SLICES is a comma-separated list of call numbers, in the order they run
-(the call 0 is the whole emit).
-Two passes: the first finds the lanes on which every slice restored the
-syndrome qubits (0 to SYNDROME_QUBITS - 1) and cleared every other qubit;
-the second keeps only those lanes.
+SLICES is a comma-separated list of call numbers, in the order they run.
+Two passes: the first finds the lanes on which, at the end, the syndrome
+qubits (0 to SYNDROME_QUBITS - 1) were restored and every other qubit was
+cleared; the second keeps only those lanes. With SHOTS, LANES is the number
+of shots used.
 """
 import json
 import random
@@ -59,6 +86,23 @@ import sys
 
 SYNDROME_QUBITS = 840
 NQ = 1024
+TERM_CAP = 200000
+MIXING = ("SWAP", "CSWAP", "CHMR")
+
+
+def registers(path):
+    """Named registers declared in the circuit: {name: ("q" or "b", [indices in order])}."""
+    pending, named = {}, {}
+    with open(path) as f:
+        for line in f:
+            t = line.split()
+            if len(t) == 3 and t[0] == "APPEND_TO_REGISTER":
+                pending.setdefault(t[2], []).append((t[1][0], int(t[1][1:])))
+            elif len(t) >= 3 and t[0] == "REGISTER":
+                items = pending.get(t[1], [])
+                kind = items[0][0] if items else "q"
+                named[" ".join(t[2:]).strip('"')] = (kind, [i for _, i in items])
+    return named
 
 
 def instructions(path, slices):
@@ -101,6 +145,24 @@ def instructions(path, slices):
         raise ValueError(f"found {seen} of {len(slices)} slices")
 
 
+def load_shots(shots, regs, lanes):
+    """Lane values for the syndrome qubits and the mask bits, from drawn shots."""
+    q, bits = {}, {}
+    for kind, key, prefix, out in (("q", "syndromes", "S", q), ("b", "masks", "E", bits)):
+        rows = shots[key][:lanes]
+        assert len(rows) == lanes, f"{len(rows)} shots for {lanes} lanes"
+        for j in range(len(rows[0])):
+            k, idx = regs[f"{prefix}{j}"]
+            assert k == kind, f"{prefix}{j} is not a {kind} register"
+            for i, target in enumerate(idx):
+                v = 0
+                for lane, row in enumerate(rows):
+                    if (row[j] >> i) & 1:
+                        v |= 1 << lane
+                out[target] = v
+    return q, bits
+
+
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call")
 
@@ -110,42 +172,59 @@ class Life:
         self.watch, self.broken, self.imported = set(), None, False
 
 
-def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
+def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, shots=None, regs=None):
     """One pass. With report, track lifetimes on the lanes in keep."""
     rng = random.Random(seed)
     full = (1 << lanes) - 1
     keep = full if keep is None else keep
     q = [0] * NQ
-    for i in range(SYNDROME_QUBITS):
-        q[i] = rng.getrandbits(lanes)
-    start_syndromes = q[:SYNDROME_QUBITS]
     bits = {}
+    if shots is None:
+        for i in range(SYNDROME_QUBITS):
+            q[i] = rng.getrandbits(lanes)
+    else:
+        q_in, bits = load_shots(shots, regs, lanes)
+        for i, v in q_in.items():
+            q[i] = v
+    start_syndromes = q[:SYNDROME_QUBITS]
+    ver = [0] * NQ             # writes to each qubit so far
+    bver = {}                  # writes to each classical bit so far
+    terms = [None if i < SYNDROME_QUBITS else set() for i in range(NQ)]
     cond_stack = [full]
+    cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
-    nz = [False] * NQ          # nonzero on some lane kept
+    unseen = dict(toffoli=0, calls={})
+    nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
-    count = dict(value=0, touched=0, reset_only=0)
-    peak = {k: dict(qubits=0, at=0, stack=[]) for k in count}
+    count = dict(value=sum(nz[SYNDROME_QUBITS:]), touched=0, reset_only=0, value_all=sum(nz))
+    peak = {k: dict(qubits=count[k], at=0, stack=[], idle=[]) for k in count}
     touched_ever = set()
     cur = [[]]
     last_touch = [0] * NQ
-    flags = dict(value=nz, touched=busy, reset_only=held)
     samples = []
+
+    def in_use(kind, i):
+        if kind == "value":
+            return i >= SYNDROME_QUBITS and nz[i]
+        if kind == "value_all":
+            return nz[i]
+        return (busy if kind == "touched" else held)[i]
 
     def bump(kind, d):
         count[kind] += d
         if d > 0 and count[kind] > peak[kind]["qubits"]:
-            live = [(i, now - last_touch[i]) for i in range(SYNDROME_QUBITS, NQ) if flags[kind][i]]
+            lo = 0 if kind == "value_all" else SYNDROME_QUBITS
+            live = [(i, now - last_touch[i]) for i in range(lo, NQ) if in_use(kind, i)]
             peak[kind].update(qubits=count[kind], at=now, stack=list(cur[0]), idle=live)
 
     def touch(t):
+        last_touch[t] = now
         if t < SYNDROME_QUBITS:
             return
-        last_touch[t] = now
         touched_ever.add(t)
         if not busy[t]:
             busy[t] = True
@@ -154,21 +233,42 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
             held[t] = True
             bump("reset_only", 1)
 
-    def value(t, reset=False):
-        """After a write to t: update the three counts."""
-        if t < SYNDROME_QUBITS:
+    def value(ts, was, reset=False):
+        """After a write to the qubits ts (was: their nonzero flags before): update
+        the counts, net, so a swap never shows a count it did not reach."""
+        d_value = d_all = 0
+        for t in ts:
+            now_nz = (q[t] & keep) != 0
+            if now_nz != nz[t]:
+                nz[t] = now_nz
+                d_all += 1 if now_nz else -1
+                if t >= SYNDROME_QUBITS:
+                    d_value += 1 if now_nz else -1
+        if d_all:
+            bump("value_all", d_all)
+        if d_value:
+            bump("value", d_value)
+        for t, w in zip(ts, was):
+            if t < SYNDROME_QUBITS:
+                continue
+            exact = terms[t] is not None and not terms[t]
+            if busy[t] and (reset or exact or (not nz[t] and w)):
+                busy[t] = False
+                bump("touched", -1)
+            if reset and held[t]:
+                held[t] = False
+                bump("reset_only", -1)
+
+    def toggle(t, term):
+        s = terms[t]
+        if s is None:
             return
-        was = nz[t]
-        now_nz = (q[t] & keep) != 0
-        if now_nz != was:
-            nz[t] = now_nz
-            bump("value", 1 if now_nz else -1)
-        if busy[t] and not now_nz and (was or reset):
-            busy[t] = False
-            bump("touched", -1)
-        if reset and held[t]:
-            held[t] = False
-            bump("reset_only", -1)
+        if term in s:
+            s.remove(term)
+        else:
+            s.add(term)
+            if len(s) > TERM_CAP:
+                terms[t] = None
 
     def use(c):
         lf = life.get(c)
@@ -182,14 +282,21 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
             if lf is not None and lf.broken is None:
                 lf.broken = now
 
-    def after_write(t, kind, controls, call):
+    def live_now(t):
+        if t >= SYNDROME_QUBITS and terms[t] is not None:
+            return bool(terms[t])
+        return (q[t] & keep) != 0
+
+    def after_write(t, kind, controls, call, was_nz):
         lf = life.get(t)
-        nonzero = (q[t] & keep) != 0
-        if lf is None and nonzero:
+        if lf is None and live_now(t):
             lf = life[t] = Life(now, call)
         if lf is None:
+            if kind == "CCX":
+                unseen["toffoli"] += 1
+                unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
             return
-        if kind in ("SWAP", "CSWAP"):
+        if kind in MIXING:
             lf.imported = True
         if kind == "CCX":
             lf.toff += 1
@@ -197,21 +304,29 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
         for c in controls:
             lf.watch.add(c)
             watchers.setdefault(c, set()).add(t)
-        if not nonzero:
-            finish(t, lf, "gate" if kind not in ("HMR", "R") else kind, call)
+        nonzero = (q[t] & keep) != 0
+        if kind in ("HMR", "R"):
+            finish(t, lf, kind, call)
+        elif t >= SYNDROME_QUBITS and terms[t] is not None and not terms[t]:
+            finish(t, lf, "gate", call)
+        elif not nonzero and was_nz:
+            if t >= SYNDROME_QUBITS:
+                terms[t] = None            # cleared on the lanes, not proved
+            finish(t, lf, "gate", call)
 
     def move(x, y):
         """An unconditioned SWAP: each lifetime goes with its content."""
         lx, ly = life.pop(x, None), life.pop(y, None)
-        for lf, old, new in ((lx, x, y), (ly, y, x)):
-            if lf is None:
-                continue
-            life[new] = lf
+        moving = [(lf, old, new) for lf, old, new in ((lx, x, y), (ly, y, x)) if lf is not None]
+        for lf, old, _ in moving:          # first take both out of the watcher sets,
             for c in lf.watch:
                 s = watchers.get(c)
-                if s is not None and old in s:
+                if s is not None:
                     s.discard(old)
-                    s.add(new)
+        for lf, _, new in moving:          # then put both back under their new qubits
+            life[new] = lf
+            for c in lf.watch:
+                watchers.setdefault(c, set()).add(new)
 
     def finish(t, lf, how, call):
         del life[t]
@@ -243,60 +358,112 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
         cur[0] = st
         now += 1
         if sample_every and now % sample_every == 0:
-            samples.append((now, count["value"], count["touched"], list(st)))
+            samples.append((now, count["value"], count["touched"], list(st), count["value_all"]))
         if name == "PUSH_CONDITION":
+            if cond is None:
+                raise ValueError("PUSH_CONDITION without its bit")
             cond_stack.append(cond_stack[-1] & bits.get(cond, 0))
+            cond_syms.append(cond_syms[-1] + ((-1 - cond, bver.get(cond, 0)),))
             continue
         if name == "POP_CONDITION":
             cond_stack.pop()
+            cond_syms.pop()
             continue
         m = cond_stack[-1] if cond is None else cond_stack[-1] & bits.get(cond, 0)
+        csym = cond_syms[-1] if cond is None else cond_syms[-1] + ((-1 - cond, bver.get(cond, 0)),)
         if name == "X":
-            touch(a[0]); written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call); value(a[0])
+            t = a[0]
+            touch(t); written(t); w = nz[t]
+            q[t] ^= m
+            if t >= SYNDROME_QUBITS:
+                toggle(t, tuple(sorted(csym)))
+            ver[t] += 1
+            value((t,), (w,)); after_write(t, name, (), call, w)
         elif name == "CX":
-            touch(a[0]); touch(a[1])
-            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call); value(a[1])
+            c, t = a
+            touch(c); touch(t)
+            use(c); written(t); w = nz[t]
+            q[t] ^= m & q[c]
+            if t >= SYNDROME_QUBITS:
+                toggle(t, tuple(sorted(csym + ((c, ver[c]),))))
+            ver[t] += 1
+            value((t,), (w,)); after_write(t, name, (c,), call, w)
         elif name == "CCX":
-            touch(a[0]); touch(a[1]); touch(a[2])
-            use(a[0]); use(a[1]); written(a[2])
-            q[a[2]] ^= m & q[a[0]] & q[a[1]]
-            after_write(a[2], name, (a[0], a[1]), call); value(a[2])
+            c0, c1, t = a
+            touch(c0); touch(c1); touch(t)
+            use(c0); use(c1); written(t); w = nz[t]
+            q[t] ^= m & q[c0] & q[c1]
+            if t >= SYNDROME_QUBITS:
+                toggle(t, tuple(sorted(csym + ((c0, ver[c0]), (c1, ver[c1])))))
+            ver[t] += 1
+            value((t,), (w,)); after_write(t, name, (c0, c1), call, w)
         elif name == "SWAP":
-            touch(a[0]); touch(a[1])
-            written(a[0]); written(a[1])
-            d = m & (q[a[0]] ^ q[a[1]]); q[a[0]] ^= d; q[a[1]] ^= d
-            if m == full:
-                move(a[0], a[1])
-            else:              # a conditioned swap mixes contents
-                use(a[0]); use(a[1])
-                after_write(a[0], "CSWAP", (), call); after_write(a[1], "CSWAP", (), call)
-            value(a[0]); value(a[1])
+            x, y = a
+            touch(x); touch(y)
+            written(x); written(y)
+            wx, wy = nz[x], nz[y]
+            d = m & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
+            ver[x] += 1; ver[y] += 1
+            if m == full and not csym:
+                terms[x], terms[y] = terms[y], terms[x]
+                for z in (x, y):
+                    if z < SYNDROME_QUBITS:
+                        terms[z] = None
+                move(x, y)
+                value((x, y), (wx, wy))
+                for z in (x, y):
+                    if z not in life and live_now(z):
+                        life[z] = Life(now, call)
+            else:                               # a conditioned swap mixes contents
+                for z in (x, y):
+                    if z >= SYNDROME_QUBITS:
+                        terms[z] = None
+                use(x); use(y)
+                value((x, y), (wx, wy))
+                after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
         elif name == "CSWAP":
-            touch(a[0]); touch(a[1]); touch(a[2])
-            use(a[0]); use(a[1]); use(a[2]); written(a[1]); written(a[2])
-            d = m & q[a[0]] & (q[a[1]] ^ q[a[2]]); q[a[1]] ^= d; q[a[2]] ^= d
-            after_write(a[1], name, (), call); after_write(a[2], name, (), call); value(a[1]); value(a[2])
+            c, x, y = a
+            touch(c); touch(x); touch(y)
+            use(c); use(x); use(y); written(x); written(y)
+            wx, wy = nz[x], nz[y]
+            d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
+            ver[x] += 1; ver[y] += 1
+            for z in (x, y):
+                if z >= SYNDROME_QUBITS:
+                    terms[z] = None
+            value((x, y), (wx, wy))
+            after_write(x, name, (), call, wx); after_write(y, name, (), call, wy)
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)
                 use(c)
         elif name == "NEG":
             pass
-        elif name == "HMR":
-            touch(a[0])
-            written(a[0])                   # a measurement is not a use: what precedes it may be savable
-            b = rng.getrandbits(lanes)
-            bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
-            q[a[0]] &= ~m
-            after_write(a[0], "HMR", (), call); value(a[0], reset=m == full)
-        elif name == "R":
-            touch(a[0]); written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call); value(a[0], reset=m == full)
+        elif name in ("HMR", "R"):
+            t = a[0]
+            touch(t)
+            written(t)                     # a measurement is not a use: what precedes it may be savable
+            w = nz[t]
+            if name == "HMR":
+                b = rng.getrandbits(lanes)
+                bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
+                bver[a[1]] = bver.get(a[1], 0) + 1
+            q[t] &= ~m
+            ver[t] += 1
+            sure = m == full and not csym
+            if t >= SYNDROME_QUBITS:
+                terms[t] = set() if sure else None
+            value((t,), (w,), reset=sure)
+            after_write(t, name if sure else "CHMR", (), call, w)
         elif name == "BIT_STORE0":
             bits[a[0]] = bits.get(a[0], 0) & ~m
+            bver[a[0]] = bver.get(a[0], 0) + 1
         elif name == "BIT_STORE1":
             bits[a[0]] = bits.get(a[0], 0) | m
+            bver[a[0]] = bver.get(a[0], 0) + 1
         elif name == "BIT_INVERT":
             bits[a[0]] = bits.get(a[0], 0) ^ m
+            bver[a[0]] = bver.get(a[0], 0) + 1
         else:
             raise ValueError(f"unknown instruction {name}")
     bad = 0
@@ -304,10 +471,12 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
         bad |= q[i] ^ start_syndromes[i]
     for i in range(SYNDROME_QUBITS, NQ):
         bad |= q[i]
-    return dict(instructions=now, good=full & ~bad, open=len(life),
+    unknown = sorted(i for i in touched_ever if terms[i] is None)
+    return dict(instructions=now, good=full & ~bad, open=len(life), final_qubits=q,
                 open_toffoli=sum(lf.toff for lf in life.values()),
                 work_qubits_touched=len(touched_ever),
-                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak, samples=samples)
+                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak, samples=samples,
+                unseen=unseen, work_qubits_unknown_at_end=unknown)
 
 
 def summarize(rows, calls=None):
@@ -329,26 +498,38 @@ def summarize(rows, calls=None):
         p["qubits"] = sorted(p["qubits"])
         if calls is not None and p["call"] in calls:
             p["name"], p["file"] = calls[p["call"]]
-    return dict(by_kind=by_why, savable=sum(p["savable"] for p in top), places=top[:40])
+    after_any = sum(s["toffoli_after_last_use"] for w, s in by_why.items() if w != "reset")
+    return dict(by_kind=by_why, savable=sum(p["savable"] for p in top), after_last_use_any=after_any,
+                places=top[:40])
 
 
 def main(argv):
     path, slices, lanes, seed = argv[1], [int(s) for s in argv[2].split(",")], int(argv[3]), int(argv[4])
     calls = None
-    if len(argv) > 5:
+    if len(argv) > 5 and argv[5] != "-":
         calls = {}
         for line in open(argv[5]):
             c = json.loads(line)
             if "s" in c:
                 calls[c["s"]] = (c["n"], c["f"])
     every = int(argv[6]) if len(argv) > 6 else 0
-    first = simulate(path, slices, lanes, seed)
+    shots = regs = None
+    if len(argv) > 7:
+        shots = json.load(open(argv[7]))
+        regs = registers(path)
+    first = simulate(path, slices, lanes, seed, shots=shots, regs=regs)
     rows = []
-    second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every)
-    out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
+    second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
+                      shots=shots, regs=regs)
+    unseen = dict(second["unseen"])
+    top = sorted(unseen["calls"].items(), key=lambda kv: -kv[1])[:40]
+    unseen["calls"] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top]
+    out = dict(lanes=lanes, inputs="shots" if shots is not None else "uniform syndromes, masks zero",
+               good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
                open_at_end=second["open"], open_toffoli=second["open_toffoli"],
                work_qubits_touched=second["work_qubits_touched"], highest_qubit=second["highest_qubit"],
+               work_qubits_unknown_at_end=second["work_qubits_unknown_at_end"], unseen=unseen,
                peak=second["peak"], samples=second["samples"], **summarize(rows, calls))
     json.dump(out, sys.stdout, indent=1)
     print()

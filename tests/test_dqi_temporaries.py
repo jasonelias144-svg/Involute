@@ -98,7 +98,7 @@ def peaks(tmp_path, body, slices=(1,)):
     path.write_text("\n".join(body) + "\n")
     first = T.simulate(str(path), list(slices), 64, 7)
     second = T.simulate(str(path), list(slices), 64, 7, keep=first["good"], report=[])
-    return {k: v["qubits"] for k, v in second["peak"].items()}, second
+    return {k: second["peak"][k]["qubits"] for k in ("value", "touched", "reset_only")}, second
 
 
 def test_two_temporaries_one_after_the_other_need_one_qubit(tmp_path):
@@ -142,5 +142,135 @@ def test_samples_and_idle_qubits_at_the_peak(tmp_path):
     first = T.simulate(str(path), [1], 64, 7)
     second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=[], sample_every=2)
     # a sample is taken just before its instruction runs
-    assert [(n, v, t) for n, v, t, _ in second["samples"]] == [(2, 1, 1), (4, 1, 1), (6, 1, 1)]
+    assert [(n, v, t) for n, v, t, _, _ in second["samples"]] == [(2, 1, 1), (4, 1, 1), (6, 1, 1)]
     assert second["peak"]["value"]["idle"] == [(4, 3), (5, 0)]    # q4 last touched at 1, the peak at 4
+
+
+# Faults found by the independent review of #77, each pinned.
+
+def test_a_flag_zero_on_every_lane_is_followed_by_its_terms(tmp_path):
+    # q8 is a work qubit never set, so q9 = q0 AND q8 is zero on every lane. The
+    # lanes cannot see it, but its terms can: the second Toffoli cancels the first.
+    _, rows = run(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q8 q9", "CZ q9 q3", "CCX q0 q8 q9", 'INFO_TAG "@x:1"'])
+    assert kinds(rows, 9) == [("savable", 1)]
+
+
+def test_a_ladder_undone_by_toffolis_counts_every_rung(tmp_path):
+    body = ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CCX q4 q2 q5", "CCX q5 q15 q6", "CCX q6 q1 q7",
+            "CZ q7 q3",
+            "CCX q6 q1 q7", "CCX q5 q15 q6", "CCX q4 q2 q5", "CCX q0 q1 q4", 'INFO_TAG "@x:1"']
+    _, rows = run(tmp_path, body)
+    assert [kinds(rows, r) for r in (4, 5, 6, 7)] == [[("savable", 1)]] * 4   # q6, q7 are zero on every lane
+    assert T.summarize(rows)["after_last_use_any"] == 4
+
+
+def test_swapping_two_lifetimes_that_watch_the_same_control_keeps_both_watches(tmp_path):
+    body = ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CCX q0 q2 q5", "SWAP q4 q5",
+            "CX q3 q0", "CZ q4 q3", "CZ q5 q3", "CX q3 q0",       # q0 changes before both last uses
+            "CCX q0 q2 q4", "CCX q0 q1 q5", 'INFO_TAG "@x:1"']
+    _, rows = run(tmp_path, body)
+    assert kinds(rows, 4) == [("control changed", 1)] and kinds(rows, 5) == [("control changed", 1)]
+
+
+def test_writes_under_the_same_condition_cancel(tmp_path):
+    body = ['INFO_TAG "@e:1"', "HMR q5 b0", "PUSH_CONDITION if b0", "CCX q0 q1 q4", "POP_CONDITION",
+            "CZ q4 q3", "CCX q0 q1 q4 if b0", 'INFO_TAG "@x:1"']
+    first, rows = run(tmp_path, body)
+    assert first["good"] == (1 << 64) - 1
+    assert kinds(rows, 4) == [("savable", 1)]
+
+
+def test_shots_load_syndromes_and_masks(tmp_path):
+    head = ["APPEND_TO_REGISTER q0 r0", "APPEND_TO_REGISTER q1 r0", 'REGISTER r0 "S0"',
+            "APPEND_TO_REGISTER b0 r1", "APPEND_TO_REGISTER b1 r1", 'REGISTER r1 "E0"']
+    body = ['INFO_TAG "@e:1"', "CX q1 q4 if b1", "CZ q4 q3", "CX q1 q4 if b1",
+            "CCX q0 q1 q2", "CCX q0 q1 q2", 'INFO_TAG "@x:1"']
+    path = tmp_path / "c.kmx"
+    path.write_text("\n".join(head + body) + "\n")
+    regs = T.registers(str(path))
+    assert regs == {"S0": ("q", [0, 1]), "E0": ("b", [0, 1])}
+
+    def peaks_for(syndromes, masks):
+        shots = {"syndromes": [[v] for v in syndromes], "masks": [[v] for v in masks]}
+        first = T.simulate(str(path), [1], 2, 7, shots=shots, regs=regs)
+        assert first["good"] == 3
+        rows = []
+        second = T.simulate(str(path), [1], 2, 7, keep=3, report=rows, shots=shots, regs=regs)
+        return second, rows
+
+    # lane 0: S0 = 2 (q1 set), E0 = 2 (b1 set), so q4 is written there; lane 1: no mask
+    second, rows = peaks_for([2, 2], [2, 0])
+    assert second["peak"]["value"]["qubits"] == 1 and kinds(rows, 4) == [("savable", 0)]
+    assert second["unseen"]["toffoli"] == 2          # q2 is a syndrome qubit left zero on both lanes
+    # with every mask zero the write never happens on a lane, but its terms still open a lifetime
+    second, rows = peaks_for([2, 2], [0, 0])
+    assert second["peak"]["value"]["qubits"] == 0 and kinds(rows, 4) == [("savable", 0)]
+
+
+def test_value_all_counts_the_syndrome_qubits_too(tmp_path):
+    _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "HMR q4 b0", 'INFO_TAG "@x:1"'])
+    assert s["peak"]["value_all"]["qubits"] == 5      # four random syndromes and q4
+
+
+def test_a_swap_never_shows_a_count_it_did_not_reach(tmp_path):
+    _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "SWAP q4 q5", "SWAP q5 q4",
+                            "CCX q0 q1 q4", 'INFO_TAG "@x:1"'])
+    assert s["peak"]["value"]["qubits"] == 1
+
+
+def test_lane_simulation_matches_kmx_run_on_random_conditioned_circuits(tmp_path, monkeypatch):
+    # The reviewer's differential probe of #77, kept as a test: values on every lane
+    # against vqcc/kmx.py, one input at a time. HMR bits are never used as conditions,
+    # since the two draw measurement outcomes differently.
+    import random
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from vqcc import kmx
+    ns, nq, lanes = 6, 14, 64
+    monkeypatch.setattr(T, "SYNDROME_QUBITS", ns)
+    monkeypatch.setattr(T, "NQ", nq)
+    for trial in range(50):
+        r = random.Random(trial)
+        lines, depth = [], 0
+        for _ in range(60):
+            k = r.random()
+            cond = f" if b{r.randrange(4)}" if r.random() < 0.2 else ""
+            qs = r.sample(range(nq), 3)
+            if k < 0.08:
+                lines.append(f"BIT_{r.choice(['STORE0', 'STORE1', 'INVERT'])} b{r.randrange(4)}{cond}")
+            elif k < 0.14 and depth < 3:
+                lines.append(f"PUSH_CONDITION if b{r.randrange(4)}"); depth += 1
+            elif k < 0.20 and depth:
+                lines.append("POP_CONDITION"); depth -= 1
+            elif k < 0.35:
+                lines.append(f"X q{qs[0]}{cond}")
+            elif k < 0.55:
+                lines.append(f"CX q{qs[0]} q{qs[1]}{cond}")
+            elif k < 0.75:
+                lines.append(f"CCX q{qs[0]} q{qs[1]} q{qs[2]}{cond}")
+            elif k < 0.83:
+                lines.append(f"SWAP q{qs[0]} q{qs[1]}{cond}")
+            elif k < 0.91:
+                lines.append(f"CSWAP q{qs[0]} q{qs[1]} q{qs[2]}{cond}")
+            elif k < 0.95:
+                lines.append(f"HMR q{qs[0]} b{4 + r.randrange(2)}{cond}")
+            else:
+                lines.append(f"R q{qs[0]}{cond}")
+        lines += ["POP_CONDITION"] * depth
+        path = tmp_path / "d.kmx"
+        path.write_text("\n".join(['INFO_TAG "@e:1"'] + lines + ['INFO_TAG "@x:1"']) + "\n")
+        out = T.simulate(str(path), [1], lanes, 11)
+        start = random.Random(11)
+        start = [start.getrandbits(lanes) for _ in range(ns)]
+        ops = kmx.parse_lines(lines)
+        for lane in range(lanes):
+            x = sum(((start[i] >> lane) & 1) << i for i in range(ns))
+            want, _, _ = kmx.run(ops, nq, x, width=ns, outcomes="zero")
+            assert [(out["final_qubits"][i] >> lane) & 1 for i in range(nq)] == want, (trial, lane)
+
+
+def test_the_kaggle_run_embeds_the_shot_model_unchanged():
+    run_script = (ROOT / "tools" / "kaggle" / "dqi_census_run.py").read_text()
+    model = (ROOT / "vqcc" / "dqi_model.py").read_text()
+    start = run_script.index("DQI_MODEL_SOURCE = r'''") + len("DQI_MODEL_SOURCE = r'''")
+    assert run_script[start:run_script.index("'''", start)] == model

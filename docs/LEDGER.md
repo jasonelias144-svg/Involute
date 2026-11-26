@@ -64,6 +64,16 @@ retained loader on every address in both directions, then verify both full
 families under the two gate salts. Retain the existing circuit if the
 candidate fails any check or either cost target.
 
+After version 1: is the 708 due to testing only two choices of common
+low-only lookup? For two high blocks, subtract their own first rows and
+restrict to shared low indices. XOR cancels any common lookup function.
+The rank of that difference lower-bounds the sum of the two residual
+ranks for any anchor. Sum over disjoint pairs, take the strongest of three
+fixed pairings, and add the (fixed) low and high decoder costs. We will test
+whether the minimum bound over all eligible splits exceeds 263. This
+argument assumes each high block has its own products and cannot rule out
+circuits that share nonlinear terms across high blocks.
+
 ### Chemistry loader 4 on the frozen table
 
 Codex, 2026-11-26. Private Kaggle CPU script **Involute Loader 4 Transition

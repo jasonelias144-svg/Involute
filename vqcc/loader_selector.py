@@ -20,7 +20,7 @@ def blocks(rows, n, low):
         start = _sub(high, i)
         if start >= len(rows):
             break
-        groups.append([rows[start | offset] for offset in offsets if start | offset < len(rows)])
+        groups.append([rows[start | offset] for offset in offsets if (start | offset) < len(rows)])
     return groups
 
 
@@ -28,6 +28,24 @@ def residuals(group, anchor):
     """Remove the common low-only function and the high-only constant."""
     constant = group[0] ^ anchor[0]
     return constant, [value ^ anchor[i] ^ constant for i, value in enumerate(group)]
+
+
+def anchor_lower_bound(groups):
+    """Lower-bound the sum of block ranks for any common low-only function.
+
+    Center each block at its first row. On the low indices both blocks
+    specify, XOR cancels the common anchor. Rank subadditivity bounds the
+    cost of the pair. Each matching counts every block at most once.
+    """
+    def pair_rank(left, right):
+        center = left[0] ^ right[0]
+        differences = [a ^ b ^ center for a, b in zip(left, right)]
+        return len(basis(differences)[0])
+
+    half = len(groups) // 2
+    first, last = groups[:half], groups[len(groups) - half:]
+    matchings = (zip(groups[::2], groups[1::2]), zip(first, last), zip(first, reversed(last)))
+    return max(sum(pair_rank(left, right) for left, right in pairs) for pairs in matchings)
 
 
 def search(rows, n, word_count, cap=128):
@@ -41,6 +59,7 @@ def search(rows, n, word_count, cap=128):
     for width in range(min(2, n), min(6, n) + 1):
         prepared = (1 << width) - 1 - width
         width_best = None
+        width_bound = None
         tried = 0
         for low in combinations(range(n), width):
             groups = blocks(rows, n, low)
@@ -49,6 +68,8 @@ def search(rows, n, word_count, cap=128):
             qubit_bound = n + 8 * word_count + prepared + depth + 2
             if qubit_bound > cap:
                 continue
+            bound = prepared + high_gates + anchor_lower_bound(groups)
+            width_bound = bound if width_bound is None else min(width_bound, bound)
             for anchor_name in ('zero', 'first'):
                 anchor = groups[0] if anchor_name == 'first' else [0] * len(groups[0])
                 products = sum(len(basis(residuals(group, anchor)[1])[0]) for group in groups)
@@ -64,7 +85,8 @@ def search(rows, n, word_count, cap=128):
                                     'controlled_parity_toffolis': products, 'qubit_bound': qubit_bound,
                                     'toffolis': cost})
                 width_best = cost if width_best is None else min(width_best, cost)
-        choices.append({'selector_width': width, 'plans_priced': tried, 'best_toffolis': width_best})
+        choices.append({'selector_width': width, 'plans_priced': tried, 'best_toffolis': width_best,
+                        'any_anchor_lower_bound': width_bound})
     if best is None:
         raise ValueError('no selector plan within qubit cap')
     return best[1], choices

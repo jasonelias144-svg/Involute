@@ -521,8 +521,9 @@ Version 5 sampled the same counts on the 256 drawn shots
 - **There is one stretch with room.** For about 2.0 million instructions,
   at the end of the scan and the start of the finish's undo (samples
   80,165,000 to 82,210,000), at most 35 work qubits are in use (touched),
-  so at least 15 are free. Outside the gauge, no stretch with at least 20
-  free lasts longer than 0.4 million instructions.
+  so at least 15 are free. Elsewhere in the decoder (from the key
+  equation's start to the end of its undo), no stretch with at least 20
+  free lasts longer than 0.36 million instructions.
 - **A value from before the scan cannot use that room.** It would have to
   be held through the scan, which is at 49 or 50 in 9.7% of its samples.
 - **The room sits where the finish's undo begins,** and that undo costs

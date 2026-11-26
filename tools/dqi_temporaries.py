@@ -1,0 +1,270 @@
+"""Temporaries that are cleared by Toffolis but could be measured out (written by Claude).
+
+Census part 2 (docs/analysis/dqi-census.md). Reads a tagged kmx text circuit
+(the stage-4 build) and simulates chosen slices of it on many inputs at
+once, each qubit a Python integer with one bit per input (lane). Slices are
+tagged calls, named by their sequence number s (the tags "@e:s" and "@x:s");
+everything outside them is skipped, and a skipped stretch counts as a use
+of every qubit live across it.
+
+A qubit's lifetime runs from a write that makes it nonzero (on the lanes
+kept) to the write that makes it zero again. For a lifetime ended by a gate,
+not by a measurement or a reset, the tool asks whether the qubit could have
+been measured out after its last use instead:
+- every write to it in the lifetime is an X, a CX or a CCX (a CSWAP mixes
+  in content from elsewhere, and disqualifies; a SWAP moves a lifetime,
+  whole, to the other qubit);
+- every control of every such write is unchanged from that write to the
+  last use.
+Then the qubit holds a polynomial of degree two or less in qubits that
+still hold the values it was computed from, so an X-basis measurement with
+a phase fix of CZ and Z gates conditioned on its outcome (no Toffolis)
+could replace the writes after the last use. The Toffolis among those
+writes are counted as savable. This is a sufficient condition, checked
+per qubit; the official verifier, on a rewritten circuit, is the judge.
+
+Semantics are vqcc/kmx.py's. Usage:
+
+    python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED > out.json
+
+SLICES is a comma-separated list of call numbers, in the order they run.
+Two passes: the first finds the lanes on which every slice restored the
+syndrome qubits (0 to SYNDROME_QUBITS - 1) and cleared every other qubit;
+the second keeps only those lanes.
+"""
+import json
+import random
+import sys
+
+SYNDROME_QUBITS = 840
+NQ = 1024
+
+
+def instructions(path, slices):
+    """Yield (slice index, call stack top, name, args, cond) for instructions inside the slices,
+    and ("gap", i) between slices."""
+    want = {f"@e:{s}": i for i, s in enumerate(slices)}
+    inside, stack, seen = None, [], 0
+    with open(path) as f:
+        for line in f:
+            t = line.split()
+            if not t:
+                continue
+            if t[0] == "INFO_TAG":
+                text = line.split('"')[1] if '"' in line else t[1]
+                if inside is None and text in want:
+                    i = want[text]
+                    if i != seen:
+                        raise ValueError(f"slice {slices[i]} out of order")
+                    if i:
+                        yield ("gap", i)
+                    inside, stack = i, [slices[i]]
+                elif inside is not None:
+                    if text == f"@x:{slices[inside]}":
+                        inside, seen = None, seen + 1
+                    elif text.startswith("@e:"):
+                        stack.append(int(text[3:]))
+                    elif text.startswith("@x:") and len(stack) > 1:
+                        stack.pop()
+                continue
+            if inside is None or t[0] in ("APPEND_TO_REGISTER", "REGISTER"):
+                continue
+            cond = None
+            if len(t) >= 3 and t[-2] == "if":
+                cond, t = int(t[-1][1:]), t[:-2]
+            if t[0] == "Z_POW":
+                yield (inside, stack[-1], t[0], (int(t[1][1:]),), cond)
+            else:
+                yield (inside, stack[-1], t[0], tuple(int(a[1:]) for a in t[1:]), cond)
+    if seen != len(slices):
+        raise ValueError(f"found {seen} of {len(slices)} slices")
+
+
+class Life:
+    __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call")
+
+    def __init__(self, now, call):
+        self.start, self.last_use, self.call = now, None, call
+        self.toff, self.toff_after_use = 0, 0
+        self.watch, self.broken, self.imported = set(), None, False
+
+
+def simulate(path, slices, lanes, seed, keep=None, report=None):
+    """One pass. With report, track lifetimes on the lanes in keep."""
+    rng = random.Random(seed)
+    full = (1 << lanes) - 1
+    keep = full if keep is None else keep
+    q = [0] * NQ
+    for i in range(SYNDROME_QUBITS):
+        q[i] = rng.getrandbits(lanes)
+    start_syndromes = q[:SYNDROME_QUBITS]
+    bits = {}
+    cond_stack = [full]
+    life = {}                  # qubit -> Life
+    watchers = {}              # qubit -> set of qubits whose lifetime watches it
+    now = 0
+    ended = report
+
+    def use(c):
+        lf = life.get(c)
+        if lf is not None:
+            lf.last_use = now
+            lf.toff_after_use = 0
+
+    def written(t):
+        for w in watchers.pop(t, ()):
+            lf = life.get(w)
+            if lf is not None and lf.broken is None:
+                lf.broken = now
+
+    def after_write(t, kind, controls, call):
+        lf = life.get(t)
+        nonzero = (q[t] & keep) != 0
+        if lf is None and nonzero:
+            lf = life[t] = Life(now, call)
+        if lf is None:
+            return
+        if kind in ("SWAP", "CSWAP"):
+            lf.imported = True
+        if kind == "CCX":
+            lf.toff += 1
+            lf.toff_after_use += 1
+        for c in controls:
+            lf.watch.add(c)
+            watchers.setdefault(c, set()).add(t)
+        if not nonzero:
+            finish(t, lf, "gate" if kind not in ("HMR", "R") else kind, call)
+
+    def move(x, y):
+        """An unconditioned SWAP: each lifetime goes with its content."""
+        lx, ly = life.pop(x, None), life.pop(y, None)
+        for lf, old, new in ((lx, x, y), (ly, y, x)):
+            if lf is None:
+                continue
+            life[new] = lf
+            for c in lf.watch:
+                s = watchers.get(c)
+                if s is not None and old in s:
+                    s.discard(old)
+                    s.add(new)
+
+    def finish(t, lf, how, call):
+        del life[t]
+        for c in lf.watch:
+            s = watchers.get(c)
+            if s is not None:
+                s.discard(t)
+        if ended is None:
+            return
+        last = lf.last_use if lf.last_use is not None else lf.start
+        ok = how == "gate" and not lf.imported and (lf.broken is None or lf.broken > last)
+        why = "measured" if how == "HMR" else ("reset" if how == "R" else
+              ("savable" if ok else ("imported" if lf.imported else "control changed")))
+        ended.append((t, lf.start, now, last, lf.toff, lf.toff_after_use, why, lf.call, call))
+
+    for item in instructions(path, slices):
+        if item[0] == "gap":
+            for t in life:
+                use(t)
+            continue
+        _, call, name, a, cond = item
+        now += 1
+        if name == "PUSH_CONDITION":
+            cond_stack.append(cond_stack[-1] & bits.get(cond, 0))
+            continue
+        if name == "POP_CONDITION":
+            cond_stack.pop()
+            continue
+        m = cond_stack[-1] if cond is None else cond_stack[-1] & bits.get(cond, 0)
+        if name == "X":
+            written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call)
+        elif name == "CX":
+            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call)
+        elif name == "CCX":
+            use(a[0]); use(a[1]); written(a[2])
+            q[a[2]] ^= m & q[a[0]] & q[a[1]]
+            after_write(a[2], name, (a[0], a[1]), call)
+        elif name == "SWAP":
+            written(a[0]); written(a[1])
+            d = m & (q[a[0]] ^ q[a[1]]); q[a[0]] ^= d; q[a[1]] ^= d
+            if m == full:
+                move(a[0], a[1])
+            else:              # a conditioned swap mixes contents
+                use(a[0]); use(a[1])
+                after_write(a[0], "CSWAP", (), call); after_write(a[1], "CSWAP", (), call)
+        elif name == "CSWAP":
+            use(a[0]); use(a[1]); use(a[2]); written(a[1]); written(a[2])
+            d = m & q[a[0]] & (q[a[1]] ^ q[a[2]]); q[a[1]] ^= d; q[a[2]] ^= d
+            after_write(a[1], name, (), call); after_write(a[2], name, (), call)
+        elif name in ("Z", "CZ", "CCZ", "Z_POW"):
+            for c in a:
+                use(c)
+        elif name == "NEG":
+            pass
+        elif name == "HMR":
+            use(a[0]); written(a[0])
+            b = rng.getrandbits(lanes)
+            bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
+            q[a[0]] &= ~m
+            after_write(a[0], "HMR", (), call)
+        elif name == "R":
+            written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call)
+        elif name == "BIT_STORE0":
+            bits[a[0]] = bits.get(a[0], 0) & ~m
+        elif name == "BIT_STORE1":
+            bits[a[0]] = bits.get(a[0], 0) | m
+        elif name == "BIT_INVERT":
+            bits[a[0]] = bits.get(a[0], 0) ^ m
+        else:
+            raise ValueError(f"unknown instruction {name}")
+    bad = 0
+    for i in range(SYNDROME_QUBITS):
+        bad |= q[i] ^ start_syndromes[i]
+    for i in range(SYNDROME_QUBITS, NQ):
+        bad |= q[i]
+    return dict(instructions=now, good=full & ~bad, open=len(life))
+
+
+def summarize(rows, calls=None):
+    by_why = {}
+    for t, start, end, last, toff, after, why, c0, c1 in rows:
+        s = by_why.setdefault(why, dict(lifetimes=0, toffoli=0, toffoli_after_last_use=0))
+        s["lifetimes"] += 1
+        s["toffoli"] += toff
+        s["toffoli_after_last_use"] += after
+    places = {}
+    for t, start, end, last, toff, after, why, c0, c1 in rows:
+        if why == "savable" and after:
+            p = places.setdefault(c1, dict(call=c1, lifetimes=0, savable=0, qubits=set()))
+            p["lifetimes"] += 1
+            p["savable"] += after
+            p["qubits"].add(t)
+    top = sorted(places.values(), key=lambda p: -p["savable"])
+    for p in top:
+        p["qubits"] = sorted(p["qubits"])
+        if calls is not None and p["call"] in calls:
+            p["name"], p["file"] = calls[p["call"]]
+    return dict(by_kind=by_why, savable=sum(p["savable"] for p in top), places=top[:40])
+
+
+def main(argv):
+    path, slices, lanes, seed = argv[1], [int(s) for s in argv[2].split(",")], int(argv[3]), int(argv[4])
+    calls = None
+    if len(argv) > 5:
+        calls = {}
+        for line in open(argv[5]):
+            c = json.loads(line)
+            if "s" in c:
+                calls[c["s"]] = (c["n"], c["f"])
+    first = simulate(path, slices, lanes, seed)
+    rows = []
+    second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows)
+    out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
+               second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
+               open_at_end=second["open"], **summarize(rows, calls))
+    json.dump(out, sys.stdout, indent=1)
+    print()
+
+
+if __name__ == "__main__":
+    main(sys.argv)

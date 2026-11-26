@@ -45,6 +45,101 @@ circuits too, and agrees (2.444 × 10¹³ and 3.356 × 10⁹).
 | 2026-11-25 | `dqi` | 3.368 × 10¹¹ at six salts (0 value errors; R = 1.1913), 3.384 × 10¹¹ at two (1 value error in 102,400 each, at `involute-gate-2026-11-23-second-salt` and `involute-gate-extra-1`; R = 1.1967) | 72.55 (72.22 at the two) | eight, as above; all PASS, 0 phase errors | the same run | the same |
 | 2026-11-25 | `dfthcsos` | 2.950 × 10⁸ at every salt (λ_eff 46.94 × 14,718 Toffolis × 427 qubits) | 11.38 | eight, as above; all PASS, the same cost at each | the same run | the same |
 
+### Chemistry loader 4 with a short one-hot selector
+
+Codex, 2026-11-26. Gemini pointed us to Shirobokov et al.,
+[*Discovering formally verified quantum programs with AI*, Appendix I.3](https://arxiv.org/html/2611.09822v3#A9.SS3).
+The published 145-qubit orbital selector exceeds the 128-qubit limit for one
+contest angle circuit. Our experiment decodes 2 to 6 of the 11 address bits
+into equality flags, reuses them across all 40 angle-difference bits, then
+restores the address and clears the workspace. It uses an XOR table and
+accepts arbitrary incoming target words.
+
+Before the run: price every subset of these widths twice, once with a zero
+anchor and once with the first block applied unconditionally. Select the
+lowest Toffoli count within the qubit cap. The hypothesis is that this
+family can replace the frozen portfolio loader at fewer than 263 Toffolis
+per call and reduce full chemistry cost. Test the emitted winner and the
+retained loader on every address in both directions, then verify both full
+families under the two gate salts. Retain the existing circuit if the
+candidate fails any check or either cost target.
+
+After version 1: is the 708 due to testing only two choices of common
+low-only lookup? For two high blocks, subtract their own first rows and
+restrict to shared low indices. XOR cancels any common lookup function.
+The rank of that difference lower-bounds the sum of the two residual
+ranks for any anchor. Sum over disjoint pairs, take the strongest of three
+fixed pairings, and add the (fixed) low and high decoder costs. We will test
+whether the minimum bound over all eligible splits exceeds 263. This
+argument assumes each high block has its own products and cannot rule out
+circuits that share nonlinear terms across high blocks.
+
+The private CPU run **Involute Loader 4 Block Selector (Codex)** priced all
+2,948 configurations. Version 2 reproduced version 1's emitted circuit hash
+and both family scores and added the bounds. Run it on Kaggle with
+`python -m tools.kaggle.loader4_selector SUBMISSION_ZIP COMPETITION_ROOT REPORT_JSON`.
+The [receipt](../evidence/runs/loader4-block-selector.json) pins the inputs.
+
+| Selector bits | Configurations priced | Best emitted-plan price | Lower bound with any common lookup |
+|---:|---:|---:|---:|
+| 2 | 110 | 1,216 | 760 |
+| 3 | 330 | 1,215 | 687 |
+| 4 | 660 | 1,214 | 656 |
+| 5 | 924 | 1,206 | 643 |
+| 6 | 924 | 708 | 393 |
+
+The winner uses low bits 0–5 and takes the first high-address block as its
+common lookup. It spends 57 Toffolis on low flags, 18 on the high address,
+and 633 on controlled output parities, for 708 at 114 qubits. The circuit restores its
+address and clears its scratch space. Both the retained and new
+loader passed 1,220 rows forward and back at three measurement settings,
+including a phase check. Both full families passed both official salts.
+The chemistry total rises from 14,718 to 15,608 at 427 qubits. The cost
+increases by 6.05%. Retain the 263-Toffoli portfolio loader.
+
+Across the tested splits, even the weakest lower bound is 393 Toffolis. A different common lookup alone cannot reach 263 in this construction.
+Widths zero and one would require at least 608 high-decoder Toffolis here;
+width seven already needs 120 nonlinear low flags in addition to the 51
+interface qubits. Testing a broader construction would require changing
+which intermediate products are shared or how they are synthesized.
+
+### Chemistry loader 4 on the frozen table
+
+Codex, 2026-11-26. Private Kaggle CPU script **Involute Loader 4 Transition
+(Codex)**, using the submission archive from **Involute portfolio rebuild 2**
+as read-only input. Version 1 compiled and checked our generic and specialized
+circuits at every row, then ran each complete portfolio and candidate family
+through the official chemistry verifier with the default and second gate salts.
+Version 2 adds the same row-by-row check on the retained binary loader itself.
+The inputs are pinned in [the runner](../tools/kaggle/loader4.py).
+
+| One call to loader 4 | Toffolis |
+|---|---:|
+| Retained portfolio, public generator | 263 |
+| Our emitted Stage 6 generic XOR loader | 704 |
+| Our loader reusing five address products | 699 |
+
+The public manifest figure is the [Stage 6 measurement, row for loader 4](../evidence/runs/stage6-price.json#L272-L273).
+The word array is unchanged. At every address, the XOR of bits 6 and 7 of
+each incoming word equals a product of two address bits, and that same
+relation holds after the transition. Copying each parity, using it as the
+product, then clearing the copy from the outgoing word saves one Toffoli
+per product. The cheapest eligible Stage 6 split costs 704. Each of the
+five products is built at most once per split, so 699 also reaches this
+particular optimization's lower limit. The specialization assumes those parities (open rules question
+760938). The generic circuit implements the XOR update on arbitrary words.
+
+The chemistry family uses the replacement twice. The additional cost over
+the portfolio is 872 Toffolis (14,718 to 15,590), at 427 qubits in both
+families. Both passed on both salts. **Retain the portfolio.** This closes
+the five-product experiment. It leaves other uses of the incoming state open.
+
+To reproduce privately on Kaggle, run
+`python -m tools.kaggle.loader4 REBUILD_2_ZIP COMPETITION_ROOT REPORT_JSON`
+from this checkout. The runner checks the archive and word-table hashes,
+uses the rebuilt circuits for the other fourteen positions, and returns
+only metrics. [Run receipt](../evidence/runs/loader4-transition.json)
+
 ## Submissions
 
 Every submission to the competition, in order (their gate reports are

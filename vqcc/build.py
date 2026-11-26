@@ -329,15 +329,27 @@ class Builder:
         first), by unary iteration: one Toffoli per branching node of the
         address tree, the temporaries erased by measurement. Addresses at or
         beyond len(table) must not occur: their branches are left out."""
-        n, size = len(sel), len(table)
-        assert size >= 1 and size <= 1 << n
-        bits = sel[::-1]  # most significant first
-
-        def leaf(addr: int, ctrl: int) -> None:
-            v = table[addr]
+        def leaf(addr: int, ctrl: int | None) -> None:
             for j, q in enumerate(outs):
-                if (v >> j) & 1:
-                    self.cx(ctrl, q)
+                if (table[addr] >> j) & 1:
+                    if ctrl is None:
+                        self.x(q)
+                    else:
+                        self.cx(ctrl, q)
+
+        self.unary_iteration(sel, len(table), leaf)
+
+    def unary_iteration(self, sel, size, leaf):
+        """Call leaf(index, control) once per reachable index; None means unconditional.
+        The callback must preserve the selector bits and the control.
+        """
+        n = len(sel)
+        assert 1 <= size <= 1 << n
+        if size == 1:
+            leaf(0, None)
+            return
+        n = (size - 1).bit_length()
+        bits = sel[:n][::-1]
 
         def rec(ctrl: int, level: int, base: int) -> None:
             if level == n:
@@ -355,16 +367,7 @@ class Builder:
             rec(t, level + 1, base + half)
             self.unand(t, ctrl, b)
 
-        if n == 0:
-            for j, q in enumerate(outs):
-                if (table[0] >> j) & 1:
-                    self.x(q)
-            return
         top, half = bits[0], 1 << (n - 1)
-        if half >= size:
-            # The top bit is 0 for every reachable address: leave it out.
-            self.qrom(sel[:-1], table, outs)
-            return
         self.x(top)
         rec(top, 1, 0)  # the top bit itself (inverted) controls the lower half
         self.x(top)

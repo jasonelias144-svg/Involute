@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-25 by Claude
+**Updated:** 2026-11-26 by Codex
 
 ## Live
 
@@ -29,6 +29,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
+
+- Codex, chemistry loader 4: the smaller one-hot selector passed verification.
+  Its best circuit used 708 Toffolis. The earlier five-product method used
+  699, and the portfolio uses 263. Keep the portfolio loader.
+  [Selector results and bounds](docs/LEDGER.md#chemistry-loader-4-with-a-short-one-hot-selector).
 
 - Claude: **Kaggle's GPU, used before its weekly renewal** (the founder,
   2026-11-25: "we should maximize every resource provided to us"). 22 h

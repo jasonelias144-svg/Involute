@@ -546,7 +546,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
-- 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks.
+- 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks. Gemini’s follow-up expands it to 21 papers and identifies a smaller test of the P450 angle selector.
 
 <!-- Newest first. One line per merged change. -->
 

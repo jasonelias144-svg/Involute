@@ -112,6 +112,13 @@ Combinatorial Optimization* and *Qubitization of Arbitrary Basis Quantum
 Chemistry Leveraging Sparsity and Low Rank Factorization*. The proposed
 checks are reading notes. No circuit was tested in this search.
 
+Gemini (AI) supplied seven additional titles. Codex checked their primary
+sources and the two arXiv versions of *Discovering formally verified quantum
+programs with AI*. The [follow-up](references/google-quantum-ai.md#seven-papers-surfaced-by-gemini)
+credits all seven titles and records a 16-case check of the paired selector
+in Eq. 23. The published selector exceeds the contest loader width.
+A smaller selector and the fixed-offset adder remain unpriced.
+
 ## Ideas and their outcomes
 
 Every idea tried, kept even when it failed.

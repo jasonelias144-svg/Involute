@@ -60,8 +60,11 @@ From the stage-4 trace:
 | The infinity part | 126 + 42 = 168 | 65 + 6 × 42 = 317 | 149 |
 | **The finish** | **1,752** | **5,725** | **3,973** |
 
-**The division's 338 Toffolis (read).** These come from the generator's
-own comments on `emit_closing_subfield64`, its "Design 42" division:
+**The division's 338 Toffolis (read).** The division that runs is the
+generator's "Design 42" (`emit_closing_subfield64`), as changed by two
+later designs. P4B (`designp4b_coupled_norm_inverse.py`) wraps it, and P4P
+(`designp4p_inverse_graph_erasure.py`) patches a copy of it. The parts come
+from their code and comments:
 
 | Part | Toffolis |
 |---|---:|
@@ -69,27 +72,38 @@ own comments on `emit_closing_subfield64`, its "Design 42" division:
 | The 12-bit norm N(s_i) | 42 |
 | Both halves scaled by N⁶⁴ (two 12-bit products) | 84 |
 | The 6-bit norm ν of N | 15 |
-| ν inverted in place, giving μ | 21 |
+| ν inverted in place, giving μ (P4B: 20, against Design 42's 21) | 20 |
 | Four quarters scaled by μ (6-bit products) | 60 |
-| ν computed again, to pay the measured μ's phase | 15 |
+| ν computed again, to pay the measured μ's phase (P4B: 14 terms, against 15) | 14 |
 | That phase | 4 |
+| **The division** | **338** |
 
-The parts sum to 340, against the 338 the trace measures. A later
-upgrade (`designp4p_inverse_graph_erasure.py`) changes how the inverse is
-erased, and is the likely difference. We did not count it.
+That is the trace's 338 exactly. P4B's docstring gives the same total: it
+"removes two unconditional raw T gates", for 437 for the product and the
+division together (437 − 99 = 338). P4P changes how the inverse's
+measurement is paid, with classically conditioned CZ and Z gates, which
+cost no Toffolis.
 
 The same division runs 41 times a shot (measured): 25 in the key
 equation's undo (`fused_crt_synthesis.py`) and the 16 here. That is 13,858
-Toffolis.
+Toffolis. The generator's Design 42 docstring counts 49 copies: these 41,
+and 8 in the late padding. The trace does not break the 8 padding closings
+down (435 to 1,023 Toffolis each), so the reach may be 49.
 
 ## 3. Why the lead closes
 
 1. **The 16 divisions cannot share one inverse (read, argued).**
    - The sources are one polynomial's values at 16 points, s_i = D(α_i),
      with each point from a different quadratic.
-   - No field automorphism or constant scale links them. If one did, a
-     single inverse would serve every slot.
-   - Montgomery's batch inversion, the usual way to share one, has two
+   - The quadratics are q_i = x² + x + c_i, and `source_view` shifts by a
+     constant t_i of GF(2¹²). So the points are α_i = θ + t_i, related
+     only by a translation (as `docs/analysis/dqi-portfolio-decoder.md`
+     reads the synthesis step too). A translation links no values
+     multiplicatively. A field automorphism or a constant scale would,
+     and then a single inverse could serve every slot.
+   - The norms are N(s_i) = F(c_i) for one polynomial F of degree 35.
+     Forming F costs more than the 16 × 42 it would replace.
+   - Montgomery's batch inversion, the usual way to share an inverse, has two
      costs:
      - about three products for each inversion it saves;
      - the running products held at once.
@@ -103,31 +117,49 @@ Toffolis.
      back is to divide.
    - Keeping the old values instead would need 24 qubits per slot,
      through the scan that uses the products: 384 qubits for all 16.
-   - At about 800 Toffolis a qubit (census, "The method"), that costs
-     far more than the 3,824 it would save.
-3. **The free qubits are mostly beside the undo, not in it (measured).**
+   - Each slot's undo would then be a measurement and a Clifford phase,
+     the division's own last step. So keeping them would save the whole
+     16 × 338 = 5,408 (as a kept head saves "its 338-Toffoli recovery",
+     census section 1). At about 800 Toffolis a qubit (census, "The
+     method"), 384 qubits cost about 307,000.
+3. **The free qubits are where nothing is computed, and the divisions run
+   at the peak (measured).**
    - In version 5's profile, the stretch with at least 15 free runs from
-     instruction 80,165,000 to 82,210,000.
-     - 380 of its samples fall in the scan's last call (393181).
-     - 14 fall in the finish's undo, which runs from 82,145,000 to
-       82,810,000.
-   - Inside the undo, 31 to 50 work qubits are in use (mean 38.4).
-   - In the division, the one step spare qubits could plausibly remove
-     is computing ν a second time, at 15 Toffolis a call. Over the 16
-     calls that is at most 240, under the bar.
+     sample 80,165,000 to 82,210,000 (410 samples):
+     - 380 in the scan's tail (call 393181), after `emit_scan`. The stage-4
+       trace counts no Toffolis there, over about 1.9 million
+       instructions.
+     - 16 at the end of the scan's main call.
+     - 14 in the undo's opening CRT map, before its first division. The
+       trace counts no Toffolis there either.
+   - So 394 of its 410 samples hold no Toffolis to save. The other 16,
+     about 80,000 instructions at the end of the scan's main call, are
+     before the scan's tail. Nothing computed in the room could be
+     carried into the divisions, which run after it.
+   - Each of the 16 divisions reaches 49 or 50 work qubits in use
+     (touched; 48 or 49 on the value measure). So no qubit is spare inside
+     any of them.
+   - A division with more helpers could cost less: the clean schedules of
+     packet 045 trade qubits for Toffolis. The reviewer estimates one with
+     12 more helpers at about 21 less a call (not built). But the helpers
+     are not there.
 
 ## What it adds to the census
 
-Avenue 1 now has five ideas closed and no candidate. The design questions
-that remain gain one:
-- **A cheaper in-place GF(2²⁴) division.** It is 338 now, against 99 for
-  the in-place product, and runs 41 times a shot (13,858 Toffolis). Taking
-  49 off each would pass the 2,000 bar. It is a new construction, and the
-  generator's authors have already tuned this one.
+Avenue 1 now has five ideas closed and no candidate.
 
-  Most of its cost is products: 99 + 84 + 60 = 243 of the 340. Two of
-  them (the 84) are GF(2¹²) products, so a cheaper GF(2¹²) product, the
-  census's first design question, would make part of it cheaper too.
+**The division is not a new question.** A cheaper exact division in
+GF(2²⁴) was asked on 2026-11-25 (our brief, avenue B; `docs/LEDGER.md`) and
+answered by packet 045. Five clean division schedules ran from 318 gates
+with 78 extra qubits to 354 with 60, none within 50 extra qubits below
+about 341. It was closed with no saving.
+
+What this note adds is the division's reach. It runs 41 times a shot
+(measured), 13,858 Toffolis, and perhaps 49 times. So 49 off each would
+pass the 2,000 bar. Most of its cost is products: 99 + 84 + 60 = 243 of the
+338. Two of them (the 84) are GF(2¹²) products, so a cheaper GF(2¹²)
+product, the census's first design question, would make part of it cheaper
+too.
 
 ## Predictions
 
@@ -136,13 +168,21 @@ that remain gain one:
 - **Before version 2:** the hypothesis, stated to the founder before the
   output was read, was that `source_view` might link the slots by an
   automorphism or a constant scale, so that one inverse could serve all
-  16. It was wrong: the slots are values at unrelated points.
+  16. It was wrong: the points are related only by a translation, which
+  links no values multiplicatively.
 
 ## Not checked
 
 - What each function does comes from reading the source as text.
-- The parts of the 338 come from the generator's comments. Only the total
-  is measured.
+- Three helpers that s_i = D(α_i) rests on were not among the files kept:
+  `add_scaled` (`monic_forney.py`), and `node` and `residue_powers`
+  (`fused_crt_synthesis.py`). The reading is a strong inference:
+  - `source_view` uses the same `residue_powers` as the CRT rows;
+  - the module's docstring and `reference_finish` give the Bezout finish.
+  But the definitions themselves were not read.
+- The trace does not break down the 8 late-padding closings.
+- The parts of the 338 come from the generator's code and comments. Only
+  the total is measured.
 - Points 1 and 2 of section 3 are arguments, not constructions. No batch
-  inversion and no out-of-place finish was built or priced.
+  inversion, out-of-place finish or wider division was built or priced.
 - No circuit was rewritten, and none was put to the verifier.

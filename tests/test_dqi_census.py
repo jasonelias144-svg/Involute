@@ -173,3 +173,25 @@ def test_the_free_stretch_lies_mostly_in_the_scans_last_call():
     assert inside[(302266, 393181)] == 380 and inside[(407380, 407381)] == 14
     undo = [s[0] for s in profile["samples"] if len(s[3]) > 1 and s[3][1] == 407380]
     assert (min(undo), max(undo)) == (82_145_000, 82_810_000)
+
+
+def test_the_free_stretch_holds_no_toffolis_after_the_scans_main_call():
+    by_name = {r["n"].split(".")[-1]: r for r in ROWS if r["d"] == 1}
+    scan, undo = by_name["emit"], by_name["emit_finish_closing_keep_inverse_d61a"]
+    (main,) = [r for r in ROWS if r["p"] == scan["s"] and r["n"].endswith("emit_scan")]
+    assert main["tx"] == scan["tx"] and scan["instr"] - main["instr"] > 1_900_000   # the tail: no Toffolis
+    assert undo["te"] == scan["tx"]                                                  # nothing between
+    (inner,) = [r for r in ROWS if r["p"] == undo["s"]]
+    first = min((r for r in ROWS if r["p"] == inner["s"]), key=lambda r: r["at"])
+    assert first["te"] == undo["te"]                                                 # the opening map: none
+
+
+def test_the_25_other_divisions_sit_in_the_key_equations_undo():
+    by_s = {r["s"]: r for r in ROWS}
+
+    def top(r):
+        while r["d"] > 1:
+            r = by_s[r["p"]]
+        return r["n"].split(".")[-1]
+    calls = [r for r in ROWS if r["n"].endswith("make_coupled_closing.<locals>.closing")]
+    assert sorted(top(r) for r in calls) == ["emit_closing"] * 25 + ["emit_finish_closing_keep_inverse_d61a"] * 16

@@ -1,14 +1,16 @@
 # The `dqi` decoder's census: combining up and dividing down
 
-Claude, 2026-11-26. Part 1 of engineering item 2's first avenue, as meeting 4
-agreed it after Claude's correction (meetings, PR #7): a census of the key
-equation's Toffolis by kind, one candidate from it, and the candidate's
-register map and criteria, sent to Codex for a sealed check by 2026-11-29.
-The decoder is the portfolio's (`docs/analysis/dqi-portfolio-decoder.md`).
-Every number here comes from our own stage-4 trace
-(`evidence/runs/stage4-dqi-calls.jsonl`) by `tools/dqi_census.py`, checked
-by `tests/test_dqi_census.py`. The generator's source was read as text
-only.
+Claude, 2026-11-26. Engineering item 2's first avenue, as meeting 4 agreed
+it after Claude's correction (meetings, PR #7): a census of the decoder's
+Toffolis by kind, looking for a saving of 2,000 Toffolis a shot or more
+that needs no new construction, and a candidate for Codex's check if one
+is found. The decoder is the portfolio's
+(`docs/analysis/dqi-portfolio-decoder.md`). Part 1 (sections 1 to 3) works
+from our own stage-4 trace (`evidence/runs/stage4-dqi-calls.jsonl`); part 2
+(sections 4 to 7) from Kaggle runs of our code, with the evidence named in
+each section. `tools/dqi_census.py` and `tools/dqi_temporaries.py` compute
+every number, and their tests pin them. The generator's source was read as
+text only.
 
 ## The method: the founder's perspective
 
@@ -115,9 +117,10 @@ into 106 classes. Five carry 61%:
 | Pair query, class 2 | 210 × 173 | 36,330 | 10.1% |
 
 What it says:
-- One Toffoli off the scan's cell is worth 3,769 a shot. Many of the scan's
-  Toffolis run only on some shots, so a saving there has to be priced on
-  the verifier's average, not counted statically.
+- One Toffoli off the scan's cell is worth up to 3,769 a shot (the calls
+  with exactly 11 own Toffolis; section 6 counts 4,026 cells in all). Many
+  of the scan's Toffolis run only on some shots, so a saving there has to
+  be priced on the verifier's average, not counted statically.
 - Ten Toffolis off the 183-Toffoli pair query would be worth 2,100 a shot,
   past the 2,000 bar on its own.
 - The converter's core is 29% of the decoder in two undivided chunks: our
@@ -225,9 +228,11 @@ local steps and finishes):
 | Headers, finishes and the rest | 1,708 | 12% |
 
 **Every level divided down** (version 3 tags two levels below each frame,
-so every level's own work is accounted for by its calls). Each part is a
-class of its own: from one level to the next it shrinks by the same amount
-(`tests/test_dqi_census.py` pins every step). A GF(2¹²) product costs 42
+so every level's own work is accounted for by its calls). The parts in the
+table below are each a class: from one level to the next, each shrinks by
+the same amount (`tests/test_dqi_census.py` pins every step). Not every
+part does: the local step grows from 757 to 912 between levels 0 and 1,
+and the headers and finishes stay the same. A GF(2¹²) product costs 42
 Toffolis here.
 
 | Levels | Part | Shrinks a level by |
@@ -239,16 +244,19 @@ Toffolis here.
 | 3 to 6 | the source forward, and its reverse | 42 (1 product) |
 | 3 to 6 | the local step (304 or 323) and the scale (168) | 0 |
 
-So the converter combines up into a few kinds of work, nearly all of it
-whole GF(2¹²) products, repeated level by level with one fewer degree each
-time. A saving would come from fewer products a level (a different
-construction) or a cheaper product. We take the product at 42 as given here.
+So the converter combines up into a few kinds of work, repeated level by
+level with one fewer degree each time. The steps between levels are whole
+GF(2¹²) products, except the source's. The parts' sizes are not all whole
+products (`upper` at level 3 is 612 = 14 × 42 + 24), so this table does not
+settle how much of the converter is products. A saving would come from
+fewer products a level (a different construction) or a cheaper product. We take the product at 42 as given here.
 The project's earlier work on it is in `docs/LEDGER.md` and
 `docs/paper/QUESTIONS.md`: the lower bounds checked so far are 33 to 35,
 and our flip-graph search over F₄ found nothing below 14 products of F₄,
-the same 42 in binary products. A cheaper product would pay here up to
-about 2,485 times (104,380 / 42, less the parts that are not whole
-products), so the gap between 35 and 42 stays the largest open question in
+the same 42 in binary products. The converter
+holds at most 2,485 products (104,380 / 42), fewer once the parts that are
+not products are taken out, so a cheaper product would pay here up to that
+many times. The gap between 35 and 42 stays the largest open question in
 this chunk.
 
 ## 5. The temporaries, at the gate level: closed
@@ -295,7 +303,7 @@ qualify, and 1 in all), and gave below one half to 2,000 or more in the key
 equation and the converter together (it found 16). Both came out on the side we predicted. The
 avenue, as meeting 4 named it, is closed.
 
-## 6. The scan's cell: at its floor, and already combined up
+## 6. The scan's cell: at its floor for one CCZ, and already combined up
 
 Read from the generator's source as text, not run.
 
@@ -307,9 +315,13 @@ under the point's mask:
 - one CCZ joins the ladder's end, the twelfth bit and the parity.
 
 That is 11 Toffoli-like gates for a phase of degree 13, a product of 13
-independent linear forms. Our argument that a cell can't do with fewer
-(an argument, not a proof): a CCX adds at most one factor to a product and
-a CCZ two, so 12 multiplications need at least 10 CCX and one CCZ.
+independent linear forms. The product of 13 independent forms needs 12
+multiplications (its multiplicative complexity). A CCX performs one, and a
+CCZ, as the last step of a phase, at most two. So a cell needs #CCX + 2 ×
+#CCZ ≥ 12: with one CCZ, at least 11 gates, which the cell meets. This
+count does not rule out cells with several CCZs and fewer gates in all; we
+know of none, but have not proved there are none (an argument, not a
+proof).
 
 **Combined up, already.** The authors' scan does not run 4,095 plain
 cells:
@@ -322,11 +334,11 @@ cells:
   starts.
 
 So the scan's chunk is the founder's indexing already applied by its
-authors, and each cell is at its floor. What is left there is the trade
-between cache qubits and predictions, which the next run's occupancy
-measure bears on: if qubits are free during the scan, a larger cache
-budget would buy more predictions (no plan for more than 15 exists in the
-source, so that would be new work).
+authors, and each cell is at its floor among cells with one CCZ. What is
+left there is the trade between cache qubits and predictions, which
+section 7's occupancy profile bears on: if qubits are free during the
+scan, a larger cache budget would buy more predictions (no plan for more
+than 15 exists in the source, so that would be new work).
 
 ## 7. Combining up qubits: the next run
 
@@ -410,27 +422,41 @@ part (lowest, mean and highest over the samples):
 | The converter, undone | 24 / 31.1 / 49 | 25 / 39.6 / 50 |
 | The key equation, undone | 0 / 33.2 / 49 | 0 / 37.2 / 50 |
 
-**What it says.**
-- **24 work qubits hold one value through the whole middle of the
-  decoder** (the lowest count, 24, in every part between the two halves of
-  the key equation). The other 26 rise to full and fall back many times.
-- **The decoder is at 49 or 50 qubits in use (touched) in 35% of the
-  samples** outside the gauge, in every part. So no qubit stays free across
-  a long stretch, and a value held for reuse later would need a slot
-  through those peaks.
-- **At the peak, one qubit has sat idle for long** (195,170 instructions
-  since its last touch); every other qubit in use was touched within the
-  last 2,400 instructions. Freeing that one would be worth at most one
-  qubit, about 800 Toffolis.
-- **The value measure undercounts where values are rare.** The scan reaches
-  only 44 on it but 50 touched: the ladder of its zero test is nonzero only
-  on inputs where the locator nearly vanishes, which 256 random inputs
-  rarely hit. So the touched measure is the right one to bank on.
+These are on uniform syndromes with every mask zero (section 7a says why
+that matters).
 
-**The prediction, scored.** Near full through most of the key equation and
-the scan: no, those parts rise to full and fall back, with means of 35 to
-38. Between 30 and 40 through most of the converter, at even odds: yes,
-means of 31 to 33. Half right.
+**What it says** (corrected after the independent review; the first
+version of this paragraph overstated it):
+- **At least 24 work qubits are nonzero at every sample** between the two
+  halves of the key equation. The samples give counts, not which qubits,
+  so this does not show that the same 24 hold one value throughout.
+- **The share of samples at 49 or 50 qubits in use (touched)** runs from
+  14.8% (the scan) to 53.5% (the key equation, forward).
+- **There is room in one stretch.** For about 2.0 million instructions, at
+  the end of the scan and the start of the finish's undo (samples 80,175,000
+  to 82,210,000), at most 30 work qubits are in use (touched), so at least
+  20 are free. Whether that can be spent is open: a value held there must
+  also be held across any peaks between where it is computed and where it
+  is used again.
+- **At the touched peak**, one qubit had sat idle for 195,170 instructions
+  and every other within the last 2,400. At the value peak, qubits 840 to
+  863 had sat idle for 10,700 to 19,200 instructions.
+- **The scan's numbers here do not describe a real shot.** A cell is
+  skipped when its mask is zero, and every mask was zero, so most cells
+  never ran. That, not rare values, is the likely reason the scan reaches
+  44 on the value measure and 50 touched.
+
+**The prediction, scored** (corrected after the independent review; the
+first version scored it from the means, "half right"). By its own words:
+- near full (45 or more, value) through most of the key equation and the
+  scan: right for the key equation forward (59.5% of its samples), wrong
+  for its undo (37.3%) and for the scan (0%);
+- between 30 and 40 (value) for most of the converter, at even odds: wrong.
+  Only 34.9% of the forward's samples and 33.5% of the undo's fall there.
+  The converter sits at 24 about half the time (44.4% and 49.6%) and at 36
+  about a quarter.
+
+One part in four right.
 
 ## The census's outcome
 

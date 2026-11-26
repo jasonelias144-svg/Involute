@@ -1,0 +1,97 @@
+{
+  "archive_sha256": "582d0acb193fe48fc21021769acd894c2cf37c5f6f3b0fb6af70171041dd5667",
+  "table_sha256": "7b1ab43175c6ebe3342a539a0d5bedd8affbbde324afa0854cbf5c1bdcca03dc",
+  "loader": 4,
+  "reference_manifest_toffolis": 263,
+  "search": [
+    {
+      "selector_width": 2,
+      "plans_priced": 110,
+      "best_toffolis": 1216,
+      "any_anchor_lower_bound": 760
+    },
+    {
+      "selector_width": 3,
+      "plans_priced": 330,
+      "best_toffolis": 1215,
+      "any_anchor_lower_bound": 687
+    },
+    {
+      "selector_width": 4,
+      "plans_priced": 660,
+      "best_toffolis": 1214,
+      "any_anchor_lower_bound": 656
+    },
+    {
+      "selector_width": 5,
+      "plans_priced": 924,
+      "best_toffolis": 1206,
+      "any_anchor_lower_bound": 643
+    },
+    {
+      "selector_width": 6,
+      "plans_priced": 924,
+      "best_toffolis": 708,
+      "any_anchor_lower_bound": 393
+    }
+  ],
+  "candidate": {
+    "selector_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "anchor": "first",
+    "low_flag_toffolis": 57,
+    "high_decode_toffolis": 18,
+    "controlled_parity_toffolis": 633,
+    "qubit_bound": 114,
+    "toffolis": 708,
+    "qubits": 114,
+    "kmx_sha256": "1a83b3522321ac586b19d653aac950a7f63bb5443bf3fe945bc3a4f351ea917d",
+    "rows_each_direction": 1220,
+    "measurement_outcomes": [
+      "zero",
+      "one",
+      "random"
+    ]
+  },
+  "official_chain": [
+    {
+      "family": "portfolio",
+      "salt": "",
+      "status": "PASS",
+      "score": 295006518.96994764,
+      "num_qubits": 427,
+      "toffoli_count": 14718.0
+    },
+    {
+      "family": "portfolio",
+      "salt": "involute-gate-2026-11-23-second-salt",
+      "status": "PASS",
+      "score": 295006518.96994764,
+      "num_qubits": 427,
+      "toffoli_count": 14718.0
+    },
+    {
+      "family": "candidate",
+      "salt": "",
+      "status": "PASS",
+      "score": 312845614.08363515,
+      "num_qubits": 427,
+      "toffoli_count": 15608.0
+    },
+    {
+      "family": "candidate",
+      "salt": "involute-gate-2026-11-23-second-salt",
+      "status": "PASS",
+      "score": 312845614.08363515,
+      "num_qubits": 427,
+      "toffoli_count": 15608.0
+    }
+  ],
+  "portfolio_rows_each_direction": 1220
+}

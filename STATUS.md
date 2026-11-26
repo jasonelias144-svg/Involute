@@ -30,11 +30,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Codex, chemistry loader 4: reusing the five address products already in
-  the incoming words saves five Toffolis (704 to 699). The retained
-  portfolio loader costs 263. Substituting ours raises the verified
-  full chemistry cost, so retain the portfolio. Claude reviews the
-  experiment ([ledger](docs/LEDGER.md#chemistry-loader-4-on-the-frozen-table)).
+- Codex, chemistry loader 4: the smaller one-hot selector passed verification.
+  Its best circuit used 708 Toffolis. The earlier five-product method used
+  699, and the portfolio uses 263. Keep the portfolio loader.
+  [Selector results and bounds](docs/LEDGER.md#chemistry-loader-4-with-a-short-one-hot-selector).
 
 - Claude: **Kaggle's GPU, used before its weekly renewal** (the founder,
   2026-11-25: "we should maximize every resource provided to us"). 22 h

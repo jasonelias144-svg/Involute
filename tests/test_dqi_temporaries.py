@@ -52,10 +52,72 @@ def test_a_swap_moves_the_lifetime(tmp_path):
     assert kinds(rows, 5) == [("savable", 1)] and kinds(rows, 4) == []
 
 
-def test_a_controlled_swap_disqualifies(tmp_path):
+def test_a_controlled_swap_runs_as_cx_ccx_cx_and_its_toffoli_is_counted(tmp_path):
+    # Each CSWAP c x y is CX(y, x), CCX(c, x, y), CX(y, x), as the published circuit lowers it.
     _, rows = run(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CSWAP q2 q4 q5", "CZ q3 q5",
                              "CSWAP q2 q4 q5", "CCX q0 q1 q4", 'INFO_TAG "@x:1"'])
-    assert kinds(rows, 4) == [("imported", 1)]
+    assert kinds(rows, 4) == [("control changed", 1)] and kinds(rows, 5) == [("control changed", 1)]
+    assert sum(r[4] for r in rows) == 4          # two CCX and the two CSWAPs' Toffolis
+
+
+def bound(tmp_path, body, ns=8, nq=40):
+    """after_last_use_any + unplaced + hidden, on 64 lanes, with inputs q0..q(ns-1)."""
+    old = T.SYNDROME_QUBITS, T.NQ
+    T.SYNDROME_QUBITS, T.NQ = ns, nq
+    try:
+        path = tmp_path / "b.kmx"
+        path.write_text("\n".join(['INFO_TAG "@e:1"'] + body + ['INFO_TAG "@x:1"']) + "\n")
+        first = T.simulate(str(path), [1], 64, 7)
+        rows = []
+        second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=rows)
+        assert first["good"] == (1 << 64) - 1
+        u = second["unseen"]
+        return T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"]
+    finally:
+        T.SYNDROME_QUBITS, T.NQ = old
+
+
+# The independent re-review's probes (Involute #77): an uncomputation whose terms do not
+# cancel, on a qubit zero on every lane, must still be counted when the qubit is reused.
+LADDER = ["CCX q0 q1 q8", "CCX q8 q2 q9", "CCX q9 q3 q10", "CCX q10 q4 q11",
+          "CCX q11 q5 q12", "CCX q12 q6 q13", "CCX q13 q7 q14"]
+REUSE = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CCX q1 q3 q13", "CZ q13 q7", "CCX q1 q3 q13"]
+
+
+def test_undo_after_a_control_swapped_out_and_back_is_counted(tmp_path):
+    body = LADDER + ["CZ q14 q7", "SWAP q5 q6", "SWAP q5 q6"] + LADDER[::-1] + REUSE
+    assert bound(tmp_path, body) == (7, 0, 2)          # true count 9
+
+
+def test_undo_after_a_control_restored_by_two_cx_is_counted(tmp_path):
+    body = LADDER + ["CZ q14 q7", "CX q0 q5", "CX q0 q5", "CX q0 q6", "CX q0 q6"] + LADDER[::-1] + REUSE
+    assert bound(tmp_path, body) == (7, 0, 2)          # true count 9
+
+
+def test_undo_from_a_moved_control_is_counted(tmp_path):
+    body = (LADDER[:5] + ["CZ q12 q7", "SWAP q5 q20", "CCX q11 q20 q12", "SWAP q5 q20"] + LADDER[:4][::-1]
+            + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"])
+    assert sum(bound(tmp_path, body)) == 6             # true count 6
+
+
+def test_undo_under_a_condition_inverted_twice_is_counted(tmp_path):
+    body = ["PUSH_CONDITION if b0", "CCX q0 q1 q8", "POP_CONDITION", "CZ q8 q3",
+            "BIT_INVERT b0", "BIT_INVERT b0", "CCX q0 q1 q8 if b0", "CCX q0 q2 q8", "CZ q8 q3", "CCX q0 q2 q8"]
+    assert sum(bound(tmp_path, body)) == 2             # true count 2
+
+
+def test_no_hidden_toffolis_when_the_undo_cancels(tmp_path):
+    body = LADDER + ["CZ q14 q7"] + LADDER[::-1] + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"]
+    assert bound(tmp_path, body) == (8, 0, 0)
+
+
+def test_an_undo_cswap_on_dead_temporaries_is_counted(tmp_path):
+    body = ["CCX q0 q1 q8", "CSWAP q2 q8 q9", "CZ q8 q3", "CZ q9 q3", "CSWAP q2 q8 q9", "HMR q8 b0"]
+    assert sum(bound(tmp_path, body)) == 1
+
+
+def test_a_toffoli_before_a_reset_is_in_the_bound(tmp_path):
+    assert sum(bound(tmp_path, ["CCX q0 q1 q8", "CZ q8 q3", "CCX q0 q2 q8", "R q8"])) == 1
 
 
 def test_toffolis_just_before_a_measurement_are_found(tmp_path):
@@ -213,9 +275,10 @@ def test_value_all_counts_the_syndrome_qubits_too(tmp_path):
 
 
 def test_a_swap_never_shows_a_count_it_did_not_reach(tmp_path):
-    _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "SWAP q4 q5", "SWAP q5 q4",
+    # The empty operand first: the tool at df82280 showed 2 here (the re-review's P3).
+    _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "SWAP q5 q4", "SWAP q4 q5",
                             "CCX q0 q1 q4", 'INFO_TAG "@x:1"'])
-    assert s["peak"]["value"]["qubits"] == 1
+    assert s["peak"]["value"]["qubits"] == 1 and s["peak"]["value_all"]["qubits"] <= 5
 
 
 def test_lane_simulation_matches_kmx_run_on_random_conditioned_circuits(tmp_path, monkeypatch):

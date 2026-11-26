@@ -542,6 +542,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-26: engineering item 2, avenue 1, census part 1 (`docs/analysis/dqi-census.md`, `tools/dqi_census.py`): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece (91,348 forward, 104,440 undone; the undo's 13,092 extra is the price of the forward's measured erasures); all 359,597 Toffolis in 106 classes, five carrying 61%; the pair query's h = 0 queries already at the most any order allows (two in a row can never both be zero), so no saving there; next, the converter's core divided down, the scan's cell priced, and the gate-level run for temporaries.
+
 - 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.
 
 - 2026-11-25: the budget recorded as changed: about $335 a month in AI apps from 2026-11-25 (ChatGPT's top plan, $200 a month with Codex, renewed itself), the founder's figures ("Decided", `docs/LEDGER.md`).

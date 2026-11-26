@@ -120,3 +120,19 @@ def test_every_converter_level_divides_into_parts_that_shrink_by_a_constant():
         # levels 3 to 6
         assert {n: step(n, (3, 4, 5)) for n in ("upper", "lower", "source_forward", "source_reverse")} == {
             "upper": 2 * 42, "lower": 2 * 42, "source_forward": 42, "source_reverse": 42}
+
+
+def test_the_profile_by_part_reproduces_the_kept_table():
+    import json
+    profile = json.loads((ROOT / "evidence" / "runs" / "census2-v5-profile.json").read_text())
+    assert C.profile_by_part(profile["samples"]) == profile["by_part"]
+    parts = {p["call"]: p for p in C.profile_by_part(profile["samples"])}
+    assert parts[302266]["value"] == [24, 35.8, 49] and parts[302266]["share_touched_49_or_50"] == 9.7
+
+
+def test_the_profile_by_part_on_made_up_samples():
+    samples = [[5, 0, 0, [0, 1]], [10, 30, 49, [0, 2, 3]], [15, 40, 50, [0, 2]], [20, 20, 30, [0, 2, 4]]]
+    assert C.profile_by_part(samples) == [
+        dict(call=1, samples=1, value=[0, 0.0, 0], touched=[0, 0.0, 0], share_touched_49_or_50=0.0),
+        dict(call=2, samples=3, value=[20, 30.0, 40], touched=[30, 43.0, 50], share_touched_49_or_50=66.7),
+    ]

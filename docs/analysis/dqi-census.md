@@ -501,7 +501,8 @@ One part in four right.
 ## 7a. The profile on the verifier's inputs
 
 Version 5 sampled the same counts on the 256 drawn shots
-(`evidence/runs/census2-v5-profile.json`). Work qubits in use, by part
+(`evidence/runs/census2-v5-profile.json`; the table below is
+`profile_by_part` in `tools/dqi_census.py`). Work qubits in use, by part
 (lowest, mean and highest over the samples), and the share of samples at
 49 or 50 (touched):
 

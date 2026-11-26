@@ -18,6 +18,9 @@ Three reductions:
 - converter: the converter's core divided down by level of its recursion,
   and its top level by what it calls (census part 2, on the deeper trace
   evidence/runs/census2-converter-calls.jsonl).
+- profile_by_part: the occupancy samples of tools/dqi_temporaries.py
+  grouped by the top-level call they fall in (the `by_part` table of
+  evidence/runs/census2-v5-profile.json and section 7a of the note).
 """
 import collections
 import json
@@ -186,6 +189,26 @@ def converter(rows):
 
 
 CONVERTER_CALLS = "evidence/runs/census2-converter-calls.jsonl"
+
+
+def profile_by_part(samples):
+    """Group occupancy samples (instruction, value, touched, stack, ...) by the
+    call under the root that each falls in, in the order the calls start.
+    Each part gets its sample count, the lowest, mean and highest of the value
+    and touched counts, and the percentage of samples with 49 or 50 touched."""
+    groups = {}
+    for s in samples:
+        stack = s[3]
+        groups.setdefault(stack[1] if len(stack) > 1 else stack[0], []).append(s)
+    out = []
+    for call, g in groups.items():
+        value = [x[1] for x in g]
+        touched = [x[2] for x in g]
+        out.append(dict(call=call, samples=len(g),
+                        value=[min(value), round(sum(value) / len(g), 1), max(value)],
+                        touched=[min(touched), round(sum(touched) / len(g), 1), max(touched)],
+                        share_touched_49_or_50=round(100 * sum(t >= 49 for t in touched) / len(g), 1)))
+    return out
 
 
 def main(argv):

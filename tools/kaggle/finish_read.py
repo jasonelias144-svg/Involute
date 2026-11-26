@@ -28,10 +28,13 @@ T0 = time.time()
 # The files the stage-4 trace names for the finish's calls (evidence/runs/stage4-dqi-calls.jsonl).
 FILES = ["design61_outer_finish_seam_upgrade.py", "designp4b_coupled_norm_inverse.py",
          "designp4p_inverse_graph_erasure.py", "gf24_nested_norm.py", "modular_quadratic_direct.py",
-         "cubic_inverse130.py", "tower_inverse.py", "field_tensor.py"]
+         "cubic_inverse130.py", "tower_inverse.py", "field_tensor.py",
+         # version 2: the finish module (FinishMod) and the closing that actually runs
+         "projective_finish_infinity3.py", "projective_finish.py", "subfield64_norm_upgrade.py"]
 NAMES = ["emit_finish_prefix_d61a", "emit_finish_closing_d61a", "emit_finish_closing_keep_inverse_d61a",
          "make_coupled_closing", "emit_closing_subfield64", "p4p_factory", "emit_prefix", "product",
-         "compact_inverse_twelve", "inverse_six_cubic", "init_norm", "xor_product", "accumulate_product"]
+         "compact_inverse_twelve", "inverse_six_cubic", "init_norm", "xor_product", "accumulate_product",
+         "source_view", "geometry", "nested_norm_inverse", "inverse_twelve_deferred", "phase_inverse_six"]
 
 
 def say(*a):

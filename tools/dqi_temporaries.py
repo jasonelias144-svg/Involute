@@ -20,7 +20,10 @@ Then the qubit holds a polynomial of degree two or less in qubits that
 still hold the values it was computed from, so an X-basis measurement with
 a phase fix of CZ and Z gates conditioned on its outcome (no Toffolis)
 could replace the writes after the last use. The Toffolis among those
-writes are counted as savable. This is a sufficient condition, checked
+writes are counted as savable. A lifetime that already ends in a
+measurement is asked the same question about the Toffolis between its
+last use and the measurement ("measured, savable before"). Qubits still
+live at the end (the syndromes) are counted with their Toffolis. This is a sufficient condition, checked
 per qubit; the official verifier, on a rewritten circuit, is the judge.
 
 Semantics are vqcc/kmx.py's. Usage:
@@ -157,9 +160,15 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
         if ended is None:
             return
         last = lf.last_use if lf.last_use is not None else lf.start
-        ok = how == "gate" and not lf.imported and (lf.broken is None or lf.broken > last)
-        why = "measured" if how == "HMR" else ("reset" if how == "R" else
-              ("savable" if ok else ("imported" if lf.imported else "control changed")))
+        ok = how in ("gate", "HMR") and not lf.imported and (lf.broken is None or lf.broken > last)
+        if how == "HMR":
+            # Measured already; the Toffolis between the last use and the
+            # measurement could go if the same condition holds.
+            why = "measured, savable before" if ok and lf.toff_after_use else "measured"
+        elif how == "R":
+            why = "reset"
+        else:
+            why = "savable" if ok else ("imported" if lf.imported else "control changed")
         ended.append((t, lf.start, now, last, lf.toff, lf.toff_after_use, why, lf.call, call))
 
     for item in instructions(path, slices):
@@ -202,7 +211,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
         elif name == "NEG":
             pass
         elif name == "HMR":
-            use(a[0]); written(a[0])
+            written(a[0])                   # a measurement is not a use: what precedes it may be savable
             b = rng.getrandbits(lanes)
             bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
             q[a[0]] &= ~m
@@ -222,7 +231,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
         bad |= q[i] ^ start_syndromes[i]
     for i in range(SYNDROME_QUBITS, NQ):
         bad |= q[i]
-    return dict(instructions=now, good=full & ~bad, open=len(life))
+    return dict(instructions=now, good=full & ~bad, open=len(life),
+                open_toffoli=sum(lf.toff for lf in life.values()))
 
 
 def summarize(rows, calls=None):
@@ -234,7 +244,7 @@ def summarize(rows, calls=None):
         s["toffoli_after_last_use"] += after
     places = {}
     for t, start, end, last, toff, after, why, c0, c1 in rows:
-        if why == "savable" and after:
+        if why in ("savable", "measured, savable before") and after:
             p = places.setdefault(c1, dict(call=c1, lifetimes=0, savable=0, qubits=set()))
             p["lifetimes"] += 1
             p["savable"] += after
@@ -261,7 +271,7 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows)
     out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
-               open_at_end=second["open"], **summarize(rows, calls))
+               open_at_end=second["open"], open_toffoli=second["open_toffoli"], **summarize(rows, calls))
     json.dump(out, sys.stdout, indent=1)
     print()
 

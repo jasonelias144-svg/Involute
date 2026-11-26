@@ -58,6 +58,12 @@ def test_a_controlled_swap_disqualifies(tmp_path):
     assert kinds(rows, 4) == [("imported", 1)]
 
 
+def test_toffolis_just_before_a_measurement_are_found(tmp_path):
+    _, rows = run(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CZ q4 q3", "CCX q0 q2 q4", "HMR q4 b0",
+                             'INFO_TAG "@x:1"'])
+    assert kinds(rows, 4) == [("measured, savable before", 1)]
+
+
 def test_a_skipped_stretch_counts_as_a_use_and_is_not_simulated(tmp_path):
     body = ['INFO_TAG "@e:1"', "CCX q0 q1 q4", 'INFO_TAG "@x:1"',
             "X q6",                                    # skipped: q6 would stay dirty

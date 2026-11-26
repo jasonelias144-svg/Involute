@@ -45,6 +45,25 @@ circuits too, and agrees (2.444 × 10¹³ and 3.356 × 10⁹).
 | 2026-11-25 | `dqi` | 3.368 × 10¹¹ at six salts (0 value errors; R = 1.1913), 3.384 × 10¹¹ at two (1 value error in 102,400 each, at `involute-gate-2026-11-23-second-salt` and `involute-gate-extra-1`; R = 1.1967) | 72.55 (72.22 at the two) | eight, as above; all PASS, 0 phase errors | the same run | the same |
 | 2026-11-25 | `dfthcsos` | 2.950 × 10⁸ at every salt (λ_eff 46.94 × 14,718 Toffolis × 427 qubits) | 11.38 | eight, as above; all PASS, the same cost at each | the same run | the same |
 
+### Chemistry loader 4 with a short one-hot selector
+
+Codex, 2026-11-26. Gemini pointed us to Shirobokov et al.,
+[*Discovering formally verified quantum programs with AI*, Appendix I.3](https://arxiv.org/html/2611.09822v3#A9.SS3).
+The published 145-qubit orbital selector exceeds the 128-qubit limit for one
+contest angle circuit. Our experiment decodes 2 to 6 of the 11 address bits
+into equality flags, reuses them across all 40 angle-difference bits, then
+restores the address and clears the workspace. It uses an XOR table and
+accepts arbitrary incoming target words.
+
+Before the run: price every subset of these widths twice, once with a zero
+anchor and once with the first block applied unconditionally. Select the
+lowest Toffoli count within the qubit cap. The hypothesis is that this
+family can replace the frozen portfolio loader at fewer than 263 Toffolis
+per call and reduce full chemistry cost. Test the emitted winner and the
+retained loader on every address in both directions, then verify both full
+families under the two gate salts. Retain the existing circuit if the
+candidate fails any check or either cost target.
+
 ### Chemistry loader 4 on the frozen table
 
 Codex, 2026-11-26. Private Kaggle CPU script **Involute Loader 4 Transition

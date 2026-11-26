@@ -69,7 +69,7 @@ def measure(before, after):
     return circuit, metrics
 
 
-def run(archive, root, report_file):
+def run(archive, root, report_file, measure_loader=measure):
     with archive.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     if digest != REBUILD:
@@ -96,7 +96,7 @@ def run(archive, root, report_file):
                 raise ValueError("wrong angle table")
             factors = {key: data[key] for key in FACTORIZATION_KEYS}
             tree = data["tree_edges"]
-        circuit, metrics = measure(words[:, 15:20], words[:, 20:25])
+        circuit, metrics = measure_loader(words[:, 15:20], words[:, 20:25])
         report = {"archive_sha256": digest, "table_sha256": TABLE, "loader": 4,
                   "reference_manifest_toffolis": 263, **metrics, "official_chain": []}
         report_file.write_text(json.dumps(report, indent=2) + "\n")
@@ -120,10 +120,14 @@ def run(archive, root, report_file):
                     raise ValueError(f"{label} family failed the official verifier")
 
 
-if __name__ == "__main__":
+def main(measure_loader=measure):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("root", type=Path)
     parser.add_argument("report", type=Path)
     args = parser.parse_args()
-    run(args.archive, args.root, args.report)
+    run(args.archive, args.root, args.report, measure_loader)
+
+
+if __name__ == "__main__":
+    main()

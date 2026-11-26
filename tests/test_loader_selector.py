@@ -22,6 +22,7 @@ def test_selector_price_matches_emission_and_restores_arbitrary_words(size):
     circuit, metrics = measure(before, after)
     check_transition(circuit.to_kmx(), circuit.num_qubits, before ^ offset, after ^ offset)
     assert metrics['candidate']['toffolis'] == min(c['best_toffolis'] for c in metrics['search'])
+    assert all(c['any_anchor_lower_bound'] <= c['best_toffolis'] for c in metrics['search'])
 
 
 def test_one_shared_product_can_update_every_output_bit():

@@ -74,6 +74,35 @@ whether the minimum bound over all eligible splits exceeds 263. This
 argument assumes each high block has its own products and cannot rule out
 circuits that share nonlinear terms across high blocks.
 
+The private CPU run **Involute Loader 4 Block Selector (Codex)** priced all
+2,948 configurations. Version 2 reproduced version 1's emitted circuit hash
+and both family scores and added the bounds. Run it on Kaggle with
+`python -m tools.kaggle.loader4_selector SUBMISSION_ZIP COMPETITION_ROOT REPORT_JSON`.
+The [receipt](../evidence/runs/loader4-block-selector.json) pins the inputs.
+
+| Selector bits | Configurations priced | Best emitted-plan price | Lower bound with any common lookup |
+|---:|---:|---:|---:|
+| 2 | 110 | 1,216 | 760 |
+| 3 | 330 | 1,215 | 687 |
+| 4 | 660 | 1,214 | 656 |
+| 5 | 924 | 1,206 | 643 |
+| 6 | 924 | 708 | 393 |
+
+The winner uses low bits 0–5 and takes the first high-address block as its
+common lookup. It spends 57 Toffolis on low flags, 18 on the high address,
+and 633 on controlled output parities, for 708 at 114 qubits. The circuit restores its
+address and clears its scratch space. Both the retained and new
+loader passed 1,220 rows forward and back at three measurement settings,
+including a phase check. Both full families passed both official salts.
+The chemistry total rises from 14,718 to 15,608 at 427 qubits. The cost
+increases by 6.05%. Retain the 263-Toffoli portfolio loader.
+
+Across the tested splits, even the weakest lower bound is 393 Toffolis. A different common lookup alone cannot reach 263 in this construction.
+Widths zero and one would require at least 608 high-decoder Toffolis here;
+width seven already needs 120 nonlinear low flags in addition to the 51
+interface qubits. Testing a broader construction would require changing
+which intermediate products are shared or how they are synthesized.
+
 ### Chemistry loader 4 on the frozen table
 
 Codex, 2026-11-26. Private Kaggle CPU script **Involute Loader 4 Transition

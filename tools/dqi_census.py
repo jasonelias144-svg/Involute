@@ -125,8 +125,8 @@ FRAME = "frame_d56e"
 
 def converter(rows):
     """The converter's core, each way: the Toffolis of each level of its recursion
-    (a level's own work is its frame's less the next frame's), and the top level's
-    work by the function it calls."""
+    (a level's own work is its frame's less the next frame's), and each level's
+    own work by the function it calls."""
     by, kids = tree(rows)
 
     def frames_below(s):
@@ -148,6 +148,22 @@ def converter(rows):
             s = by[s]["p"]
         return False
 
+    def parts(s):
+        """A level's own work by the function each tagged call is (a call that
+        holds the next frame is opened up; the next frame is left out)."""
+        found = collections.Counter()
+        stack = list(kids[s])
+        while stack:
+            c = stack.pop()
+            if short(by[c]["n"]) == FRAME:
+                continue
+            if frames_below(c):
+                stack.extend(kids[c])
+                continue
+            if by[c]["toff"]:
+                found[short(by[c]["n"])] += by[c]["toff"]
+        return dict(found.most_common())
+
     out = {}
     for r in rows:
         if short(r["n"]) != FRAME or has_frame_above(r["s"]):
@@ -160,24 +176,12 @@ def converter(rows):
             inner = by[below[0]] if below else None
             levels.append(dict(depth=by[s]["d"], total=by[s]["toff"],
                                own=by[s]["toff"] - (inner["toff"] if inner else 0),
-                               hmr_own=by[s]["hmr"] - (inner["hmr"] if inner else 0)))
+                               hmr_own=by[s]["hmr"] - (inner["hmr"] if inner else 0),
+                               parts=parts(s)))
             if inner is None:
                 break
             s = inner["s"]
-        # The top level's own work, by the function each tagged child is (the
-        # child that holds the next frame is left out).
-        top_parts = collections.Counter()
-        stack = list(kids[r["s"]])
-        while stack:
-            c = stack.pop()
-            if frames_below(c) or short(by[c]["n"]) == FRAME:
-                if short(by[c]["n"]) != FRAME:
-                    stack.extend(kids[c])
-                continue
-            if by[c]["toff"]:
-                top_parts[short(by[c]["n"])] += by[c]["toff"]
-        out[side] = dict(s=r["s"], total=r["toff"], levels=levels,
-                         top_level_parts=dict(top_parts.most_common()))
+        out[side] = dict(s=r["s"], total=r["toff"], levels=levels, top_level_parts=levels[0]["parts"])
     return out
 
 

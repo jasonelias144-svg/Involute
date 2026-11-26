@@ -99,3 +99,24 @@ def test_converter_levels_on_a_made_up_tree():
     conv = C.converter(rows)["forward"]
     assert [l["own"] for l in conv["levels"]] == [8, 12]
     assert conv["top_level_parts"] == {"part": 5}         # wrap's own 3 Toffolis are not a tagged call
+
+
+def test_every_converter_level_divides_into_parts_that_shrink_by_a_constant():
+    conv = C.converter(CONVERTER)
+    for side in conv.values():
+        levels = side["levels"]
+        for lv in levels:
+            assert sum(lv["parts"].values()) == lv["own"]              # fully divided
+
+        def step(name, idx):
+            steps = {levels[i]["parts"][name] - levels[i + 1]["parts"][name] for i in idx}
+            assert len(steps) == 1, name                                # one class: the same step each level
+            return steps.pop()
+        # levels 0 to 2; 42 is one GF(2^12) product
+        assert {n: step(n, (0, 1)) for n in ("emit_wth_70b6", "emit_wfr_70b6", "_split_step2_eval_products",
+                                             "source", "undo_source")} == {
+            "emit_wth_70b6": 12 * 42, "emit_wfr_70b6": 12 * 42, "_split_step2_eval_products": 6 * 42,
+            "source": 324, "undo_source": 324}                          # 324 is not whole products
+        # levels 3 to 6
+        assert {n: step(n, (3, 4, 5)) for n in ("upper", "lower", "source_forward", "source_reverse")} == {
+            "upper": 2 * 42, "lower": 2 * 42, "source_forward": 42, "source_reverse": 42}

@@ -10,12 +10,13 @@ undivided call in stage 4, divides into its levels and their own calls.
 Step 7 runs our tools/dqi_temporaries.py (embedded below, unchanged) on the
 tagged text circuit. It simulates the decoder 256 inputs at a time, finds
 temporaries cleared by Toffolis that could have been measured out instead,
-and measures how many work qubits are in use at once. It runs three times:
-on the key equation alone (forward, then undone, everything between
+and measures how many work qubits are in use at once. Versions 1 to 3 ran
+it on the key equation alone (forward, then undone, everything between
 skipped), on the key equation, converter and finish together (only the scan
-and the gauge skipped), and on the whole emit. Each run checks itself first:
-the lanes kept are those on which the syndromes came back and every other
-qubit was cleared.
+and the gauge skipped), and (version 3) on the whole emit. Version 4 runs
+the whole emit only, sampling the counts every 5,000 instructions for a
+profile over time. Each run checks itself first: the lanes kept are those
+on which the syndromes came back and every other qubit was cleared.
 
 The generator is not ours and is not copied into the repository; it runs
 here, on Kaggle, as the rules require.
@@ -63,11 +64,14 @@ in use at once, three ways, from the most to the least optimistic:
 Qubits can be renamed between uses at no cost in gates, so if the peak is
 below the number of work qubits, the circuit could declare fewer qubits.
 Each peak is reported with the stack of calls running when it was first
-reached.
+reached, and the work qubits in use then, each with how long since it was
+last touched. With SAMPLE_EVERY, the counts are also sampled every that many
+instructions (just before the instruction runs), with the stack of calls,
+for a profile over time.
 
 Semantics are vqcc/kmx.py's. Usage:
 
-    python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED > out.json
+    python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED [CALLS.jsonl [SAMPLE_EVERY]] > out.json
 
 SLICES is a comma-separated list of call numbers, in the order they run
 (the call 0 is the whole emit).
@@ -132,7 +136,7 @@ class Life:
         self.watch, self.broken, self.imported = set(), None, False
 
 
-def simulate(path, slices, lanes, seed, keep=None, report=None):
+def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0):
     """One pass. With report, track lifetimes on the lanes in keep."""
     rng = random.Random(seed)
     full = (1 << lanes) - 1
@@ -154,15 +158,20 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     peak = {k: dict(qubits=0, at=0, stack=[]) for k in count}
     touched_ever = set()
     cur = [[]]
+    last_touch = [0] * NQ
+    flags = dict(value=nz, touched=busy, reset_only=held)
+    samples = []
 
     def bump(kind, d):
         count[kind] += d
         if d > 0 and count[kind] > peak[kind]["qubits"]:
-            peak[kind].update(qubits=count[kind], at=now, stack=list(cur[0]))
+            live = [(i, now - last_touch[i]) for i in range(SYNDROME_QUBITS, NQ) if flags[kind][i]]
+            peak[kind].update(qubits=count[kind], at=now, stack=list(cur[0]), idle=live)
 
     def touch(t):
         if t < SYNDROME_QUBITS:
             return
+        last_touch[t] = now
         touched_ever.add(t)
         if not busy[t]:
             busy[t] = True
@@ -259,6 +268,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
         call = st[-1]
         cur[0] = st
         now += 1
+        if sample_every and now % sample_every == 0:
+            samples.append((now, count["value"], count["touched"], list(st)))
         if name == "PUSH_CONDITION":
             cond_stack.append(cond_stack[-1] & bits.get(cond, 0))
             continue
@@ -322,7 +333,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     return dict(instructions=now, good=full & ~bad, open=len(life),
                 open_toffoli=sum(lf.toff for lf in life.values()),
                 work_qubits_touched=len(touched_ever),
-                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak)
+                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak, samples=samples)
 
 
 def summarize(rows, calls=None):
@@ -356,14 +367,15 @@ def main(argv):
             c = json.loads(line)
             if "s" in c:
                 calls[c["s"]] = (c["n"], c["f"])
+    every = int(argv[6]) if len(argv) > 6 else 0
     first = simulate(path, slices, lanes, seed)
     rows = []
-    second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows)
+    second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every)
     out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
                open_at_end=second["open"], open_toffoli=second["open_toffoli"],
                work_qubits_touched=second["work_qubits_touched"], highest_qubit=second["highest_qubit"],
-               peak=second["peak"], **summarize(rows, calls))
+               peak=second["peak"], samples=second["samples"], **summarize(rows, calls))
     json.dump(out, sys.stdout, indent=1)
     print()
 
@@ -961,15 +973,13 @@ configs = {}
 if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("close_gauge")
         and names[4].endswith("install.<locals>.emit")):   # the ten parts of the full emit, in order
     ids = [c["s"] for c in order]
-    configs = {"key equation": [ids[1], ids[8]],
-               "key equation, converter and finish": [ids[i] for i in (1, 2, 3, 5, 6, 7, 8)],
-               "whole emit": [full[0]["s"]]}
+    configs = {"whole emit": [full[0]["s"]]}     # versions 1 to 3 ran the two partial configurations too
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
 for label, slices in configs.items():
     t = time.time()
     r = subprocess.run([sys.executable, "-I", str(WORK / "dqi_temporaries.py"), str(kmx), ",".join(map(str, slices)),
-                        "256", "20261126", str(OUT / "calls_measured.jsonl")],
+                        "256", "20261126", str(OUT / "calls_measured.jsonl"), "5000"],
                        capture_output=True, text=True, timeout=5 * 3600)
     entry = {"slices": slices, "code": r.returncode, "seconds": round(time.time() - t, 1), "stderr": r.stderr[-3000:]}
     if r.returncode == 0:

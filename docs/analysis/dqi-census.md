@@ -175,18 +175,21 @@ not a reordering.
 
 ## Part 2 (2026-11-26)
 
-Two Kaggle runs of our code ("Involute dqi census 2", versions 1 and 2),
+Kaggle runs of our code ("Involute dqi census 2"),
 `tools/kaggle/dqi_census_run.py`: the decoder rebuilt and traced deeper,
-then simulated 256 inputs at a time by `tools/dqi_temporaries.py`. Version
-2 fixed one fault found in reading version 1's code: the tool had counted a
-measurement as a use, which would hide Toffolis spent just before a
-measurement. Both versions agree on every count below.
+then simulated 256 inputs at a time by `tools/dqi_temporaries.py`.
+- **Version 2** fixed one fault found in reading version 1's code: the
+  tool had counted a measurement as a use, which would hide Toffolis spent
+  just before a measurement. Both versions agree on every count below.
+- **Version 3** added the occupancy measure (section 7) and tags inside
+  every converter frame (section 4), and agrees with version 2 on every
+  count they share.
 
 ## 4. Dividing down: the converter's core by level
 
 The core is a recursion of nine levels each way, one `frame_d56e` call a
 level (`evidence/runs/census2-converter-calls.jsonl`, the converter's part
-of version 1's trace; `tools/dqi_census.py`, `converter`). A level's own
+of version 3's trace; `tools/dqi_census.py`, `converter`). A level's own
 Toffolis are its frame's less the next frame's:
 
 | Level | Forward | Undone |
@@ -221,9 +224,32 @@ local steps and finishes):
 | Local steps (`local`, three) | 757 | 5% |
 | Headers, finishes and the rest | 1,708 | 12% |
 
-The deeper levels' own calls are not in this trace: it tagged the frames
-but not what each frame calls. The next run tags two levels below every
-frame.
+**Every level divided down** (version 3 tags two levels below each frame,
+so every level's own work is accounted for by its calls). Each part is a
+class of its own: from one level to the next it shrinks by the same amount
+(`tests/test_dqi_census.py` pins every step). A GF(2¹²) product costs 42
+Toffolis here.
+
+| Levels | Part | Shrinks a level by |
+|---|---|---:|
+| 0 to 2 | each window product (`emit_wth_70b6`, `emit_wfr_70b6`) | 504 (12 products) |
+| 0 to 2 | the products at the evaluation points | 252 (6 products) |
+| 0 to 2 | the source, and its undo | 324 (not whole products) |
+| 3 to 6 | the upper and lower halves (`upper`, `lower`) | 84 (2 products) |
+| 3 to 6 | the source forward, and its reverse | 42 (1 product) |
+| 3 to 6 | the local step (304 or 323) and the scale (168) | 0 |
+
+So the converter combines up into a few kinds of work, nearly all of it
+whole GF(2¹²) products, repeated level by level with one fewer degree each
+time. A saving would come from fewer products a level (a different
+construction) or a cheaper product. We take the product at 42 as given here.
+The project's earlier work on it is in `docs/LEDGER.md` and
+`docs/paper/QUESTIONS.md`: the lower bounds checked so far are 33 to 35,
+and our flip-graph search over F₄ found nothing below 14 products of F₄,
+the same 42 in binary products. A cheaper product would pay here up to
+about 2,485 times (104,380 / 42, less the parts that are not whole
+products), so the gap between 35 and 42 stays the largest open question in
+this chunk.
 
 ## 5. The temporaries, at the gate level: closed
 
@@ -336,11 +362,46 @@ If there is room, it is most likely in registers the generator allocates
 whole (12 qubits for a field element) but fills only in part, or holds
 before their first write or after their last use.
 
+**Result (version 3, the whole emit, 256 of 256 inputs kept):**
+
+| Measure | Peak, of 50 work qubits | Where it is first reached |
+|---|---:|---|
+| value | 49 | the key equation's extraction, in its bulk cache |
+| touched | 50 | the key equation's local step |
+| touched, reset only | 50 | the same |
+
+All 50 work qubits are touched.
+
+**The prediction, scored.**
+- All 50 touched, given nine in ten: yes.
+- The safest measure at all 50, given four in five: yes.
+- Touched at 49 or fewer, given one in three: no, 50.
+- Value at 47 or fewer, given one in three: no, 49.
+
+All four came out on the side we gave the most weight.
+
+**What it says.** Renaming alone can't free more than one qubit, since 49
+qubits are nonzero at once on the inputs simulated, and a sample can only
+undercount. One qubit is worth about 800 Toffolis, under the 2,000 bar, and
+the practical measure frees none. This avenue is closed too. The peaks are
+in the key equation, where the extraction keeps a cache of values in
+whatever qubits are free. The scan does the same with its cache budget
+(section 6), so the decoder trades free qubits for Toffolis by design.
+
+**The next question** is the reverse one: where qubits sit idle. A qubit
+free for a stretch could hold a value that is otherwise computed again, at
+no cost to the score. Version 4 samples the counts every 5,000 instructions
+over the whole emit, for that profile.
+
+**Prediction for version 4, written before it runs.** Near full (45 or more
+on the value measure) through most of the key equation and the scan, where
+caches fill free qubits; lower through the converter, between 30 and 40 on
+the value measure for most of it (even odds).
+
 ## Next
 
-- **The occupancy run** (section 7), in the next version of the Kaggle
-  run, with two more levels of tags inside every converter frame, so the
-  levels below the top divide down as level 0 did.
+- **The occupancy profile** (section 7, version 4): where, and for how
+  long, work qubits sit idle.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion

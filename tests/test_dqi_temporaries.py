@@ -133,3 +133,14 @@ def test_the_peak_records_the_calls_running(tmp_path):
     _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', 'INFO_TAG "@e:2"', "CCX q0 q1 q4", "CCX q0 q2 q5",
                             "HMR q4 b0", "HMR q5 b1", 'INFO_TAG "@x:2"', 'INFO_TAG "@x:1"'])
     assert s["peak"]["value"]["stack"] == [1, 2] and s["peak"]["value"]["at"] == 2
+
+
+def test_samples_and_idle_qubits_at_the_peak(tmp_path):
+    path = tmp_path / "c.kmx"
+    path.write_text("\n".join(['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CZ q0 q3", "CZ q1 q3", "CCX q0 q2 q5",
+                               "HMR q4 b0", "HMR q5 b1", 'INFO_TAG "@x:1"']) + "\n")
+    first = T.simulate(str(path), [1], 64, 7)
+    second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=[], sample_every=2)
+    # a sample is taken just before its instruction runs
+    assert [(n, v, t) for n, v, t, _ in second["samples"]] == [(2, 1, 1), (4, 1, 1), (6, 1, 1)]
+    assert second["peak"]["value"]["idle"] == [(4, 3), (5, 0)]    # q4 last touched at 1, the peak at 4

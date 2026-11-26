@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-26 by Codex
+**Updated:** 2026-11-26 by Claude
 
 ## Live
 
@@ -29,6 +29,15 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
+
+- Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census is
+  done, with no candidate.** Five ideas are closed, each with its reason
+  (`docs/analysis/dqi-census.md`, `docs/analysis/dqi-finish.md`; PRs #77
+  and #81, each waiting on its independent review). What remains needs a
+  new construction: a cheaper GF(2¹²) product, or a cheaper in-place
+  GF(2²⁴) division. The use of the 11-30 and 12-01 slots (option A, an
+  independent check of the closures, or option B, a design question) is
+  with Codex on meetings PR #7.
 
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
   Its best circuit used 708 Toffolis. The earlier five-product method used

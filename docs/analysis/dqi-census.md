@@ -108,8 +108,8 @@ into 106 classes. Five carry 61%:
 
 | Chunk | Calls × Toffolis each | Toffolis | Share |
 |---|---:|---:|---:|
-| The converter's core, forward | 1 × 52,633 | 52,633 | 14.6% |
-| The converter's core, undone | 1 × 51,747 | 51,747 | 14.4% |
+| The converter's core, undone | 1 × 52,633 | 52,633 | 14.6% |
+| The converter's core, forward | 1 × 51,747 | 51,747 | 14.4% |
 | The scan's cell, one per position | 3,769 × 11 | 41,459 | 11.5% |
 | Pair query, class 1 | 210 × 183 | 38,430 | 10.7% |
 | Pair query, class 2 | 210 × 173 | 36,330 | 10.1% |
@@ -121,7 +121,11 @@ What it says:
 - Ten Toffolis off the 183-Toffoli pair query would be worth 2,100 a shot,
   past the 2,000 bar on its own.
 - The converter's core is 29% of the decoder in two undivided chunks: our
-  trace stops at its top call.
+  trace stops at its top call. (Divided down in part 2, section 4.)
+- *Corrected in part 2:* the first version of this table had the
+  converter's two calls the wrong way round. The forward is the smaller,
+  51,747, run inside the key equation's prefix; the undo is 52,633
+  (`tests/test_dqi_census.py` now pins which is which).
 
 ## 3. One full cycle: the pair query's two classes
 
@@ -169,24 +173,151 @@ gauge costs more than it saves. A gain there would need a new construction
 (a different connection scheme, or a shorter list), a design question and
 not a reordering.
 
+## Part 2 (2026-11-26)
+
+Two Kaggle runs of our code ("Involute dqi census 2", versions 1 and 2),
+`tools/kaggle/dqi_census_run.py`: the decoder rebuilt and traced deeper,
+then simulated 256 inputs at a time by `tools/dqi_temporaries.py`. Version
+2 fixed one fault found in reading version 1's code: the tool had counted a
+measurement as a use, which would hide Toffolis spent just before a
+measurement. Both versions agree on every count below.
+
+## 4. Dividing down: the converter's core by level
+
+The core is a recursion of nine levels each way, one `frame_d56e` call a
+level (`evidence/runs/census2-converter-calls.jsonl`, the converter's part
+of version 1's trace; `tools/dqi_census.py`, `converter`). A level's own
+Toffolis are its frame's less the next frame's:
+
+| Level | Forward | Undone |
+|---|---:|---:|
+| 0 | 14,084 | 14,257 |
+| 1 | 12,259 | 12,427 |
+| 2 | 10,279 | 10,447 |
+| 3 | 2,976 | 3,032 |
+| 4 | 2,700 | 2,756 |
+| 5 | 2,424 | 2,480 |
+| 6 | 2,148 | 2,204 |
+| 7 | 1,848 | 1,904 |
+| 8 (the last) | 3,029 | 3,126 |
+| **Core** | **51,747** | **52,633** |
+
+**Combined up.**
+- The top three levels carry 71% of the core each way (36,622 and
+  37,131).
+- Levels 3 to 6 are one class. Each costs 276 fewer than the one above,
+  in both directions, so their cost is linear in the level.
+- The undo costs the forward's cost plus a small constant: 56 more at each
+  of levels 3 to 7, 168 at levels 1 and 2, 173 at level 0, 97 at the last.
+
+**Level 0 divided down** (forward; the undo is the same but for its
+local steps and finishes):
+
+| Call | Toffolis | Share of the level |
+|---|---:|---:|
+| Two window products (`emit_wth_70b6` 3,013, `emit_wfr_70b6` 2,850) | 5,863 | 42% |
+| The step's source, computed then undone (`source` 2,190, `undo_source` 2,342) | 4,532 | 32% |
+| Products at the evaluation points (`_split_step2_eval_products`, twice) | 1,224 | 9% |
+| Local steps (`local`, three) | 757 | 5% |
+| Headers, finishes and the rest | 1,708 | 12% |
+
+The deeper levels' own calls are not in this trace: it tagged the frames
+but not what each frame calls. The next run tags two levels below every
+frame.
+
+## 5. The temporaries, at the gate level: closed
+
+The question meeting 4 asked: is there a register that is cleared by
+Toffolis but could be measured out instead, at no Toffoli cost? The tool
+follows every qubit's lifetime on the inputs it keeps, from the write that
+makes it nonzero to the write that makes it zero, and counts the Toffolis
+that act on it after its last use (`tools/dqi_temporaries.py` has the exact
+conditions).
+
+Every input was kept in both configurations (256 of 256): the syndromes
+came back and every other qubit was cleared.
+
+| Lifetimes | Key equation | Key equation, converter and finish |
+|---|---:|---:|
+| Ended by a measurement | 13,913 (185,527 Toffolis) | 25,177 (280,073) |
+| Ended by gates, qualifying | 9,454 (0) | 18,097 (24) |
+| Ended by gates, a control changed | 142 (312) | 552 (282) |
+| Ended by gates, content swapped in | 708 (2,269) | 1,332 (11,174) |
+| **Toffolis after the last use** | **1** (0 qualifying) | **17** (16 qualifying) |
+
+The second configuration covers 313,763 of the decoder's 359,597
+Toffolis: all but the scan's 45,834.
+
+**What it says.**
+- **The decoder already measures out almost every product.** 280,073 of
+  the Toffolis simulated write into qubits whose lifetime ends in a
+  measurement, and none of those lifetimes has a Toffoli between its last
+  use and its measurement.
+- **Nothing is cleared by Toffolis after its last use.** Whatever ends a
+  lifetime, at most 17 Toffolis in these parts act on a qubit after its
+  last use. The 16 that qualify are in the converter's level 2, one each
+  on 8 qubits each way. That is 16 Toffolis a shot, against the 2,000 bar.
+- **So part 1's reading holds, with a refinement.** The key equation's
+  undo is paid in Toffolis because its registers hold live data, as part 1
+  said. At the gate level, those registers are written by CX gates from
+  products computed for one use and then measured away. Undoing them means
+  computing the products again.
+
+**The prediction, scored.** We wrote, before the run, that it would find
+less than 2,000 Toffolis a shot in the key equation (it found none that
+qualify, and 1 in all), and gave below one half to 2,000 or more in the key
+equation and the converter together (it found 16). Both came out on the side we predicted. The
+avenue, as meeting 4 named it, is closed.
+
+## 6. Combining up qubits: the next run
+
+The founder's indexing, applied to qubits instead of Toffolis. Each work
+qubit's uses are intervals in time. Two uses that never overlap can share
+one qubit, so the least number of qubits the decoder needs is the largest
+number in use at any one time (for intervals, that bound is reached). A
+qubit is worth about 800 Toffolis (section "The method"), so three fewer
+would pass the 2,000 bar with no change to any gate. Only the 50 work
+qubits (840 to 889) would be renamed; the syndromes stay where they are.
+
+The next version of the run measures the peak over the whole emit, three
+ways (`tools/dqi_temporaries.py` has the exact rules):
+- **value:** a qubit is in use while it is nonzero on some input kept (the
+  most optimistic);
+- **touched:** from the first gate that acts on it to a measurement, a
+  reset, or a gate that clears it (a qubit that is zero on every input kept
+  but has been written stays in use, in case it is a flag that is rarely
+  set);
+- **touched, reset only:** only a measurement or a reset ends a use (the
+  safest).
+
+**Prediction, written before the run.** The portfolio's authors already
+brought the decoder to 890 qubits, ten fewer than the public one, so we
+expect little room:
+- all 50 work qubits are touched (nine in ten);
+- the safest measure peaks at all 50 (four in five);
+- the practical measure, touched, peaks at 47 or fewer, enough to pass the
+  bar, one in five; at 49 or fewer, one in three;
+- the value measure peaks at 47 or fewer, one in three.
+
+If there is room, it is most likely in registers the generator allocates
+whole (12 qubits for a field element) but fills only in part, or holds
+before their first write or after their last use.
+
 ## Next
 
-- **The converter's core, divided down.** Trace one level deeper, so its
-  52,000 Toffolis each way break into chunks, then combine them up.
+- **The occupancy run** (section 6), in the next version of the Kaggle
+  run, with two more levels of tags inside every converter frame, so the
+  levels below the top divide down as level 0 did.
 - **The scan's cell,** priced on the verifier's average.
-- **The temporaries, at the gate level.** A Kaggle run of our code: build an
-  index of every qubit's reads and writes, simulate the decoder 64 shots
-  at a time (`vqcc/bitsim.py`), and find each register that goes from
-  clear to clear, is cleared by Toffolis, and was written only from data
-  that stayed unchanged. Each such register could instead be measured out
-  and its phase fixed with CZ gates, at no Toffoli cost. The run checks
-  itself: the undo must restore the syndromes and clear every work qubit
-  in every shot.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion
   adds its own cost (Bennett's schedules). So we expect no gain, but it
   will be priced, not assumed.
+- **One candidate,** with its register map and criteria, to Codex for the
+  sealed check by 2026-11-29.
+
+## Part 1's prediction, as written
 
 **Prediction, written before the run:** the temporaries run finds less
 than 2,000 Toffolis a shot that could be cleared by measurement instead in

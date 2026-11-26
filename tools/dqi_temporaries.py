@@ -26,11 +26,26 @@ last use and the measurement ("measured, savable before"). Qubits still
 live at the end (the syndromes) are counted with their Toffolis. This is a sufficient condition, checked
 per qubit; the official verifier, on a rewritten circuit, is the judge.
 
+The same pass measures how many work qubits (SYNDROME_QUBITS and above) are
+in use at once, three ways, from the most to the least optimistic:
+- "value": nonzero on some lane kept;
+- "touched": from the first gate that acts on the qubit to the next gate
+  that clears it, a measurement or reset, or a write after which it is zero
+  on every lane kept where it was nonzero on some lane just before (so a
+  flag that is rarely set, and zero on every lane, stays in use);
+- "touched, reset only": the same, but only a measurement or a reset ends
+  the use (a qubit cleared by gates stays in use until its next reset).
+Qubits can be renamed between uses at no cost in gates, so if the peak is
+below the number of work qubits, the circuit could declare fewer qubits.
+Each peak is reported with the stack of calls running when it was first
+reached.
+
 Semantics are vqcc/kmx.py's. Usage:
 
     python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED > out.json
 
-SLICES is a comma-separated list of call numbers, in the order they run.
+SLICES is a comma-separated list of call numbers, in the order they run
+(the call 0 is the whole emit).
 Two passes: the first finds the lanes on which every slice restored the
 syndrome qubits (0 to SYNDROME_QUBITS - 1) and cleared every other qubit;
 the second keeps only those lanes.
@@ -44,8 +59,8 @@ NQ = 1024
 
 
 def instructions(path, slices):
-    """Yield (slice index, call stack top, name, args, cond) for instructions inside the slices,
-    and ("gap", i) between slices."""
+    """Yield (slice index, call stack, name, args, cond) for instructions inside the slices,
+    and ("gap", i) between slices. The stack is the live list of tagged calls, innermost last."""
     want = {f"@e:{s}": i for i, s in enumerate(slices)}
     inside, stack, seen = None, [], 0
     with open(path) as f:
@@ -76,9 +91,9 @@ def instructions(path, slices):
             if len(t) >= 3 and t[-2] == "if":
                 cond, t = int(t[-1][1:]), t[:-2]
             if t[0] == "Z_POW":
-                yield (inside, stack[-1], t[0], (int(t[1][1:]),), cond)
+                yield (inside, stack, t[0], (int(t[1][1:]),), cond)
             else:
-                yield (inside, stack[-1], t[0], tuple(int(a[1:]) for a in t[1:]), cond)
+                yield (inside, stack, t[0], tuple(int(a[1:]) for a in t[1:]), cond)
     if seen != len(slices):
         raise ValueError(f"found {seen} of {len(slices)} slices")
 
@@ -107,6 +122,45 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
+    nz = [False] * NQ          # nonzero on some lane kept
+    busy = [False] * NQ        # in use, ended by a clear
+    held = [False] * NQ        # in use, ended only by a measurement or reset
+    count = dict(value=0, touched=0, reset_only=0)
+    peak = {k: dict(qubits=0, at=0, stack=[]) for k in count}
+    touched_ever = set()
+    cur = [[]]
+
+    def bump(kind, d):
+        count[kind] += d
+        if d > 0 and count[kind] > peak[kind]["qubits"]:
+            peak[kind].update(qubits=count[kind], at=now, stack=list(cur[0]))
+
+    def touch(t):
+        if t < SYNDROME_QUBITS:
+            return
+        touched_ever.add(t)
+        if not busy[t]:
+            busy[t] = True
+            bump("touched", 1)
+        if not held[t]:
+            held[t] = True
+            bump("reset_only", 1)
+
+    def value(t, reset=False):
+        """After a write to t: update the three counts."""
+        if t < SYNDROME_QUBITS:
+            return
+        was = nz[t]
+        now_nz = (q[t] & keep) != 0
+        if now_nz != was:
+            nz[t] = now_nz
+            bump("value", 1 if now_nz else -1)
+        if busy[t] and not now_nz and (was or reset):
+            busy[t] = False
+            bump("touched", -1)
+        if reset and held[t]:
+            held[t] = False
+            bump("reset_only", -1)
 
     def use(c):
         lf = life.get(c)
@@ -176,7 +230,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             for t in life:
                 use(t)
             continue
-        _, call, name, a, cond = item
+        _, st, name, a, cond = item
+        call = st[-1]
+        cur[0] = st
         now += 1
         if name == "PUSH_CONDITION":
             cond_stack.append(cond_stack[-1] & bits.get(cond, 0))
@@ -186,14 +242,17 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             continue
         m = cond_stack[-1] if cond is None else cond_stack[-1] & bits.get(cond, 0)
         if name == "X":
-            written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call)
+            touch(a[0]); written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call); value(a[0])
         elif name == "CX":
-            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call)
+            touch(a[0]); touch(a[1])
+            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call); value(a[1])
         elif name == "CCX":
+            touch(a[0]); touch(a[1]); touch(a[2])
             use(a[0]); use(a[1]); written(a[2])
             q[a[2]] ^= m & q[a[0]] & q[a[1]]
-            after_write(a[2], name, (a[0], a[1]), call)
+            after_write(a[2], name, (a[0], a[1]), call); value(a[2])
         elif name == "SWAP":
+            touch(a[0]); touch(a[1])
             written(a[0]); written(a[1])
             d = m & (q[a[0]] ^ q[a[1]]); q[a[0]] ^= d; q[a[1]] ^= d
             if m == full:
@@ -201,23 +260,27 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             else:              # a conditioned swap mixes contents
                 use(a[0]); use(a[1])
                 after_write(a[0], "CSWAP", (), call); after_write(a[1], "CSWAP", (), call)
+            value(a[0]); value(a[1])
         elif name == "CSWAP":
+            touch(a[0]); touch(a[1]); touch(a[2])
             use(a[0]); use(a[1]); use(a[2]); written(a[1]); written(a[2])
             d = m & q[a[0]] & (q[a[1]] ^ q[a[2]]); q[a[1]] ^= d; q[a[2]] ^= d
-            after_write(a[1], name, (), call); after_write(a[2], name, (), call)
+            after_write(a[1], name, (), call); after_write(a[2], name, (), call); value(a[1]); value(a[2])
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
+                touch(c)
                 use(c)
         elif name == "NEG":
             pass
         elif name == "HMR":
+            touch(a[0])
             written(a[0])                   # a measurement is not a use: what precedes it may be savable
             b = rng.getrandbits(lanes)
             bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
             q[a[0]] &= ~m
-            after_write(a[0], "HMR", (), call)
+            after_write(a[0], "HMR", (), call); value(a[0], reset=m == full)
         elif name == "R":
-            written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call)
+            touch(a[0]); written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call); value(a[0], reset=m == full)
         elif name == "BIT_STORE0":
             bits[a[0]] = bits.get(a[0], 0) & ~m
         elif name == "BIT_STORE1":
@@ -232,7 +295,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     for i in range(SYNDROME_QUBITS, NQ):
         bad |= q[i]
     return dict(instructions=now, good=full & ~bad, open=len(life),
-                open_toffoli=sum(lf.toff for lf in life.values()))
+                open_toffoli=sum(lf.toff for lf in life.values()),
+                work_qubits_touched=len(touched_ever),
+                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak)
 
 
 def summarize(rows, calls=None):
@@ -271,7 +336,9 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows)
     out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
-               open_at_end=second["open"], open_toffoli=second["open_toffoli"], **summarize(rows, calls))
+               open_at_end=second["open"], open_toffoli=second["open_toffoli"],
+               work_qubits_touched=second["work_qubits_touched"], highest_qubit=second["highest_qubit"],
+               peak=second["peak"], **summarize(rows, calls))
     json.dump(out, sys.stdout, indent=1)
     print()
 

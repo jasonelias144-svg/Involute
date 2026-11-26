@@ -91,3 +91,45 @@ def test_the_kaggle_run_embeds_the_tool_unchanged():
     tool = (ROOT / "tools" / "dqi_temporaries.py").read_text()
     start = run_script.index("TEMPORARIES_SOURCE = r'''") + len("TEMPORARIES_SOURCE = r'''")
     assert run_script[start:run_script.index("'''", start)] == tool
+
+
+def peaks(tmp_path, body, slices=(1,)):
+    path = tmp_path / "c.kmx"
+    path.write_text("\n".join(body) + "\n")
+    first = T.simulate(str(path), list(slices), 64, 7)
+    second = T.simulate(str(path), list(slices), 64, 7, keep=first["good"], report=[])
+    return {k: v["qubits"] for k, v in second["peak"].items()}, second
+
+
+def test_two_temporaries_one_after_the_other_need_one_qubit(tmp_path):
+    p, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CZ q4 q3", "CCX q0 q1 q4",
+                            "CCX q0 q2 q5", "CZ q5 q3", "CCX q0 q2 q5", 'INFO_TAG "@x:1"'])
+    assert p == {"value": 1, "touched": 1, "reset_only": 2}
+    assert s["work_qubits_touched"] == 2 and s["highest_qubit"] == 5
+
+
+def test_a_measurement_ends_a_use_for_every_measure(tmp_path):
+    p, _ = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CZ q4 q3", "HMR q4 b0",
+                            "CCX q0 q2 q5", "CZ q5 q3", "HMR q5 b1", 'INFO_TAG "@x:1"'])
+    assert p == {"value": 1, "touched": 1, "reset_only": 1}
+
+
+def test_overlapping_temporaries_need_two(tmp_path):
+    p, _ = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CCX q0 q2 q5", "CZ q4 q5",
+                            "HMR q4 b0", "HMR q5 b1", 'INFO_TAG "@x:1"'])
+    assert p == {"value": 2, "touched": 2, "reset_only": 2}
+
+
+def test_a_qubit_touched_but_zero_on_every_lane_stays_in_use(tmp_path):
+    # q4 is written from q5, which is still zero: nothing changes on any lane, but a
+    # rarely set flag would look the same, so "touched" keeps both in use (q4 until its
+    # reset, q5 to the end) while q6 is in use too.
+    p, _ = peaks(tmp_path, ['INFO_TAG "@e:1"', "CX q5 q4", "CCX q0 q1 q6", "CZ q6 q3", "CCX q0 q1 q6",
+                            "R q4", 'INFO_TAG "@x:1"'])
+    assert p == {"value": 1, "touched": 3, "reset_only": 3}
+
+
+def test_the_peak_records_the_calls_running(tmp_path):
+    _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', 'INFO_TAG "@e:2"', "CCX q0 q1 q4", "CCX q0 q2 q5",
+                            "HMR q4 b0", "HMR q5 b1", 'INFO_TAG "@x:2"', 'INFO_TAG "@x:1"'])
+    assert s["peak"]["value"]["stack"] == [1, 2] and s["peak"]["value"]["at"] == 2

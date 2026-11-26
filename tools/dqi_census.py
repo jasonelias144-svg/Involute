@@ -5,7 +5,7 @@ from the Kaggle run "Involute stage 4 dqi calls"). Nothing of the generator is
 run or read here; only our own measurements. The method is in
 docs/analysis/dqi-census.md.
 
-    python tools/dqi_census.py [CALLS.jsonl] > census.json
+    python tools/dqi_census.py [CALLS.jsonl [CONVERTER_CALLS.jsonl]] > census.json
 
 Three reductions:
 - classes: every Toffoli assigned to exactly one class, (function, file,
@@ -15,6 +15,9 @@ Three reductions:
   "Dividing down".
 - connections: the pair queries' connection constant h, group by group and
   in the order they run.
+- converter: the converter's core divided down by level of its recursion,
+  and its top level by what it calls (census part 2, on the deeper trace
+  evidence/runs/census2-converter-calls.jsonl).
 """
 import collections
 import json
@@ -117,13 +120,78 @@ def connections(rows):
                 nonzero_h_values=len({r["a"]["h"] for r in rows if r["n"] == "pair_query" and r["a"]["h"]}))
 
 
+FRAME = "frame_d56e"
+
+
+def converter(rows):
+    """The converter's core, each way: the Toffolis of each level of its recursion
+    (a level's own work is its frame's less the next frame's), and the top level's
+    work by the function it calls."""
+    by, kids = tree(rows)
+
+    def frames_below(s):
+        """The nearest frame calls below s (breadth first)."""
+        found, todo = [], list(kids[s])
+        while todo:
+            c = todo.pop(0)
+            if short(by[c]["n"]) == FRAME:
+                found.append(c)
+            else:
+                todo.extend(kids[c])
+        return found
+
+    def has_frame_above(s):
+        s = by[s]["p"]
+        while s != -1:
+            if short(by[s]["n"]) == FRAME:
+                return True
+            s = by[s]["p"]
+        return False
+
+    out = {}
+    for r in rows:
+        if short(r["n"]) != FRAME or has_frame_above(r["s"]):
+            continue
+        side = "undone" if r["a"].get("closing") else "forward"
+        levels, s = [], r["s"]
+        while True:
+            below = frames_below(s)
+            assert len(below) <= 1, "one recursive call a level"
+            inner = by[below[0]] if below else None
+            levels.append(dict(depth=by[s]["d"], total=by[s]["toff"],
+                               own=by[s]["toff"] - (inner["toff"] if inner else 0),
+                               hmr_own=by[s]["hmr"] - (inner["hmr"] if inner else 0)))
+            if inner is None:
+                break
+            s = inner["s"]
+        # The top level's own work, by the function each tagged child is (the
+        # child that holds the next frame is left out).
+        top_parts = collections.Counter()
+        stack = list(kids[r["s"]])
+        while stack:
+            c = stack.pop()
+            if frames_below(c) or short(by[c]["n"]) == FRAME:
+                if short(by[c]["n"]) != FRAME:
+                    stack.extend(kids[c])
+                continue
+            if by[c]["toff"]:
+                top_parts[short(by[c]["n"])] += by[c]["toff"]
+        out[side] = dict(s=r["s"], total=r["toff"], levels=levels,
+                         top_level_parts=dict(top_parts.most_common()))
+    return out
+
+
+CONVERTER_CALLS = "evidence/runs/census2-converter-calls.jsonl"
+
+
 def main(argv):
     rows = load(argv[1] if len(argv) > 1 else CALLS)
     root = [r for r in rows if r["d"] == 0]
     assert len(root) == 1
     cls = classes(rows)
     report = dict(decoder_toffoli=root[0]["toff"], classes=len(cls), classified=sum(c["toffoli"] for c in cls),
-                  top_classes=cls[:12], key_equation=key_equation(rows), connections=connections(rows))
+                  top_classes=cls[:12], key_equation=key_equation(rows), connections=connections(rows),
+                  converter=converter(load(argv[2] if len(argv) > 2 else CONVERTER_CALLS)))
     json.dump(report, sys.stdout, indent=1)
     print()
 

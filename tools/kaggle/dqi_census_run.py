@@ -2,18 +2,20 @@
 
 Read only; nothing is submitted. Census part 2 (docs/analysis/dqi-census.md).
 Steps 0 to 6 are the stage-4 run (tools/kaggle/stage4_trace.py), with the
-tags followed deeper: every generator function to depth 6, and the named
-functions, the converter's frame_d56e among them, to depth 40. So the
-converter's core, one undivided call in stage 4, divides into its own calls.
+tags followed deeper: every generator function to depth 6, the named
+functions, the converter's frame_d56e among them, to depth 40, and every
+call within two levels below a frame_d56e. So the converter's core, one
+undivided call in stage 4, divides into its levels and their own calls.
 
 Step 7 runs our tools/dqi_temporaries.py (embedded below, unchanged) on the
-tagged text circuit. It simulates the decoder's parts 256 inputs at a time,
-skipping the mask gauge and the scan, and finds temporaries cleared by
-Toffolis that could have been measured out instead. It runs twice: on the
-key equation alone (forward, then undone, everything between skipped), and
-on the key equation, converter and finish together (only the scan and the
-gauge skipped). Each run checks itself first: the lanes kept are those on
-which the syndromes came back and every other qubit was cleared.
+tagged text circuit. It simulates the decoder 256 inputs at a time, finds
+temporaries cleared by Toffolis that could have been measured out instead,
+and measures how many work qubits are in use at once. It runs three times:
+on the key equation alone (forward, then undone, everything between
+skipped), on the key equation, converter and finish together (only the scan
+and the gauge skipped), and on the whole emit. Each run checks itself first:
+the lanes kept are those on which the syndromes came back and every other
+qubit was cleared.
 
 The generator is not ours and is not copied into the repository; it runs
 here, on Kaggle, as the rules require.
@@ -49,11 +51,26 @@ last use and the measurement ("measured, savable before"). Qubits still
 live at the end (the syndromes) are counted with their Toffolis. This is a sufficient condition, checked
 per qubit; the official verifier, on a rewritten circuit, is the judge.
 
+The same pass measures how many work qubits (SYNDROME_QUBITS and above) are
+in use at once, three ways, from the most to the least optimistic:
+- "value": nonzero on some lane kept;
+- "touched": from the first gate that acts on the qubit to the next gate
+  that clears it, a measurement or reset, or a write after which it is zero
+  on every lane kept where it was nonzero on some lane just before (so a
+  flag that is rarely set, and zero on every lane, stays in use);
+- "touched, reset only": the same, but only a measurement or a reset ends
+  the use (a qubit cleared by gates stays in use until its next reset).
+Qubits can be renamed between uses at no cost in gates, so if the peak is
+below the number of work qubits, the circuit could declare fewer qubits.
+Each peak is reported with the stack of calls running when it was first
+reached.
+
 Semantics are vqcc/kmx.py's. Usage:
 
     python -I tools/dqi_temporaries.py CIRCUIT.kmx SLICES LANES SEED > out.json
 
-SLICES is a comma-separated list of call numbers, in the order they run.
+SLICES is a comma-separated list of call numbers, in the order they run
+(the call 0 is the whole emit).
 Two passes: the first finds the lanes on which every slice restored the
 syndrome qubits (0 to SYNDROME_QUBITS - 1) and cleared every other qubit;
 the second keeps only those lanes.
@@ -67,8 +84,8 @@ NQ = 1024
 
 
 def instructions(path, slices):
-    """Yield (slice index, call stack top, name, args, cond) for instructions inside the slices,
-    and ("gap", i) between slices."""
+    """Yield (slice index, call stack, name, args, cond) for instructions inside the slices,
+    and ("gap", i) between slices. The stack is the live list of tagged calls, innermost last."""
     want = {f"@e:{s}": i for i, s in enumerate(slices)}
     inside, stack, seen = None, [], 0
     with open(path) as f:
@@ -99,9 +116,9 @@ def instructions(path, slices):
             if len(t) >= 3 and t[-2] == "if":
                 cond, t = int(t[-1][1:]), t[:-2]
             if t[0] == "Z_POW":
-                yield (inside, stack[-1], t[0], (int(t[1][1:]),), cond)
+                yield (inside, stack, t[0], (int(t[1][1:]),), cond)
             else:
-                yield (inside, stack[-1], t[0], tuple(int(a[1:]) for a in t[1:]), cond)
+                yield (inside, stack, t[0], tuple(int(a[1:]) for a in t[1:]), cond)
     if seen != len(slices):
         raise ValueError(f"found {seen} of {len(slices)} slices")
 
@@ -130,6 +147,45 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
+    nz = [False] * NQ          # nonzero on some lane kept
+    busy = [False] * NQ        # in use, ended by a clear
+    held = [False] * NQ        # in use, ended only by a measurement or reset
+    count = dict(value=0, touched=0, reset_only=0)
+    peak = {k: dict(qubits=0, at=0, stack=[]) for k in count}
+    touched_ever = set()
+    cur = [[]]
+
+    def bump(kind, d):
+        count[kind] += d
+        if d > 0 and count[kind] > peak[kind]["qubits"]:
+            peak[kind].update(qubits=count[kind], at=now, stack=list(cur[0]))
+
+    def touch(t):
+        if t < SYNDROME_QUBITS:
+            return
+        touched_ever.add(t)
+        if not busy[t]:
+            busy[t] = True
+            bump("touched", 1)
+        if not held[t]:
+            held[t] = True
+            bump("reset_only", 1)
+
+    def value(t, reset=False):
+        """After a write to t: update the three counts."""
+        if t < SYNDROME_QUBITS:
+            return
+        was = nz[t]
+        now_nz = (q[t] & keep) != 0
+        if now_nz != was:
+            nz[t] = now_nz
+            bump("value", 1 if now_nz else -1)
+        if busy[t] and not now_nz and (was or reset):
+            busy[t] = False
+            bump("touched", -1)
+        if reset and held[t]:
+            held[t] = False
+            bump("reset_only", -1)
 
     def use(c):
         lf = life.get(c)
@@ -199,7 +255,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             for t in life:
                 use(t)
             continue
-        _, call, name, a, cond = item
+        _, st, name, a, cond = item
+        call = st[-1]
+        cur[0] = st
         now += 1
         if name == "PUSH_CONDITION":
             cond_stack.append(cond_stack[-1] & bits.get(cond, 0))
@@ -209,14 +267,17 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             continue
         m = cond_stack[-1] if cond is None else cond_stack[-1] & bits.get(cond, 0)
         if name == "X":
-            written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call)
+            touch(a[0]); written(a[0]); q[a[0]] ^= m; after_write(a[0], name, (), call); value(a[0])
         elif name == "CX":
-            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call)
+            touch(a[0]); touch(a[1])
+            use(a[0]); written(a[1]); q[a[1]] ^= m & q[a[0]]; after_write(a[1], name, (a[0],), call); value(a[1])
         elif name == "CCX":
+            touch(a[0]); touch(a[1]); touch(a[2])
             use(a[0]); use(a[1]); written(a[2])
             q[a[2]] ^= m & q[a[0]] & q[a[1]]
-            after_write(a[2], name, (a[0], a[1]), call)
+            after_write(a[2], name, (a[0], a[1]), call); value(a[2])
         elif name == "SWAP":
+            touch(a[0]); touch(a[1])
             written(a[0]); written(a[1])
             d = m & (q[a[0]] ^ q[a[1]]); q[a[0]] ^= d; q[a[1]] ^= d
             if m == full:
@@ -224,23 +285,27 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
             else:              # a conditioned swap mixes contents
                 use(a[0]); use(a[1])
                 after_write(a[0], "CSWAP", (), call); after_write(a[1], "CSWAP", (), call)
+            value(a[0]); value(a[1])
         elif name == "CSWAP":
+            touch(a[0]); touch(a[1]); touch(a[2])
             use(a[0]); use(a[1]); use(a[2]); written(a[1]); written(a[2])
             d = m & q[a[0]] & (q[a[1]] ^ q[a[2]]); q[a[1]] ^= d; q[a[2]] ^= d
-            after_write(a[1], name, (), call); after_write(a[2], name, (), call)
+            after_write(a[1], name, (), call); after_write(a[2], name, (), call); value(a[1]); value(a[2])
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
+                touch(c)
                 use(c)
         elif name == "NEG":
             pass
         elif name == "HMR":
+            touch(a[0])
             written(a[0])                   # a measurement is not a use: what precedes it may be savable
             b = rng.getrandbits(lanes)
             bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
             q[a[0]] &= ~m
-            after_write(a[0], "HMR", (), call)
+            after_write(a[0], "HMR", (), call); value(a[0], reset=m == full)
         elif name == "R":
-            written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call)
+            touch(a[0]); written(a[0]); q[a[0]] &= ~m; after_write(a[0], "R", (), call); value(a[0], reset=m == full)
         elif name == "BIT_STORE0":
             bits[a[0]] = bits.get(a[0], 0) & ~m
         elif name == "BIT_STORE1":
@@ -255,7 +320,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None):
     for i in range(SYNDROME_QUBITS, NQ):
         bad |= q[i]
     return dict(instructions=now, good=full & ~bad, open=len(life),
-                open_toffoli=sum(lf.toff for lf in life.values()))
+                open_toffoli=sum(lf.toff for lf in life.values()),
+                work_qubits_touched=len(touched_ever),
+                highest_qubit=max(touched_ever, default=SYNDROME_QUBITS - 1), peak=peak)
 
 
 def summarize(rows, calls=None):
@@ -294,7 +361,9 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows)
     out = dict(lanes=lanes, good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
-               open_at_end=second["open"], open_toffoli=second["open_toffoli"], **summarize(rows, calls))
+               open_at_end=second["open"], open_toffoli=second["open_toffoli"],
+               work_qubits_touched=second["work_qubits_touched"], highest_qubit=second["highest_qubit"],
+               peak=second["peak"], **summarize(rows, calls))
     json.dump(out, sys.stdout, indent=1)
     print()
 
@@ -396,14 +465,17 @@ Usage: python -SB call_tags.py <script> <script args...>
 
 Environment: STAGE_EVENTS (jsonl of stage lines), CALL_EVENTS (jsonl of
 tagged calls), TRACE_ROOTS (JSON list of directory prefixes whose code is
-the generator's), TRACE_DEPTH, TRACE_DEEP_NAMES, TRACE_DEEP_DEPTH, TRACE_CAP
-(all tags), TRACE_PER_CODE (tagged calls of any one function).
+the generator's), TRACE_DEPTH, TRACE_DEEP_NAMES, TRACE_DEEP_DEPTH, TRACE_UNDER_NAMES,
+TRACE_UNDER_DEPTH, TRACE_CAP (all tags), TRACE_PER_CODE (tagged calls of any one
+function).
 
 Tags are added only while the generator's full emit runs (the function
 emit(builder, syndromes, masks, P, Key, stage)), which is depth 0. Each call
 of a generator function at depth <= TRACE_DEPTH, or named in
-TRACE_DEEP_NAMES at depth <= TRACE_DEEP_DEPTH, gets INFO_TAG "@e:<n>" when
-it starts and "@x:<n>" when it returns or unwinds. Stage lines printed by
+TRACE_DEEP_NAMES at depth <= TRACE_DEEP_DEPTH, or at most TRACE_UNDER_DEPTH
+levels below a tagged call named in TRACE_UNDER_NAMES (and at depth <=
+TRACE_DEEP_DEPTH), gets INFO_TAG "@e:<n>" when it starts and "@x:<n>" when
+it returns or unwinds. Stage lines printed by
 the generator get "@stage:<k>:<name>", as in stage 3. An INFO_TAG changes
 nothing the circuit computes.
 """
@@ -418,6 +490,8 @@ ROOTS = tuple(json.loads(os.environ["TRACE_ROOTS"]))
 MAXD = int(os.environ.get("TRACE_DEPTH", "4"))
 DEEP = frozenset(json.loads(os.environ.get("TRACE_DEEP_NAMES", "[]")))
 DEEPD = int(os.environ.get("TRACE_DEEP_DEPTH", "8"))
+UNDER = frozenset(json.loads(os.environ.get("TRACE_UNDER_NAMES", "[]")))
+UNDERD = int(os.environ.get("TRACE_UNDER_DEPTH", "0"))
 CAP = int(os.environ.get("TRACE_CAP", "2000000"))
 PER_CODE = int(os.environ.get("TRACE_PER_CODE", "25000"))
 FULL_ARGS = ("builder", "syndromes", "masks", "P", "Key", "stage")
@@ -426,7 +500,8 @@ LOOP_NAMES = ("group", "slot", "node", "old", "index", "position", "pos", "i", "
 
 S = dict(builder=None, base=None, seq=0, tags=0, capped=0, full=None, mismatch=0, errors=[], mode=None,
          unwinds=0, done=False)
-stack = []          # [code, seq]; seq -1 when the call is not tagged
+stack = []          # [code, seq, under]; seq -1 when the call is not tagged; under: the depth of the
+                    # nearest tagged call named in UNDER above or at this one (None if none)
 calls, exits = [], {}
 per_code, code_capped = {}, {}
 _tree = {}
@@ -519,7 +594,7 @@ def tag_exit(s):
 
 
 def start(f, code):
-    entry = [code, -1]
+    entry = [code, -1, None]
     if S["base"] is None:
         if not S["done"] and code.co_name == "emit" and code.co_varnames[:6] == FULL_ARGS:
             b = f.f_locals.get("builder")
@@ -528,8 +603,12 @@ def start(f, code):
                 entry[1] = S["full"] = tag_enter(f, code, 0)
     else:
         d = len(stack) - S["base"]
-        if d <= MAXD or (d <= DEEPD and code.co_name in DEEP):
+        under = stack[-1][2] if stack else None
+        if d <= MAXD or (d <= DEEPD and (code.co_name in DEEP or (under is not None and d - under <= UNDERD))):
             entry[1] = tag_enter(f, code, d)
+            if code.co_name in UNDER:
+                under = d
+        entry[2] = under
     stack.append(entry)
 
 
@@ -672,6 +751,7 @@ env = {**os.environ, "TMPDIR": str(WORK), "PYTHONDONTWRITEBYTECODE": "1",
        "STAGE_EVENTS": str(OUT / "stage_events.jsonl"), "CALL_EVENTS": str(OUT / "calls.jsonl"),
        "TRACE_ROOTS": json.dumps([str(g) + "/", str(tree) + "/"]), "TRACE_DEPTH": "6", "TRACE_DEEP_DEPTH": "40",
        "TRACE_PER_CODE": "25000", "TRACE_CAP": "2000000",
+       "TRACE_UNDER_NAMES": json.dumps(["frame_d56e"]), "TRACE_UNDER_DEPTH": "2",
        "TRACE_DEEP_NAMES": json.dumps(["stage", "frame_d56e", "pair_query", "connect_pair", "node_view", "input_prefix",
                                        "divide_pair_prefix", "inverse_deferred", "inverse_closed",
                                        "repay_source_masks", "first3_prefix", "first3_closing", "extraction_prefix",
@@ -882,7 +962,8 @@ if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("
         and names[4].endswith("install.<locals>.emit")):   # the ten parts of the full emit, in order
     ids = [c["s"] for c in order]
     configs = {"key equation": [ids[1], ids[8]],
-               "key equation, converter and finish": [ids[i] for i in (1, 2, 3, 5, 6, 7, 8)]}
+               "key equation, converter and finish": [ids[i] for i in (1, 2, 3, 5, 6, 7, 8)],
+               "whole emit": [full[0]["s"]]}
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
 for label, slices in configs.items():

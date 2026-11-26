@@ -58,3 +58,44 @@ def test_pair_query_connections_alternate_and_reach_the_bound():
         assert g["zeros"] == g["most_possible"] == g["queries"] // 2
     for side in ("forward", "undone"):
         assert sum(g["zeros"] for g in groups if g["side"] == side) == 105
+
+
+CONVERTER = C.load(ROOT / "evidence" / "runs" / "census2-converter-calls.jsonl")
+
+
+def test_the_converter_forward_runs_first_inside_the_prefix():
+    # Part 1 had the two calls the wrong way round; this pins which is which.
+    by, _ = C.tree(CONVERTER)
+    conv = C.converter(CONVERTER)
+    fwd, undo = by[conv["forward"]["s"]], by[conv["undone"]["s"]]
+    assert fwd["s"] < undo["s"] and fwd["toff"] == 51747 and undo["toff"] == 52633
+
+    def outer(r):
+        while by[r["p"]]["d"] > 0:
+            r = by[r["p"]]
+        return C.short(r["n"])
+    assert "prefix" in outer(fwd) and "closing" in outer(undo)
+
+
+def test_the_converter_by_level():
+    conv = C.converter(CONVERTER)
+    assert [l["own"] for l in conv["forward"]["levels"]] == [14084, 12259, 10279, 2976, 2700, 2424, 2148,
+                                                             1848, 3029]
+    assert [l["own"] for l in conv["undone"]["levels"]] == [14257, 12427, 10447, 3032, 2756, 2480, 2204,
+                                                            1904, 3126]
+    for side in conv.values():
+        assert sum(l["own"] for l in side["levels"]) == side["total"]
+        own = [l["own"] for l in side["levels"]]
+        assert [own[i] - own[i + 1] for i in range(3, 6)] == [276, 276, 276]   # levels 3 to 6, one class
+        assert sum(side["top_level_parts"].values()) == own[0]
+
+
+def test_converter_levels_on_a_made_up_tree():
+    rows = [dict(s=0, d=0, p=-1, n="emit", f="a.py", toff=20, hmr=0, a={}),
+            dict(s=1, d=1, p=0, n="x.frame_d56e", f="a.py", toff=20, hmr=3, a={"closing": False}),
+            dict(s=2, d=2, p=1, n="part", f="a.py", toff=5, hmr=0, a={}),
+            dict(s=3, d=2, p=1, n="wrap", f="a.py", toff=15, hmr=2, a={}),
+            dict(s=4, d=3, p=3, n="x.frame_d56e", f="a.py", toff=12, hmr=1, a={"closing": False})]
+    conv = C.converter(rows)["forward"]
+    assert [l["own"] for l in conv["levels"]] == [8, 12]
+    assert conv["top_level_parts"] == {"part": 5}         # wrap's own 3 Toffolis are not a tagged call

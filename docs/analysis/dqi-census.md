@@ -9,8 +9,9 @@ is found. The decoder is the portfolio's
 from our own stage-4 trace (`evidence/runs/stage4-dqi-calls.jsonl`); part 2
 (sections 4 to 7) from Kaggle runs of our code, with the evidence named in
 each section. `tools/dqi_census.py` and `tools/dqi_temporaries.py` compute
-every number, and their tests pin them. The generator's source was read as
-text only.
+every number, from the evidence named, and their tests pin them (the
+stretches and shares of sections 7 and 7a by `stretches` and
+`share_between`). The generator's source was read as text only.
 
 ## The method: the founder's perspective
 
@@ -183,7 +184,8 @@ Kaggle runs of our code ("Involute dqi census 2"),
 then simulated 256 inputs at a time by `tools/dqi_temporaries.py`.
 - **Version 2** fixed one fault found in reading version 1's code: the
   tool had counted a measurement as a use, which would hide Toffolis spent
-  just before a measurement. Both versions agree on every count below.
+  just before a measurement. Versions 1 and 2 agree on every count they
+  share; the counts below are from later versions.
 - **Version 3** added the occupancy measure (section 7) and tags inside
   every converter frame (section 4), and agrees with version 2 on every
   count they share.
@@ -463,7 +465,9 @@ part (lowest, mean and highest over the samples):
 | The key equation, undone | 0 / 33.2 / 49 | 0 / 37.2 / 50 |
 
 These are on uniform syndromes with every mask zero; section 7a has the
-same profile on the verifier's inputs.
+same profile on the verifier's inputs. The table leaves out the finish's
+two short parts (forward and undone, 84 and 134 samples of 21,136), which
+section 7a includes.
 
 **What it says** (corrected after the independent review; the first
 version of this paragraph overstated it):
@@ -472,10 +476,11 @@ version of this paragraph overstated it):
   so this does not show that the same 24 hold one value throughout.
 - **The share of samples at 49 or 50 qubits in use (touched)** runs from
   14.8% (the scan) to 53.5% (the key equation, forward).
-- **There is room in one stretch.** For about 2.0 million instructions, at
-  the end of the scan and the start of the finish's undo (samples 80,175,000
-  to 82,210,000), at most 30 work qubits are in use (touched), so at least
-  20 are free. Whether that can be spent is open: a value held there must
+- **There is room in one stretch.** From sample 80,175,000 to 82,210,000,
+  about 2.0 million instructions, at most 30 work qubits are in use
+  (touched) at every sample, so at least 20 are free there. Between samples
+  the counts are not seen. The stretch lies mostly in the scan's last call
+  (section 7a). Whether it can be spent is open: a value held there must
   also be held across any peaks between where it is computed and where it
   is used again.
 - **At the touched peak**, one qubit had sat idle for 195,170 instructions

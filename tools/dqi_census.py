@@ -18,6 +18,7 @@ Three reductions:
 - converter: the converter's core divided down by level of its recursion,
   and its top level by what it calls (census part 2, on the deeper trace
   evidence/runs/census2-converter-calls.jsonl).
+- stretches: the runs of samples with few work qubits in use.
 - profile_by_part: the occupancy samples of tools/dqi_temporaries.py
   grouped by the top-level call they fall in (the `by_part` table of
   evidence/runs/census2-v5-profile.json and section 7a of the note).
@@ -209,6 +210,34 @@ def profile_by_part(samples):
                         touched=[min(touched), round(sum(touched) / len(g), 1), max(touched)],
                         share_touched_49_or_50=round(100 * sum(t >= 49 for t in touched) / len(g), 1)))
     return out
+
+
+def stretches(samples, at_most, lo=None, hi=None):
+    """Runs of consecutive samples (instruction, value, touched, ...) with at most
+    `at_most` work qubits touched, as [first instruction, last instruction, samples,
+    highest touched], longest first; only samples with lo <= instruction <= hi.
+    The counts hold at the samples; between two samples they are not seen."""
+    runs, cur = [], None
+    for s in samples:
+        if (lo is not None and s[0] < lo) or (hi is not None and s[0] > hi):
+            continue
+        if s[2] <= at_most:
+            if cur is None:
+                cur = [s[0], s[0], 0, 0]
+            cur[1], cur[2], cur[3] = s[0], cur[2] + 1, max(cur[3], s[2])
+        elif cur is not None:
+            runs.append(cur)
+            cur = None
+    if cur is not None:
+        runs.append(cur)
+    return sorted(runs, key=lambda r: -(r[1] - r[0]))
+
+
+def share_between(samples, call, lo, hi, field=1):
+    """Percentage (one decimal) of the samples under the top-level call `call` whose
+    count (field 1, value; field 2, touched) is between lo and hi inclusive."""
+    g = [s[field] for s in samples if (s[3][1] if len(s[3]) > 1 else s[3][0]) == call]
+    return round(100 * sum(lo <= v <= hi for v in g) / len(g), 1)
 
 
 def main(argv):

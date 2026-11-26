@@ -136,3 +136,27 @@ def test_the_profile_by_part_on_made_up_samples():
         dict(call=1, samples=1, value=[0, 0.0, 0], touched=[0, 0.0, 0], share_touched_49_or_50=0.0),
         dict(call=2, samples=3, value=[20, 30.0, 40], touched=[30, 43.0, 50], share_touched_49_or_50=66.7),
     ]
+
+
+def test_the_free_stretches_of_section_7a():
+    import json
+    samples = json.loads((ROOT / "evidence" / "runs" / "census2-v5-profile.json").read_text())["samples"]
+    decoder = (59_775_000, 100_690_000)              # the key equation's start to its undo's end
+    runs = C.stretches(samples, 35, *decoder)
+    assert runs[0] == [80_165_000, 82_210_000, 410, 33]      # at least 17 free at every sample
+    assert runs[1][1] - runs[1][0] == 350_000                 # the next longest, at the same threshold
+    assert C.stretches(samples, 30, *decoder)[0][1] - C.stretches(samples, 30, *decoder)[0][0] == 350_000
+
+
+def test_the_version_4_shares_of_section_7():
+    import json
+    samples = json.loads((ROOT / "evidence" / "runs" / "census2-occupancy-profile.json").read_text())["samples"]
+    key_forward, conv_forward, scan, conv_undo, key_undo = 250062, 252451, 302266, 419455, 420765
+    assert [C.share_between(samples, c, 45, 50) for c in (key_forward, key_undo, scan)] == [59.5, 37.3, 0.0]
+    assert [C.share_between(samples, c, 30, 40) for c in (conv_forward, conv_undo)] == [34.9, 33.5]
+    assert [C.share_between(samples, c, 24, 24) for c in (conv_forward, conv_undo)] == [44.4, 49.6]
+
+
+def test_stretches_on_made_up_samples():
+    samples = [[i * 10, 0, t, [0, 1]] for i, t in enumerate([40, 30, 31, 45, 20, 20, 20, 50])]
+    assert C.stretches(samples, 31) == [[40, 60, 3, 20], [10, 20, 2, 31]]

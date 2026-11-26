@@ -269,7 +269,40 @@ qualify, and 1 in all), and gave below one half to 2,000 or more in the key
 equation and the converter together (it found 16). Both came out on the side we predicted. The
 avenue, as meeting 4 named it, is closed.
 
-## 6. Combining up qubits: the next run
+## 6. The scan's cell: at its floor, and already combined up
+
+Read from the generator's source as text, not run.
+
+**Divided down.** A plain cell tests whether the locator's value at its
+point is zero and, if so, turns the phase by the parity of the error value
+under the point's mask:
+- it builds the AND of the twelve inverted bits as a ladder: 10 ANDs,
+  each later erased by measurement;
+- one CCZ joins the ladder's end, the twelfth bit and the parity.
+
+That is 11 Toffoli-like gates for a phase of degree 13, a product of 13
+independent linear forms. Our argument that a cell can't do with fewer
+(an argument, not a proof): a CCX adds at most one factor to a product and
+a CCZ two, so 12 multiplications need at least 10 CCX and one CCZ.
+
+**Combined up, already.** The authors' scan does not run 4,095 plain
+cells:
+- a cell is skipped when its classical mask is zero, so its 11 Toffolis
+  count only on the shots where the mask is nonzero;
+- 4,024 of the 4,026 cells share work through a set of linear relations
+  between points. A zero test at one point is predicted from cached
+  results at others, held in up to 15 cache qubits, and the plan's budget
+  of 13, 14 or 15 caches is set by the free qubits left when the scan
+  starts.
+
+So the scan's chunk is the founder's indexing already applied by its
+authors, and each cell is at its floor. What is left there is the trade
+between cache qubits and predictions, which the next run's occupancy
+measure bears on: if qubits are free during the scan, a larger cache
+budget would buy more predictions (no plan for more than 15 exists in the
+source, so that would be new work).
+
+## 7. Combining up qubits: the next run
 
 The founder's indexing, applied to qubits instead of Toffolis. Each work
 qubit's uses are intervals in time. Two uses that never overlap can share
@@ -305,10 +338,9 @@ before their first write or after their last use.
 
 ## Next
 
-- **The occupancy run** (section 6), in the next version of the Kaggle
+- **The occupancy run** (section 7), in the next version of the Kaggle
   run, with two more levels of tags inside every converter frame, so the
   levels below the top divide down as level 0 did.
-- **The scan's cell,** priced on the verifier's average.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion

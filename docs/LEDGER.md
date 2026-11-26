@@ -45,6 +45,43 @@ circuits too, and agrees (2.444 × 10¹³ and 3.356 × 10⁹).
 | 2026-11-25 | `dqi` | 3.368 × 10¹¹ at six salts (0 value errors; R = 1.1913), 3.384 × 10¹¹ at two (1 value error in 102,400 each, at `involute-gate-2026-11-23-second-salt` and `involute-gate-extra-1`; R = 1.1967) | 72.55 (72.22 at the two) | eight, as above; all PASS, 0 phase errors | the same run | the same |
 | 2026-11-25 | `dfthcsos` | 2.950 × 10⁸ at every salt (λ_eff 46.94 × 14,718 Toffolis × 427 qubits) | 11.38 | eight, as above; all PASS, the same cost at each | the same run | the same |
 
+### Chemistry loader 4 on the frozen table
+
+Codex, 2026-11-26. Private Kaggle CPU script **Involute Loader 4 Transition
+(Codex)**, using the submission archive from **Involute portfolio rebuild 2**
+as read-only input. Version 1 compiled and checked our generic and specialized
+circuits at every row, then ran each complete portfolio and candidate family
+through the official chemistry verifier with the default and second gate salts.
+Version 2 adds the same row-by-row check on the retained binary loader itself.
+The inputs are pinned in [the runner](../tools/kaggle/loader4.py).
+
+| One call to loader 4 | Toffolis |
+|---|---:|
+| Retained portfolio, public generator | 263 |
+| Our emitted Stage 6 generic XOR loader | 704 |
+| Our loader reusing five address products | 699 |
+
+The public manifest figure is the [Stage 6 measurement, row for loader 4](../evidence/runs/stage6-price.json#L272-L273).
+The word array is unchanged. At every address, the XOR of bits 6 and 7 of
+each incoming word equals a product of two address bits, and that same
+relation holds after the transition. Copying each parity, using it as the
+product, then clearing the copy from the outgoing word saves one Toffoli
+per product. The cheapest eligible Stage 6 split costs 704. Each of the
+five products is built at most once per split, so 699 also reaches this
+particular optimization's lower limit. The specialization assumes those parities (open rules question
+760938). The generic circuit implements the XOR update on arbitrary words.
+
+The chemistry family uses the replacement twice. The additional cost over
+the portfolio is 872 Toffolis (14,718 to 15,590), at 427 qubits in both
+families. Both passed on both salts. **Retain the portfolio.** This closes
+the five-product experiment. It leaves other uses of the incoming state open.
+
+To reproduce privately on Kaggle, run
+`python -m tools.kaggle.loader4 REBUILD_2_ZIP COMPETITION_ROOT REPORT_JSON`
+from this checkout. The runner checks the archive and word-table hashes,
+uses the rebuilt circuits for the other fourteen positions, and returns
+only metrics. [Run receipt](../evidence/runs/loader4-transition.json)
+
 ## Submissions
 
 Every submission to the competition, in order (their gate reports are

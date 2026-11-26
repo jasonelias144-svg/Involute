@@ -192,17 +192,18 @@ def plan(coef: np.ndarray, n: int, high: tuple[int, ...]) -> Plan:
                 terms, need_low, need_high)
 
 
+def splits(coef: np.ndarray, n: int, low_sizes: tuple[int, ...]):
+    """Yield the existing ANF plans over all low-bit choices of the given sizes."""
+    for size in low_sizes:
+        if size <= n:
+            for low in combinations(range(n), size):
+                yield plan(coef, n, tuple(b for b in range(n) if b not in low))
+
+
 def best_plan(coef: np.ndarray, n: int, cap: int = 128, low_sizes: tuple[int, ...] = (5, 6)) -> Plan:
     """The cheapest split within the qubit cap, over every choice of low bits."""
-    best: Plan | None = None
-    for l in low_sizes:
-        if l > n:
-            continue
-        for low in combinations(range(n), l):
-            high = tuple(b for b in range(n) if b not in low)
-            p = plan(coef, n, high)
-            if p.qubits <= cap and (best is None or p.toffoli < best.toffoli):
-                best = p
+    valid = (p for p in splits(coef, n, low_sizes) if p.qubits <= cap)
+    best = min(valid, key=lambda p: p.toffoli, default=None)
     if best is None:
         raise ValueError("no split fits the cap")
     return best

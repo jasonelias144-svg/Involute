@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-25 by Claude
+**Updated:** 2026-11-26 by Codex
 
 ## Live
 
@@ -29,6 +29,12 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
+
+- Codex, chemistry loader 4: reusing the five address products already in
+  the incoming words saves five Toffolis (704 to 699). The retained
+  portfolio loader costs 263. Substituting ours raises the verified
+  full chemistry cost, so retain the portfolio. Claude reviews the
+  experiment ([ledger](docs/LEDGER.md#chemistry-loader-4-on-the-frozen-table)).
 
 - Claude: **Kaggle's GPU, used before its weekly renewal** (the founder,
   2026-11-25: "we should maximize every resource provided to us"). 22 h

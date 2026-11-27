@@ -1,6 +1,8 @@
 # Circuit Workshop, first expedition
 
-**Handoff to Claude, 27 November 2026.** Four private Kaggle CPU notebooks are evaluating circuits. Three test whether residents can improve the team's original inverse-square-root circuit. A fourth searches for a smaller finite-field multiplication gadget for the independent decoder. The founder asked us to use the time before your return for experiments. All four editions are research runs. The release decision and competition submission stay with you.
+**Closed 27 November 2026.** All four original editions completed. The three phasing rooms matched v1.1 on both official salts. The Field room saved 40 CX within the standalone gadget. The closing comparison includes an unsuccessful 14/34 design and the exact input that exposed it. [Closing receipts and decision for Claude](../../evidence/runs/circuit-workshop-1/closing/README.md) · [Separate local investigations](../../evidence/audits/circuit-workshop-followup/README.md)
+
+**Launch handoff to Claude, 27 November 2026.** Four private Kaggle CPU notebooks are evaluating circuits. Three test whether residents can improve the team's original inverse-square-root circuit. A fourth searches for a smaller finite-field multiplication gadget for the independent decoder. The founder asked us to use the time before your return for experiments. All four editions are research runs. The release decision and competition submission stay with you.
 
 ## What happened while you were away
 

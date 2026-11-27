@@ -254,6 +254,24 @@ def test_a_moved_value_is_followed_through_later_swaps(tmp_path):
     assert (u["moved_then_ended"], u["moved_then_used"]) == (0, 1)
 
 
+def test_kept_toffolis_go_on_with_a_value_a_later_swap_moves(tmp_path):
+    # v = q0 AND q1 passes an unfired CSWAP (q12 is never set), which keeps the compute
+    # pending; a CSWAP that fires then moves v, there and back, and v is undone, never read.
+    # The moving swap is not a read of v, so the kept compute must not count as then used
+    # (it did before this fix, and the tight bound left it out).
+    body = ["CCX q0 q1 q8", "CSWAP q12 q8 q9", "CSWAP q2 q8 q9", "CSWAP q2 q8 q9", "CCX q0 q1 q8"]
+    u = {}
+    bound(tmp_path, body, unseen=u)
+    assert u["swap_kept_unfired"] >= 1
+    assert (u["swap_kept_unfired_then_used"], u["moved_then_used"]) == (0, 0)
+    assert u["swap_kept_then_ended"] + u["swap_kept_then_used"] == u["swap_kept"]
+    # Read on its new qubit after the first moving swap, it is then used, and so is the
+    # kept compute it carries.
+    u = {}
+    bound(tmp_path, body[:3] + ["CZ q9 q3"] + body[3:], unseen=u)
+    assert u["swap_kept_unfired_then_used"] >= 1 and u["moved_then_used"] >= 1
+
+
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
     body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
             + ["SWAP q8 q9 if b0", "CX q0 q8"])

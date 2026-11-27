@@ -112,6 +112,19 @@ content moving, the read is real; what it discards is reported as
 "swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
 bound if no swap ever counted as a read.
 
+**Moved values.** A real swap read only carries a value on; it does not
+compute with it. So each value a swap moves is followed, with the Toffolis
+the read discarded and any kept Toffolis still pending on its qubit,
+through later swaps to its next real use ("moved_then_used") or to the end
+of every lifetime that may hold it ("moved_then_ended"); the kept ones it
+carries are settled with it, as then used or then ended. "bound_tight"
+leaves out the kept Toffolis whose swap never fired and whose value was
+then read: on every input simulated that swap was the identity, and the
+read sees what they wrote. "bound_tight_with_moved_values" adds back every
+moved value not shown to be read (ended, or open at the end). A CSWAP's
+Toffoli counts in both its lifetimes, so these can count one Toffoli
+twice: over, never under.
+
 **Hidden Toffolis.** When an uncomputation's terms do not cancel and the
 qubit is zero on every lane, the lifetime does not end, and the qubit's
 next use would discard the count since its last one. So every Toffoli
@@ -281,7 +294,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     cond_stack = [full]
     cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
-    moved = []                 # [n, qubits still holding it, settled] for values swaps moved
+    moved = []                 # [n, qubits still holding it, settled, (unfired, fired) kept Toffolis it carries]
     moved_watch = {}           # qubit -> ids of moved values it may hold
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
@@ -386,13 +399,17 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if not tok[2]:
                 tok[2] = True
                 unseen["moved_then_used"] += tok[0]
+                unseen["swap_kept_then_used"] += sum(tok[3])
+                unseen["swap_kept_unfired_then_used"] += tok[3][0]
 
     def swap_read(z, moved, call, fired=None):
         """A swap reads z only where it moves z's content. If no kept lane shows it
         moving any (z is zero wherever it fires), the Toffolis since z's last use,
         less those held aside, are kept in the bound as "swap_kept" before the use
         resets them; otherwise the use is real, and what it discards is counted in
-        "swap_reads_discarded" (not in the bound)."""
+        "swap_reads_discarded" (not in the bound). A real swap read moves the value on,
+        so it settles nothing kept earlier: it returns (discarded, kept still pending)
+        for the moved value to carry."""
         lf = life.get(z)
         kept = 0
         discarded = 0
@@ -417,16 +434,23 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             use(z)
             lf.swap_pending = (pending[0] + (kept if unfired else 0), pending[1] + (0 if unfired else kept))
         else:
+            pending = (0, 0)
+            if lf is not None:              # the kept Toffolis go on with the moved value
+                pending = lf.swap_pending
+                lf.swap_pending = (0, 0)
             use(z)
         if watching:
             moved_watch[z] = watching
-        return discarded
+        return discarded, pending
 
-    def watch_moved(n, qubits):
+    def watch_moved(reads, qubits):
         """A real swap read discarded n Toffolis of a value it moved: follow that value on
         the swap's two qubits, and on through later swaps; it is "moved_then_ended" if
         every qubit that may hold it ends before any is read again (a swap is not a read
-        of it)."""
+        of it). It carries the kept Toffolis still pending on the qubits read, which are
+        settled with it: "swap_kept_then_used" or "swap_kept_then_ended"."""
+        n = sum(r[0] for r in reads)
+        pend = (sum(r[1][0] for r in reads), sum(r[1][1] for r in reads))
         held = {z for z in qubits if z in life}
         carried = set().union(*(moved_watch.get(z, set()) for z in qubits))
         for tid in carried:                 # values moved earlier may now sit on either qubit
@@ -436,13 +460,14 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         for z in held:
             if carried:
                 moved_watch.setdefault(z, set()).update(carried)
-        if not n:
+        if not n and not any(pend):
             return
         if not held:
             unseen["moved_then_ended"] += n
+            unseen["swap_kept_then_ended"] += sum(pend)
             return
         tid = len(moved)
-        moved.append([n, held, False])
+        moved.append([n, held, False, pend])
         for z in held:
             moved_watch.setdefault(z, set()).add(tid)
 
@@ -529,6 +554,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if not tok[1] and not tok[2]:
                 tok[2] = True
                 unseen["moved_then_ended"] += tok[0]
+                unseen["swap_kept_then_ended"] += sum(tok[3])
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)
@@ -624,15 +650,15 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
-                dx = swap_read(x, m & q[y], call, m); dy = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
+                rx = swap_read(x, m & q[y], call, m); ry = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
-                watch_moved(dx + dy, (x, y))
+                watch_moved((rx, ry), (x, y))
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
             use(c)
-            dx = swap_read(x, m & q[c] & q[x], call, m & q[c]); dy = swap_read(y, m & q[c] & q[y], call, m & q[c])
+            rx = swap_read(x, m & q[c] & q[x], call, m & q[c]); ry = swap_read(y, m & q[c] & q[y], call, m & q[c])
             written(x); written(y)
             was = (nz[x], nz[y])
             d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
@@ -651,7 +677,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif not any(placed):
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
-            watch_moved(dx + dy, (x, y))
+            watch_moved((rx, ry), (x, y))
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)

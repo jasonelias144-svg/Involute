@@ -217,7 +217,7 @@ class Life:
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
         self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
-        self.swap_pending = 0       # kept at a swap that did not read this qubit, not yet followed by a real use
+        self.swap_pending = (0, 0)  # kept at swaps that did not read this qubit (unfired, fired), not yet followed by a real use
         self.watch, self.broken, self.imported = set(), None, False
 
 
@@ -242,13 +242,16 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     cond_stack = [full]
     cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
+    moved = []                 # [n, qubits still holding it, settled] for values swaps moved
+    moved_watch = {}           # qubit -> ids of moved values it may hold
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
     unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, hidden_kinds={}, held_then_finished=0,
                   cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0,
                   swap_kept_then_used=0, swap_kept_then_ended=0, swap_kept_unfired=0,
-                  swap_kept_unfired_calls={})
+                  swap_kept_unfired_calls={}, swap_kept_unfired_then_used=0,
+                  moved_then_used=0, moved_then_ended=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -335,9 +338,15 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             lf.last_use = now
             lf.toff_after_use = 0
             lf.before_use = {}
-            if lf.swap_pending:
-                unseen["swap_kept_then_used"] += lf.swap_pending
-                lf.swap_pending = 0
+            if any(lf.swap_pending):
+                unseen["swap_kept_then_used"] += sum(lf.swap_pending)
+                unseen["swap_kept_unfired_then_used"] += lf.swap_pending[0]
+                lf.swap_pending = (0, 0)
+        for tid in moved_watch.pop(c, ()):     # a value a swap moved is read again
+            tok = moved[tid]
+            if not tok[2]:
+                tok[2] = True
+                unseen["moved_then_used"] += tok[0]
 
     def swap_read(z, moved, call, fired=None):
         """A swap reads z only where it moves z's content. If no kept lane shows it
@@ -347,6 +356,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         "swap_reads_discarded" (not in the bound)."""
         lf = life.get(z)
         kept = 0
+        discarded = 0
+        unfired = fired is not None and not (fired & keep)
         if lf is not None:
             n = lf.toff_after_use - sum(lf.zero_after_use.values())
             if n and not (moved & keep):
@@ -359,13 +370,42 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                     unseen["swap_kept_unfired_calls"][call] = unseen["swap_kept_unfired_calls"].get(call, 0) + n
             elif n:
                 unseen["swap_reads_discarded"] += n
+                discarded = n
+        watching = moved_watch.pop(z, None)     # a swap only carries a moved value on; it is not a read of it
         if lf is not None and not (moved & keep):
             pending = lf.swap_pending       # a swap that does not read z leaves earlier ones pending
-            lf.swap_pending = 0
+            lf.swap_pending = (0, 0)
             use(z)
-            lf.swap_pending = pending + kept
+            lf.swap_pending = (pending[0] + (kept if unfired else 0), pending[1] + (0 if unfired else kept))
         else:
             use(z)
+        if watching:
+            moved_watch[z] = watching
+        return discarded
+
+    def watch_moved(n, qubits):
+        """A real swap read discarded n Toffolis of a value it moved: follow that value on
+        the swap's two qubits, and on through later swaps; it is "moved_then_ended" if
+        every qubit that may hold it ends before any is read again (a swap is not a read
+        of it)."""
+        held = {z for z in qubits if z in life}
+        carried = set().union(*(moved_watch.get(z, set()) for z in qubits))
+        for tid in carried:                 # values moved earlier may now sit on either qubit
+            tok = moved[tid]
+            if not tok[2]:
+                tok[1] |= held
+        for z in held:
+            if carried:
+                moved_watch.setdefault(z, set()).update(carried)
+        if not n:
+            return
+        if not held:
+            unseen["moved_then_ended"] += n
+            return
+        tid = len(moved)
+        moved.append([n, held, False])
+        for z in held:
+            moved_watch.setdefault(z, set()).add(tid)
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -433,10 +473,23 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             life[new] = lf
             for c in lf.watch:
                 watchers.setdefault(c, set()).add(new)
+        mx, my = moved_watch.pop(x, set()), moved_watch.pop(y, set())
+        for ids, old, new in ((mx, x, y), (my, y, x)):
+            if ids:
+                moved_watch[new] = ids
+                for tid in ids:
+                    moved[tid][1].discard(old)
+                    moved[tid][1].add(new)
 
     def finish(t, lf, how, call):
         unseen["held_then_finished"] += sum(lf.zero_after_use.values())
-        unseen["swap_kept_then_ended"] += lf.swap_pending
+        unseen["swap_kept_then_ended"] += sum(lf.swap_pending)
+        for tid in moved_watch.pop(t, ()):     # a moved value's qubit ends without reading it
+            tok = moved[tid]
+            tok[1].discard(t)
+            if not tok[1] and not tok[2]:
+                tok[2] = True
+                unseen["moved_then_ended"] += tok[0]
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)
@@ -532,13 +585,15 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
-                swap_read(x, m & q[y], call, m); swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
+                dx = swap_read(x, m & q[y], call, m); dy = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
+                watch_moved(dx + dy, (x, y))
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
-            use(c); swap_read(x, m & q[c] & q[x], call, m & q[c]); swap_read(y, m & q[c] & q[y], call, m & q[c])
+            use(c)
+            dx = swap_read(x, m & q[c] & q[x], call, m & q[c]); dy = swap_read(y, m & q[c] & q[y], call, m & q[c])
             written(x); written(y)
             was = (nz[x], nz[y])
             d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
@@ -557,6 +612,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif not any(placed):
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
+            watch_moved(dx + dy, (x, y))
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)
@@ -667,6 +723,12 @@ def main(argv):
     out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
                     + second["open_work_after_last_use"] + unseen["swap_kept"])
     out["bound_if_swaps_never_read"] = out["bound"] + unseen["swap_reads_discarded"]
+    # The kept Toffolis whose swap never fired and whose qubit is read again afterwards are
+    # needed on every input simulated: the swap was the identity there, and the read sees them.
+    out["bound_tight"] = out["bound"] - unseen["swap_kept_unfired_then_used"]
+    moved_open = unseen["swap_reads_discarded"] - unseen["moved_then_used"] - unseen["moved_then_ended"]
+    out["moved_open_at_end"] = moved_open
+    out["bound_tight_with_moved_values"] = out["bound_tight"] + unseen["moved_then_ended"] + moved_open
     json.dump(out, sys.stdout, indent=1)
     print()
 

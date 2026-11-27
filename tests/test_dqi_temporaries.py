@@ -225,6 +225,35 @@ def test_a_kept_undo_before_a_swap_that_never_fired_is_labelled(tmp_path):
     assert u["swap_kept"] == 3 and u["swap_kept_unfired"] == 0
 
 
+def test_a_kept_undo_before_an_unfired_swap_and_a_later_read_is_left_out_of_the_tight_bound(tmp_path):
+    # The CSWAP's control (q12) is zero on every lane, and q20 is read again after it: the undo
+    # before the swap is needed on every input simulated, so the tight bound leaves it out.
+    ladder = LADDER[:5]
+    body = (ladder + ["CX q0 q20", "CCX q3 q4 q20", "CZ q20 q7", "CCX q3 q4 q20", "CSWAP q12 q20 q21",
+                      "CZ q20 q7", "CX q0 q20"] + ladder[::-1])
+    u = {}
+    parts = bound(tmp_path, body, unseen=u)
+    assert parts[4] == 1 and u["swap_kept_unfired_then_used"] == 1
+    assert sum(parts) - u["swap_kept_unfired_then_used"] == sum(parts) - 1     # the tight bound
+
+
+def test_a_moved_value_is_followed_through_later_swaps(tmp_path):
+    # v = q0 AND q1 is moved by a CSWAP that fires, moved back, and undone, never read. Two
+    # Toffolis are discarded at real swap reads: the compute (at the first swap's read of q8)
+    # and the first swap itself (at the second swap's read of q9). Neither reaches a real use,
+    # so both are "moved_then_ended". All four Toffolis could go; the bound counts 4 (the
+    # second swap's Toffoli twice, once in each of its lifetimes, and the compute not at all),
+    # and 6 with the moved values. A CSWAP's Toffoli may count twice: over, never under.
+    body = ["CCX q0 q1 q8", "CSWAP q2 q8 q9", "CSWAP q2 q8 q9", "CCX q0 q1 q8"]
+    u = {}
+    assert sum(bound(tmp_path, body, unseen=u)) == 4
+    assert (u["swap_reads_discarded"], u["moved_then_ended"], u["moved_then_used"]) == (2, 2, 0)
+    # The same with the moved value read on its new qubit: "moved_then_used".
+    u = {}
+    bound(tmp_path, body[:2] + ["CZ q9 q3"] + body[2:], unseen=u)
+    assert (u["moved_then_ended"], u["moved_then_used"]) == (0, 1)
+
+
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
     body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
             + ["SWAP q8 q9 if b0", "CX q0 q8"])

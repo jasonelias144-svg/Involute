@@ -73,11 +73,9 @@ def bound(tmp_path, body, ns=8, nq=40, unseen=None):
         second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=rows)
         assert first["good"] == (1 << 64) - 1
         u = second["unseen"]
-        # every probe checks that kept Toffolis and moved values are settled at most once
-        assert u["swap_kept_then_used"] + u["swap_kept_then_ended"] <= u["swap_kept"]
-        assert u["swap_kept_unfired_then_used"] <= u["swap_kept_unfired"]
-        assert u["swap_kept_visible_then_used"] <= u["swap_kept_visible"]
-        assert u["moved_then_used"] + u["moved_then_ended"] <= u["swap_reads_discarded"]
+        # every probe checks that each kept Toffoli and moved value is settled once or still open
+        checks = T.self_check(u, second)
+        assert all(checks.values()), checks
         if unseen is not None:
             unseen.update(u)
         return (T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"],
@@ -95,18 +93,21 @@ REUSE = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CCX q1 q3 q13", "CZ q13
 
 def test_undo_after_a_control_swapped_out_and_back_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "SWAP q5 q6", "SWAP q5 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2, 0, 0)    # true count 9
+    # true count 9; version 13 counts one more, a rung whose only read sees no nonzero lane
+    assert bound(tmp_path, body) == (8, 0, 2, 0, 0)
 
 
 def test_undo_after_a_control_restored_by_two_cx_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "CX q0 q5", "CX q0 q5", "CX q0 q6", "CX q0 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2, 0, 0)    # true count 9
+    # true count 9; version 13 counts one more, a rung whose only read sees no nonzero lane
+    assert bound(tmp_path, body) == (8, 0, 2, 0, 0)
 
 
 def test_undo_from_a_moved_control_is_counted(tmp_path):
     body = (LADDER[:5] + ["CZ q12 q7", "SWAP q5 q20", "CCX q11 q20 q12", "SWAP q5 q20"] + LADDER[:4][::-1]
             + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"])
-    assert sum(bound(tmp_path, body)) == 6             # true count 6
+    # true count 6; version 13 counts one more, a read that sees no nonzero lane
+    assert sum(bound(tmp_path, body)) == 7
 
 
 def test_undo_under_a_condition_inverted_twice_is_counted(tmp_path):
@@ -117,7 +118,7 @@ def test_undo_under_a_condition_inverted_twice_is_counted(tmp_path):
 
 def test_no_hidden_toffolis_when_the_undo_cancels(tmp_path):
     body = LADDER + ["CZ q14 q7"] + LADDER[::-1] + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"]
-    assert bound(tmp_path, body) == (8, 0, 0, 0, 0)
+    assert bound(tmp_path, body) == (9, 0, 0, 0, 0)    # version 13: one more, a read that sees nothing
 
 
 def test_an_undo_cswap_on_dead_temporaries_is_counted(tmp_path):
@@ -430,8 +431,10 @@ def test_a_ladder_undone_by_toffolis_counts_every_rung(tmp_path):
             "CZ q7 q3",
             "CCX q6 q1 q7", "CCX q5 q15 q6", "CCX q4 q2 q5", "CCX q0 q1 q4", 'INFO_TAG "@x:1"']
     _, rows = run(tmp_path, body)
-    assert [kinds(rows, r) for r in (4, 5, 6, 7)] == [[("savable", 1)]] * 4   # q6, q7 are zero on every lane
-    assert T.summarize(rows)["after_last_use_any"] == 4
+    # q6, q7 are zero on every lane. q5's only read, CCX q5 q15 q6, is active nowhere (q15 is
+    # never set), so version 13 counts q5's compute too: both its Toffolis could go.
+    assert [kinds(rows, r) for r in (4, 5, 6, 7)] == [[("savable", 1)], [("savable", 2)], [("savable", 1)], [("savable", 1)]]
+    assert T.summarize(rows)["after_last_use_any"] == 5
 
 
 def test_swapping_two_lifetimes_that_watch_the_same_control_keeps_both_watches(tmp_path):

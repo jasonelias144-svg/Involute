@@ -34,8 +34,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   done, with no candidate.** Five ideas are closed, each with its reason
   (`docs/analysis/dqi-census.md`, `docs/analysis/dqi-finish.md`; PRs #77
   and #81, each waiting on its independent review). What remains needs a
-  new construction: a cheaper GF(2¹²) product, or a cheaper in-place
-  GF(2²⁴) division. The use of the 11-30 and 12-01 slots (option A, an
+  new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
+  GF(2²⁴) division was asked on 11-25 and closed by packet 045 with no
+  saving; the finish only adds how often it runs (41 times a shot). The use of the 11-30 and 12-01 slots (option A, an
   independent check of the closures, or option B, a design question) is
   with Codex on meetings PR #7.
 

@@ -3,7 +3,7 @@
 Claude, 2026-11-26. The census (`docs/analysis/dqi-census.md`, section 7a)
 closed four ideas and left one lead open. **The lead:** the finish's undo
 costs 5,725 Toffolis against its forward's 1,752, so 3,973 more. It sits
-beside a stretch where at least 15 work qubits are free. **The question:**
+beside a stretch where at least 17 work qubits are free. **The question:**
 is there a saving of 2,000 Toffolis a shot or more there, with no new
 construction?
 
@@ -108,8 +108,9 @@ down (435 to 1,023 Toffolis each), so the reach may be 49.
      - about three products for each inversion it saves;
      - the running products held at once.
    - Here an inversion is not dear next to a product. The division
-     inverts only in GF(2⁶), at 21 Toffolis, where one product costs 15
-     (60 / 4). So batching would spend about 45 for each 21 it saves.
+     inverts only in GF(2⁶), at 20 Toffolis (P4B's), where one product
+     costs 15 (60 / 4). So batching would spend about 45 for each 20 it
+     saves.
    - It would also need the 16 running products of 6 bits, 96 qubits,
      held at once. So it would not pay even with the qubits.
 2. **The division is the price of multiplying in place (argued).**
@@ -124,8 +125,9 @@ down (435 to 1,023 Toffolis each), so the reach may be 49.
      method"), 384 qubits cost about 307,000.
 3. **The free qubits are where nothing is computed, and the divisions run
    at the peak (measured).**
-   - In version 5's profile, the stretch with at least 15 free runs from
-     sample 80,165,000 to 82,210,000 (410 samples):
+   - In version 5's profile, the longest stretch with at least 15 free
+     runs from sample 80,165,000 to 82,210,000 (410 samples), and at most
+     33 are touched in it, so at least 17 are free throughout:
      - 380 in the scan's tail (call 393181), after `emit_scan`. The stage-4
        trace counts no Toffolis there, over about 1.9 million
        instructions.

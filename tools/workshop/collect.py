@@ -92,6 +92,8 @@ def audit(folder, arm):
 
 def collect(out, owner, watch):
     from kaggle import api
+    from requests.exceptions import ConnectionError, HTTPError, Timeout
+
     out.mkdir(parents=True,exist_ok=True)
     completed={}
     while True:
@@ -99,7 +101,13 @@ def collect(out, owner, watch):
             if arm in completed:
                 continue
             ref=f"{owner}/involute-circuit-world-{arm}/1"
-            status=api.kernels_status(ref)
+            try:
+                status=api.kernels_status(ref)
+            except (ConnectionError, Timeout, HTTPError) as exc:
+                if not watch:
+                    raise
+                print(utc(),ref,"status read failed",type(exc).__name__,flush=True)
+                continue
             state=status.status.name
             target=out/arm
             target.mkdir(exist_ok=True)
@@ -108,12 +116,21 @@ def collect(out, owner, watch):
                 completed[arm]={"status":state,"ref":ref,"message":status.failure_message}
             if state=="COMPLETE":
                 page=None
-                while True:
-                    _,page=api.kernels_output(ref,str(target),file_pattern=r"(^|/)workshop/.*",force=True,
-                                              page_token=page,page_size=100)
-                    if not page:
-                        break
+                try:
+                    while True:
+                        _,page=api.kernels_output(ref,str(target),file_pattern=r"(^|/)workshop/.*",force=True,
+                                                  page_token=page,page_size=100)
+                        if not page:
+                            break
+                except (ConnectionError, Timeout, HTTPError) as exc:
+                    if not watch:
+                        raise
+                    print(utc(),ref,"output read failed",type(exc).__name__,flush=True)
+                    continue
                 folders=[p.parent for p in target.rglob("summary.json") if (p.parent/"events.jsonl").exists()]
+                if not folders and watch:
+                    print(utc(),ref,"waiting for completed output listing",flush=True)
+                    continue
                 require(len(folders)==1,"expected one complete workshop output")
                 result=audit(folders[0],arm)
                 completed[arm]=dict(ref=ref,status=state,**result)

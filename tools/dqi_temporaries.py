@@ -64,7 +64,11 @@ use, so they are kept in the bound as "swap_kept". Each is then followed
 either by a real use of the qubit before its lifetime ends
 ("swap_kept_then_used": measuring the qubit out at that point would not
 have saved them by itself) or by the end of the lifetime
-("swap_kept_then_ended"); the rest are in lifetimes open at the end. Where a lane shows
+("swap_kept_then_ended"); the rest are in lifetimes open at the end. Those
+kept at a swap whose control is zero on every kept lane are also counted
+as "swap_kept_unfired": a swap that never fired on the inputs simulated, as
+a rare predicate's swap does, may still read its operand on an input not
+simulated, so measuring the operand out there would not be exact. Where a lane shows
 content moving, the read is real; what it discards is reported as
 "swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
 bound if no swap ever counted as a read.
@@ -243,7 +247,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     ended = report
     unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, hidden_kinds={}, held_then_finished=0,
                   cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0,
-                  swap_kept_then_used=0, swap_kept_then_ended=0)
+                  swap_kept_then_used=0, swap_kept_then_ended=0, swap_kept_unfired=0,
+                  swap_kept_unfired_calls={})
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -334,7 +339,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 unseen["swap_kept_then_used"] += lf.swap_pending
                 lf.swap_pending = 0
 
-    def swap_read(z, moved, call):
+    def swap_read(z, moved, call, fired=None):
         """A swap reads z only where it moves z's content. If no kept lane shows it
         moving any (z is zero wherever it fires), the Toffolis since z's last use,
         less those held aside, are kept in the bound as "swap_kept" before the use
@@ -348,6 +353,10 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 kept = n
                 unseen["swap_kept"] += n
                 unseen["swap_kept_calls"][call] = unseen["swap_kept_calls"].get(call, 0) + n
+                if fired is not None and not (fired & keep):
+                    # the swap's control is zero on every kept lane: a rare-event swap, never seen firing
+                    unseen["swap_kept_unfired"] += n
+                    unseen["swap_kept_unfired_calls"][call] = unseen["swap_kept_unfired_calls"].get(call, 0) + n
             elif n:
                 unseen["swap_reads_discarded"] += n
         if lf is not None and not (moved & keep):
@@ -523,13 +532,13 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
-                swap_read(x, m & q[y], call); swap_read(y, m & q[x], call)   # already swapped: x's old content is in y
+                swap_read(x, m & q[y], call, m); swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
-            use(c); swap_read(x, m & q[c] & q[x], call); swap_read(y, m & q[c] & q[y], call)
+            use(c); swap_read(x, m & q[c] & q[x], call, m & q[c]); swap_read(y, m & q[c] & q[y], call, m & q[c])
             written(x); written(y)
             was = (nz[x], nz[y])
             d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
@@ -642,7 +651,7 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
                       shots=shots, regs=regs)
     unseen = dict(second["unseen"])
-    for key in ("calls", "hidden_calls", "swap_kept_calls"):
+    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls"):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]

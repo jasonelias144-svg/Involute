@@ -209,6 +209,22 @@ def test_a_kept_undo_is_split_by_what_follows_the_swap(tmp_path):
     assert (u["swap_kept_then_used"], u["swap_kept_then_ended"]) == (1, 0)
 
 
+def test_a_kept_undo_before_a_swap_that_never_fired_is_labelled(tmp_path):
+    # The control is a qubit zero on every lane (q12, the ladder's top rung), as a rare
+    # zero-test flag is on the inputs simulated: the CSWAP never fires.
+    ladder = LADDER[:5]
+    body = (ladder + ["CX q0 q20", "CCX q3 q4 q20", "CZ q20 q7", "CCX q3 q4 q20", "CSWAP q12 q20 q21",
+                      "CX q0 q20"] + ladder[::-1])
+    u = {}
+    assert bound(tmp_path, body, unseen=u)[4] == 1
+    assert u["swap_kept_unfired"] == 1
+    # Q1's reverse CSWAP fires (q2 is random) with x empty where it fires: kept, not "unfired".
+    u = {}
+    body = ["CX q0 q8", "CSWAP q2 q8 q9"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1] + ["CSWAP q2 q8 q9", "CX q0 q8"]
+    bound(tmp_path, body, unseen=u)
+    assert u["swap_kept"] == 3 and u["swap_kept_unfired"] == 0
+
+
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
     body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
             + ["SWAP q8 q9 if b0", "CX q0 q8"])

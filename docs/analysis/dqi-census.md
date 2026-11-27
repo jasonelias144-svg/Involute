@@ -263,8 +263,9 @@ products (`upper` at level 3 is 612 = 14 × 42 + 24), so this table does not
 settle how much of the converter is products. A saving would come from
 fewer products a level (a different construction) or a cheaper product. We take the product at 42 as given here.
 The project's earlier work on it is in `docs/LEDGER.md` and
-`docs/paper/QUESTIONS.md`: the lower bounds checked so far are 33 to 35,
-and our flip-graph search over F₄ found nothing below 14 products of F₄,
+`docs/paper/QUESTIONS.md`: the best proved lower bound is 34 binary
+products (Gemini, given Jaffe's published result), 35 is conjectured, and
+our flip-graph search over F₄ found nothing below 14 products of F₄,
 the same 42 in binary products. The converter
 holds at most 2,485 products (104,380 / 42), fewer once the parts that are
 not products are taken out, so a cheaper product would pay here up to that
@@ -611,7 +612,7 @@ lead is open:
 
 What remains beyond these needs a new construction, each a design
 question:
-- **a cheaper GF(2¹²) product** (42 now, lower bounds 33 to 35), which
+- **a cheaper GF(2¹²) product** (42 now; at least 34 proved, 35 conjectured), which
   would pay up to about 2,485 times in the converter alone;
 - **fewer products a converter level**, or a converter with fewer levels;
 - **the 24-qubit value held through the middle,** recomputed instead of

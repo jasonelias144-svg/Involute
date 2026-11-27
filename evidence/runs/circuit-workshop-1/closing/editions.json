@@ -1,0 +1,158 @@
+{
+  "control": {
+    "actors": {
+      "uniform sampler": 21277
+    },
+    "arm": "control",
+    "best_sampled": "14/35/",
+    "designs": 21277,
+    "finish": "2026-11-27T14:23:54Z",
+    "journal_sha256": "15d4607984d7586305de6608d98ab2a0eca3d7a72230c20da9248665c919b943",
+    "official": [
+      {
+        "passed_both": true,
+        "results": [
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          },
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "involute-workshop-second-salt",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          }
+        ],
+        "sha256": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa"
+      }
+    ],
+    "official_errors": 0,
+    "ref": "jaskop/involute-circuit-world-control/1",
+    "start": "2026-11-27T11:53:53Z",
+    "status": "COMPLETE",
+    "tests": 2660
+  },
+  "council": {
+    "actors": {
+      "Qwen2.5-Coder-0.5B-Instruct": 2121,
+      "inheritance policy": 6360
+    },
+    "arm": "council",
+    "best_sampled": "14/35/",
+    "designs": 8481,
+    "finish": "2026-11-27T14:24:09Z",
+    "journal_sha256": "df491a4c0bacc9c5ec799da7780415ef1917680a7db1ae5cfae545abee8db846",
+    "official": [
+      {
+        "passed_both": true,
+        "results": [
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          },
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "involute-workshop-second-salt",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          }
+        ],
+        "sha256": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa"
+      }
+    ],
+    "official_errors": 0,
+    "ref": "jaskop/involute-circuit-world-council/1",
+    "start": "2026-11-27T11:54:08Z",
+    "status": "COMPLETE",
+    "tests": 1061
+  },
+  "field": {
+    "arm": "field",
+    "final": {
+      "basis_pairs": 144,
+      "ccx": 44,
+      "cx": 1288,
+      "dirty_checks": 212,
+      "qubits": 36,
+      "sha256": "699f667563d69d09346cfd0ff786a4b899d9833f8da83909de1fe96796072c99"
+    },
+    "finish": "2026-11-27T13:57:18Z",
+    "initial": {
+      "basis_pairs": 144,
+      "ccx": 44,
+      "cx": 1328,
+      "dirty_checks": 212,
+      "qubits": 36,
+      "sha256": "94350f4acb1681497d232a651abbc6864c066edfd79c0b324d00b66c80369e20"
+    },
+    "journal_sha256": "b26e45e211dda8944ed60acb027609ba7fa0b96c187642dd61e509ee90c508b4",
+    "ref": "jaskop/involute-circuit-world-field/1",
+    "start": "2026-11-27T11:57:22Z",
+    "status": "COMPLETE",
+    "steps": 499752000,
+    "visits": 20823
+  },
+  "inheritance": {
+    "actors": {
+      "inheritance policy": 19593
+    },
+    "arm": "inheritance",
+    "best_sampled": "14/35/",
+    "designs": 19593,
+    "finish": "2026-11-27T14:24:03Z",
+    "journal_sha256": "0bad72c6277e8b84c2edd6faaf05e9c98af6c581c5f8d60bbac17f571719d77d",
+    "official": [
+      {
+        "passed_both": true,
+        "results": [
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          },
+          {
+            "num_qubits": 115,
+            "rotation_count": 33.0,
+            "salt": "involute-workshop-second-salt",
+            "score": 351531.6504420783,
+            "status": "PASS",
+            "t_count": 1.0,
+            "toffoli_count": 2828.0,
+            "verified_shots": 200540928
+          }
+        ],
+        "sha256": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa"
+      }
+    ],
+    "official_errors": 0,
+    "ref": "jaskop/involute-circuit-world-inheritance/1",
+    "start": "2026-11-27T11:54:02Z",
+    "status": "COMPLETE",
+    "tests": 2450
+  }
+}

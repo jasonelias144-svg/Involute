@@ -1,0 +1,31 @@
+{
+  "arms": {
+    "control": {
+      "best": {
+        "key": "14/35/",
+        "sampled_cost": 351342.60765995225,
+        "trial": 311
+      },
+      "screened_clean_and_in_tolerance": 1712
+    },
+    "council": {
+      "best": {
+        "key": "14/35/",
+        "sampled_cost": 351342.60765995225,
+        "trial": 62
+      },
+      "screened_clean_and_in_tolerance": 2317
+    },
+    "inheritance": {
+      "best": {
+        "key": "14/34/R1:4,R1^D1:-1",
+        "sampled_cost": 348616.7862239114,
+        "trial": 4740
+      },
+      "screened_clean_and_in_tolerance": 2260
+    }
+  },
+  "common_panel_seed": 2711,
+  "equal_trials": 8481,
+  "metric": "sampled discovery-panel cost"
+}

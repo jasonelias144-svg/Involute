@@ -1,0 +1,66 @@
+{
+  "arm": "field",
+  "ref": "jaskop/involute-circuit-world-field/1",
+  "checked_utc": "2026-11-27T11:59:27Z",
+  "status": "RUNNING",
+  "private": true,
+  "gpu": false,
+  "internet": false,
+  "checked_remote_code_matches": true,
+  "notebook_sha256": "586aeacdcc985889176a156f1885efba796e17944ff6b2583d9176a28e11ea29",
+  "model_sources": [],
+  "competition_sources": [],
+  "opening": {
+    "kind": "open",
+    "utc": "2026-11-27T11:57:22Z",
+    "elapsed_s": 4.136,
+    "initial": {
+      "qubits": 36,
+      "ccx": 44,
+      "cx": 1328,
+      "basis_pairs": 144,
+      "dirty_checks": 212,
+      "sha256": "94350f4acb1681497d232a651abbc6864c066edfd79c0b324d00b66c80369e20"
+    },
+    "search_seconds": 7200,
+    "steps_per_visit": 24000,
+    "seeds": [
+      41,
+      271,
+      997
+    ],
+    "plateaus": [
+      5000,
+      30000,
+      95000
+    ],
+    "growth_caps": [
+      3,
+      7,
+      12
+    ]
+  },
+  "last_logged_trial": null,
+  "last_tester": null,
+  "first_qwen_choice": null,
+  "latest_promotion": null,
+  "latest_field_visit": {
+    "kind": "visit",
+    "utc": "2026-11-27T11:59:17Z",
+    "elapsed_s": 119.612,
+    "visit": 330,
+    "slot": 2,
+    "steps_total": 7920000,
+    "starting_record": [
+      44,
+      1304
+    ],
+    "current_terms": 44,
+    "best": [
+      44,
+      1304
+    ],
+    "plus_moves": 0,
+    "imports": 0
+  }
+}

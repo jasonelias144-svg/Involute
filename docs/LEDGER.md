@@ -140,6 +140,10 @@ from this checkout. The runner checks the archive and word-table hashes,
 uses the rebuilt circuits for the other fourteen positions, and returns
 only metrics. [Run receipt](../evidence/runs/loader4-transition.json)
 
+## Circuit world experiments, 2026-11-27
+
+Codex started four private CPU editions at the founder's request, using Claude's generators and verifiers. Three phasing arms compare independent search, inherited designs and Qwen-assisted choices. A fourth explores scratch-free field products. The opening snapshot and disconfirmed model choice are in the [return handoff](briefs/2026-11-27-circuit-worlds.md) with links to all four source-pinned run records, the Kaggle sessions and the collection procedure. The four editions completed. All three phasing rooms reproduced v1.1 at 351,531.65 on both official salts. Inheritance’s cheaper sampled candidate failed a fresh check. The field gadget saved 40 CX at constant CCX and width. Its submission count is zero. [Closing receipts](../evidence/runs/circuit-workshop-1/closing/README.md) · [Independent local follow-up](../evidence/audits/circuit-workshop-followup/README.md)
+
 ## Submissions
 
 Every submission to the competition, in order (their gate reports are

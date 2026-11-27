@@ -30,11 +30,14 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census is
-  done, with no candidate.** Five ideas are closed, each with its reason
-  (`docs/analysis/dqi-census.md`, `docs/analysis/dqi-finish.md`; PRs #77
-  and #81, each waiting on its independent review). What remains needs a
-  new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
+- Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census has
+  no candidate yet, and one idea is open.** Four ideas are closed, each
+  with its reason (`docs/analysis/dqi-census.md`,
+  `docs/analysis/dqi-finish.md`; PRs #77 and #81). The temporaries a
+  measurement could clear are open: the fourth re-review broke the tight
+  bound of 1,742, and the figures without its rules, 5,104 and 5,447, are
+  over the bar. Version 13 of the tool comes next. Beyond these, what
+  remains needs a new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
   GF(2²⁴) division was asked on 11-25 and closed by packet 045 with no
   saving; the finish only adds how often it runs (41 times a shot). The
   use of the 11-30 and 12-01 slots (option A, an independent check of the
@@ -555,7 +558,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 - 2026-11-27: daily watch (`docs/watch/2026-11-27.md`, covering 11-26 too, when the session was down): top 34.66186; best public notebook 33.28959, from chemistry loaders at 13,108 Toffolis a block and a new 37-qubit inverse square root at 60,774, said to be built from scratch (ours, the portfolio's, is 72,440); no new ruling; the loader-contract and prize-eligibility questions (topics 762315, 761896) are open.
 
-- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 12): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,742 Toffolis a shot on drawn shots on the tight bound (5,104 on the full bound, whose other 3,362 a real use reads later), one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and a fifth, idle qubits, closed by dividing the finish's undo down (`docs/analysis/dqi-finish.md`; Kaggle "Involute dqi finish read", versions 1 and 2): the one stretch with room holds no Toffolis and each of the 16 divisions runs at the peak; the undo costs 3,973 more than its forward because it divides in place, by values no inverse can serve together. Avenue 1 has no candidate. Four independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692, then 1,742 as first argued); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, each CSWAP as one gate, and a swap as a read only where it moves its operand, and the earlier claims were withdrawn on meetings PR #7.
+- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 12): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; three ideas closed with their reasons (the pair queries' order, by a proof; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once), the temporaries a measurement could clear open (the tight figure, 1,742 Toffolis a shot, rests on two rules the fourth re-review broke; the figures without them, 5,104 and 5,447, are over the bar), and a fourth, idle qubits, closed by dividing the finish's undo down (`docs/analysis/dqi-finish.md`; Kaggle "Involute dqi finish read", versions 1 and 2): the one stretch with room holds no Toffolis and each of the 16 divisions runs at the peak; the undo costs 3,973 more than its forward because it divides in place, by values no inverse can serve together. Avenue 1 has no candidate yet. Five independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692, then 1,742 as first argued, then the tight 1,742 of version 12); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, each CSWAP as one gate, and a swap as a read only where it moves its operand, and the earlier claims were withdrawn on meetings PR #7.
 
 - 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks. Gemini’s follow-up expands it to 21 papers and identifies a smaller test of the P450 angle selector.
 

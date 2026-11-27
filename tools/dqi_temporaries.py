@@ -79,10 +79,13 @@ the read discarded and any kept Toffolis still pending on its qubit,
 through later swaps to its next real use ("moved_then_used") or to the end
 of every lifetime that may hold it ("moved_then_ended"); the kept ones it
 carries are settled with it, as then used or then ended. "bound_tight"
-leaves out the kept Toffolis that a real use then read where the swap left
+leaves out the kept Toffolis that a later gate used, where the swap left
 their qubit's content in place, nonzero, on some kept lane where it did not
-fire ("swap_kept_visible_then_used"): they came before a use, as any
-Toffoli does that a later gate reads. "bound_tight_unfired_only" leaves out
+fire ("swap_kept_visible_then_used"). The fourth re-review showed that this
+can leave out Toffolis that measuring the qubit out does save: the use is
+not checked to see that content (R4-1), and a moved value counts as read
+at a use of either qubit (R4-2). So "bound_tight" is not an upper bound.
+"bound_tight_unfired_only" leaves out
 only those whose swap never fired on any kept lane, the identity on every
 input simulated. "bound_tight_with_moved_values" adds back every
 moved value not shown to be read (ended, or open at the end). A CSWAP's
@@ -769,11 +772,11 @@ def main(argv):
     out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
                     + second["open_work_after_last_use"] + unseen["swap_kept"])
     out["bound_if_swaps_never_read"] = out["bound"] + unseen["swap_reads_discarded"]
-    # The kept Toffolis whose swap never fired and whose qubit is read again afterwards are
-    # needed on every input simulated: the swap was the identity there, and the read sees them.
+    # The kept Toffolis whose swap never fired and whose qubit a later gate used. Not an upper
+    # bound: the use is not checked to see them (the fourth re-review, R4-1).
     out["bound_tight_unfired_only"] = out["bound"] - unseen["swap_kept_unfired_then_used"]
     # More generally: kept Toffolis whose qubit's content the swap left in place, nonzero, on some
-    # kept lane where it did not fire, and which a real use then read.
+    # kept lane where it did not fire, and whose qubit a later gate used (not shown to read it).
     out["bound_tight"] = out["bound"] - unseen["swap_kept_visible_then_used"]
     moved_open = unseen["swap_reads_discarded"] - unseen["moved_then_used"] - unseen["moved_then_ended"]
     out["moved_open_at_end"] = moved_open

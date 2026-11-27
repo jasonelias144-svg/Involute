@@ -148,7 +148,7 @@ down (435 to 1,023 Toffolis each), so the reach may be 49.
 
 ## What it adds to the census
 
-Avenue 1 now has five ideas closed and no candidate.
+Avenue 1 now has four ideas closed and no candidate yet. The fifth, the temporaries a measurement could clear, was reopened by the census's fourth re-review (`docs/analysis/dqi-census.md`, section 5).
 
 **The division is not a new question.** A cheaper exact division in
 GF(2²⁴) was asked on 2026-11-25 (our brief, avenue B; `docs/LEDGER.md`) and

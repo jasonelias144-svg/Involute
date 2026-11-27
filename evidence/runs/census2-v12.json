@@ -5120,6 +5120,11 @@
      880,
      882
     ]
+   },
+   "samples_sha256": {
+    "sha256": "b45d7a9539ef270dadff0bcbe69792d915a72132c98c98bd1cf16db24faa18d6",
+    "count": 21136,
+    "how": "SHA-256 of the run's occupancy samples as compact JSON (json.dumps with separators (',', ':')); equal to the same digest of the samples in census2-v5-profile.json"
    }
   }
  }

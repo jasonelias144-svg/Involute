@@ -74,9 +74,13 @@ to the founder (P5).
   is said, and the published work we learn from (papers, public
   notebooks, discussions) is cited by title in `docs/LEDGER.md`. Every
   attempt is kept there, failures included.
-- **No personal data:** no account names (the GitHub owner's name in the
-  handbook links aside, which the handbook requires), no personal
-  circumstances.
+- **Personal data:** the founder's first name and the founder's own
+  account names (GitHub, Kaggle) may appear, by the founder's decision of
+  2026-11-27: "Username is fine. First name is fine. Last name will be fine
+  soon. Going public end anonymity." Still kept out: the founder's last
+  name (until the founder says so), the founder's email address, other
+  people's account or personal names (beyond a citation's needs), and
+  personal circumstances.
 
 ## Always
 

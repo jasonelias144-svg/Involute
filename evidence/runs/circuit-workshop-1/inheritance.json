@@ -1,0 +1,66 @@
+{
+  "arm": "inheritance",
+  "ref": "jaskop/involute-circuit-world-inheritance/1",
+  "checked_utc": "2026-11-27T11:59:26Z",
+  "status": "RUNNING",
+  "private": true,
+  "gpu": false,
+  "internet": false,
+  "checked_remote_code_matches": true,
+  "notebook_sha256": "8f32b5ae231897c03d52c183bd59aa2d6b9340a0345154786916c38b0cc39c15",
+  "model_sources": [],
+  "competition_sources": [
+    "google-verifiable-quantum-circuit-compilation"
+  ],
+  "opening": {
+    "kind": "open",
+    "utc": "2026-11-27T11:54:02Z",
+    "elapsed_s": 0.0,
+    "arm": "inheritance",
+    "seed": 2711,
+    "search_seconds": 9000,
+    "max_trials": 100000,
+    "neutral_precision": 14,
+    "neutral_steps": 37,
+    "model": null
+  },
+  "last_logged_trial": 888,
+  "last_tester": {
+    "kind": "test",
+    "utc": "2026-11-27T11:59:25Z",
+    "elapsed_s": 323.091,
+    "trial": 888,
+    "key": "14/35/R1^R2:-4",
+    "actor": "boundary tester",
+    "reading": {
+      "sha256": "38b90176ddb032faac3abb3fd3c99d085b9b4e6be77dc7d50f50d25ab989d0a2",
+      "n": 4365,
+      "clean": true,
+      "failures": 0,
+      "worst_ratio": 0.8427161866963153,
+      "worst_x": 2370803,
+      "signed_error": -601774011,
+      "tolerance": 714088587,
+      "min_margin_x": 2370803,
+      "proxy_cost": 352704.84643858334,
+      "qubits": 115,
+      "toffolis": 2828.0,
+      "t_gates": 1.0,
+      "rotations": 34.0
+    },
+    "retained_witnesses": [
+      2549341
+    ],
+    "fresh_panel_seed": 154559
+  },
+  "first_qwen_choice": null,
+  "latest_promotion": {
+    "kind": "promotion",
+    "utc": "2026-11-27T11:54:27Z",
+    "elapsed_s": 24.203,
+    "key": "14/35/",
+    "digest": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa",
+    "sampled_cost": 351474.70391405607
+  },
+  "latest_field_visit": null
+}

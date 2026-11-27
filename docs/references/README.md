@@ -36,3 +36,9 @@ Our copies are text extractions of the PDFs. Formulas and some tables came
 out scrambled; the notes say where we rebuilt a table from its numbers,
 and those tables deserve a check against the PDF before anything rests on
 them.
+
+## Further reading from Google Quantum AI
+
+The [competition reading guide](google-quantum-ai.md) pairs each task's source
+paper with sections on arithmetic, workspace or lookup circuits. It includes
+full-text links and an [importable bibliography](google-quantum-ai.bib).

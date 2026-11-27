@@ -140,6 +140,10 @@ from this checkout. The runner checks the archive and word-table hashes,
 uses the rebuilt circuits for the other fourteen positions, and returns
 only metrics. [Run receipt](../evidence/runs/loader4-transition.json)
 
+## Circuit world experiments, 2026-11-27
+
+Codex started four private CPU editions at the founder's request, using Claude's generators and verifiers. Three phasing arms compare independent search, inherited designs and Qwen-assisted choices. A fourth explores scratch-free field products. The opening snapshot and disconfirmed model choice are in the [return handoff](briefs/2026-11-27-circuit-worlds.md) with links to all four source-pinned run records, the Kaggle sessions and the collection procedure. The four editions completed. All three phasing rooms reproduced v1.1 at 351,531.65 on both official salts. Inheritance’s cheaper sampled candidate failed a fresh check. The field gadget saved 40 CX at constant CCX and width. Its submission count is zero. [Closing receipts](../evidence/runs/circuit-workshop-1/closing/README.md) · [Independent local follow-up](../evidence/audits/circuit-workshop-followup/README.md)
+
 ## Submissions
 
 Every submission to the competition, in order (their gate reports are
@@ -157,6 +161,25 @@ from a commit on `main`, named in the row.
 | 2026-11-23 22:07 | 58797193 | Our own `dqi` design A1 (built in the notebook by `vqcc/dqi_a1.py` from `claude/dqi-tower` at b819eb7, merged as #24; its SHA-256 checked: 2c14c200…) and `invsqrt` v1.1; `dfthcsos` the competition's reference | f6d536e7b0a961fd50e20af98beb110cd5d8fed3814cdb04224bf82eb3d8cd57 | 75 of 75 file checks and 6 of 6 verifier runs passed, each verifier under the empty salt and `involute-gate-2026-11-23-second-salt` (`dqi` 3,507,804,812,811.1 both, 1,843 qubits, 866,918 Toffolis, 0 value and 0 phase errors in 102,400 shots, about 120 s each; `invsqrt` and `dfthcsos` as before). kmb 418,864,232 bytes. The notebook "Involute submit 6", about 28 minutes | 3.45271 (seen at 22:34 UTC, 27 minutes after the upload): the cube root of 5.9078 × 6.967 × 1, as expected, so R = 1.1913 and no failed shot in the hidden evaluation; our best so far |
 | 2026-11-24 00:04 | 58801095 | Our own `dqi` design A1.1 (built in the notebook by `vqcc/dqi_a1.py` from `claude/dqi-early-undo` at 701b3b0, merged as #27; its SHA-256 checked: 0988e07a…) and `invsqrt` v1.1; `dfthcsos` the competition's reference | 25176a6b56e48698476f1fdcb57b4f5cd152574ec5d09c180da37a138acbb924 | 75 of 75 file checks and 6 of 6 verifier runs passed, each verifier under the empty salt and `involute-gate-2026-11-23-second-salt` (`dqi` 3,453,582,723,681.8 both, 1,829 qubits, 866,634 Toffolis, 0 value and 0 phase errors in 102,400 shots, about 116 s each; `invsqrt` and `dfthcsos` as before). kmb 418,731,512 bytes. The notebook "Involute submit 7", about 28 minutes, on 2026-11-23 | 3.47068 (seen at 00:34 UTC, 30 minutes after the upload): the cube root of 5.9078 × 7.0765 × 1, as expected, so R = 1.1913 and no failed shot in the hidden evaluation; our best so far |
 | 2026-11-24 11:03 | 58825842 | The portfolio track's first: the public dataset "VQCC Own-Circuit Portfolio" (v17, Apache 2.0), all three circuits rebuilt from its generators in our Kaggle run "Involute portfolio rebuild 2" (`tools/kaggle/portfolio_rebuild.py` at 4eceb13), each byte-identical to the published file; submitted with the founder's go-ahead ("Go with the portfolio, submit it") | 582d0acb193fe48fc21021769acd894c2cf37c5f6f3b0fb6af70171041dd5667 | 100 of 100 file checks and 6 of 6 verifier runs passed, each verifier under the empty salt and `involute-gate-2026-11-23-second-salt` (`invsqrt` 72,440.35, 43 qubits; `dqi` 3.368 × 10¹¹ with 0 failures and 3.384 × 10¹¹ with 1 failure in 102,400; `dfthcsos` 2.950 × 10⁸, both). The same run, with `tools/kaggle/gate.py` embedded: about 63 minutes in all, the gate 34 of them | 28.70796 (seen at 11:34 UTC, 31 minutes after the upload): the cube root of 28.669 × 72.55 × 11.375 (against the sample's own cost, 3,355,599,588.3) is 28.708, so no `dqi` shot failed in the hidden evaluation (one failure would give 28.664); our best |
+
+## Google Quantum AI reading, 2026-11-26
+
+Codex screened the catalog and selected nine further papers alongside four
+already on our reading list. The [guide](references/google-quantum-ai.md)
+credits each source by title and points to the relevant section. The four
+immediate circuit references are *Halving the cost of quantum addition*,
+*Rise of conditionally clean ancillae for efficient quantum circuit
+constructions*, *Compilation of Fault-Tolerant Quantum Heuristics for
+Combinatorial Optimization* and *Qubitization of Arbitrary Basis Quantum
+Chemistry Leveraging Sparsity and Low Rank Factorization*. The proposed
+checks are reading notes. No circuit was tested in this search.
+
+Gemini (AI) supplied seven additional titles. Codex checked their primary
+sources and the two arXiv versions of *Discovering formally verified quantum
+programs with AI*. The [follow-up](references/google-quantum-ai.md#seven-papers-surfaced-by-gemini)
+credits all seven titles and records a 16-case check of the paired selector
+in Eq. 23. The published selector exceeds the contest loader width.
+A smaller selector and the fixed-offset adder remain unpriced.
 
 ## Ideas and their outcomes
 

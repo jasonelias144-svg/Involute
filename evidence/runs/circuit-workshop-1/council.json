@@ -1,0 +1,76 @@
+{
+  "arm": "council",
+  "ref": "jaskop/involute-circuit-world-council/1",
+  "checked_utc": "2026-11-27T11:59:27Z",
+  "status": "RUNNING",
+  "private": true,
+  "gpu": false,
+  "internet": false,
+  "checked_remote_code_matches": true,
+  "notebook_sha256": "119f8e09cf3752cdbf2b559870be212a26260150481fa2e729a08ddf1650b433",
+  "model_sources": [
+    "qwen-lm/qwen2.5-coder/transformers/0.5b-instruct/1"
+  ],
+  "competition_sources": [
+    "google-verifiable-quantum-circuit-compilation"
+  ],
+  "opening": {
+    "kind": "open",
+    "utc": "2026-11-27T11:54:08Z",
+    "elapsed_s": 0.0,
+    "arm": "council",
+    "seed": 2711,
+    "search_seconds": 9000,
+    "max_trials": 100000,
+    "neutral_precision": 14,
+    "neutral_steps": 37,
+    "model": "Qwen2.5-Coder-0.5B-Instruct"
+  },
+  "last_logged_trial": 312,
+  "last_tester": {
+    "kind": "test",
+    "utc": "2026-11-27T11:59:20Z",
+    "elapsed_s": 312.078,
+    "trial": 312,
+    "key": "14/35/R2^S0:2",
+    "actor": "boundary tester",
+    "reading": {
+      "sha256": "41bbdcf92c6d7f590e4f655584783373e321cd5b7a16a9a03beccb0545ad78b6",
+      "n": 4363,
+      "clean": true,
+      "failures": 0,
+      "worst_ratio": 0.7671545456279945,
+      "worst_x": 1512953,
+      "signed_error": 685756560,
+      "tolerance": 893896235,
+      "min_margin_x": 2879438,
+      "proxy_cost": 352351.4765826739,
+      "qubits": 115,
+      "toffolis": 2828.0,
+      "t_gates": 1.0,
+      "rotations": 34.0
+    },
+    "retained_witnesses": [
+      1048577
+    ],
+    "fresh_panel_seed": 56063
+  },
+  "first_qwen_choice": {
+    "kind": "design",
+    "n": 1,
+    "actor": "Qwen2.5-Coder-0.5B-Instruct",
+    "design": "13/37/S0:4,one:8",
+    "ratio": 1.1249948143934319,
+    "proxy_cost": null,
+    "sha256": "746da51b078fdd3b361ea5f30b7a9160562bdd924e83c730c140e81b93c509f2"
+  },
+  "latest_promotion": {
+    "kind": "promotion",
+    "utc": "2026-11-27T11:55:41Z",
+    "elapsed_s": 92.861,
+    "key": "14/35/",
+    "digest": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa",
+    "sampled_cost": 351474.70391405607
+  },
+  "latest_field_visit": null
+}

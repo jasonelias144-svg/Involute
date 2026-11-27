@@ -174,6 +174,46 @@ def test_version_6_bounds_the_temporaries_over_every_ccx():
     assert r["peak"]["value"]["qubits"] == 50 and r["peak"]["value_all"]["qubits"] == 890
 
 
+def test_version_7_bounds_the_temporaries_with_each_cswap_one_gate():
+    import json
+    run = json.loads((ROOT / "evidence" / "runs" / "census2-v7.json").read_text())
+    for label, parts in (("whole emit, shots", (80, 1660, 2, 0, 1742)), ("whole emit, uniform", (73, 23533, 2, 0, 23608))):
+        r = run["configurations"][label]["result"]
+        assert r["good_lanes"] == r["second_pass_good_lanes"] == 256
+        u = r["unseen"]
+        placed = sum(k["toffoli"] for k in r["by_kind"].values())
+        # every CSWAP's Toffoli sits in two lifetimes, so it is placed twice
+        assert u["cswap_in_two"] == 10_320
+        assert placed + r["open_toffoli"] + u["toffoli"] - u["cswap_in_two"] == 353_337
+        assert (r["after_last_use_any"], u["toffoli"], u["hidden"], r["open_work_after_last_use"], r["bound"]) == parts
+        assert r["open_by_region"] == {"syndromes": {"lifetimes": 840, "toffoli": 4978}, "work": {"lifetimes": 0, "toffoli": 0}}
+    r = run["configurations"]["whole emit, shots"]["result"]
+    assert [c[2] for c in r["unseen"]["hidden_calls"]] == ["toggle_zero", "toggle_zero"]
+    assert r["peak"]["value"]["qubits"] == 50 and r["peak"]["value_all"]["qubits"] == 890
+
+
+def test_version_7_unplaced_toffolis_by_part():
+    import bisect, json
+    runs = ROOT / "evidence" / "runs"
+    r = json.loads((runs / "census2-v7.json").read_text())["configurations"]["whole emit, shots"]["result"]
+    parts = [p["call"] for p in json.loads((runs / "census2-v7-profile.json").read_text())["by_part"]]
+    by = {}
+    for call, n, _ in r["unseen"]["calls"]:
+        part = parts[bisect.bisect_right(parts, call) - 1]
+        by[part] = by.get(part, 0) + n
+    # the key equation forward, the scan, the converter undone, the key equation undone
+    assert by == {250062: 2, 302266: 813, 419455: 519, 420765: 99}
+    assert r["unseen"]["toffoli"] - r["unseen"]["calls_listed"] == 227          # in calls beyond the 200 listed
+
+
+def test_version_7_profile_matches_version_5_at_every_sample():
+    import json
+    runs = ROOT / "evidence" / "runs"
+    v5 = json.loads((runs / "census2-v5-profile.json").read_text())
+    v7 = json.loads((runs / "census2-v7-profile.json").read_text())
+    assert v5["samples"] == v7["samples"] and v5["by_part"] == v7["by_part"]
+
+
 def test_version_6_profile_matches_version_5_but_one_sample():
     import json
     runs = ROOT / "evidence" / "runs"

@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-26 by Codex
+**Updated:** 2026-11-27 by Claude
 
 ## Live
 
@@ -547,7 +547,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
-- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 6): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,692 Toffolis a shot on drawn shots, one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and one lead open (the finish's undo, 3,973 more than its forward, just after a stretch in the scan's tail with at least 17 work qubits free at every sample). Two independent reviews found the temporaries bound unsound (17, then 1,689); the tool now follows exact terms, drawn shots, undos whose terms do not cancel and the lowered CSWAPs, and the earlier claims were withdrawn on meetings PR #7.
+- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 7): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,742 Toffolis a shot on drawn shots, one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and one lead open (the finish's undo, 3,973 more than its forward, just after a stretch in the scan's tail with at least 17 work qubits free at every sample). Three independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, and each CSWAP as one gate, and the earlier claims were withdrawn on meetings PR #7.
 
 - 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.
 

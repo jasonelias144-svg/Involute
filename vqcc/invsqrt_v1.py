@@ -72,7 +72,7 @@ def place_power(b: Builder, r: list[int], p0: int, s: list[int], undo: bool = Fa
             b.cswap(c, r[a], r[z])
 
 
-def build(j: int = 14, steps: int = 35) -> Builder:
+def build(j: int = 14, steps: int = 35, *, phase_edit=None) -> Builder:
     """j: extra pairs of root precision (D has 12 + j bits).
     steps: division steps; the digits run to weight 2^-(steps + 1) turn."""
     b = Builder()
@@ -102,6 +102,8 @@ def build(j: int = 14, steps: int = 35) -> Builder:
         r = b.div_step(r, d, pads, Fraction(-1, 2 ** (k - 1)))
     b.z_pow(r[w], Fraction(-1, 2 ** (steps - 1)))  # the last digit, from R's sign
     b.z_pow(one, Fraction(-1, 2 ** steps))  # centre the truncation error
+    if phase_edit is not None:
+        phase_edit(b, r, d, s, one)
     for k in range(steps - 1, 0, -1):
         r = b.undiv_step(r, d, pads)
     r = b.undiv_first(r, d, pads)

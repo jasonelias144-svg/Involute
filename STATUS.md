@@ -30,6 +30,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
+
+
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
   Its best circuit used 708 Toffolis. The earlier five-product method used
   699, and the portfolio uses 263. Keep the portfolio loader.
@@ -238,20 +241,6 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   the "no names" rule keeps covering private people, competition
   participants and their handles. Until the founder answers, the course
   cites readings by title and link only.
-- **For the founder: the founder's email address in the history.**
-  37 commits on `main` carry the founder's personal email as their
-  author: the first commit, and the merges and squash merges made
-  through GitHub on the founder's account. The founder's decision of
-  2026-11-23 covered the first commit only. Recommendation: switch on GitHub's setting that
-  keeps the founder's email address private now, so that later merges
-  carry GitHub's no-reply address; and before the repository is
-  published, decide whether to rewrite those commits (that rewrites the
-  history of `main`, which only the founder can approve) or to accept
-  them. The same goes for closed pull requests: their commits stay
-  viewable once the repository is public. #37 was closed unmerged and
-  replaced by a clean single commit because its first commit published
-  the original hashes the evidence index now withholds.
-
 - **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
   carries only the circuit files; whether the licence asks for its
   NOTICE to travel with them is not settled. To settle before the final
@@ -266,6 +255,13 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-27, founder, on names and the email address: "Username is fine.
+  First name is fine. Last name will be fine soon. Going public end
+  anonymity." Then: "my email address is the publicly available way to
+  contact me. I want my email address to be found." So the commits that
+  carry the founder's email stay as they are, with no rewrite of `main`;
+  this settles the open question of the same name. Recorded in
+  `AGENTS.md` ("Personal data").
 - 2026-11-25, founder, on the budget: "the auto-renew somehow reactivated" ChatGPT's
   most expensive plan, which includes Codex; "Since the month is already paid for, we
   might as well get the most of it. It does change the ChatGPT cost to $200/month, which
@@ -547,7 +543,11 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-27: daily watch (`docs/watch/2026-11-27.md`, covering 11-26 too, when the session was down): top 34.66186; best public notebook 33.28959, from chemistry loaders at 13,108 Toffolis a block and a new 37-qubit inverse square root at 60,774, said to be built from scratch (ours, the portfolio's, is 72,440); no new ruling; the loader-contract and prize-eligibility questions (topics 762315, 761896) are open.
+
 - 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 12): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,742 Toffolis a shot on drawn shots on the tight bound (5,104 on the full bound, whose other 3,362 a real use reads later), one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and one lead open (the finish's undo, 3,973 more than its forward, just after a stretch in the scan's tail with at least 17 work qubits free at every sample). Four independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692, then 1,742 as first argued); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, each CSWAP as one gate, and a swap as a read only where it moves its operand, and the earlier claims were withdrawn on meetings PR #7.
+
+- 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks. Gemini’s follow-up expands it to 21 papers and identifies a smaller test of the P450 angle selector.
 
 - 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.
 

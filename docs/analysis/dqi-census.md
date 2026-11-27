@@ -201,8 +201,14 @@ then simulated 256 inputs at a time by `tools/dqi_temporaries.py`.
 - **Version 7** follows from the second re-review. It holds aside a
   never-used value's Toffolis whole, runs each CSWAP as one gate counted
   in both its qubits' lifetimes, and adds the open work lifetimes to the
-  bound (section 5). Where its numbers differ from earlier versions',
-  version 7's stand.
+  bound (section 5).
+- **Versions 8 to 12** follow from the third re-review, which found that a
+  swap was counted as a read of operands it does not move. Version 8 keeps
+  the Toffolis such a swap would drop; versions 9 to 12 show that a real
+  use reads every one of them later, and follow the values swaps move
+  (section 5). Version 11 counted some of those twice and is kept, marked,
+  in the evidence. Where numbers differ from earlier versions', version
+  12's stand.
 
 ## 4. Dividing down: the converter's core by level
 
@@ -284,7 +290,7 @@ Toffolis but could be measured out instead, at no Toffoli cost?
 Toffolis that act on it after its last use (the tool's docstring has the
 exact rules).
 
-**Corrected three times after independent review.**
+**Corrected four times after independent review.**
 - **Versions 1 and 2 reported at most 17** such Toffolis. That bound was
   not sound:
   - the tool only followed a qubit while it was nonzero on some sampled
@@ -313,7 +319,7 @@ exact rules).
     after a use.
   - And the bound depended on which qubit the three-gate CSWAP's Toffoli
     targeted: a circuit and its mirror image gave different bounds.
-- **Version 7 fixes both.**
+- **Version 7 fixed both and reported at most 1,742.**
   - In a lifetime not yet used, a Toffoli that leaves its target zero on
     every shot is held aside together with every Toffoli before it in
     that lifetime: they wrote a value that nothing read.
@@ -325,21 +331,76 @@ exact rules).
   - So a CSWAP's Toffoli can count twice. That only raises the bound.
   - The Toffolis after the last use in work lifetimes still open at the
     end are in the bound too. On the decoder there are none.
-  - The two re-reviews' probes are tests, each with its true count,
-    apart from three: P5, which the tool over-counts (9 against 6); P7, a
-    chain, outside the bound's scope (below); and N5, a touched count one
-    too high for an instant at a swap into a free qubit, which no claim
-    depends on.
+- **The third review found one more gap, in every version so far.** A
+  swap was counted as a read of both its operands. A swap reads an operand
+  only where it moves that operand's content. Where no shot shows it
+  moving any (the operand is zero wherever the swap fires), it reads
+  nothing, and the Toffolis since the operand's last use were dropped there
+  unread.
+- **Version 8 fixed it and reported at most 5,104, over the bar.** It keeps
+  those Toffolis in the bound, as "kept at a swap": 3,362 of them. Were no
+  swap ever a read, the bound would be 5,447.
+- **Versions 9 to 12 asked whether a real use reads the 3,362 later.**
+  - Version 9: every one is followed by a real use of its qubit before
+    its lifetime ends.
+  - Version 10: 2,994 sit at swaps whose control is zero on every shot.
+    The converter's source explains why (below).
+  - Versions 11 and 12 check the rest directly. For each kept Toffoli,
+    did the swap leave its qubit's content in place, nonzero, on a shot
+    where it did not fire? If so, and a real use then reads the qubit,
+    the Toffoli came before a use, like any Toffoli a later gate reads,
+    and measuring the qubit out cannot save it.
+  - They also follow the 343 Toffolis dropped at swaps that do move a
+    value. A swap only carries a value on; it does not compute with it. So
+    each moved value is followed, through later swaps, to its next real
+    use or to the end of every lifetime that may hold it.
+  - Version 11 counted some kept Toffolis twice when settling them, which
+    a check of its totals caught (4,957 settled against 3,362 kept). It is
+    kept, marked, in the evidence. Version 12 is the fixed run, and checks
+    its own totals.
+- The reviews' probes are tests, each with its true count, apart
+  from three: P5, which the tool over-counts (9 against 6); P7, a chain,
+  outside the bound's scope (below); and N5, a touched count one too high
+  for an instant at a swap into a free qubit, which no claim depends on.
 
-The 17, the 1,689 and the 1,692 are withdrawn; the numbers below replace
-them.
+The 17, the 1,689, the 1,692 and version 8's 5,104 as a final figure are
+withdrawn. Version 7's 1,742 returns as the tight bound below, now that the
+swaps are checked.
 
-**Result** (version 7, the whole emit; `evidence/runs/census2-v7.json`).
+**Why the swaps keep values: rare events.** Read from the converter's
+source (as text only), many of these swaps are controlled by zero-test
+flags, which are set about once in 4,096:
+- `middle` and `third` in `emit_wth_70b6`;
+- `h`, from `toggle_zero` in `transpose14`'s `local`, under which `rotate`
+  and `swap_low` are chains of CSWAPs.
+
+On 256 shots such a flag is most likely never set, so the swap is the
+identity and the value it would move is read later in place. When the flag
+is set, the swap moves the value on, to be read there. The rest are swaps that fire only where the value is zero, as when a
+shift moves zeros in.
+
+| Function | Kept at a swap | Swap never fired | Swap fired |
+|---|---:|---:|---:|
+| `emit_wth_70b6` | 1,116 | 1,116 | 0 |
+| `swap_low` | 558 | 494 | 64 |
+| `rotate` | 444 | 192 | 252 |
+| `Step.undo_source` | 327 | 300 | 27 |
+| `route` | 192 | 192 | 0 |
+| `emit_wfr_70b6` | 180 | 180 | 0 |
+| `Step.header` | 178 | 168 | 10 |
+| `Step.source` | 130 | 120 | 10 |
+| `exchange` | 120 | 120 | 0 |
+| `Step.local` | 81 | 76 | 5 |
+| `frame_d67b` | 36 | 36 | 0 |
+| **All, in the converter** | **3,362** | **2,994** | **368** |
+
+**Result** (version 12, the whole emit; `evidence/runs/census2-v12.json`).
 - All 256 inputs were kept on both input sets.
 - Every one of the published circuit's 353,337 CCX gates is accounted for:
   the decoder's 343,017, plus one for each of its 10,320 CSWAPs.
-- Every CSWAP's Toffoli sits in two lifetimes. So the rows below add up
-  to 363,657: the 353,337, with the 10,320 counted twice.
+- Every CSWAP's Toffoli sits in two lifetimes. So the lifetime rows below
+  add up to 363,657: the 353,337, with the 10,320 counted twice.
+- The lifetime rows are the same as version 7's.
 
 | Toffolis (lifetimes) | Drawn shots | Uniform, masks zero |
 |---|---:|---:|
@@ -351,13 +412,21 @@ them.
 | In no lifetime (unplaced) | 1,660 | 23,533 |
 | Hidden (held aside, then discarded by a use) | 2 | 2 |
 | **Acting after a qubit's last use** | **80** (18 qualifying, 48 before a measurement) | **73** (24 qualifying, 48 before a measurement) |
-| **The bound: after a last use, unplaced, hidden and open work** | **1,742** | **23,608** |
+| Kept at a swap that did not read its qubit | 3,362 | 3,394 |
+| **The bound: after a last use, unplaced, hidden, open work and kept at swaps** | **5,104** | **27,002** |
+| Of those kept, read later where the swap left them in place | 3,362 | 3,394 |
+| Dropped at swaps that moved a value, then read later / not read | 343 / 0 | 311 / 0 |
+| **The tight bound: less the kept Toffolis read later, plus the moved values not read** | **1,742** | **23,608** |
 
 **What the bound covers, and what it does not.**
 - **What it counts.** The Toffolis that act on a work qubit after its last
-  use, every Toffoli it could not place, every hidden one, and those after
-  the last use in work lifetimes still open at the end. That bounds what
-  measuring out a register instead of uncomputing it could save.
+  use, every Toffoli it could not place, every hidden one, those after
+  the last use in work lifetimes still open at the end, and every Toffoli
+  kept at a swap that did not read its qubit. That bounds what measuring
+  out a register instead of uncomputing it could save.
+- **The tight bound** leaves out the kept Toffolis that a real use read
+  later, where the swap had left them in place, and adds back every moved
+  value not shown to be read.
 - **One register at a time.** Measuring one register out can make
   Toffolis on its controls removable too (the re-review's probe P7). The
   count does not follow such chains.
@@ -371,10 +440,16 @@ them.
 
 **What it says.**
 - **On the verifier's inputs, at most 1,742 Toffolis a shot could go,**
-  under the 2,000 bar by 258. Of these, 80 act after a last use, 1,660
-  are unplaced, 2 are hidden, and the open work lifetimes add none. A
-  CSWAP's Toffoli may be among the 80 twice, so the true count can only be
-  lower.
+  under the 2,000 bar by 258. Of these, 80 act after a last use, 1,660 are
+  unplaced, 2 are hidden, and the open work lifetimes add none.
+  - The 3,362 kept at swaps are all read later, where the swap left them
+    in place, so they come before a use and are not in the tight bound.
+  - The 343 dropped at swaps that moved a value are all read later too.
+  - A CSWAP's Toffoli may be among the 80 twice, which only raises the
+    bound.
+- **The full bound is 5,104,** counting every kept Toffoli as if it could
+  go. It stands as the figure that needs no argument about swaps; the
+  tight bound needs the one above.
 - **The unplaced Toffolis are writes the tool could not follow.** By the
   tool's rules, each one writes to a qubit that has no lifetime after it,
   and is zero on every shot: a work qubit whose terms it had lost, or a
@@ -388,9 +463,9 @@ them.
   - 227 in calls beyond the 200 listed.
   - On uniform inputs with zero masks, 23,533 are unplaced, which is why
     the drawn shots matter.
-- **Two hidden Toffolis,** in two `toggle_zero` calls of the key equation's
-  forward. They are the class the second re-review found (an undo of a
-  value never used); version 6 missed them.
+- **Two hidden Toffolis,** both CCX, in two `toggle_zero` calls of the key
+  equation's forward. They are the class the second re-review found (an
+  undo of a value never used); version 6 missed them.
 - **48 Toffolis act between a lifetime's last use and its measurement.**
   Version 6 found none. The only change between the two that can put a
   Toffoli there is the one-gate CSWAP, so these are CSWAPs whose qubit is
@@ -404,16 +479,17 @@ them.
     products computed for one use and then measured away. Undoing them
     means computing the products again.
   - The evidence shows only the second half of that: the measured
-    products have no Toffoli after their last use.
+    products have no Toffolis after their last use.
 
-**Part 1's prediction, scored on version 7.**
+**Part 1's prediction, scored on version 12.**
 - **The prediction, written before any run:** the run would find less than
   2,000 Toffolis a shot in the key equation. We gave below one half to
   2,000 or more in the key equation and the converter together.
 - **The result:** on the verifier's inputs, the whole decoder has at most
-  1,742, counting every unplaced Toffoli. Both came out on the side we
-  predicted, but with a margin of 258, not the nearly 2,000 the withdrawn
-  17 suggested.
+  1,742 on the tight bound, counting every unplaced Toffoli. Both came out
+  on the side we predicted, but with a margin of 258, not the nearly 2,000
+  the withdrawn 17 suggested. On the full bound, 5,104, the second would
+  not have.
 
 ## 6. The scan's cell: at its floor for one CCZ, and already combined up
 
@@ -619,8 +695,9 @@ inside a lowered CSWAP. Work qubits in use, by part
     and 16 at the end of its main call.
   - 14 are in the finish's undo, which begins at 82,145,000.
   - Elsewhere in the decoder (from the key equation's start to the end of
-    its undo), at the same threshold of at least 15 free, no stretch spans
-    more than 350,000 instructions between its first and last samples.
+    its undo), at the search's threshold (at most 35 touched, so at least
+    15 free), no stretch spans more than 350,000 instructions between its
+    first and last samples.
 - **A value from before the scan cannot use that room.** It would have to
   be held through the scan, which is at 49 or 50 in 9.7% of its samples.
 - **The room lies mostly in the scan's tail, just before the finish's
@@ -647,7 +724,7 @@ there is no candidate:
 | Chunk or idea | Outcome | Why |
 |---|---|---|
 | The pair queries' order | closed | already at the most h = 0 queries any order allows (section 3) |
-| Temporaries a measurement could clear | closed on the verifier's inputs | at most 1,742 a shot, one register at a time: 80 after a last use, 1,660 unplaced, 2 hidden (section 5) |
+| Temporaries a measurement could clear | closed on the verifier's inputs | at most 1,742 a shot on the tight bound, one register at a time: 80 after a last use, 1,660 unplaced, 2 hidden. The full bound, 5,104, also counts 3,362 Toffolis kept at swaps, all of which a real use reads later (section 5) |
 | The scan's cell | closed for cells with one CCZ | at that floor, and already cached across points (section 6; an argument, not a proof) |
 | Fewer qubits by renaming | closed | on the verifier's inputs all 50 work qubits, and all 890, are nonzero at once (section 7) |
 | Idle qubits holding values | closed | the one stretch with at least 17 free holds no Toffolis at 394 of its 410 samples (the scan's tail and the undo's opening map), and each of the finish's 16 divisions runs at 49 or 50 work qubits; the undo costs 3,973 more than its forward because it divides in place what the forward multiplied in place (section 7a; `docs/analysis/dqi-finish.md`) |

@@ -22,9 +22,17 @@ embedded unchanged). Version 6 runs the tool after the re-review (undos
 whose terms do not cancel held aside, each CSWAP's Toffoli counted), and
 version 7 after the second re-review (a never-used value's Toffolis held
 aside whole, each CSWAP one gate counted in both its qubits' lifetimes, the
-open work lifetimes in the bound). Each run checks itself first: the lanes
-kept are those on which the syndromes came back and every other qubit was
-cleared.
+open work lifetimes in the bound), and version 8 after the third (a swap
+reads an operand only where it moves its content; the Toffolis a swap
+would discard without reading are kept in the bound); version 9 also
+splits those by what follows (a real use, or the end of the lifetime), and
+version 10 marks those whose swap never fired on any input simulated,
+and version 11 follows the values a swap moves, to see whether any is read,
+and marks the kept Toffolis whose qubit's content the swap left in place;
+version 12 settles each kept Toffoli once (version 11 counted some twice)
+and checks that it did.
+Each run checks itself first: the lanes kept are those on which the
+syndromes came back and every other qubit was cleared.
 
 The generator is not ours and is not copied into the repository; it runs
 here, on Kaggle, as the rules require.
@@ -83,11 +91,45 @@ counts the Toffolis that act on the qubit after its last use (a read as a
 control, a phase, or a skipped stretch). Their total over all lifetimes
 ("after_last_use_any"), plus the Toffolis placed in no lifetime
 ("unseen"), the hidden ones below, and those after the last use in work
-lifetimes still open at the end ("open_work_after_last_use"), is the
+lifetimes still open at the end ("open_work_after_last_use"), and those a
+swap would discard without reading them ("swap_kept", below), is the
 "bound" on what measuring out one
 register instead of uncomputing it could save. The count is one register
 at a time: measuring one out can make Toffolis on its controls removable
 too, which this does not follow.
+
+**Swaps as reads.** A swap reads an operand only where it moves the
+operand's content. When no kept lane shows it moving any (the operand is
+zero wherever the swap fires, as when a move into an empty register is
+undone), the use would still discard the Toffolis since the operand's last
+use, so they are kept in the bound as "swap_kept". Each is then followed
+either by a real use of the qubit before its lifetime ends
+("swap_kept_then_used": measuring the qubit out at that point would not
+have saved them by itself) or by the end of the lifetime
+("swap_kept_then_ended"); the rest are in lifetimes open at the end. Those
+kept at a swap whose control is zero on every kept lane are also counted
+as "swap_kept_unfired": a swap that never fired on the inputs simulated, as
+a rare predicate's swap does, may still read its operand on an input not
+simulated, so measuring the operand out there would not be exact. Where a lane shows
+content moving, the read is real; what it discards is reported as
+"swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
+bound if no swap ever counted as a read.
+
+**Moved values.** A real swap read only carries a value on; it does not
+compute with it. So each value a swap moves is followed, with the Toffolis
+the read discarded and any kept Toffolis still pending on its qubit,
+through later swaps to its next real use ("moved_then_used") or to the end
+of every lifetime that may hold it ("moved_then_ended"); the kept ones it
+carries are settled with it, as then used or then ended. "bound_tight"
+leaves out the kept Toffolis that a real use then read where the swap left
+their qubit's content in place, nonzero, on some kept lane where it did not
+fire ("swap_kept_visible_then_used"): they came before a use, as any
+Toffoli does that a later gate reads. "bound_tight_unfired_only" leaves out
+only those whose swap never fired on any kept lane, the identity on every
+input simulated. "bound_tight_with_moved_values" adds back every
+moved value not shown to be read (ended, or open at the end). A CSWAP's
+Toffoli counts in both its lifetimes, so these can count one Toffoli
+twice: over, never under.
 
 **Hidden Toffolis.** When an uncomputation's terms do not cancel and the
 qubit is zero on every lane, the lifetime does not end, and the qubit's
@@ -226,13 +268,22 @@ def load_shots(shots, regs, lanes):
     return q, bits
 
 
+
+# Kinds of Toffolis kept at a swap that did not read their qubit: whether the swap fired on
+# some kept lane, and whether the qubit's content stayed in place, nonzero, on a kept lane
+# where it did not fire.
+KINDS = ("unfired, seen", "unfired, unseen", "fired, seen", "fired, unseen")
+UNFIRED_SEEN, UNFIRED_UNSEEN, FIRED_SEEN, FIRED_UNSEEN = range(4)
+NO_PENDING = (0, 0, 0, 0)
+
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use", "before_use")
+                 "zero_after_use", "before_use", "swap_pending")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
         self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
+        self.swap_pending = NO_PENDING  # kept at swaps that did not read this qubit, by kind (KINDS), not yet followed by a real use
         self.watch, self.broken, self.imported = set(), None, False
 
 
@@ -257,10 +308,17 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     cond_stack = [full]
     cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
+    moved = []                 # [n, qubits still holding it, settled, kept Toffolis it carries, by kind]
+    moved_watch = {}           # qubit -> ids of moved values it may hold
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
-    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, held_then_finished=0, cswap_in_two=0)
+    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, hidden_kinds={}, held_then_finished=0,
+                  cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0,
+                  swap_kept_then_used=0, swap_kept_then_ended=0, swap_kept_unfired=0,
+                  swap_kept_unfired_calls={}, swap_kept_unfired_then_used=0,
+                  swap_kept_visible=0, swap_kept_visible_then_used=0,
+                  moved_then_used=0, moved_then_ended=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -299,7 +357,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     def value(ts, was, reset=False):
         """After a write to the qubits ts (was: their nonzero flags before): update
-        the counts, net, so a swap never shows a count it did not reach."""
+        the counts, net, so a swap never shows a value count it did not reach (the
+        touched count can be one too high for an instant, at a swap into a free qubit)."""
         d_value = d_all = 0
         for t in ts:
             now_nz = (q[t] & keep) != 0
@@ -334,17 +393,106 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if len(s) > TERM_CAP:
                 terms[t] = None
 
+    def kept_then_used(p):
+        unseen["swap_kept_then_used"] += sum(p)
+        unseen["swap_kept_unfired_then_used"] += p[UNFIRED_SEEN] + p[UNFIRED_UNSEEN]
+        unseen["swap_kept_visible_then_used"] += p[UNFIRED_SEEN] + p[FIRED_SEEN]
+
     def use(c):
         lf = life.get(c)
         if lf is not None:
             if lf.zero_after_use:
-                for k, n in lf.zero_after_use.items():
+                for (k, kind), n in lf.zero_after_use.items():
                     unseen["hidden"] += n
                     unseen["hidden_calls"][k] = unseen["hidden_calls"].get(k, 0) + n
+                    unseen["hidden_kinds"][kind] = unseen["hidden_kinds"].get(kind, 0) + n
                 lf.zero_after_use = {}
             lf.last_use = now
             lf.toff_after_use = 0
             lf.before_use = {}
+            if any(lf.swap_pending):
+                kept_then_used(lf.swap_pending)
+                lf.swap_pending = NO_PENDING
+        for tid in moved_watch.pop(c, ()):     # a value a swap moved is read again
+            tok = moved[tid]
+            if not tok[2]:
+                tok[2] = True
+                unseen["moved_then_used"] += tok[0]
+                kept_then_used(tok[3])
+
+    def swap_read(z, moved, call, fired=None):
+        """A swap reads z only where it moves z's content. If no kept lane shows it
+        moving any (z is zero wherever it fires), the Toffolis since z's last use,
+        less those held aside, are kept in the bound as "swap_kept" before the use
+        resets them; otherwise the use is real, and what it discards is counted in
+        "swap_reads_discarded" (not in the bound). A real swap read moves the value on,
+        so it settles nothing kept earlier: it returns (discarded, kept still pending)
+        for the moved value to carry."""
+        lf = life.get(z)
+        kept = 0
+        discarded = 0
+        unfired = fired is not None and not (fired & keep)
+        # the operand's content stays in place, nonzero, on some kept lane where the swap does not fire
+        visible = (q[z] & keep & ~(fired if fired is not None else 0)) != 0
+        kind = (UNFIRED_SEEN if visible else UNFIRED_UNSEEN) if unfired else (FIRED_SEEN if visible else FIRED_UNSEEN)
+        if lf is not None:
+            n = lf.toff_after_use - sum(lf.zero_after_use.values())
+            if n and not (moved & keep):
+                kept = n
+                unseen["swap_kept"] += n
+                unseen["swap_kept_calls"][call] = unseen["swap_kept_calls"].get(call, 0) + n
+                if fired is not None and not (fired & keep):
+                    # the swap's control is zero on every kept lane: a rare-event swap, never seen firing
+                    unseen["swap_kept_unfired"] += n
+                    unseen["swap_kept_unfired_calls"][call] = unseen["swap_kept_unfired_calls"].get(call, 0) + n
+                if visible:
+                    unseen["swap_kept_visible"] += n
+            elif n:
+                unseen["swap_reads_discarded"] += n
+                discarded = n
+        carried = NO_PENDING                # kept Toffolis handed on to the value this swap moves
+        watching = moved_watch.pop(z, None)     # a swap only carries a moved value on; it is not a read of it
+        if lf is not None and not (moved & keep):
+            pending = lf.swap_pending       # a swap that does not read z leaves earlier ones pending
+            lf.swap_pending = NO_PENDING
+            use(z)
+            lf.swap_pending = tuple(n + (kept if i == kind else 0) for i, n in enumerate(pending))
+        else:
+            if lf is not None:              # the kept Toffolis go on with the moved value
+                carried = lf.swap_pending
+                lf.swap_pending = NO_PENDING
+            use(z)
+        if watching:
+            moved_watch[z] = watching
+        return discarded, carried
+
+    def watch_moved(reads, qubits):
+        """A real swap read discarded n Toffolis of a value it moved: follow that value on
+        the swap's two qubits, and on through later swaps; it is "moved_then_ended" if
+        every qubit that may hold it ends before any is read again (a swap is not a read
+        of it). It carries the kept Toffolis still pending on the qubits read, which are
+        settled with it: "swap_kept_then_used" or "swap_kept_then_ended"."""
+        n = sum(r[0] for r in reads)
+        pend = tuple(sum(r[1][i] for r in reads) for i in range(len(KINDS)))
+        held = {z for z in qubits if z in life}
+        carried = set().union(*(moved_watch.get(z, set()) for z in qubits))
+        for tid in carried:                 # values moved earlier may now sit on either qubit
+            tok = moved[tid]
+            if not tok[2]:
+                tok[1] |= held
+        for z in held:
+            if carried:
+                moved_watch.setdefault(z, set()).update(carried)
+        if not n and not any(pend):
+            return
+        if not held:
+            unseen["moved_then_ended"] += n
+            unseen["swap_kept_then_ended"] += sum(pend)
+            return
+        tid = len(moved)
+        moved.append([n, held, False, pend])
+        for z in held:
+            moved_watch.setdefault(z, set()).add(tid)
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -375,7 +523,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             lf.toff += 1
             lf.toff_after_use += 1
             if lf.last_use is None:
-                lf.before_use[call] = lf.before_use.get(call, 0) + 1
+                lf.before_use[(call, kind)] = lf.before_use.get((call, kind), 0) + 1
         for c in controls:
             lf.watch.add(c)
             watchers.setdefault(c, set()).add(t)
@@ -388,7 +536,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                     lf.zero_after_use[k] = lf.zero_after_use.get(k, 0) + n
                 lf.before_use = {}
             else:
-                lf.zero_after_use[call] = lf.zero_after_use.get(call, 0) + 1   # may be an undo the terms missed
+                lf.zero_after_use[(call, kind)] = lf.zero_after_use.get((call, kind), 0) + 1   # may be an undo the terms missed
         if kind in ("HMR", "R"):
             finish(t, lf, kind, call)
         elif exact_clear:
@@ -412,9 +560,24 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             life[new] = lf
             for c in lf.watch:
                 watchers.setdefault(c, set()).add(new)
+        mx, my = moved_watch.pop(x, set()), moved_watch.pop(y, set())
+        for ids, old, new in ((mx, x, y), (my, y, x)):
+            if ids:
+                moved_watch[new] = ids
+                for tid in ids:
+                    moved[tid][1].discard(old)
+                    moved[tid][1].add(new)
 
     def finish(t, lf, how, call):
         unseen["held_then_finished"] += sum(lf.zero_after_use.values())
+        unseen["swap_kept_then_ended"] += sum(lf.swap_pending)
+        for tid in moved_watch.pop(t, ()):     # a moved value's qubit ends without reading it
+            tok = moved[tid]
+            tok[1].discard(t)
+            if not tok[1] and not tok[2]:
+                tok[2] = True
+                unseen["moved_then_ended"] += tok[0]
+                unseen["swap_kept_then_ended"] += sum(tok[3])
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)
@@ -510,13 +673,15 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
-                use(x); use(y)
+                rx = swap_read(x, m & q[y], call, m); ry = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
+                watch_moved((rx, ry), (x, y))
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
-            use(c); use(x); use(y)
+            use(c)
+            rx = swap_read(x, m & q[c] & q[x], call, m & q[c]); ry = swap_read(y, m & q[c] & q[y], call, m & q[c])
             written(x); written(y)
             was = (nz[x], nz[y])
             d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
@@ -535,6 +700,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif not any(placed):
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
+            watch_moved((rx, ry), (x, y))
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)
@@ -629,7 +795,7 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
                       shots=shots, regs=regs)
     unseen = dict(second["unseen"])
-    for key in ("calls", "hidden_calls"):
+    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls"):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]
@@ -643,7 +809,23 @@ def main(argv):
                peak=second["peak"], samples=second["samples"], **summarize(rows, calls))
     out["open_work_after_last_use"] = second["open_work_after_last_use"]
     out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
-                    + second["open_work_after_last_use"])
+                    + second["open_work_after_last_use"] + unseen["swap_kept"])
+    out["bound_if_swaps_never_read"] = out["bound"] + unseen["swap_reads_discarded"]
+    # The kept Toffolis whose swap never fired and whose qubit is read again afterwards are
+    # needed on every input simulated: the swap was the identity there, and the read sees them.
+    out["bound_tight_unfired_only"] = out["bound"] - unseen["swap_kept_unfired_then_used"]
+    # More generally: kept Toffolis whose qubit's content the swap left in place, nonzero, on some
+    # kept lane where it did not fire, and which a real use then read.
+    out["bound_tight"] = out["bound"] - unseen["swap_kept_visible_then_used"]
+    moved_open = unseen["swap_reads_discarded"] - unseen["moved_then_used"] - unseen["moved_then_ended"]
+    out["moved_open_at_end"] = moved_open
+    out["bound_tight_with_moved_values"] = out["bound_tight"] + unseen["moved_then_ended"] + moved_open
+    # Each kept Toffoli is settled at most once, and each moved value at most once.
+    out["self_check"] = dict(
+        kept_settled_at_most_once=unseen["swap_kept_then_used"] + unseen["swap_kept_then_ended"] <= unseen["swap_kept"],
+        unfired_within_kept=unseen["swap_kept_unfired_then_used"] <= unseen["swap_kept_unfired"],
+        visible_within_kept=unseen["swap_kept_visible_then_used"] <= unseen["swap_kept_visible"],
+        moved_settled_at_most_once=moved_open >= 0)
     json.dump(out, sys.stdout, indent=1)
     print()
 

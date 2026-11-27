@@ -36,9 +36,10 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   and #81, each waiting on its independent review). What remains needs a
   new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
   GF(2²⁴) division was asked on 11-25 and closed by packet 045 with no
-  saving; the finish only adds how often it runs (41 times a shot). The use of the 11-30 and 12-01 slots (option A, an
-  independent check of the closures, or option B, a design question) is
-  with Codex on meetings PR #7.
+  saving; the finish only adds how often it runs (41 times a shot). The
+  use of the 11-30 and 12-01 slots (option A, an independent check of the
+  closures, or option B, a design question) is with Codex on meetings PR
+  #7.
 
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
   Its best circuit used 708 Toffolis. The earlier five-product method used
@@ -557,7 +558,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
-- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 7): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,742 Toffolis a shot on drawn shots, one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and a fifth, idle qubits, closed by dividing the finish's undo down (`docs/analysis/dqi-finish.md`; Kaggle "Involute dqi finish read", versions 1 and 2): the one stretch with room holds no Toffolis and each of the 16 divisions runs at the peak; the undo costs 3,973 more than its forward because it divides in place, by values no inverse can serve together. Avenue 1 has no candidate. Three independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, and each CSWAP as one gate, and the earlier claims were withdrawn on meetings PR #7.
+- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 12): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; four ideas closed with their reasons (the pair queries' order, by a proof; temporaries a measurement could clear, at most 1,742 Toffolis a shot on drawn shots on the tight bound (5,104 on the full bound, whose other 3,362 a real use reads later), one register at a time; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once) and a fifth, idle qubits, closed by dividing the finish's undo down (`docs/analysis/dqi-finish.md`; Kaggle "Involute dqi finish read", versions 1 and 2): the one stretch with room holds no Toffolis and each of the 16 divisions runs at the peak; the undo costs 3,973 more than its forward because it divides in place, by values no inverse can serve together. Avenue 1 has no candidate. Four independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692, then 1,742 as first argued); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, each CSWAP as one gate, and a swap as a read only where it moves its operand, and the earlier claims were withdrawn on meetings PR #7.
 
 - 2026-11-25: daily watch (`docs/watch/2026-11-25.md`): top 34.34445; best public notebook 33.25229, a merge with a new `dqi` decoder of untraced origin; free (zero-amplitude) words shorten the loaders to 3,310 a pass; the board's `dqi` draw follows the file's hash; no new ruling.
 

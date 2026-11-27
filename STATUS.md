@@ -241,20 +241,6 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   the "no names" rule keeps covering private people, competition
   participants and their handles. Until the founder answers, the course
   cites readings by title and link only.
-- **For the founder: the founder's email address in the history.**
-  37 commits on `main` carry the founder's personal email as their
-  author: the first commit, and the merges and squash merges made
-  through GitHub on the founder's account. The founder's decision of
-  2026-11-23 covered the first commit only. Recommendation: switch on GitHub's setting that
-  keeps the founder's email address private now, so that later merges
-  carry GitHub's no-reply address; and before the repository is
-  published, decide whether to rewrite those commits (that rewrites the
-  history of `main`, which only the founder can approve) or to accept
-  them. The same goes for closed pull requests: their commits stay
-  viewable once the repository is public. #37 was closed unmerged and
-  replaced by a clean single commit because its first commit published
-  the original hashes the evidence index now withholds.
-
 - **Open: the Apache 2.0 NOTICE and a Kaggle submission.** A submission
   carries only the circuit files; whether the licence asks for its
   NOTICE to travel with them is not settled. To settle before the final
@@ -269,6 +255,13 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-27, founder, on names and the email address: "Username is fine.
+  First name is fine. Last name will be fine soon. Going public end
+  anonymity." Then: "my email address is the publicly available way to
+  contact me. I want my email address to be found." So the commits that
+  carry the founder's email stay as they are, with no rewrite of `main`;
+  this settles the open question of the same name. Recorded in
+  `AGENTS.md` ("Personal data").
 - 2026-11-25, founder, on the budget: "the auto-renew somehow reactivated" ChatGPT's
   most expensive plan, which includes Codex; "Since the month is already paid for, we
   might as well get the most of it. It does change the ChatGPT cost to $200/month, which

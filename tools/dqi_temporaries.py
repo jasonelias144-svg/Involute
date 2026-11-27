@@ -49,11 +49,21 @@ counts the Toffolis that act on the qubit after its last use (a read as a
 control, a phase, or a skipped stretch). Their total over all lifetimes
 ("after_last_use_any"), plus the Toffolis placed in no lifetime
 ("unseen"), the hidden ones below, and those after the last use in work
-lifetimes still open at the end ("open_work_after_last_use"), is the
+lifetimes still open at the end ("open_work_after_last_use"), and those a
+swap would discard without reading them ("swap_kept", below), is the
 "bound" on what measuring out one
 register instead of uncomputing it could save. The count is one register
 at a time: measuring one out can make Toffolis on its controls removable
 too, which this does not follow.
+
+**Swaps as reads.** A swap reads an operand only where it moves the
+operand's content. When no kept lane shows it moving any (the operand is
+zero wherever the swap fires, as when a move into an empty register is
+undone), the use would still discard the Toffolis since the operand's last
+use, so they are kept in the bound as "swap_kept". Where a lane shows
+content moving, the read is real; what it discards is reported as
+"swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
+bound if no swap ever counted as a read.
 
 **Hidden Toffolis.** When an uncomputation's terms do not cancel and the
 qubit is zero on every lane, the lifetime does not end, and the qubit's
@@ -226,7 +236,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
-    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, held_then_finished=0, cswap_in_two=0)
+    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, hidden_kinds={}, held_then_finished=0,
+                  cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -265,7 +276,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     def value(ts, was, reset=False):
         """After a write to the qubits ts (was: their nonzero flags before): update
-        the counts, net, so a swap never shows a count it did not reach."""
+        the counts, net, so a swap never shows a value count it did not reach (the
+        touched count can be one too high for an instant, at a swap into a free qubit)."""
         d_value = d_all = 0
         for t in ts:
             now_nz = (q[t] & keep) != 0
@@ -304,13 +316,30 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         lf = life.get(c)
         if lf is not None:
             if lf.zero_after_use:
-                for k, n in lf.zero_after_use.items():
+                for (k, kind), n in lf.zero_after_use.items():
                     unseen["hidden"] += n
                     unseen["hidden_calls"][k] = unseen["hidden_calls"].get(k, 0) + n
+                    unseen["hidden_kinds"][kind] = unseen["hidden_kinds"].get(kind, 0) + n
                 lf.zero_after_use = {}
             lf.last_use = now
             lf.toff_after_use = 0
             lf.before_use = {}
+
+    def swap_read(z, moved, call):
+        """A swap reads z only where it moves z's content. If no kept lane shows it
+        moving any (z is zero wherever it fires), the Toffolis since z's last use,
+        less those held aside, are kept in the bound as "swap_kept" before the use
+        resets them; otherwise the use is real, and what it discards is counted in
+        "swap_reads_discarded" (not in the bound)."""
+        lf = life.get(z)
+        if lf is not None:
+            n = lf.toff_after_use - sum(lf.zero_after_use.values())
+            if n and not (moved & keep):
+                unseen["swap_kept"] += n
+                unseen["swap_kept_calls"][call] = unseen["swap_kept_calls"].get(call, 0) + n
+            elif n:
+                unseen["swap_reads_discarded"] += n
+        use(z)
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -341,7 +370,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             lf.toff += 1
             lf.toff_after_use += 1
             if lf.last_use is None:
-                lf.before_use[call] = lf.before_use.get(call, 0) + 1
+                lf.before_use[(call, kind)] = lf.before_use.get((call, kind), 0) + 1
         for c in controls:
             lf.watch.add(c)
             watchers.setdefault(c, set()).add(t)
@@ -354,7 +383,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                     lf.zero_after_use[k] = lf.zero_after_use.get(k, 0) + n
                 lf.before_use = {}
             else:
-                lf.zero_after_use[call] = lf.zero_after_use.get(call, 0) + 1   # may be an undo the terms missed
+                lf.zero_after_use[(call, kind)] = lf.zero_after_use.get((call, kind), 0) + 1   # may be an undo the terms missed
         if kind in ("HMR", "R"):
             finish(t, lf, kind, call)
         elif exact_clear:
@@ -476,13 +505,13 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
-                use(x); use(y)
+                swap_read(x, m & q[y], call); swap_read(y, m & q[x], call)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
-            use(c); use(x); use(y)
+            use(c); swap_read(x, m & q[c] & q[x], call); swap_read(y, m & q[c] & q[y], call)
             written(x); written(y)
             was = (nz[x], nz[y])
             d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
@@ -595,7 +624,7 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
                       shots=shots, regs=regs)
     unseen = dict(second["unseen"])
-    for key in ("calls", "hidden_calls"):
+    for key in ("calls", "hidden_calls", "swap_kept_calls"):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]
@@ -609,7 +638,8 @@ def main(argv):
                peak=second["peak"], samples=second["samples"], **summarize(rows, calls))
     out["open_work_after_last_use"] = second["open_work_after_last_use"]
     out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
-                    + second["open_work_after_last_use"])
+                    + second["open_work_after_last_use"] + unseen["swap_kept"])
+    out["bound_if_swaps_never_read"] = out["bound"] + unseen["swap_reads_discarded"]
     json.dump(out, sys.stdout, indent=1)
     print()
 

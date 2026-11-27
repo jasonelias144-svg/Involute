@@ -61,8 +61,8 @@ def test_a_controlled_swap_is_one_gate_counted_in_both_lifetimes(tmp_path):
 
 
 def bound(tmp_path, body, ns=8, nq=40, unseen=None):
-    """(after_last_use_any, unplaced, hidden, open_work_after_last_use), on 64 lanes, with
-    inputs q0..q(ns-1). Their sum is the tool's bound."""
+    """(after_last_use_any, unplaced, hidden, open_work_after_last_use, swap_kept), on 64
+    lanes, with inputs q0..q(ns-1). Their sum is the tool's bound."""
     old = T.SYNDROME_QUBITS, T.NQ
     T.SYNDROME_QUBITS, T.NQ = ns, nq
     try:
@@ -76,7 +76,7 @@ def bound(tmp_path, body, ns=8, nq=40, unseen=None):
         if unseen is not None:
             unseen.update(u)
         return (T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"],
-                second["open_work_after_last_use"])
+                second["open_work_after_last_use"], u["swap_kept"])
     finally:
         T.SYNDROME_QUBITS, T.NQ = old
 
@@ -90,12 +90,12 @@ REUSE = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CCX q1 q3 q13", "CZ q13
 
 def test_undo_after_a_control_swapped_out_and_back_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "SWAP q5 q6", "SWAP q5 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2, 0)       # true count 9
+    assert bound(tmp_path, body) == (7, 0, 2, 0, 0)    # true count 9
 
 
 def test_undo_after_a_control_restored_by_two_cx_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "CX q0 q5", "CX q0 q5", "CX q0 q6", "CX q0 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2, 0)       # true count 9
+    assert bound(tmp_path, body) == (7, 0, 2, 0, 0)    # true count 9
 
 
 def test_undo_from_a_moved_control_is_counted(tmp_path):
@@ -112,7 +112,7 @@ def test_undo_under_a_condition_inverted_twice_is_counted(tmp_path):
 
 def test_no_hidden_toffolis_when_the_undo_cancels(tmp_path):
     body = LADDER + ["CZ q14 q7"] + LADDER[::-1] + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"]
-    assert bound(tmp_path, body) == (8, 0, 0, 0)
+    assert bound(tmp_path, body) == (8, 0, 0, 0, 0)
 
 
 def test_an_undo_cswap_on_dead_temporaries_is_counted(tmp_path):
@@ -128,8 +128,8 @@ N1_TAIL = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CZ q11 q7"] + LADDER[
 def test_a_never_used_value_undone_after_a_control_swapped_out_and_back_is_counted(tmp_path):
     # Its compute and undo (2), the reuse's undo (1), the ladder's undo (4): true count 7.
     assert sum(bound(tmp_path, N1_HEAD + ["CCX q11 q5 q12"] + N1_TAIL)) == 7     # the undo cancels
-    assert bound(tmp_path, N1_HEAD + ["SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0)
-    assert bound(tmp_path, N1_HEAD + ["CX q0 q5", "CX q0 q5", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0)
+    assert bound(tmp_path, N1_HEAD + ["SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0, 0)
+    assert bound(tmp_path, N1_HEAD + ["CX q0 q5", "CX q0 q5", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0, 0)
 
 
 def test_a_never_used_value_then_another_zero_lane_value_is_counted(tmp_path):
@@ -141,14 +141,14 @@ def test_a_stale_undo_then_a_fresh_unused_value_is_counted(tmp_path):
     body = LADDER[:4] + ["CCX q11 q5 q12", "CZ q12 q7", "SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12",
                          "CCX q0 q3 q12", "CCX q0 q3 q12", "CZ q11 q7"] + LADDER[:4][::-1]
     u = {}
-    assert bound(tmp_path, body, unseen=u) == (7, 0, 0, 0)     # true count 7
+    assert bound(tmp_path, body, unseen=u) == (7, 0, 0, 0, 0)  # true count 7
     assert u["held_then_finished"] == 1                       # held aside, then counted at the clear
 
 
 def test_a_stale_undo_at_the_end_is_counted_in_the_open_lifetime(tmp_path):
     body = LADDER[:4] + ["CCX q11 q5 q12", "CZ q12 q7", "SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12",
                          "CZ q11 q7"] + LADDER[:4][::-1]
-    assert bound(tmp_path, body) == (4, 0, 0, 1)               # true count 5
+    assert bound(tmp_path, body) == (4, 0, 0, 1, 0)            # true count 5
 
 
 MOVE = ["CCX q0 q1 q8", "CSWAP q2 q8 q9", "CZ q8 q3", "CZ q9 q3", "CSWAP q2 q8 q9"]
@@ -177,6 +177,37 @@ def test_two_moves_needing_opposite_lowerings_are_both_counted(tmp_path):
     u = {}
     assert sum(bound(tmp_path, MOVE + ["CCX q0 q1 q8"] + other, unseen=u)) == 6
     assert u["cswap_in_two"] == 4
+
+
+# The third re-review's probes (Involute #77 at 3e0b2c0): a swap counted as a read of
+# an operand it does not move discarded the Toffolis that uncompute that operand.
+B3 = ["CCX q3 q4 q8", "CCX q5 q6 q8", "CCX q3 q5 q8"]
+
+
+def test_an_undo_before_a_swap_that_does_not_move_it_is_kept(tmp_path):
+    # x = a; CSWAP c x y; B on x; use x, y; B undone; CSWAP back; x = a undone. Before the
+    # second CSWAP x is zero wherever c = 1, so the CSWAP does not read it: measuring x
+    # out saves B's undo (3), and y too saves the CSWAP (true count 4).
+    body = ["CX q0 q8", "CSWAP q2 q8 q9"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1] + ["CSWAP q2 q8 q9", "CX q0 q8"]
+    assert bound(tmp_path, body) == (2, 0, 0, 0, 3)              # 5 >= 4; the 3e0b2c0 tool gave 2
+    b5 = B3 + ["CCX q4 q6 q8", "CCX q3 q6 q8"]
+    body5 = ["CX q0 q8", "CSWAP q2 q8 q9"] + b5 + ["CZ q8 q7", "CZ q9 q7"] + b5[::-1] + ["CSWAP q2 q8 q9", "CX q0 q8"]
+    assert sum(bound(tmp_path, body5)) == 7                       # true count 6
+    assert sum(bound(tmp_path, ["CX q0 q8"] + B3 + ["CZ q8 q7"] + B3[::-1] + ["CX q0 q8"])) == 3   # no swap: 3
+
+
+def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
+    body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
+            + ["SWAP q8 q9 if b0", "CX q0 q8"])
+    assert bound(tmp_path, body) == (0, 0, 0, 0, 3)              # true count 3
+
+
+def test_a_cswaps_own_toffoli_can_be_hidden_and_is_labelled(tmp_path):
+    ladder = LADDER[:5]
+    body = ladder + ["CZ q12 q7", "CSWAP q2 q12 q20", "CZ q12 q7", "CSWAP q2 q12 q20", "CZ q12 q7"] + ladder[::-1]
+    u = {}
+    bound(tmp_path, body, unseen=u)
+    assert u["hidden"] == 2 and u["hidden_kinds"] == {"CSWAP": 2}
 
 
 def test_an_undo_cswap_between_two_copies_is_counted(tmp_path):

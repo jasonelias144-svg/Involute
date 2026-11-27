@@ -619,8 +619,9 @@ inside a lowered CSWAP. Work qubits in use, by part
     and 16 at the end of its main call.
   - 14 are in the finish's undo, which begins at 82,145,000.
   - Elsewhere in the decoder (from the key equation's start to the end of
-    its undo), at the same threshold of at least 15 free, no stretch spans
-    more than 350,000 instructions between its first and last samples.
+    its undo), at the search's threshold (at most 35 touched, so at least
+    15 free), no stretch spans more than 350,000 instructions between its
+    first and last samples.
 - **A value from before the scan cannot use that room.** It would have to
   be held through the scan, which is at 49 or 50 in 9.7% of its samples.
 - **The room lies mostly in the scan's tail, just before the finish's

@@ -30,6 +30,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- 2026-11-27, Codex: four private circuit workshop editions launched. Three search executable inverse-square-root phase edits; the fourth searches decoder multiplication gadgets. The [handoff for Claude](docs/briefs/2026-11-27-circuit-worlds.md) links the notebooks, numbered run receipts, collector, earlier work and next checks. The opening measurements are sampled or gadget-level. Final scores await the verifiers.
+
+
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
   Its best circuit used 708 Toffolis. The earlier five-product method used
   699, and the portfolio uses 263. Keep the portfolio loader.

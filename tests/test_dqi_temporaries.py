@@ -272,6 +272,20 @@ def test_kept_toffolis_go_on_with_a_value_a_later_swap_moves(tmp_path):
     assert u["swap_kept_unfired_then_used"] >= 1 and u["moved_then_used"] >= 1
 
 
+def test_a_swap_that_fires_only_where_the_value_is_zero_leaves_it_in_place(tmp_path):
+    # q15 = NOT q0, so the CSWAP fires only where v = q0 AND q1 is zero: it never moves v,
+    # but it fires. v stays in place, nonzero, where it does not fire, and CZ then reads it.
+    # The compute is kept at the swap (fired, seen), then used: the tight bound leaves it
+    # out, the unfired-only one does not. The undo after the read stays in the bound.
+    body = ["CX q0 q15", "X q15", "CCX q0 q1 q12", "CSWAP q15 q12 q13", "CZ q12 q7",
+            "CCX q0 q1 q12", "X q15", "CX q0 q15"]
+    u = {}
+    parts = bound(tmp_path, body, unseen=u)
+    assert parts[4] == 1 and parts[0] >= 1
+    assert (u["swap_kept_unfired"], u["swap_kept_visible"], u["swap_kept_visible_then_used"]) == (0, 1, 1)
+    assert u["swap_kept_unfired_then_used"] == 0
+
+
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
     body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
             + ["SWAP q8 q9 if b0", "CX q0 q8"])

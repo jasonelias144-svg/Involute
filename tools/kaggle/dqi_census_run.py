@@ -24,9 +24,10 @@ version 7 after the second re-review (a never-used value's Toffolis held
 aside whole, each CSWAP one gate counted in both its qubits' lifetimes, the
 open work lifetimes in the bound), and version 8 after the third (a swap
 reads an operand only where it moves its content; the Toffolis a swap
-would discard without reading are kept in the bound). Each run checks
-itself first: the lanes kept are those on which the syndromes came back
-and every other qubit was cleared.
+would discard without reading are kept in the bound); version 9 also
+splits those by what follows (a real use, or the end of the lifetime).
+Each run checks itself first: the lanes kept are those on which the
+syndromes came back and every other qubit was cleared.
 
 The generator is not ours and is not copied into the repository; it runs
 here, on Kaggle, as the rules require.
@@ -96,7 +97,11 @@ too, which this does not follow.
 operand's content. When no kept lane shows it moving any (the operand is
 zero wherever the swap fires, as when a move into an empty register is
 undone), the use would still discard the Toffolis since the operand's last
-use, so they are kept in the bound as "swap_kept". Where a lane shows
+use, so they are kept in the bound as "swap_kept". Each is then followed
+either by a real use of the qubit before its lifetime ends
+("swap_kept_then_used": measuring the qubit out at that point would not
+have saved them by itself) or by the end of the lifetime
+("swap_kept_then_ended"); the rest are in lifetimes open at the end. Where a lane shows
 content moving, the read is real; what it discards is reported as
 "swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
 bound if no swap ever counted as a read.
@@ -240,11 +245,12 @@ def load_shots(shots, regs, lanes):
 
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use", "before_use")
+                 "zero_after_use", "before_use", "swap_pending")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
         self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
+        self.swap_pending = 0       # kept at a swap that did not read this qubit, not yet followed by a real use
         self.watch, self.broken, self.imported = set(), None, False
 
 
@@ -273,7 +279,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     now = 0
     ended = report
     unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, hidden_kinds={}, held_then_finished=0,
-                  cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0)
+                  cswap_in_two=0, swap_kept=0, swap_kept_calls={}, swap_reads_discarded=0,
+                  swap_kept_then_used=0, swap_kept_then_ended=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -360,6 +367,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             lf.last_use = now
             lf.toff_after_use = 0
             lf.before_use = {}
+            if lf.swap_pending:
+                unseen["swap_kept_then_used"] += lf.swap_pending
+                lf.swap_pending = 0
 
     def swap_read(z, moved, call):
         """A swap reads z only where it moves z's content. If no kept lane shows it
@@ -368,14 +378,22 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         resets them; otherwise the use is real, and what it discards is counted in
         "swap_reads_discarded" (not in the bound)."""
         lf = life.get(z)
+        kept = 0
         if lf is not None:
             n = lf.toff_after_use - sum(lf.zero_after_use.values())
             if n and not (moved & keep):
+                kept = n
                 unseen["swap_kept"] += n
                 unseen["swap_kept_calls"][call] = unseen["swap_kept_calls"].get(call, 0) + n
             elif n:
                 unseen["swap_reads_discarded"] += n
-        use(z)
+        if lf is not None and not (moved & keep):
+            pending = lf.swap_pending       # a swap that does not read z leaves earlier ones pending
+            lf.swap_pending = 0
+            use(z)
+            lf.swap_pending = pending + kept
+        else:
+            use(z)
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -446,6 +464,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     def finish(t, lf, how, call):
         unseen["held_then_finished"] += sum(lf.zero_after_use.values())
+        unseen["swap_kept_then_ended"] += lf.swap_pending
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)

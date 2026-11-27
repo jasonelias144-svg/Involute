@@ -196,6 +196,19 @@ def test_an_undo_before_a_swap_that_does_not_move_it_is_kept(tmp_path):
     assert sum(bound(tmp_path, ["CX q0 q8"] + B3 + ["CZ q8 q7"] + B3[::-1] + ["CX q0 q8"])) == 3   # no swap: 3
 
 
+def test_a_kept_undo_is_split_by_what_follows_the_swap(tmp_path):
+    u = {}
+    body = ["CX q0 q8", "CSWAP q2 q8 q9"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1] + ["CSWAP q2 q8 q9", "CX q0 q8"]
+    bound(tmp_path, body, unseen=u)
+    assert (u["swap_kept_then_used"], u["swap_kept_then_ended"]) == (0, 3)     # the lifetime ends: savable
+    # The same undo, but x is read again after the swap: the kept Toffoli is followed by a real use.
+    u = {}
+    body = ["CX q0 q8", "CSWAP q2 q8 q9", "CCX q3 q4 q8", "CZ q8 q7", "CCX q3 q4 q8", "CSWAP q2 q8 q9",
+            "CZ q8 q7", "CX q0 q8"]
+    assert bound(tmp_path, body, unseen=u)[4] == 1
+    assert (u["swap_kept_then_used"], u["swap_kept_then_ended"]) == (1, 0)
+
+
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):
     body = (["HMR q20 b0", "CX q0 q8", "SWAP q8 q9 if b0"] + B3 + ["CZ q8 q7", "CZ q9 q7"] + B3[::-1]
             + ["SWAP q8 q9 if b0", "CX q0 q8"])

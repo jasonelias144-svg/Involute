@@ -33,7 +33,9 @@ version 12 settles each kept Toffoli once (version 11 counted some twice)
 and checks that it did.
 Version 13 follows the fourth re-review: a read counts only where it is
 active on a lane where the content it would read sits, and the self-checks
-are equalities, with what is open at the end counted directly.
+are equalities, with what is open at the end counted directly. Version 14 adds
+a diagnostic: the drawn shots once more with a lifetime's own lanes left whole
+at a swap that fires (not a bound), and why each skipped read was skipped.
 Each run checks itself first: the lanes kept are those on which the
 syndromes came back and every other qubit was cleared.
 
@@ -209,6 +211,7 @@ cleared; the second keeps only those lanes. With SHOTS, LANES is the number
 of shots used.
 """
 import json
+import os
 import random
 import sys
 
@@ -299,6 +302,10 @@ KINDS = ("unfired, seen", "unfired, unseen", "fired, seen", "fired, unseen")
 UNFIRED_SEEN, UNFIRED_UNSEEN, FIRED_SEEN, FIRED_UNSEEN = range(4)
 NO_PENDING = (0, 0, 0, 0)
 
+# A diagnostic switch (version 14): DQI_OWN_LANES=0 leaves a lifetime's own lanes whole at a
+# swap that fires, to measure how much of the count that rule adds. Not a bound when off.
+OWN_LANES = os.environ.get("DQI_OWN_LANES", "1") != "0"
+
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
                  "zero_after_use", "before_use", "swap_pending", "own")
@@ -344,6 +351,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                   swap_kept_visible=0, swap_kept_visible_then_used=0,
                   swap_kept_by_kind=[0] * len(KINDS), swap_kept_used_by_kind=[0] * len(KINDS),
                   swap_kept_ended_by_kind=[0] * len(KINDS),
+                  reads_skipped_lost_lanes=0, reads_skipped_sees_zero=0,
+                  reads_skipped_lost_lanes_calls={}, reads_skipped_sees_zero_calls={},
                   moved_then_used=0, moved_then_ended=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
@@ -438,7 +447,11 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         lf = life.get(c)
         act = keep if active is None else (active & keep)
         if lf is not None and not force and (q[c] & keep) and not (act & q[c] & lf.own):
-            lf = None                          # reads only content moved in, or nothing
+            # reads only content moved in, or nothing: say which, for the diagnostics
+            why = "reads_skipped_lost_lanes" if act & q[c] else "reads_skipped_sees_zero"
+            unseen[why] += 1
+            unseen[why + "_calls"][call] = unseen[why + "_calls"].get(call, 0) + 1
+            lf = None
         # (a qubit zero on every kept lane keeps version 12's rule: its terms say it may matter)
         if lf is not None:
             if lf.zero_after_use:
@@ -730,7 +743,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
                 for z, lf0 in zip((x, y), had):
                     if lf0 is not None and life.get(z) is lf0:
-                        lf0.own &= ~m
+                        if OWN_LANES:
+                            lf0.own &= ~m
                 watch_moved((rx, ry), (x, y), m, owns)
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
@@ -760,7 +774,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
             for z, lf0 in zip((x, y), had):
                 if lf0 is not None and life.get(z) is lf0:
-                    lf0.own &= ~fired
+                    if OWN_LANES:
+                        lf0.own &= ~fired
             watch_moved((rx, ry), (x, y), fired, owns)
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
@@ -850,8 +865,19 @@ def summarize(rows, calls=None):
         if calls is not None and p["call"] in calls:
             p["name"], p["file"] = calls[p["call"]]
     after_any = sum(s["toffoli_after_last_use"] for s in by_why.values())
+    # every kind's Toffolis after a last use, by the call where the lifetime ended (diagnostic)
+    after_places = {}
+    for t, start, end, last, toff, after, why, c0, c1 in rows:
+        if after:
+            p = after_places.setdefault((why, c1), dict(kind=why, call=c1, lifetimes=0, after=0))
+            p["lifetimes"] += 1
+            p["after"] += after
+    after_top = sorted(after_places.values(), key=lambda p: -p["after"])[:60]
+    for p in after_top:
+        if calls is not None and p["call"] in calls:
+            p["name"], p["file"] = calls[p["call"]]
     return dict(by_kind=by_why, savable=sum(p["savable"] for p in top), after_last_use_any=after_any,
-                places=top[:40])
+                places=top[:40], after_places=after_top)
 
 
 def self_check(unseen, sim):
@@ -888,7 +914,8 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
                       shots=shots, regs=regs)
     unseen = dict(second["unseen"])
-    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls"):
+    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls",
+                "reads_skipped_lost_lanes_calls", "reads_skipped_sees_zero_calls"):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]
@@ -1710,13 +1737,15 @@ if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("
     configs["whole emit, uniform"] = ([full[0]["s"]], None)
     if weights:
         configs["whole emit, shots"] = ([full[0]["s"]], shots_path)
+        configs["whole emit, shots, own lanes off (diagnostic)"] = ([full[0]["s"]], shots_path)
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
 for label, (slices, shots) in configs.items():
     t = time.time()
     args = [sys.executable, "-I", str(WORK / "dqi_temporaries.py"), str(kmx), ",".join(map(str, slices)),
             "256", "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
-    r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600)
+    env = dict(os.environ, DQI_OWN_LANES="0") if "own lanes off" in label else None
+    r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600, env=env)
     entry = {"slices": slices, "code": r.returncode, "seconds": round(time.time() - t, 1), "stderr": r.stderr[-3000:]}
     if r.returncode == 0:
         entry["result"] = json.loads(r.stdout)

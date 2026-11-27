@@ -160,3 +160,25 @@ def test_the_version_4_shares_of_section_7():
 def test_stretches_on_made_up_samples():
     samples = [[i * 10, 0, t, [0, 1]] for i, t in enumerate([40, 30, 31, 45, 20, 20, 20, 50])]
     assert C.stretches(samples, 31) == [[40, 60, 3, 20], [10, 20, 2, 31]]
+
+
+def test_version_6_bounds_the_temporaries_over_every_ccx():
+    import json
+    run = json.loads((ROOT / "evidence" / "runs" / "census2-v6.json").read_text())
+    r = run["configurations"]["whole emit, shots"]["result"]
+    assert r["good_lanes"] == r["second_pass_good_lanes"] == 256
+    placed = sum(k["toffoli"] for k in r["by_kind"].values())
+    assert placed + r["open_toffoli"] + r["unseen"]["toffoli"] == 353_337        # 343,017 CCX + 10,320 CSWAPs
+    assert (r["after_last_use_any"], r["unseen"]["toffoli"], r["unseen"]["hidden"], r["bound"]) == (32, 1660, 0, 1692)
+    assert r["open_by_region"] == {"syndromes": {"lifetimes": 840, "toffoli": 4978}, "work": {"lifetimes": 0, "toffoli": 0}}
+    assert r["peak"]["value"]["qubits"] == 50 and r["peak"]["value_all"]["qubits"] == 890
+
+
+def test_version_6_profile_matches_version_5_but_one_sample():
+    import json
+    runs = ROOT / "evidence" / "runs"
+    v5 = json.loads((runs / "census2-v5-profile.json").read_text())
+    v6 = json.loads((runs / "census2-v6-profile.json").read_text())
+    differ = [(a[0], a[2], b[2]) for a, b in zip(v5["samples"], v6["samples"]) if a[:3] != b[:3]]
+    assert len(v5["samples"]) == len(v6["samples"]) == 21136 and differ == [(92_175_000, 38, 39)]
+    assert v5["by_part"] == v6["by_part"]

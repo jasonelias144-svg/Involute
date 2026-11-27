@@ -408,6 +408,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif n:
                 unseen["swap_reads_discarded"] += n
                 discarded = n
+        carried = NO_PENDING                # kept Toffolis handed on to the value this swap moves
         watching = moved_watch.pop(z, None)     # a swap only carries a moved value on; it is not a read of it
         if lf is not None and not (moved & keep):
             pending = lf.swap_pending       # a swap that does not read z leaves earlier ones pending
@@ -415,14 +416,13 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             use(z)
             lf.swap_pending = tuple(n + (kept if i == kind else 0) for i, n in enumerate(pending))
         else:
-            pending = NO_PENDING
             if lf is not None:              # the kept Toffolis go on with the moved value
-                pending = lf.swap_pending
+                carried = lf.swap_pending
                 lf.swap_pending = NO_PENDING
             use(z)
         if watching:
             moved_watch[z] = watching
-        return discarded, pending
+        return discarded, carried
 
     def watch_moved(reads, qubits):
         """A real swap read discarded n Toffolis of a value it moved: follow that value on
@@ -778,6 +778,12 @@ def main(argv):
     moved_open = unseen["swap_reads_discarded"] - unseen["moved_then_used"] - unseen["moved_then_ended"]
     out["moved_open_at_end"] = moved_open
     out["bound_tight_with_moved_values"] = out["bound_tight"] + unseen["moved_then_ended"] + moved_open
+    # Each kept Toffoli is settled at most once, and each moved value at most once.
+    out["self_check"] = dict(
+        kept_settled_at_most_once=unseen["swap_kept_then_used"] + unseen["swap_kept_then_ended"] <= unseen["swap_kept"],
+        unfired_within_kept=unseen["swap_kept_unfired_then_used"] <= unseen["swap_kept_unfired"],
+        visible_within_kept=unseen["swap_kept_visible_then_used"] <= unseen["swap_kept_visible"],
+        moved_settled_at_most_once=moved_open >= 0)
     json.dump(out, sys.stdout, indent=1)
     print()
 

@@ -73,6 +73,11 @@ def bound(tmp_path, body, ns=8, nq=40, unseen=None):
         second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=rows)
         assert first["good"] == (1 << 64) - 1
         u = second["unseen"]
+        # every probe checks that kept Toffolis and moved values are settled at most once
+        assert u["swap_kept_then_used"] + u["swap_kept_then_ended"] <= u["swap_kept"]
+        assert u["swap_kept_unfired_then_used"] <= u["swap_kept_unfired"]
+        assert u["swap_kept_visible_then_used"] <= u["swap_kept_visible"]
+        assert u["moved_then_used"] + u["moved_then_ended"] <= u["swap_reads_discarded"]
         if unseen is not None:
             unseen.update(u)
         return (T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"],
@@ -284,6 +289,19 @@ def test_a_swap_that_fires_only_where_the_value_is_zero_leaves_it_in_place(tmp_p
     assert parts[4] == 1 and parts[0] >= 1
     assert (u["swap_kept_unfired"], u["swap_kept_visible"], u["swap_kept_visible_then_used"]) == (0, 1, 1)
     assert u["swap_kept_unfired_then_used"] == 0
+
+
+def test_kept_toffolis_are_settled_once_through_a_chain_of_swaps(tmp_path):
+    # v = q0 AND q1 passes two unfired CSWAPs in a row (q12 is never set), then is read and
+    # undone. The compute is kept at the first swap and stays pending through the second:
+    # it is settled once, as then used, and nothing is settled that was not kept.
+    body = ["CCX q0 q1 q8", "CSWAP q12 q8 q9", "CSWAP q12 q8 q10", "CZ q8 q3", "CCX q0 q1 q8"]
+    u = {}
+    bound(tmp_path, body, unseen=u)
+    assert u["swap_kept"] >= 1
+    assert u["swap_kept_then_used"] + u["swap_kept_then_ended"] <= u["swap_kept"]
+    assert u["swap_kept_unfired_then_used"] <= u["swap_kept_unfired"]
+    assert u["swap_kept_visible_then_used"] <= u["swap_kept_visible"]
 
 
 def test_an_undo_before_a_conditioned_swap_that_does_not_move_it_is_kept(tmp_path):

@@ -18,8 +18,13 @@ counts over the whole emit. Version 5 runs the reworked tool (terms
 followed exactly, after the independent review of Involute #77) on the
 whole emit twice: on uniform syndromes with zero masks, as before, and on
 256 shots drawn as the verifier draws them by our vqcc/dqi_model.py (also
-embedded unchanged). Each run checks itself first: the lanes kept are those
-on which the syndromes came back and every other qubit was cleared.
+embedded unchanged). Version 6 runs the tool after the re-review (undos
+whose terms do not cancel held aside, each CSWAP's Toffoli counted), and
+version 7 after the second re-review (a never-used value's Toffolis held
+aside whole, each CSWAP one gate counted in both its qubits' lifetimes, the
+open work lifetimes in the bound). Each run checks itself first: the lanes
+kept are those on which the syndromes came back and every other qubit was
+cleared.
 
 The generator is not ours and is not copied into the repository; it runs
 here, on Kaggle, as the rules require.
@@ -59,11 +64,14 @@ are not followed by terms. Terms match only factor for factor, so an
 uncomputation after one of its factors was rewritten and restored (a swap
 out and back, two CX) does not cancel.
 
-**CSWAP.** Each CSWAP c x y is simulated as the published circuit lowers it,
-CX(y, x), CCX(c, x, y), CX(y, x), so its Toffoli is counted like any other
-and its terms stay exact. (The published lowering may target the other
-qubit; that can move a Toffoli between two lifetimes, not add or drop one.)
-The instruction count `now` still advances once per CSWAP.
+**CSWAP.** Each CSWAP c x y is one gate: it reads c, x and y (a use of
+each), then writes x and y, and its Toffoli is counted in the lifetimes of
+both. Its terms are exact and the same for either operand: x gains c.x +
+c.y, and so does y (factors at their versions before the gate). Nothing
+depends on which qubit a three-gate lowering would target. A CSWAP whose
+x and y both hold lifetimes after it is counted in two, so the bound may
+count its Toffoli twice ("cswap_in_two" says how many); one in neither is
+"unseen".
 
 **Lifetimes.** A work qubit's lifetime starts with a write after which its
 terms are not empty (or, with the terms unknown, after which it is nonzero
@@ -74,21 +82,27 @@ on the lanes), or with a measurement or reset. For each lifetime the tool
 counts the Toffolis that act on the qubit after its last use (a read as a
 control, a phase, or a skipped stretch). Their total over all lifetimes
 ("after_last_use_any"), plus the Toffolis placed in no lifetime
-("unseen") and the hidden ones below, bounds what measuring out one
+("unseen"), the hidden ones below, and those after the last use in work
+lifetimes still open at the end ("open_work_after_last_use"), is the
+"bound" on what measuring out one
 register instead of uncomputing it could save. The count is one register
 at a time: measuring one out can make Toffolis on its controls removable
 too, which this does not follow.
 
 **Hidden Toffolis.** When an uncomputation's terms do not cancel and the
 qubit is zero on every lane, the lifetime does not end, and the qubit's
-next use would discard the count since its last one. So every CCX that
-acts after a use, leaves its target zero on every lane before and after,
-and does not leave its terms empty, is held aside; if a later use comes
-before the lifetime ends, it is counted as "hidden". This over-counts (it
-also takes in Toffolis that start a new value), so the bound stays an upper
-bound. A lifetime qualifies (its Toffolis after the
+next use would discard the count since its last one. So every Toffoli
+that acts on a lifetime that already exists (after a use, or before any),
+leaves its target zero on every lane before and after, and does not leave
+its terms empty, is held aside. In a lifetime with no use yet, every
+Toffoli before it is held aside with it: they wrote a value nothing read.
+If a later use comes before the lifetime ends, the Toffolis held aside are
+counted as "hidden"; if the lifetime ends first, they are already among
+those after its last use ("held_then_finished" counts them). This
+over-counts (it also takes in Toffolis that start a new value), so the
+bound stays an upper bound. A lifetime qualifies (its Toffolis after the
 last use are "savable") when:
-- every write to it in the lifetime is an X, a CX or a CCX (a
+- every write to it in the lifetime is an X, a CX or a CCX (a CSWAP, a
   conditioned SWAP or a conditioned measurement mixes in content from
   elsewhere, and disqualifies; an unconditioned SWAP moves a lifetime,
   whole, to the other qubit);
@@ -214,11 +228,11 @@ def load_shots(shots, regs, lanes):
 
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use")
+                 "zero_after_use", "before_use")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
-        self.toff, self.toff_after_use, self.zero_after_use = 0, 0, {}
+        self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
         self.watch, self.broken, self.imported = set(), None, False
 
 
@@ -246,7 +260,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
     now = 0
     ended = report
-    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={})
+    unseen = dict(toffoli=0, calls={}, hidden=0, hidden_calls={}, held_then_finished=0, cswap_in_two=0)
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -330,6 +344,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 lf.zero_after_use = {}
             lf.last_use = now
             lf.toff_after_use = 0
+            lf.before_use = {}
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -342,27 +357,38 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             return bool(terms[t])
         return (q[t] & keep) != 0
 
-    def after_write(t, kind, controls, call, was_nz):
+    def after_write(t, kind, controls, call, was_nz, toffoli=None):
+        """Book a write to t. Returns whether t has a lifetime to hold it."""
+        tof = kind == "CCX" if toffoli is None else toffoli
         lf = life.get(t)
+        existed = lf is not None
         if lf is None and live_now(t):
             lf = life[t] = Life(now, call)
         if lf is None:
             if kind == "CCX":
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
-            return
+            return False
         if kind in MIXING:
             lf.imported = True
-        if kind == "CCX":
+        if tof:
             lf.toff += 1
             lf.toff_after_use += 1
+            if lf.last_use is None:
+                lf.before_use[call] = lf.before_use.get(call, 0) + 1
         for c in controls:
             lf.watch.add(c)
             watchers.setdefault(c, set()).add(t)
         nonzero = (q[t] & keep) != 0
         exact_clear = t >= SYNDROME_QUBITS and terms[t] is not None and not terms[t]
-        if kind == "CCX" and lf.last_use is not None and not nonzero and not was_nz and not exact_clear:
-            lf.zero_after_use[call] = lf.zero_after_use.get(call, 0) + 1   # may be an undo the terms missed
+        if tof and (lf.last_use is not None or existed) and not nonzero and not was_nz and not exact_clear:
+            if lf.last_use is None:
+                # never used: every Toffoli so far wrote a value no gate has read
+                for k, n in lf.before_use.items():
+                    lf.zero_after_use[k] = lf.zero_after_use.get(k, 0) + n
+                lf.before_use = {}
+            else:
+                lf.zero_after_use[call] = lf.zero_after_use.get(call, 0) + 1   # may be an undo the terms missed
         if kind in ("HMR", "R"):
             finish(t, lf, kind, call)
         elif exact_clear:
@@ -371,6 +397,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if t >= SYNDROME_QUBITS:
                 terms[t] = None            # cleared on the lanes, not proved
             finish(t, lf, "gate", call)
+        return True
 
     def move(x, y):
         """An unconditioned SWAP: each lifetime goes with its content."""
@@ -387,6 +414,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 watchers.setdefault(c, set()).add(new)
 
     def finish(t, lf, how, call):
+        unseen["held_then_finished"] += sum(lf.zero_after_use.values())
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)
@@ -413,7 +441,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         if t >= SYNDROME_QUBITS:
             toggle(t, tuple(sorted(csym + ((c, ver[c]),))))
         ver[t] += 1
-        value((t,), (w,)); after_write(t, name, (c,), call, w)
+        value((t,), (w,))
+        after_write(t, name, (c,), call, w)
 
     def do_ccx(c0, c1, t, m, csym, call):
         touch(c0); touch(c1); touch(t)
@@ -422,7 +451,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         if t >= SYNDROME_QUBITS:
             toggle(t, tuple(sorted(csym + ((c0, ver[c0]), (c1, ver[c1])))))
         ver[t] += 1
-        value((t,), (w,)); after_write(t, "CCX", (c0, c1), call, w)
+        value((t,), (w,))
+        after_write(t, "CCX", (c0, c1), call, w)
 
     for item in instructions(path, slices):
         if item[0] == "gap":
@@ -483,11 +513,28 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 use(x); use(y)
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
-        elif name == "CSWAP":                # as the published circuit lowers it
+        elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
-            do_cx(y, x, m, csym, call)
-            do_ccx(c, x, y, m, csym, call)
-            do_cx(y, x, m, csym, call)
+            touch(c); touch(x); touch(y)
+            use(c); use(x); use(y)
+            written(x); written(y)
+            was = (nz[x], nz[y])
+            d = m & q[c] & (q[x] ^ q[y]); q[x] ^= d; q[y] ^= d
+            # x' = x + c.x + c.y and y' = y + c.x + c.y, the same two terms for both
+            cxy = (tuple(sorted(csym + ((c, ver[c]), (x, ver[x])))), tuple(sorted(csym + ((c, ver[c]), (y, ver[y])))))
+            for z in (x, y):
+                if z >= SYNDROME_QUBITS:
+                    for term in cxy:
+                        toggle(z, term)
+            ver[x] += 1; ver[y] += 1
+            value((x, y), was)
+            placed = [after_write(z, "CSWAP", (c, o), call, w, toffoli=True)
+                      for z, o, w in ((x, y, was[0]), (y, x, was[1]))]
+            if all(placed):
+                unseen["cswap_in_two"] += 1
+            elif not any(placed):
+                unseen["toffoli"] += 1
+                unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)
@@ -529,6 +576,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     unknown = sorted(i for i in touched_ever if terms[i] is None)
     return dict(instructions=now, good=full & ~bad, open=len(life), final_qubits=q,
                 open_toffoli=sum(lf.toff for lf in life.values()),
+                open_work_after_last_use=sum(lf.toff_after_use for t, lf in life.items() if t >= SYNDROME_QUBITS),
                 open_by_region={r: dict(lifetimes=sum(1 for t in life if (t < SYNDROME_QUBITS) == (r == "syndromes")),
                                         toffoli=sum(lf.toff for t, lf in life.items()
                                                     if (t < SYNDROME_QUBITS) == (r == "syndromes")))
@@ -593,7 +641,9 @@ def main(argv):
                work_qubits_unknown_at_end=second["work_qubits_unknown_at_end"], unseen=unseen,
                open_by_region=second["open_by_region"],
                peak=second["peak"], samples=second["samples"], **summarize(rows, calls))
-    out["bound"] = out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
+    out["open_work_after_last_use"] = second["open_work_after_last_use"]
+    out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
+                    + second["open_work_after_last_use"])
     json.dump(out, sys.stdout, indent=1)
     print()
 

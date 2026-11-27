@@ -52,16 +52,17 @@ def test_a_swap_moves_the_lifetime(tmp_path):
     assert kinds(rows, 5) == [("savable", 1)] and kinds(rows, 4) == []
 
 
-def test_a_controlled_swap_runs_as_cx_ccx_cx_and_its_toffoli_is_counted(tmp_path):
-    # Each CSWAP c x y is CX(y, x), CCX(c, x, y), CX(y, x), as the published circuit lowers it.
+def test_a_controlled_swap_is_one_gate_counted_in_both_lifetimes(tmp_path):
+    # A CSWAP reads c, x and y, then writes x and y: its Toffoli is in both lifetimes.
     _, rows = run(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "CSWAP q2 q4 q5", "CZ q3 q5",
                              "CSWAP q2 q4 q5", "CCX q0 q1 q4", 'INFO_TAG "@x:1"'])
-    assert kinds(rows, 4) == [("control changed", 1)] and kinds(rows, 5) == [("control changed", 1)]
-    assert sum(r[4] for r in rows) == 4          # two CCX and the two CSWAPs' Toffolis
+    assert kinds(rows, 4) == [("imported", 2)] and kinds(rows, 5) == [("imported", 1)]
+    assert sum(r[4] for r in rows) == 6          # two CCX, and the two CSWAPs' Toffolis twice each
 
 
-def bound(tmp_path, body, ns=8, nq=40):
-    """after_last_use_any + unplaced + hidden, on 64 lanes, with inputs q0..q(ns-1)."""
+def bound(tmp_path, body, ns=8, nq=40, unseen=None):
+    """(after_last_use_any, unplaced, hidden, open_work_after_last_use), on 64 lanes, with
+    inputs q0..q(ns-1). Their sum is the tool's bound."""
     old = T.SYNDROME_QUBITS, T.NQ
     T.SYNDROME_QUBITS, T.NQ = ns, nq
     try:
@@ -72,7 +73,10 @@ def bound(tmp_path, body, ns=8, nq=40):
         second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=rows)
         assert first["good"] == (1 << 64) - 1
         u = second["unseen"]
-        return T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"]
+        if unseen is not None:
+            unseen.update(u)
+        return (T.summarize(rows)["after_last_use_any"], u["toffoli"], u["hidden"],
+                second["open_work_after_last_use"])
     finally:
         T.SYNDROME_QUBITS, T.NQ = old
 
@@ -86,12 +90,12 @@ REUSE = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CCX q1 q3 q13", "CZ q13
 
 def test_undo_after_a_control_swapped_out_and_back_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "SWAP q5 q6", "SWAP q5 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2)          # true count 9
+    assert bound(tmp_path, body) == (7, 0, 2, 0)       # true count 9
 
 
 def test_undo_after_a_control_restored_by_two_cx_is_counted(tmp_path):
     body = LADDER + ["CZ q14 q7", "CX q0 q5", "CX q0 q5", "CX q0 q6", "CX q0 q6"] + LADDER[::-1] + REUSE
-    assert bound(tmp_path, body) == (7, 0, 2)          # true count 9
+    assert bound(tmp_path, body) == (7, 0, 2, 0)       # true count 9
 
 
 def test_undo_from_a_moved_control_is_counted(tmp_path):
@@ -108,12 +112,77 @@ def test_undo_under_a_condition_inverted_twice_is_counted(tmp_path):
 
 def test_no_hidden_toffolis_when_the_undo_cancels(tmp_path):
     body = LADDER + ["CZ q14 q7"] + LADDER[::-1] + ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12"]
-    assert bound(tmp_path, body) == (8, 0, 0)
+    assert bound(tmp_path, body) == (8, 0, 0, 0)
 
 
 def test_an_undo_cswap_on_dead_temporaries_is_counted(tmp_path):
     body = ["CCX q0 q1 q8", "CSWAP q2 q8 q9", "CZ q8 q3", "CZ q9 q3", "CSWAP q2 q8 q9", "HMR q8 b0"]
-    assert sum(bound(tmp_path, body)) == 1
+    assert sum(bound(tmp_path, body)) == 2             # true count 1; the CSWAP is in two lifetimes
+
+
+# The second re-review's probes (Involute #77 at 55acbdf).
+N1_HEAD = LADDER[:4] + ["CCX q11 q5 q12"]               # q12 = q11 AND q5: zero on every lane
+N1_TAIL = ["CCX q0 q3 q12", "CZ q12 q7", "CCX q0 q3 q12", "CZ q11 q7"] + LADDER[:4][::-1]
+
+
+def test_a_never_used_value_undone_after_a_control_swapped_out_and_back_is_counted(tmp_path):
+    # Its compute and undo (2), the reuse's undo (1), the ladder's undo (4): true count 7.
+    assert sum(bound(tmp_path, N1_HEAD + ["CCX q11 q5 q12"] + N1_TAIL)) == 7     # the undo cancels
+    assert bound(tmp_path, N1_HEAD + ["SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0)
+    assert bound(tmp_path, N1_HEAD + ["CX q0 q5", "CX q0 q5", "CCX q11 q5 q12"] + N1_TAIL) == (5, 0, 2, 0)
+
+
+def test_a_never_used_value_then_another_zero_lane_value_is_counted(tmp_path):
+    tail = ["CCX q11 q6 q12", "CZ q12 q7", "CCX q11 q6 q12", "CZ q11 q7"] + LADDER[:4][::-1]
+    assert sum(bound(tmp_path, N1_HEAD + ["SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12"] + tail)) == 8   # true 7
+
+
+def test_a_stale_undo_then_a_fresh_unused_value_is_counted(tmp_path):
+    body = LADDER[:4] + ["CCX q11 q5 q12", "CZ q12 q7", "SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12",
+                         "CCX q0 q3 q12", "CCX q0 q3 q12", "CZ q11 q7"] + LADDER[:4][::-1]
+    u = {}
+    assert bound(tmp_path, body, unseen=u) == (7, 0, 0, 0)     # true count 7
+    assert u["held_then_finished"] == 1                       # held aside, then counted at the clear
+
+
+def test_a_stale_undo_at_the_end_is_counted_in_the_open_lifetime(tmp_path):
+    body = LADDER[:4] + ["CCX q11 q5 q12", "CZ q12 q7", "SWAP q5 q6", "SWAP q5 q6", "CCX q11 q5 q12",
+                         "CZ q11 q7"] + LADDER[:4][::-1]
+    assert bound(tmp_path, body) == (4, 0, 0, 1)               # true count 5
+
+
+MOVE = ["CCX q0 q1 q8", "CSWAP q2 q8 q9", "CZ q8 q3", "CZ q9 q3", "CSWAP q2 q8 q9"]
+
+
+def mirror(body):
+    out = []
+    for g in body:
+        p = g.split()
+        out.append(" ".join([p[0], p[1], p[3], p[2]] + p[4:]) if p[0] == "CSWAP" else g)
+    return out
+
+
+def test_the_bound_does_not_depend_on_the_order_of_the_swapped_pair(tmp_path):
+    lost = ["CX q0 q17", "SWAP q0 q1", "SWAP q0 q1", "CX q0 q17"]      # q17 clear on the lanes only
+    n4 = (LADDER[:5] + lost + ["CCX q0 q2 q16", "CSWAP q12 q16 q17", "CZ q16 q7", "CCX q0 q2 q16", "CZ q12 q7"]
+          + LADDER[:5][::-1])
+    for body, low in ((MOVE + ["CCX q0 q1 q8"], 2), (MOVE + ["HMR q8 b0"], 1), (n4, 6)):
+        b = bound(tmp_path, body)
+        assert b == bound(tmp_path, mirror(body)) and sum(b) >= low     # low: the true count
+
+
+def test_two_moves_needing_opposite_lowerings_are_both_counted(tmp_path):
+    # Any one lowering for every CSWAP misses one of the two undo CSWAPs: true count 4.
+    other = ["CCX q4 q5 q10", "CSWAP q6 q11 q10", "CZ q10 q3", "CZ q11 q3", "CSWAP q6 q11 q10", "CCX q4 q5 q10"]
+    u = {}
+    assert sum(bound(tmp_path, MOVE + ["CCX q0 q1 q8"] + other, unseen=u)) == 6
+    assert u["cswap_in_two"] == 4
+
+
+def test_an_undo_cswap_between_two_copies_is_counted(tmp_path):
+    # The CSWAP changes nothing; it and both undos come after the last uses: true count 3.
+    body = ["CCX q0 q1 q8", "CCX q0 q1 q9", "CZ q8 q3", "CZ q9 q3", "CSWAP q2 q8 q9", "CCX q0 q1 q8", "CCX q0 q1 q9"]
+    assert sum(bound(tmp_path, body)) == 4
 
 
 def test_a_toffoli_before_a_reset_is_in_the_bound(tmp_path):
@@ -272,6 +341,18 @@ def test_shots_load_syndromes_and_masks(tmp_path):
 def test_value_all_counts_the_syndrome_qubits_too(tmp_path):
     _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q4", "HMR q4 b0", 'INFO_TAG "@x:1"'])
     assert s["peak"]["value_all"]["qubits"] == 5      # four random syndromes and q4
+
+
+def test_a_controlled_swap_never_shows_a_count_it_did_not_reach(tmp_path):
+    # x empty, y holding a value, c zero on every lane: one value alive throughout.
+    old = T.SYNDROME_QUBITS, T.NQ
+    T.SYNDROME_QUBITS, T.NQ = 8, 40
+    try:
+        _, s = peaks(tmp_path, ['INFO_TAG "@e:1"', "CCX q0 q1 q9", "CSWAP q16 q8 q9", "CZ q9 q3", "CCX q0 q1 q9",
+                                'INFO_TAG "@x:1"'])
+    finally:
+        T.SYNDROME_QUBITS, T.NQ = old
+    assert s["peak"]["value"]["qubits"] == 1
 
 
 def test_a_swap_never_shows_a_count_it_did_not_reach(tmp_path):

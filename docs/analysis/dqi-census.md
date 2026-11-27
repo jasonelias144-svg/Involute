@@ -621,13 +621,14 @@ question:
   would pay up to about 2,485 times in the converter alone;
 - **fewer products a converter level**, or a converter with fewer levels;
 - **the 24-qubit value held through the middle,** recomputed instead of
-  held, which pays only if the key equation's own peaks come down too;
-- **a cheaper exact GF(2²⁴) division,** not a new question. It was asked
-  on 2026-11-25 (our brief, avenue B) and closed by packet 045 with no
-  saving (`docs/LEDGER.md`). The finish adds only its reach: it runs 41
-  times a shot (measured), perhaps 49, at 338 against 99 for the in-place
-  product. That is 13,858 Toffolis, so 49 off each would pass the bar
-  (`docs/analysis/dqi-finish.md`).
+  held, which pays only if the key equation's own peaks come down too.
+
+A cheaper exact GF(2²⁴) division is not on this list. It was asked on
+2026-11-25 (our brief, avenue B) and closed by packet 045 with no saving
+(`docs/LEDGER.md`). The finish adds only how often it runs: 41 times a
+shot (measured), perhaps 49, at 338 against 99 for the in-place product.
+That is 13,858 Toffolis, so 49 off each would pass the bar
+(`docs/analysis/dqi-finish.md`).
 
 ## Next
 

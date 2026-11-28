@@ -543,6 +543,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-28: daily watch (`docs/watch/2026-11-28.md`): top 34.83858; best public notebook 33.31064, with a 37-qubit inverse square root at 60,658 (embedded, no generator; ours, the portfolio's, is 72,440); an exchange-rate notebook prices one DQI failure at about 1,450 Toffolis a shot; a public DQI design note (one shared 24-qubit denominator) to read against our decoder; no new ruling, and topics 761896, 762315 and 762400 are unanswered.
 - 2026-11-27: daily watch (`docs/watch/2026-11-27.md`, covering 11-26 too, when the session was down): top 34.66186; best public notebook 33.28959, from chemistry loaders at 13,108 Toffolis a block and a new 37-qubit inverse square root at 60,774, said to be built from scratch (ours, the portfolio's, is 72,440); no new ruling; the loader-contract and prize-eligibility questions (topics 762315, 761896) are open.
 
 - 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks. Gemini’s follow-up expands it to 21 papers and identifies a smaller test of the P450 angle selector.

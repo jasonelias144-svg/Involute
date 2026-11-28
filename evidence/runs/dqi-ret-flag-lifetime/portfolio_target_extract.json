@@ -1,0 +1,217 @@
+{
+  "status": "READ_ONLY_SOURCE_ANALYSIS_NO_GENERATOR_EXECUTION",
+  "observed_at": "2026-11-28",
+  "author": "Codex, portfolio_cleanup_targets child agent",
+  "repository": "jasonelias144-svg/Involute",
+  "pins": {
+    "main": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+    "cleanup_pr87": "e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+    "census_pr77": "30bacc2a7d3ef00f4ddea985f00b6e8275af3bd6",
+    "finish_pr81": "9dbb0363710a5d63ddcf1c0ec53a963eafe8352e"
+  },
+  "source_root": "/workspace/scratch/39d59d4c6bfd/next_circuit/recovered/packet049/049/source_recovery/public_v17/dqi_generator/dqi_generator/vendor/d70-source/",
+  "source_files": [
+    {
+      "path": "dqi_laneB_middle_arch/src/d70_laneB_upgrades.py",
+      "sha256": "5e55b105d8e5f48ba5459635c1fd90f877e1011aecdd038e9ac3750428fdaafa",
+      "definitions": [
+        "_norm12_handoff_tables",
+        "inverse_deferred_keep_nu0",
+        "init_norm_from_held_nu0",
+        "phase_affine_quotient_70b3",
+        "early_closing_70b3",
+        "late_closing_70b3"
+      ]
+    },
+    {
+      "path": "antigravity_dqi_d69_own_20261119/src/design69_upgrade.py",
+      "sha256": "31cae9fc3b3f5c3359a2a2ed450187d99f78098d5f4761ae064c124134a348af",
+      "definitions": [
+        "_repay_graph_69",
+        "make_d69h_padded_closing",
+        "_inverse_six_loaned_with_zero_hook",
+        "closing_d69h"
+      ]
+    },
+    {
+      "path": "antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/night_c27/controller/scalar_seed.py",
+      "sha256": "1200444cc7aa39a7ee72bf17578b4cba6a199e70a1f99bff87894c43f82cb4e0",
+      "definitions": [
+        "emit_prefix",
+        "emit_closing",
+        "source_ledger"
+      ]
+    },
+    {
+      "path": "antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/work/round2/milestone152/source/tower_inverse.py",
+      "sha256": "4b3956a1e02a0e61c2daf983c9a556a5997774d012267bd4ca17c94a8463027e",
+      "definitions": [
+        "norm_columns",
+        "init_norm",
+        "erase_norm",
+        "phase_product",
+        "phase_linear"
+      ]
+    }
+  ],
+  "optional_unread_scalar_dependencies": [
+    {
+      "path": "antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/night_schedule/compact_inverse22.py",
+      "manifest_sha256": "53713d9b3e1ef8c34195ba3613e68411cf650e6bc3a1007a2f732a995802b326",
+      "definition": "compact_inverse_twelve",
+      "status": "Manifest data only; source absent from inspected subset, no download requested."
+    },
+    {
+      "path": "antigravity_dqi_d69_own_20261119/stage/pro2/submitted_runtime/research/common/dqi_source/src/controller_work/work/round2/milestone152/source/projective_carry.py",
+      "manifest_sha256": "6e4f714443c18133d82e06b5a33161caa46c9303f5a665b0ad815f306a3ada7a",
+      "definition": "erase_inverse_word",
+      "status": "Manifest data only; source absent from inspected subset, no download requested."
+    }
+  ],
+  "receipts": {
+    "census_v17": {
+      "path": "evidence/runs/census2-v17.json",
+      "git_blob": "bc5cd259831621f6717a1f9197626bf452137411",
+      "shots": 16384,
+      "seed": 20261126,
+      "configuration_extracts": [
+        {
+          "name": "whole emit, 16,384 shots",
+          "sampled_shots": 16384,
+          "attributed_after_last_use": 1991,
+          "target_end_of_lifetime_attributions": [
+            {
+              "kind": "measured",
+              "call": 424709,
+              "lifetimes": 16,
+              "after": 724,
+              "name": "inverse_deferred_keep_nu0",
+              "file": "d70_laneB_upgrades.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423966,
+              "lifetimes": 12,
+              "after": 684,
+              "name": "emit_closing",
+              "file": "scalar_seed.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423876,
+              "lifetimes": 4,
+              "after": 270,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            }
+          ]
+        },
+        {
+          "name": "whole emit, 16,384 shots, own lanes off (diagnostic)",
+          "sampled_shots": 16384,
+          "attributed_after_last_use": 214,
+          "target_end_of_lifetime_attributions": []
+        },
+        {
+          "name": "whole emit, 4,096 shots, traced (diagnostic)",
+          "sampled_shots": 4096,
+          "attributed_after_last_use": 4543,
+          "target_end_of_lifetime_attributions": [
+            {
+              "kind": "measured",
+              "call": 424709,
+              "lifetimes": 16,
+              "after": 724,
+              "name": "inverse_deferred_keep_nu0",
+              "file": "d70_laneB_upgrades.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423966,
+              "lifetimes": 12,
+              "after": 684,
+              "name": "emit_closing",
+              "file": "scalar_seed.py"
+            },
+            {
+              "kind": "measured",
+              "call": 424242,
+              "lifetimes": 12,
+              "after": 684,
+              "name": "emit_closing",
+              "file": "scalar_seed.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423768,
+              "lifetimes": 12,
+              "after": 600,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423531,
+              "lifetimes": 8,
+              "after": 364,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423876,
+              "lifetimes": 4,
+              "after": 270,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423915,
+              "lifetimes": 4,
+              "after": 165,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            },
+            {
+              "kind": "measured",
+              "call": 423432,
+              "lifetimes": 4,
+              "after": 123,
+              "name": "make_d69h_padded_closing.<locals>.closing_d69h",
+              "file": "design69_upgrade.py"
+            }
+          ]
+        }
+      ],
+      "published_circuit_sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2"
+    },
+    "stage4_parts": {
+      "path": "evidence/runs/stage4-dqi-parts.json",
+      "git_blob": "b6c7ea1d37838857a0201781d39cce5dd080fdd0",
+      "emit_closing": {
+        "calls": 2,
+        "toffoli": 352
+      }
+    },
+    "stage4_calls": {
+      "path": "evidence/runs/stage4-dqi-calls.jsonl",
+      "git_blob": "053dde0051832bd93b9d9e7cc5fb926e159eacda",
+      "status": "NOT_READ: connector returned an empty content string for 2391094-byte file"
+    }
+  },
+  "caveats": [
+    "after_places assigns lifetime counts to the function in which a lifetime ends; these are not local function gate costs or certified achievable savings.",
+    "The field named bound_tight_with_moved_values contains 4385 at 16384 sampled shots, but the author's F1 counterexample disproves its interpretation as a bound.",
+    "Public generator source read as text only; no generator, official verifier, or private checker code executed/read.",
+    "Source-level 176 T per scalar emit_closing agrees with aggregate stage4 receipt of 352 T for two calls; source ledger status says SOURCE_MODEL_UNTIL_NATIVE_CHECK_PASSES."
+  ],
+  "conclusion": "No direct PR87 selected-pair cleanup instance at these three boundaries. Prioritize the parent's concrete own-track width reschedule. Portfolio next discriminator: measure per-call retained-width slack before considering higher-dimensional norm handoff.",
+  "possible_next_probe": {
+    "name": "r-dimensional norm handoff",
+    "fixed_kernel_objective": "maximize sum of multiplicities of nonzero output vectors w in retained subspace U, dim(U)=r",
+    "proved_fixed_kernel_case": "Current r=1 choice of most frequent output vector is optimal among one-dimensional retained subspaces.",
+    "width_condition": "A 24-qubit returned product temporary overlaps the r retained norm coordinates. Under the present resident base allowance B<=865, universal fit at Q890 requires B+24+r<=890. r=2 needs B<=864, or one qubit reclaimed elsewhere. Actual per-call B and lender availability were not recovered.",
+    "claimed_saving": null
+  }
+}

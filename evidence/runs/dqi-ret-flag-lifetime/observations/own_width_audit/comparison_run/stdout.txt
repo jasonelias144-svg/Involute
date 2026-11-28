@@ -1,0 +1,1 @@
+{"status": "completed", "comparisons": 3, "width_percent_reduction": 0.1093194780286383, "combined_percent_reduction": 0.20614024854820703}

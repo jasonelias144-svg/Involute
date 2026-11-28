@@ -1,0 +1,18 @@
+{"stream_self_check": "passed", "kmx_lines": 13}
+{"progress": "forward_rounds", "round": 10, "body_instructions": 246852, "elapsed": 2.400079175999963}
+{"progress": "forward_rounds", "round": 20, "body_instructions": 634542, "elapsed": 3.052773710999645}
+{"progress": "forward_rounds", "round": 30, "body_instructions": 1157680, "elapsed": 3.8264525790000334}
+{"progress": "forward_rounds", "round": 40, "body_instructions": 1816182, "elapsed": 4.7866466870000295}
+{"progress": "forward_rounds", "round": 50, "body_instructions": 2610126, "elapsed": 5.817309768999621}
+{"progress": "forward_rounds", "round": 60, "body_instructions": 3539506, "elapsed": 7.00564278299953}
+{"progress": "forward_rounds", "round": 70, "body_instructions": 4598822, "elapsed": 8.336362043999543}
+{"stage_completed": "forward", "instructions": 4598820, "seconds": 8.240352259000247, "allocated_width_after": 1849}
+{"stage_completed": "normalise", "instructions": 104307, "seconds": 0.12709685200024978, "allocated_width_after": 1849}
+{"stage_completed": "omega", "instructions": 2453360, "seconds": 2.331339088999812, "allocated_width_after": 1849}
+{"progress": "scan", "position": 0, "body_instructions": 7168802, "elapsed": 10.83445453100012}
+{"progress": "scan", "position": 512, "body_instructions": 15237231, "elapsed": 33.08323016600025}
+{"progress": "scan", "position": 1024, "body_instructions": 23309811, "elapsed": 54.94427867400009}
+{"progress": "scan", "position": 1536, "body_instructions": 31378690, "elapsed": 76.69942372199966}
+{"progress": "scan", "position": 2048, "body_instructions": 39450332, "elapsed": 98.18501745499998}
+{"progress": "scan", "position": 2560, "body_instructions": 47520187, "elapsed": 119.36157817399999}
+{"progress": "scan", "position": 3072, "body_instructions": 55590085, "elapsed": 140.8481533539998}

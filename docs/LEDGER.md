@@ -256,3 +256,57 @@ dropped, or closed (with why).
 | 2026-11-25 | All three tasks: what the public best (33.21180) is made of, and which of it our portfolio track can take: four public notebooks' sources read as text ("QCC \| V17 Loaders and Our Refit \| LB 33.21180", "QCC \| Shorter Chemistry Loaders \| LB 33.21179", "QCC 33.17 \| 3,357-Toffoli chemistry loaders", "33.21 LB \| Which Circuits Survive Private Salt?"; `docs/analysis/engineering-1-public-best.md`) | Claude; the notebooks named | all three | Reported (their costs and salt runs); their sources read by us, none run | Closed: four engineering items ordered | Every piece rests on published circuit files (the 37-qubit `invsqrt`, a 900-qubit decoder with ten gate rewrites, the 7-bit chemistry table and five loaders), so none can join our track as it stands. The gap, 1.157 on the score, is spread: `invsqrt` 1.059, `dfthcsos` 1.056, `dqi` 1.034. Order: an eight-salt gate; then `dqi`'s 41,000 Toffolis located and built after the idea; then a loader compiler after the public layout; `invsqrt` as a collaborator brief |
 | 2026-11-25 | `dqi`: where the public 900-qubit decoder saves its Toffolis against the portfolio's, measured by profiling both as data (`tools/dqi_profile.py`, `tools/kaggle/dqi_compare.py`; Kaggle run "Involute dqi compare"; `docs/analysis/engineering-1-public-best.md`, item 2) | Claude; the public decoders are from "Quantum AI 32.85306 Ready" and "QCC \| V17 Loaders and Our Refit \| LB 33.21180", read as data | `dqi` | The official verifier (both PASS at the default salt: 356,981 against 316,131 mean Toffolis); static counts checked against it (unconditioned 308,328 against 267,942) | Tested | The saving is in the parts computed before the scan and undone after it, 21,028 and 17,939 Toffoli-like gates, about half each way; the scan costs about the same. The public decoder measures more there (+3,884 and +6,835 HMR). Key equation or converter: not yet settled; next run maps Toffolis to qubit groups. The public ten gate rewrites save 8 Toffolis and cost 4 value errors at the default salt (+1.5% on the cost): approximate rewrites are not for our track |
 | 2026-11-25 | `dqi`: how the public decoder spends fewer Toffolis: its Toffolis and measurements counted by qubit group (the 70 syndrome registers, and work qubits) along both decoders (`tools/dqi_profile.py heat`; Kaggle run "Involute dqi compare 2") | Claude; the public decoder as in the row above | `dqi` | Measured in full on both files (every gate counted) | Tested | Before and after the scan the public decoder's Toffolis touch work qubits about half and a third as often as the portfolio's, and it measures syndrome-register qubits 31,596 times there against 84: it works in place in the syndrome space and clears temporaries by measurement. On our side (stage-3 trace), the key equation's Toffolis touch work qubits 71% and 72% of the time, the converter's 52% and 50%: the key equation is the first candidate. Next: a costed design from the generator's key-equation code, read as text |
+
+
+## Own DQI: shorter retain-flag lifetime (2026-11-28)
+
+ChatGPT, with separately assigned resource and phase audits. Starting at
+main `003d8fd0d9460526079781dcb3f1a01d9fc15482`, move the forward retain-flag
+AND to its first use and move its reverse deferred-Z plus measurement
+erasure to immediately after its last algorithmic use. The complete own
+A1.1 tower generator drops from **1,829 to 1,828 qubits** while preserving
+every opcode total: **866,634 Toffolis**, 47,210,135 body instructions and
+503,022 classical bits. A separate composition with PR #87 at `e7216f7`
+uses **865,794 Toffolis and 1,828 qubits**. Both new complete counts cover
+all 70 rounds in each direction and all 4,095 scan positions. The modified
+Itoh locator separately drops from 1,850 to 1,849 qubits with 353,238
+Toffolis unchanged.
+
+The proof treats each measurement branch as a linear operator, including
+entangled inputs. It moves the stored phase correction together with flag
+erasure and crosses the replacement flag's complete sign-flip block.
+An independently authored exact check also passes its 512 reverse, 128
+valid-graph phase and 32 forward comparisons and detects two deliberately
+incorrect phase variants. The actual pinned source diffs were audited.
+
+The complete main-based suite passed **259 tests, with no skips**, in
+455.22 seconds on Python 3.13.5 (pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1,
+JAX 0.12.1 and Optax 0.2.9). The separately composed-source tower
+round-trip test also passed in 50.23 seconds: five syndromes times three
+measurement-outcome policies, including retain round 19. All 15 traces
+restore the syndromes, clear ancillas and leave zero residual phase.
+Complete receipts and failed attempts remain in the linked
+[evidence index](../evidence/runs/dqi-ret-flag-lifetime/README.md).
+The first concurrent full-regression/composition attempts were SIGKILLed
+and are preserved as incomplete. Two full Itoh count attempts also hit
+their declared CPU cap; the subsequent measured Itoh claim is locator-only.
+None of these incomplete attempts is counted as a pass.
+
+At fixed repetition factor, the width-only Q-squared cost reduction is
+0.109319478%; with PR #87, the combined Q-squared-times-Toffoli reduction
+against main is 0.206140249%. Neither figure is an observed official score.
+The new circuits still need exact-head technical-lead approval and official
+multiple-salt verification. No merge, paid run or competition submission
+was performed. [Implementation and proof](analysis/dqi-ret-flag-lifetime.md).
+
+The source-level follow-up of *VQCC Own-Circuit Portfolio*, version 17
+(Apache 2.0; public dataset cited in the portfolio rebuild entries), inspects
+`inverse_deferred_keep_nu0`, `scalar_seed.emit_closing` and `closing_d69h`.
+No direct instance of PR #87's selected-pair prerequisites is present at
+those boundaries. Their census figures attribute lifetimes to ending calls;
+they are not local removable gate counts. The current one-coordinate norm
+handoff maximizes omitted reconstruction terms for its fixed 42-term kernel.
+The next bounded portfolio
+probe is actual per-call resident width and lender availability before a
+two-coordinate handoff, with a separate phase proof and net cost comparison.
+[Source pins and scoped findings](analysis/dqi-portfolio-cleanup-boundaries.md).

@@ -1,0 +1,40 @@
+{
+  "test_source": {
+    "repository": "jasonelias144-svg/Involute",
+    "commit": "e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+    "path": "tests/test_dqi_bm_circuit.py",
+    "git_blob": "2a52acb240f66b3f80c9d5a90098d7d243b1bb76",
+    "sha256": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba"
+  },
+  "changes": "Only the fetched test tower width snapshot changes 1_829 to1_828. No production edits. Missing dqi_bm.py and kmx.py copied byte-for-byte from worktree.",
+  "inputs": {
+    "combined_candidate/vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+    "combined_candidate/vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+    "combined_candidate/vqcc/dqi_bm.py": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+    "combined_candidate/vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+    "combined_candidate/vqcc/dqi_bm_circuit.py": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+    "combined_candidate/vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+    "combined_candidate/vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+    "combined_candidate/vqcc/gf_tower.py": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+    "combined_candidate/vqcc/kmx.py": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+    "ret_flag_audit/composition/base_test_dqi_bm_circuit.py": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba",
+    "combined_candidate/tests/test_dqi_bm_circuit.py": "5bf194640d1a0bfea62f32146b069653b93945905b682f57a879a7efaed0a827",
+    "ret_flag_audit/composition/test_width_snapshot.patch": "4e541eead1a432b4c03e53377c49af81adb9ab61c2e08e7d67cb2a4342efb8c6",
+    "ret_flag_audit/composition/run_existing_test_002.py": "86606ff560a6c4651b61b125542c1b93fc2b135cdc79bd62e1aaab4771e1d7a9"
+  },
+  "restored_modules": {
+    "dqi_bm.py": {
+      "source": "worktree/vqcc/dqi_bm.py",
+      "destination": "combined_candidate/vqcc/dqi_bm.py",
+      "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+      "identical": true
+    },
+    "kmx.py": {
+      "source": "worktree/vqcc/kmx.py",
+      "destination": "combined_candidate/vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "identical": true
+    }
+  },
+  "retry": "Serialized run-002 after parent suite259 passed in455.22s; source and test unchanged from run-001."
+}

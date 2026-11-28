@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-26 by Codex
+**Updated:** 2026-11-28 by ChatGPT
 
 ## Live
 
@@ -29,6 +29,22 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
+
+- 2026-11-28, ChatGPT: **own DQI retain-flag lifetime** on branch
+  `try/dqi-ret-flag-lifetime`, based on main `003d8fd`: complete tower count
+  **1,829 → 1,828 qubits**, with all opcode totals unchanged at 866,634
+  Toffolis. The separately composed PR #87 source is also Q=1,828 at
+  865,794 Toffolis. Independent phase/source proof complete;
+  **259 tests passed, no skips**,
+  on Python 3.13.5. Candidate BM source SHA256 `8263a9ea…` is pinned in
+  the receipts. The composed source also passed 15 tower round-trip traces,
+  including a retain round; earlier incomplete resource-killed attempts are retained.
+  The exact source pins, test receipts and limitations are in the
+  [implementation note](docs/analysis/dqi-ret-flag-lifetime.md).
+  Official multi-salt qualification and exact-head review remain pending.
+  The [portfolio follow-up](docs/analysis/dqi-portfolio-cleanup-boundaries.md)
+  narrows the next experiment to per-call width/lender availability before
+  an additional retained norm coordinate. This is branch-local evidence.
 
 - 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 

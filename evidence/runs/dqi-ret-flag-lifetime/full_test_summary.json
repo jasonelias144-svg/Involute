@@ -1,0 +1,29 @@
+{
+  "source_commit_base": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+  "production_sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+  "suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "259",
+    "time": "455.213",
+    "timestamp": "2026-11-28T01:56:06.223393-08:00",
+    "hostname": "b8ff3e09bb50"
+  },
+  "validation": [
+    {
+      "record": "full-tests/manifest.json",
+      "run_status": "resource-limit",
+      "validator_exit": 0,
+      "validator_output": "valid evidence record (run status: resource-limit); mathematical interpretation requires review"
+    },
+    {
+      "record": "full-tests-002/manifest.json",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_output": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    }
+  ],
+  "scope": "Complete main-based repository test suite; no test filters. Composition source has a separate integration run."
+}

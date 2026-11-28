@@ -36,6 +36,10 @@ active on a lane where the content it would read sits, and the self-checks
 are equalities, with what is open at the end counted directly. Version 14 adds
 a diagnostic: the drawn shots once more with a lifetime's own lanes left whole
 at a swap that fires (not a bound), and why each skipped read was skipped.
+Version 15 runs the same tool on 4,096 shots, drawn by the same generator
+from the same seed (the first 256 are version 14's, checked), with the lane
+rule on and off: a figure on more shots is still an upper bound on a saving
+that holds on every input, and fewer reads see only zeros.
 Each run checks itself first: the lanes kept are those on which the
 syndromes came back and every other qubit was cleared.
 
@@ -1721,29 +1725,33 @@ order = [c for c in top if c["d"] == 1 and not c["n"].endswith("stage")]
 names = [c["n"] for c in order]
 LOG["temporaries"] = {"top_parts": names}
 shots_path = WORK / "shots.json"
+SHOTS = 4096          # version 15: 4,096 shots; the first 256 are those of versions 5 to 14
 draw = ("import json, sys\nimport numpy as np\nsys.path.insert(0, %r)\nimport dqi_model as M\n"
         "gf = M.GF(); rng = np.random.default_rng(20261126); probs = M.weight_probs()\n"
-        "shots = [M.sample_shot(gf, rng, probs=probs) for _ in range(256)]\n"
+        "shots = [M.sample_shot(gf, rng, probs=probs) for _ in range(%d)]\n"
+        "rng = np.random.default_rng(20261126)\n"
+        "first = [M.sample_shot(gf, rng, probs=probs) for _ in range(256)]\n"
+        "assert all((a.syndromes == b.syndromes).all() and (a.masks == b.masks).all() for a, b in zip(first, shots))\n"
         "json.dump(dict(syndromes=[[int(v) for v in s.syndromes] for s in shots],\n"
         "               masks=[[int(v) for v in s.masks] for s in shots],\n"
-        "               weights=[len(s.errors) for s in shots]), open(%r, 'w'))\n") % (str(WORK), str(shots_path))
+        "               weights=[len(s.errors) for s in shots]), open(%r, 'w'))\n") % (str(WORK), SHOTS, str(shots_path))
 r = subprocess.run([sys.executable, "-I", "-c", draw], capture_output=True, text=True, timeout=3600)
 weights = json.load(open(shots_path))["weights"] if r.returncode == 0 else []
 LOG["temporaries"]["shots"] = {"code": r.returncode, "stderr": r.stderr[-2000:], "count": len(weights),
-                               "weights": sorted(weights)}
+                               "weights_first_256": sorted(weights[:256]),
+                               "weights_count": {str(k): weights.count(k) for k in sorted(set(weights))}}
 configs = {}
 if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("close_gauge")
         and names[4].endswith("install.<locals>.emit")):   # the ten parts of the full emit, in order
-    configs["whole emit, uniform"] = ([full[0]["s"]], None)
-    if weights:
-        configs["whole emit, shots"] = ([full[0]["s"]], shots_path)
-        configs["whole emit, shots, own lanes off (diagnostic)"] = ([full[0]["s"]], shots_path)
+    if len(weights) == SHOTS:
+        configs["whole emit, 4,096 shots, own lanes off (diagnostic)"] = ([full[0]["s"]], shots_path)
+        configs["whole emit, 4,096 shots"] = ([full[0]["s"]], shots_path)
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
 for label, (slices, shots) in configs.items():
     t = time.time()
     args = [sys.executable, "-I", str(WORK / "dqi_temporaries.py"), str(kmx), ",".join(map(str, slices)),
-            "256", "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
+            str(SHOTS), "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
     env = dict(os.environ, DQI_OWN_LANES="0") if "own lanes off" in label else None
     r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600, env=env)
     entry = {"slices": slices, "code": r.returncode, "seconds": round(time.time() - t, 1), "stderr": r.stderr[-3000:]}

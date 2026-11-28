@@ -6,6 +6,7 @@ measure_out.check. The tool's claim figure (bound_tight_with_moved_values) must 
 true count, and every self-check must hold. The probe circuits are the reviewer's, unchanged.
 Inputs q0..q7; work qubits from q8."""
 import pathlib
+import random
 import sys
 
 import pytest
@@ -222,3 +223,50 @@ def test_the_claim_figure_is_at_least_the_true_count(tmp_path, case):
         assert claim < true          # recorded: a chain, outside the bound's scope
     else:
         assert claim >= true, (title, claim, true)
+
+
+def _random_block(r, n):
+    gates = []
+    for _ in range(n):
+        k = r.random()
+        a, b = r.sample(range(16), 2)
+        w = r.randrange(8, 16)
+        x, y = r.sample(range(8, 16), 2)
+        if k < .35:
+            gates.append(f"CCX q{a} q{b} q{w}" if w not in (a, b) else f"CX q{a} q{w}")
+        elif k < .55:
+            gates.append(f"CX q{a} q{w}" if a != w else f"X q{w}")
+        elif k < .75:
+            gates.append(f"CSWAP q{a} q{x} q{y}" if a not in (x, y) else f"SWAP q{x} q{y}")
+        elif k < .85:
+            gates.append(f"SWAP q{x} q{y}")
+        else:
+            gates.append(f"CZ q{a} q{b}")
+    return gates
+
+
+def test_the_lane_rule_only_raises_the_figure(tmp_path, monkeypatch):
+    """Version 14's diagnostic switch (DQI_OWN_LANES=0) leaves a lifetime's lanes whole, so it
+    skips only the reads that see zeros, a subset of what the lane rule skips. A skipped read
+    can only leave Toffolis after a last use or a kept Toffoli unread, so the figure with the
+    rule is never below the figure without it. This checks that premise on the probes and on
+    random circuits (compute, read, uncompute, with swaps). Any sound tool that keeps the
+    rule's reading of zeros skips at least those reads too, which is why the switch-off run
+    (5,383 on the drawn shots, census2-v14.json) is argued to be a floor for such a tool."""
+    r = random.Random(14)
+    bodies = [c[2] for c in CASES]
+    for _ in range(120):
+        B = _random_block(r, r.randrange(4, 14))
+        C = _random_block(r, r.randrange(2, 8))
+        bodies.append(B + [f"CZ q{r.randrange(8, 16)} q{r.randrange(0, 8)}"] + C
+                      + [f"CZ q{r.randrange(8, 16)} q7"] + inv(C) + inv(B))
+    differ = 0
+    for body in bodies:
+        monkeypatch.setattr(T, "OWN_LANES", True)
+        on, on_checks = figures(tmp_path, body)
+        monkeypatch.setattr(T, "OWN_LANES", False)
+        off, off_checks = figures(tmp_path, body)
+        assert all(on_checks.values()) and all(off_checks.values())
+        assert on >= off, body
+        differ += on != off
+    assert differ > 0          # the switch matters on some of them

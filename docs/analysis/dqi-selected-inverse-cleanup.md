@@ -34,6 +34,11 @@ measured emitted-resource result, not an official-verifier or leaderboard
 result. The official multiple-salt gate remains pending. The portfolio
 track's 890-qubit decoder is a different design and is not changed here.
 
+Reusing existing live registers is essential at this scale: allowing one
+extra quantum wire would give 1830^2 * 865794 / (1829^2 * 866634) =
+1.000123465163937, making the Q^2 T cost 0.0123465% worse than baseline.
+The width increase allowed by this gate saving is only about 0.887 qubits.
+
 Baseline main is 003d8fd0d9460526079781dcb3f1a01d9fc15482. The complete
 KMX streams were hashed while generated, without retaining large files:
 
@@ -98,6 +103,11 @@ No literature novelty claim is made for this local rewrite.
 
 Receipts are in `evidence/runs/dqi-selected-cleanup/`.
 
+- `full_repository_tests.json`: the complete repository suite passed:
+  264 tests and 8 subtests, zero failures/errors/skips, in 457.91 seconds
+  of pytest time (458.83 seconds for the bounded runner). All pinned
+  inputs were unchanged during the run. The receipt includes the exact
+  dependency versions, final input/output manifest and prior diagnostic.
 - `native_checks.json`: five new tests, including every 4,096 field input
   and both selectors. Baseline and candidate each run zero, one and two
   seeded measurement patterns: 65,536 complete round-trip lane checks.
@@ -125,6 +135,29 @@ The production implementation uses that orientation and an affine shift
 to reuse the existing bilinear erasure unchanged.
 
 ## Reproduction
+
+The existing A0, BM-round-trip and stage tests also record the locator's
+Toffoli cost. Their tower-backend expectation changes from 323,418 to
+322,578; the forward-only count, other backend and all state/phase
+assertions remain unchanged. The first broad regression run reached the
+old A0 cost assertion after its phase, syndrome-restoration and clean
+workspace checks passed. Its observed count was exactly 840 below the
+old expectation; the run later exhausted its initial 150 CPU-second
+budget. A targeted replay confirmed that count-only failure, and all three
+snapshots were updated before the final full-suite run.
+
+The final run passed all 264 tests and 8 subtests with no failures or
+skips. It used a 600-second wall / 540-second CPU / 8 GiB address-space
+limit, one core/thread, and completed in 458.83 wall seconds. No tests
+were filtered out; the extra pytest options only stopped on first failure,
+shortened tracebacks, recorded progress, and placed temporary output
+outside the source tree. The progress hook records outcomes without
+altering collection, assertions or results.
+
+GitHub Actions run 46103844895 failed before any job steps ran. It produced
+no code-test result or usable job log. The local regression environment is
+Python 3.13.5; the repository's CI workflow requests Python 3.11. Official
+competition verification is a separate outstanding gate.
 
 Run the repository test command, or the focused standard-library tests:
 

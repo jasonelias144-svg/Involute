@@ -235,11 +235,27 @@ i = M7.index("CZ q8 q7") + 1
 report(M, "M7: a moved value on both qubits, then SWAP x y, then a read of the other content", M7,
        {"x alone": M7[:i] + ["MO q8"] + [g for g in M7[i:] if g not in Tm and g not in COMPm]})
 
+# F1 (found by the author after version 17): a Toffoli on content that a swap moved in. y's
+# value is swapped into x where k = 1, changed there by Tf (under k), never read, swapped back,
+# and uncomputed. Measuring y out after its last read lets Tf, its undo on y and y's uncompute
+# go: 11. The tool charges every Toffoli on x to x's lifetime, so the read of x's own content
+# where k = 0 (CZ nk x) discards Tf: the figure is 10. A known gap, not yet fixed.
+COMPx, COMPy = ["CCX q0 q1 q8"], ["CCX q3 q4 q9"]
+Tf = ["CCX q2 q5 q8", "CCX q2 q6 q8", "CCX q2 q0 q8", "CCX q2 q1 q8", "CCX q2 q3 q8"]
+Tfy = [g[:-1] + "9" for g in Tf]
+F1 = (NK + COMPx + COMPy + ["CZ q8 q7", "CZ q9 q7", "CSWAP q2 q8 q9"] + Tf + ["CZ q10 q8", "CSWAP q2 q8 q9"]
+      + inv(Tfy) + COMPy + COMPx + inv(NK))
+i = F1.index("CZ q9 q7") + 1
+report(M, "F1: Toffolis on content a swap moved in, discarded by a read of the qubit's own content", F1,
+       {"y out after its last read": F1[:i] + ["MO q9"] + [g for g in F1[i:] if g not in Tf + Tfy + COMPy]})
+
 
 # Outside the bound's scope: a use whose result is discarded unread (here a CX copy undone)
 # still counts as a use, as in every version; measuring the register out there also needs
 # the copy deleted, a second register (a chain, like P7).
 OUT_OF_SCOPE = {"M3"}
+# In scope, and a gap in the tool: the figure is below the true count, so it is not a bound.
+KNOWN_GAPS = {"F1"}
 
 
 def figures(tmp_path, body, ns=8, nq=40):
@@ -280,6 +296,8 @@ def test_the_claim_figure_is_at_least_the_true_count(tmp_path, case):
     assert true > 0
     if name in OUT_OF_SCOPE:
         assert claim < true          # recorded: a chain, outside the bound's scope
+    elif name in KNOWN_GAPS:
+        assert claim < true          # recorded: a gap the tool does not yet close (see the probe)
     else:
         assert claim >= true, (title, claim, true)
 

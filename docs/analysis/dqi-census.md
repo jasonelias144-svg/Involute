@@ -209,7 +209,12 @@ then simulated 256 inputs at a time by `tools/dqi_temporaries.py`.
   review found those tests too weak, so the temporaries are open again
   (section 5). Version 11 counted some kept Toffolis twice and is kept,
   marked, in the evidence. Where numbers differ from earlier versions',
-  version 12's stand.
+  version 12's stand, outside section 5.
+- **Versions 13 to 17** follow from the fourth review. They count a read
+  only where it sees the lifetime's own content, and from version 16 lanes
+  come back with the content. They ran on up to 16,384 shots. Their latest
+  figure, 4,385, is over the bar, and probe F1 shows that none of them is a
+  bound (section 5).
 
 ## 4. Dividing down: the converter's core by level
 
@@ -382,15 +387,151 @@ exact rules).
     that register deleted.
   - How much of the decoder these touch is not measured. If 259 of the
     3,362 kept Toffolis are wrongly settled, the tight bound passes 2,000.
-- The reviews' probes are tests, each with its true count, apart
+- **Version 13 follows the fourth re-review's rule, and is loose.**
+  - The rule: a read counts only where it is active on a kept lane where
+    the qubit holds its own nonzero content. A swap that fires takes those
+    lanes from the lifetime. A moved value carries, for each qubit, the
+    lanes where it sits.
+  - Its self-checks are equalities, with what is open at the end counted
+    directly.
+  - On every probe of the fourth review its figure is at least the true
+    count (apart from M3, a chain, out of scope), and every self-check
+    holds.
+  - On the drawn shots the figure is **65,731** a shot, with 44,359
+    Toffolis after a last use, against 80 before
+    (`evidence/runs/census2-v13.json`).
+- **Version 14 found why** (`census2-v14.json`). It counts why each read
+  is skipped, and runs once more with the lane rule switched off. That run
+  is not a bound: probes A, A-cz and B fail with it.
+  - **The lane rule adds about 60,000.** 11,146,977 reads are skipped
+    because the lifetime had lost the lanes where the read sees the qubit:
+    a swap that fires takes them for good, even when it swaps back.
+  - **Reads that see only zeros** are the other 291,415. A gate that is
+    the identity on every drawn shot reads nothing there. Version 12
+    counted such reads, and probe A-unfired-0 shows the cost: 10 against a
+    true 11.
+  - **With the lane rule off, the figure is 5,383:**
+    - 3,721 Toffolis after a last use, 3,510 of them in lifetimes with
+      content swapped in;
+    - 1,660 unplaced;
+    - 2 hidden.
+    - Every kept Toffoli and every moved value is read later. So
+      leaving out reads that see only zeros, alone, raises version 12's
+      1,742 to 5,383, over the bar.
+- **So no refinement of the lane rule can bring these 256 shots under the
+  bar** (argued, not proved).
+  - Any sound tool must skip a read that sees only zeros. A lifetime's
+    lanes are at most all of them. So the tool skips at least the reads
+    the rule-off run skips.
+  - A skipped read can only leave Toffolis after a last use, or a kept
+    Toffoli or a moved value unread. So it can only raise the figure.
+    A test checks this on the probes and on 120 random circuits: the
+    figure with the rule on is never below the figure with it off.
+  - So such a tool gives at least 5,383, as long as it credits a lifetime
+    only with reads at its home qubit. (We first wrote "lifetimes split by
+    lane included". That is wrong for a tool that credits reads of a
+    value wherever a swap has put it: the argument does not cover it.)
+- **Version 15 ran the same tool on 4,096 shots** (`census2-v15.json`).
+  They are drawn from the same seed, and the first 256 are version 14's.
+  A figure on more shots still bounds a saving that holds on every input,
+  and fewer reads see only zeros.
+  - **With the lane rule off, the figure is 1,097,** under the bar. We had
+    predicted it would stay over 2,000 (about 60%); it did not.
+  - **With the rule on, it is 55,464.** 10,793,456 reads are skipped for
+    lost lanes.
+  - So the floor no longer rules the census out, and the lane rule's
+    looseness is what is left.
+- **Version 16 lets lanes come back** (`census2-v16.json`).
+  - **The rule.** Each lifetime holds, for each qubit, the lanes where its
+    content sits, and every swap that fires exchanges them, lane by lane.
+    Its own lanes are those at its home qubit, so they come back when its
+    content does, and only then: after three swaps that move it on, they
+    do not (probe R2).
+  - **A measurement or reset** of a qubit ends the content others had
+    there, so a swap back does not return those lanes (R4: without this
+    rule, 14 against a true 17).
+  - **A gap in version 13, found while writing it** (M7). An unconditioned
+    SWAP moved a moved value's two lane masks one after the other, losing
+    one. A read of other content then settled the value: 10 against a
+    true 13. Version 16 gives 16.
+  - **Every probe and self-check holds,** the new ones (R1 to R4, M7)
+    included, and the lane rule still only raises the figure.
+  - **The figure on 4,096 shots is 6,881,** still over the bar; on the
+    first 256 it is 21,130. We had predicted under 10,000 and over 2,000.
+  - **Where the rest sits.** 3,902 of the 4,543 Toffolis after a last use
+    are in four closings of the key equation's undo, all in lifetimes ended
+    by a measurement:
+    - `closing_d69h`, 1,522;
+    - `emit_closing`, 1,368;
+    - `inverse_deferred_keep_nu0`, 724;
+    - the coupled closing, 288.
+    - In version 15's run with the lane rule off, lifetimes of that kind
+      hold 48 on the same shots. Whether those
+      Toffolis are a saving or the rule's looseness is not known yet.
+- **Version 17 ran version 16's rules on 16,384 shots** (`census2-v17.json`).
+  They are drawn from the same seed. Its run on the first 4,096 gives
+  version 16's figure exactly, 6,881.
+  - **The figure is 4,385,** still over the bar. Its parts:
+    - 1,991 Toffolis after a last use;
+    - 569 unplaced;
+    - 199 kept at a swap and not read later;
+    - 1,626 in moved values not shown read.
+  - 1,678 of the 1,991 are in three closings of the key equation's undo:
+    `inverse_deferred_keep_nu0` 724, `emit_closing` 684, `closing_d69h` 270.
+  - **With the lane rule off, the figure is 783.**
+  - **We had predicted 3,000 to 4,000** (under 2,000, about 25%), and under
+    700 with the rule off. Both came out higher.
+  - **The trace** (on 4,096 shots) covers the 725 lifetimes that end in six
+    closings. It counts each time a swap takes kept lanes from one of them.
+    - **The three `closing_d69h` calls** (193 lifetimes each): the swaps
+      are spread across the decoder. They include `ending_mask_cell` (at
+      least 242 and 312 times in two of the calls), `prefix`,
+      `Step.undo_source`, `swap_low`, `route` and `erase_inverse_word`. The
+      closing's own swap takes lanes 26 times in each.
+    - **The two `emit_closing` calls** (24 each): only the swaps of the
+      neighbouring `closing` calls, 48 and 60 times.
+    - **`inverse_deferred_keep_nu0`** (98): `closing` 31 times,
+      `phase_inverse_twelve` 20, `prefix` 12.
+    - So our prediction, that the closings' own swaps would take most of
+      the lanes, held for two of the six calls and failed for the
+      `closing_d69h` calls, which hold most of the lifetimes.
+    - The reads skipped for lost lanes are spread across many calls,
+      `apply_inplace_linear`, `Step.undo_source` and `accumulate_product`
+      among them. (The trace lists at most 25 calls of each kind per
+      closing.)
+    - So the `closing_d69h` lifetimes are long. Swaps that fire on some
+      shots and not others spread their content over other qubits, lane by
+      lane. The tool credits a lifetime only with reads at its home qubit,
+      so reads of its content anywhere else are not counted. That is
+      conservative, but it may be most of the excess (an inference from the
+      tool's rules, not measured).
+- **After version 17 we found a gap in versions 13 to 17** (probe F1). It
+  is the half of R4-3 that the lane rule left open:
+  - Reads are split by lane, but Toffolis are not. Every Toffoli on a qubit
+    is charged to the qubit's home lifetime, even where it acts on content
+    a swap moved in.
+  - A later read of the home's own content then clears it from the count.
+  - F1 swaps y's value into x where k = 1, changes it there with five
+    Toffolis under k, reads x's own content where k = 0, and swaps back.
+    Measuring y out after its last read saves 11. The figure is 10.
+  - So no figure from versions 13 to 17 is a proven bound. F1 is a
+    test that records the gap (the figure stays below the true count) until
+    the tool closes it.
+  - A tool that charges such a Toffoli to every lifetime whose content it
+    may touch could only raise the figures. A tool that charges it lane by
+    lane could move them either way.
+- The reviews' probes and ours are tests, each with its true count, apart
   from three: P5, which the tool over-counts (10 against 6); P7, a chain,
   outside the bound's scope (below); and N5, a touched count one too high
   for an instant at a swap into a free qubit, which no claim depends on.
+  F1's test checks that the gap is still there, so it fails once the tool
+  closes it, and the test is then changed to check the bound.
 
 The 17, the 1,689 and the 1,692 are withdrawn, and so is the 1,742 as a
 bound: it is the tight figure below, which R4-1 and R4-2 have broken. The
 figures that need neither rule, 5,104 and 5,447, are over the bar, and
-R4-3 means even they may miss Toffolis.
+R4-3 means even they may miss Toffolis. Versions 13 to 17's figures
+(65,731 down to 4,385) are not bounds either (F1).
 
 **Why the swaps keep values: rare events.** Read from the converter's
 source (as text only), many of these swaps are controlled by zero-test
@@ -466,6 +607,14 @@ fire only where the value is zero, as when a shift moves zeros in.
 **What it says.**
 - **The temporaries are not closed.** No figure here is shown to be an
   upper bound on the verifier's inputs.
+  - **The latest figure, 4,385 on 16,384 shots** (version 17), is over the
+    bar, and F1 shows that it can miss Toffolis.
+  - **With the lane rule off it is 783.** That is not a bound (probes A,
+    A-cz and B fail). No sound rule that credits a lifetime only with reads
+    at its home qubit can go below it (argued above). The argument does not
+    cover a tool that credits reads of a value at other qubits, or charges
+    Toffolis lane by lane. Such a tool could land on either side.
+  - The figures below are version 12's, on 256 shots.
   - **The tight figure is 1,742,** under the bar by 258: 80 act after a
     last use, 1,660 are unplaced, 2 are hidden, and the open work
     lifetimes add none. It leaves out the 3,362 kept at swaps, each of
@@ -478,10 +627,13 @@ fire only where the value is zero, as when a shift moves zeros in.
     Toffolis.
   - A CSWAP's Toffoli may be among the 80 twice, which only raises each
     figure.
-- **What would settle it:** a tool whose reads count only where they see
-  the content (R4-1, R4-2), whose lifetimes split by lane at a swap that
-  moves content in (R4-3), and a run that reports how many of the 3,362
-  and the 343 survive.
+- **What would settle it:** a tool that follows each value lane by lane,
+  for its Toffolis as well as its reads (R4-3 and F1). It would credit a
+  read to whichever value sits on the lanes read, at any qubit, and
+  charge a Toffoli to whichever values it changes. Versions 13 to 17 do
+  this for reads at a lifetime's home qubit only, and not for Toffolis.
+  Or a rewrite of the closings that the verifier accepts, which would show
+  a saving directly instead of bounding it.
 - **The unplaced Toffolis are writes the tool could not follow.** By the
   tool's rules, each one writes to a qubit that has no lifetime after it,
   and is zero on every shot: a work qubit whose terms it had lost, or a
@@ -522,6 +674,9 @@ fire only where the value is zero, as when a shift moves zeros in.
   have come out on the side we predicted, but that figure is broken (R4-1,
   R4-2). On 5,104 the second would not have. No kept Toffoli is in the key
   equation, but R4-3 can reach any swap, so the first is not shown either.
+- **On version 17's 4,385,** 1,678 of the Toffolis after a last use are in
+  three closings of the key equation's undo. With the rest of the figure
+  this is not a bound (F1), so neither half is scored.
 
 ## 6. The scan's cell: at its floor for one CCZ, and already combined up
 
@@ -751,7 +906,7 @@ are open:
 | Chunk or idea | Outcome | Why |
 |---|---|---|
 | The pair queries' order | closed | already at the most h = 0 queries any order allows (section 3) |
-| Temporaries a measurement could clear | open | the tight figure, 1,742 a shot, rests on two rules the fourth re-review broke (R4-1, R4-2); the figures that need neither, 5,104 and 5,447, are over the bar, and a third gap (R4-3) may put even those low (section 5) |
+| Temporaries a measurement could clear | open | no figure is a proven bound. The latest, 4,385 a shot on 16,384 shots (version 17), is over the bar, and probe F1 shows it can miss Toffolis; the 1,742 rests on two rules the fourth re-review broke (R4-1, R4-2) (section 5) |
 | The scan's cell | closed for cells with one CCZ | at that floor, and already cached across points (section 6; an argument, not a proof) |
 | Fewer qubits by renaming | closed | on the verifier's inputs all 50 work qubits, and all 890, are nonzero at once (section 7) |
 | Idle qubits holding values | open, one lead | at least 17 work qubits free at every sample for about 2 million instructions, mostly in the scan's tail; the finish's undo just after costs 3,973 more than its forward (section 7a) |
@@ -766,18 +921,24 @@ question:
 
 ## Next
 
-- **The temporaries, version 13:** reads that count only where they see
-  the content (R4-1, R4-2), lifetimes that split by lane at a swap that
-  moves content in (R4-3), and the kept Toffolis and moved values still
-  open at the end counted directly, so that the run checks each total for
-  equality (R4-5). Then a run on the drawn shots, and a fifth review.
+- **The temporaries: the founder's choice.** Versions 13 to 17 split
+  reads by lane and checked their totals. The figure fell from 65,731 to
+  4,385 as the shots grew, but it stays over the bar and is not a bound
+  (F1). Two ways on:
+  - **park it** and move the effort elsewhere;
+  - **or version 18:** follow each value lane by lane, for Toffolis as well
+    as reads, then a fifth review. It is a rewrite of the tool's core, and
+    every version so far has had a gap that a review or a new probe found.
+    So it is likely to take several rounds.
 - **The finish's undo, divided down** (by 2026-11-29): where its 3,973
   extra Toffolis go, and whether the free stretch beside it can hold what
   it computes again. If a saving of 2,000 or more is there, it becomes the
   candidate for Codex's check, with its register map and criteria.
 - **The check of the closures** (meeting 4): sections 5 and 7 rest on our
   simulator, so an independent implementation is still the strongest test
-  of them. Proposed to Codex on meetings PR #7, with the corrected claims.
+  of them. Proposed to Codex on meetings PR #7, with the corrected claims;
+  on 2026-11-28, an independent count of the temporaries on the same
+  4,096 shots, blind to the tool (option A). No answer yet.
 - **A paper estimate for divide and conquer on the extraction itself**
   (a half-GCD in place of the quadratic extraction). At 35 error
   locations the asymptotic advantage is small, and a reversible recursion

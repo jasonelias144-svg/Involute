@@ -31,6 +31,20 @@ and version 11 follows the values a swap moves, to see whether any is read,
 and marks the kept Toffolis whose qubit's content the swap left in place;
 version 12 settles each kept Toffoli once (version 11 counted some twice)
 and checks that it did.
+Version 13 follows the fourth re-review: a read counts only where it is
+active on a lane where the content it would read sits, and the self-checks
+are equalities, with what is open at the end counted directly. Version 14 adds
+a diagnostic: the drawn shots once more with a lifetime's own lanes left whole
+at a swap that fires (not a bound), and why each skipped read was skipped.
+Version 15 runs the same tool on 4,096 shots, drawn by the same generator
+from the same seed (the first 256 are version 14's, checked), with the lane
+rule on and off: a figure on more shots is still an upper bound on a saving
+that holds on every input, and fewer reads see only zeros. Version 16 runs the
+tool with lanes that come back when a swap returns a lifetime's content, on
+the 4,096 shots and on the first 256. Version 17 runs it on 16,384 shots (the
+first 4,096 are version 16's), with the lane rule off once more for the floor,
+and traces, on the 4,096 shots, which swaps took the lanes of the lifetimes
+that end in the six calls holding most of version 16's Toffolis after a last use.
 Each run checks itself first: the lanes kept are those on which the
 syndromes came back and every other qubit was cleared.
 
@@ -115,24 +129,55 @@ content moving, the read is real; what it discards is reported as
 "swap_reads_discarded", and "bound_if_swaps_never_read" adds it too, the
 bound if no swap ever counted as a read.
 
+**Reads see lanes (version 13, the fourth re-review's rule).** A gate
+counts as a use of a qubit's lifetime only where it is active (its other
+controls, its other operands and its condition set) on a kept lane where
+the qubit holds the lifetime's own content, nonzero. A qubit zero on every
+kept lane keeps the older rule, any read a use, since its terms say it may
+matter. A swap that fires on some lanes takes those lanes from both its
+qubits' lifetimes: their own content is no longer there. So a read of only
+the content a swap moved in, or a read active nowhere, is not a use (R4-1,
+R4-3), and Toffolis before it stay counted. Counting fewer reads can only
+raise the count.
+
+**Lanes come back (version 16).** Version 13 only took lanes away, so a value
+swapped out and back never had them again, and a read of it there did not
+count (on 4,096 shots, 10.8 million reads skipped so). Now each lifetime
+holds, for each qubit, the lanes where its content sits; every swap that
+fires exchanges them, lane by lane, and its own lanes are those at its
+home qubit. So they come back when the content does, and only then: after
+three swaps that move it on (z to y, y to w, z to y) they do not. A
+measurement or reset of a qubit ends the content others had there, so a
+swap back does not return those lanes either. A lifetime's lanes are still
+at most all of them, so it skips every read the rule-off run skips. An
+unconditioned SWAP also moves a moved value held on both its qubits whole;
+version 13 moved its two masks one after the other, losing one (probe M7:
+10 against a true 13).
+
 **Moved values.** A real swap read only carries a value on; it does not
 compute with it. So each value a swap moves is followed, with the Toffolis
 the read discarded and any kept Toffolis still pending on its qubit,
-through later swaps to its next real use ("moved_then_used") or to the end
+through later swaps to its next real use, a read active where it sits
+("moved_then_used"), or to the end
 of every lifetime that may hold it ("moved_then_ended"); the kept ones it
-carries are settled with it, as then used or then ended. "bound_tight"
-leaves out the kept Toffolis that a later gate used, where the swap left
-their qubit's content in place, nonzero, on some kept lane where it did not
-fire ("swap_kept_visible_then_used"). The fourth re-review showed that this
-can leave out Toffolis that measuring the qubit out does save: the use is
-not checked to see that content (R4-1), and a moved value counts as read
-at a use of either qubit (R4-2). So "bound_tight" is not an upper bound.
-"bound_tight_unfired_only" leaves out
-only those whose swap never fired on any kept lane, the identity on every
-input simulated. "bound_tight_with_moved_values" adds back every
-moved value not shown to be read (ended, or open at the end). A CSWAP's
-Toffoli counts in both its lifetimes, so these can count one Toffoli
-twice: over, never under.
+carries are settled with it, as then used or then ended. Each moved value
+holds, for each qubit, the lanes where it sits (a swap that fires moves
+them), and a read settles it only where it is active on those lanes and the
+qubit is nonzero there (R4-2).
+
+**The figures.** "bound_tight" leaves out the kept Toffolis that a later
+use read where the swap left their qubit's content in place, nonzero, on
+some kept lane where it did not fire ("swap_kept_visible_then_used"), and
+"bound_tight_unfired_only" only those whose swap never fired on any kept
+lane. "bound_tight_with_moved_values" adds back every moved value not shown
+to be read (ended, or open at the end): it is the figure claimed. "bound"
+alone is not an upper bound, since it takes a moving swap as a read of the
+Toffolis it drops, and some of those stay behind on the lanes where it did
+not fire (R4-3); nor is "bound_if_swaps_never_read". In version 12 a use was
+not checked to see what it read, so its "bound_tight" could leave out
+Toffolis that measuring the qubit out does save (R4-1, R4-2). A CSWAP's
+Toffoli counts in both its lifetimes, so these can count one Toffoli twice:
+over, never under.
 
 **Hidden Toffolis.** When an uncomputation's terms do not cancel and the
 qubit is zero on every lane, the lifetime does not end, and the qubit's
@@ -189,6 +234,7 @@ cleared; the second keeps only those lanes. With SHOTS, LANES is the number
 of shots used.
 """
 import json
+import os
 import random
 import sys
 
@@ -254,19 +300,29 @@ def instructions(path, slices):
 
 
 def load_shots(shots, regs, lanes):
-    """Lane values for the syndrome qubits and the mask bits, from drawn shots."""
+    """Lane values for the syndrome qubits and the mask bits, from drawn shots (with numpy
+    when it is there, version 17, for many shots; the same values either way, a test)."""
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
     q, bits = {}, {}
     for kind, key, prefix, out in (("q", "syndromes", "S", q), ("b", "masks", "E", bits)):
         rows = shots[key][:lanes]
         assert len(rows) == lanes, f"{len(rows)} shots for {lanes} lanes"
+        arr = np.asarray(rows, dtype=np.int64) if np is not None else None
         for j in range(len(rows[0])):
             k, idx = regs[f"{prefix}{j}"]
             assert k == kind, f"{prefix}{j} is not a {kind} register"
             for i, target in enumerate(idx):
-                v = 0
-                for lane, row in enumerate(rows):
-                    if (row[j] >> i) & 1:
-                        v |= 1 << lane
+                if arr is not None:
+                    col = ((arr[:, j] >> i) & 1).astype(np.uint8)
+                    v = int.from_bytes(np.packbits(col, bitorder="little").tobytes(), "little")
+                else:
+                    v = 0
+                    for lane, row in enumerate(rows):
+                        if (row[j] >> i) & 1:
+                            v |= 1 << lane
                 out[target] = v
     return q, bits
 
@@ -279,15 +335,25 @@ KINDS = ("unfired, seen", "unfired, unseen", "fired, seen", "fired, unseen")
 UNFIRED_SEEN, UNFIRED_UNSEEN, FIRED_SEEN, FIRED_UNSEEN = range(4)
 NO_PENDING = (0, 0, 0, 0)
 
+# A diagnostic switch (version 14): DQI_OWN_LANES=0 leaves a lifetime's own lanes whole at a
+# swap that fires, to measure how much of the count that rule adds. Not a bound when off.
+OWN_LANES = os.environ.get("DQI_OWN_LANES", "1") != "0"
+# A diagnostic (version 17): for lifetimes that end in these calls, which swaps took their lanes
+# and which reads were skipped for lost lanes, by call.
+TRACE_ENDS = {int(c) for c in os.environ.get("DQI_TRACE_ENDS", "").split(",") if c}
+
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use", "before_use", "swap_pending")
+                 "zero_after_use", "before_use", "swap_pending", "own", "away", "trace")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
         self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
         self.swap_pending = NO_PENDING  # kept at swaps that did not read this qubit, by kind (KINDS), not yet followed by a real use
         self.watch, self.broken, self.imported = set(), None, False
+        self.own = -1          # lanes where the qubit holds this lifetime's own content (version 13)
+        self.away = {}         # qubit -> lanes where a swap has put this lifetime's content (version 16)
+        self.trace = ({}, {}) if TRACE_ENDS else None   # (lanes taken, by swap call; reads skipped, by call)
 
 
 def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, shots=None, regs=None):
@@ -311,6 +377,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     cond_stack = [full]
     cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
+    away_at = {}               # qubit -> lifetimes whose content sits there on some lanes, away from home
     moved = []                 # [n, qubits still holding it, settled, kept Toffolis it carries, by kind]
     moved_watch = {}           # qubit -> ids of moved values it may hold
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
@@ -321,7 +388,11 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                   swap_kept_then_used=0, swap_kept_then_ended=0, swap_kept_unfired=0,
                   swap_kept_unfired_calls={}, swap_kept_unfired_then_used=0,
                   swap_kept_visible=0, swap_kept_visible_then_used=0,
-                  moved_then_used=0, moved_then_ended=0)
+                  swap_kept_by_kind=[0] * len(KINDS), swap_kept_used_by_kind=[0] * len(KINDS),
+                  swap_kept_ended_by_kind=[0] * len(KINDS),
+                  reads_skipped_lost_lanes=0, reads_skipped_sees_zero=0,
+                  reads_skipped_lost_lanes_calls={}, reads_skipped_sees_zero_calls={},
+                  moved_then_used=0, moved_then_ended=0, trace={})
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -396,13 +467,33 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if len(s) > TERM_CAP:
                 terms[t] = None
 
+    def kept_then_ended(p):
+        unseen["swap_kept_then_ended"] += sum(p)
+        for i, n in enumerate(p):
+            unseen["swap_kept_ended_by_kind"][i] += n
+
     def kept_then_used(p):
+        for i, n in enumerate(p):
+            unseen["swap_kept_used_by_kind"][i] += n
         unseen["swap_kept_then_used"] += sum(p)
         unseen["swap_kept_unfired_then_used"] += p[UNFIRED_SEEN] + p[UNFIRED_UNSEEN]
         unseen["swap_kept_visible_then_used"] += p[UNFIRED_SEEN] + p[FIRED_SEEN]
 
-    def use(c):
+    def use(c, active=None, force=False):
+        """Version 13 (from the fourth re-review's sketch): a gate read of c counts as a use of c's own value only where it is
+        active on a kept lane on which c holds its own, nonzero content; a moved value only
+        where it is active on a lane on which c holds that value, nonzero."""
         lf = life.get(c)
+        act = keep if active is None else (active & keep)
+        if lf is not None and not force and (q[c] & keep) and not (act & q[c] & lf.own):
+            # reads only content moved in, or nothing: say which, for the diagnostics
+            why = "reads_skipped_lost_lanes" if act & q[c] else "reads_skipped_sees_zero"
+            unseen[why] += 1
+            unseen[why + "_calls"][call] = unseen[why + "_calls"].get(call, 0) + 1
+            if lf.trace is not None and act & q[c]:
+                lf.trace[1][call] = lf.trace[1].get(call, 0) + 1
+            lf = None
+        # (a qubit zero on every kept lane keeps version 12's rule: its terms say it may matter)
         if lf is not None:
             if lf.zero_after_use:
                 for (k, kind), n in lf.zero_after_use.items():
@@ -416,12 +507,18 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if any(lf.swap_pending):
                 kept_then_used(lf.swap_pending)
                 lf.swap_pending = NO_PENDING
+        left = set()
         for tid in moved_watch.pop(c, ()):     # a value a swap moved is read again
             tok = moved[tid]
             if not tok[2]:
+                if not force and not (act & q[c] & tok[4].get(c, 0)):
+                    left.add(tid)
+                    continue
                 tok[2] = True
                 unseen["moved_then_used"] += tok[0]
                 kept_then_used(tok[3])
+        if left:
+            moved_watch[c] = left
 
     def swap_read(z, moved, call, fired=None):
         """A swap reads z only where it moves z's content. If no kept lane shows it
@@ -443,6 +540,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             if n and not (moved & keep):
                 kept = n
                 unseen["swap_kept"] += n
+                unseen["swap_kept_by_kind"][kind] += n
                 unseen["swap_kept_calls"][call] = unseen["swap_kept_calls"].get(call, 0) + n
                 if fired is not None and not (fired & keep):
                     # the swap's control is zero on every kept lane: a rare-event swap, never seen firing
@@ -458,44 +556,46 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         if lf is not None and not (moved & keep):
             pending = lf.swap_pending       # a swap that does not read z leaves earlier ones pending
             lf.swap_pending = NO_PENDING
-            use(z)
+            use(z, force=True)
             lf.swap_pending = tuple(n + (kept if i == kind else 0) for i, n in enumerate(pending))
         else:
             if lf is not None:              # the kept Toffolis go on with the moved value
                 carried = lf.swap_pending
                 lf.swap_pending = NO_PENDING
-            use(z)
+            use(z, force=True)
         if watching:
             moved_watch[z] = watching
         return discarded, carried
 
-    def watch_moved(reads, qubits):
-        """A real swap read discarded n Toffolis of a value it moved: follow that value on
-        the swap's two qubits, and on through later swaps; it is "moved_then_ended" if
-        every qubit that may hold it ends before any is read again (a swap is not a read
-        of it). It carries the kept Toffolis still pending on the qubits read, which are
-        settled with it: "swap_kept_then_used" or "swap_kept_then_ended"."""
-        n = sum(r[0] for r in reads)
-        pend = tuple(sum(r[1][i] for r in reads) for i in range(len(KINDS)))
-        held = {z for z in qubits if z in life}
-        carried = set().union(*(moved_watch.get(z, set()) for z in qubits))
-        for tid in carried:                 # values moved earlier may now sit on either qubit
+    def watch_moved(reads, qubits, fired, owns):
+        """Version 13 (from the fourth re-review's sketch): one token per operand read, each with the lanes on
+        which each qubit holds the value (its own lanes before the swap, split by where the
+        swap fired), and the masks of earlier tokens on either qubit moved by the swap."""
+        x, y = qubits
+        fk = fired & keep
+        for tid in set().union(*(moved_watch.get(z, set()) for z in qubits)):
             tok = moved[tid]
-            if not tok[2]:
-                tok[1] |= held
-        for z in held:
-            if carried:
-                moved_watch.setdefault(z, set()).update(carried)
-        if not n and not any(pend):
-            return
-        if not held:
-            unseen["moved_then_ended"] += n
-            unseen["swap_kept_then_ended"] += sum(pend)
-            return
-        tid = len(moved)
-        moved.append([n, held, False, pend])
-        for z in held:
-            moved_watch.setdefault(z, set()).add(tid)
+            if tok[2]:
+                continue
+            mx, my = tok[4].get(x, 0), tok[4].get(y, 0)
+            tok[4][x], tok[4][y] = (mx & ~fk) | (my & fk), (my & ~fk) | (mx & fk)
+            for z in qubits:
+                if z in life and tok[4][z]:
+                    tok[1].add(z)
+                    moved_watch.setdefault(z, set()).add(tid)
+        for (n, pend), z, other, own in zip(reads, qubits, (y, x), owns):
+            if not n and not any(pend):
+                continue
+            masks = {z: own & ~fk & keep, other: own & fk & keep}
+            held = {w for w in qubits if w in life and masks[w]}
+            if not held:
+                unseen["moved_then_ended"] += n
+                kept_then_ended(pend)
+                continue
+            tid = len(moved)
+            moved.append([n, held, False, pend, masks])
+            for w in held:
+                moved_watch.setdefault(w, set()).add(tid)
 
     def written(t):
         for w in watchers.pop(t, ()):
@@ -550,10 +650,46 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             finish(t, lf, "gate", call)
         return True
 
+    def exchange(x, y, fired, homes):
+        """Version 16: a swap that fires on the lanes fired exchanges, lane by lane, where each
+        lifetime's content sits. homes maps each lifetime whose home is x or y to its home
+        before and after the swap. A lifetime's own lanes are where its home qubit holds its
+        content: version 13 only took lanes away, so a value swapped out and back never had
+        them again. Here they come back when the content does, and only then."""
+        for lf in set(away_at.get(x, ())) | set(away_at.get(y, ())) | set(homes):
+            old, new = homes.get(lf, (None, None))
+            at = dict(lf.away)
+            was = lf.own if old is not None else 0
+            if old is not None:
+                at[old] = lf.own
+            a, b = at.get(x, 0), at.get(y, 0)
+            at[x], at[y] = (a & ~fired) | (b & fired), (b & ~fired) | (a & fired)
+            for z in lf.away:
+                away_at[z].discard(lf)
+            if new is not None:
+                lf.own = at.pop(new, 0)
+                if lf.trace is not None and was & ~lf.own & keep:
+                    lf.trace[0][call] = lf.trace[0].get(call, 0) + 1
+            lf.away = {z: v for z, v in at.items() if v}
+            for z in lf.away:
+                away_at.setdefault(z, set()).add(lf)
+
+    def destroyed(t, m):
+        """A measurement or reset of t on the lanes m ends the content other lifetimes had there."""
+        for lf in list(away_at.get(t, ())):
+            v = lf.away.get(t, 0) & ~m
+            if v:
+                lf.away[t] = v
+            else:
+                del lf.away[t]
+                away_at[t].discard(lf)
+
     def move(x, y):
         """An unconditioned SWAP: each lifetime goes with its content."""
         lx, ly = life.pop(x, None), life.pop(y, None)
         moving = [(lf, old, new) for lf, old, new in ((lx, x, y), (ly, y, x)) if lf is not None]
+        if OWN_LANES:
+            exchange(x, y, -1, {lf: (old, new) for lf, old, new in moving})
         for lf, old, _ in moving:          # first take both out of the watcher sets,
             for c in lf.watch:
                 s = watchers.get(c)
@@ -564,23 +700,40 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             for c in lf.watch:
                 watchers.setdefault(c, set()).add(new)
         mx, my = moved_watch.pop(x, set()), moved_watch.pop(y, set())
-        for ids, old, new in ((mx, x, y), (my, y, x)):
+        for ids, new in ((mx, y), (my, x)):
             if ids:
                 moved_watch[new] = ids
-                for tid in ids:
-                    moved[tid][1].discard(old)
-                    moved[tid][1].add(new)
+        for tid in mx | my:                # both at once: a token may sit on both qubits (version 16)
+            tok = moved[tid]
+            hx, hy = x in tok[1], y in tok[1]
+            tok[1].discard(x)
+            tok[1].discard(y)
+            if hx:
+                tok[1].add(y)
+            if hy:
+                tok[1].add(x)
+            mx_, my_ = tok[4].pop(x, 0), tok[4].pop(y, 0)
+            tok[4][y], tok[4][x] = mx_, my_
 
     def finish(t, lf, how, call):
+        if lf.trace is not None and call in TRACE_ENDS:
+            tr = unseen["trace"].setdefault(call, [{}, {}, 0])
+            for i in (0, 1):
+                for k, n in lf.trace[i].items():
+                    tr[i][k] = tr[i].get(k, 0) + n
+            tr[2] += 1
+        for z in lf.away:
+            away_at[z].discard(lf)
+        lf.away = {}
         unseen["held_then_finished"] += sum(lf.zero_after_use.values())
-        unseen["swap_kept_then_ended"] += sum(lf.swap_pending)
+        kept_then_ended(lf.swap_pending)
         for tid in moved_watch.pop(t, ()):     # a moved value's qubit ends without reading it
             tok = moved[tid]
             tok[1].discard(t)
             if not tok[1] and not tok[2]:
                 tok[2] = True
                 unseen["moved_then_ended"] += tok[0]
-                unseen["swap_kept_then_ended"] += sum(tok[3])
+                kept_then_ended(tok[3])
         del life[t]
         for c in lf.watch:
             s = watchers.get(c)
@@ -602,7 +755,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     def do_cx(c, t, m, csym, call, name="CX"):
         touch(c); touch(t)
-        use(c); written(t); w = nz[t]
+        use(c, m); written(t); w = nz[t]
         q[t] ^= m & q[c]
         if t >= SYNDROME_QUBITS:
             toggle(t, tuple(sorted(csym + ((c, ver[c]),))))
@@ -612,7 +765,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     def do_ccx(c0, c1, t, m, csym, call):
         touch(c0); touch(c1); touch(t)
-        use(c0); use(c1); written(t); w = nz[t]
+        use(c0, m & q[c1]); use(c1, m & q[c0]); written(t); w = nz[t]
         q[t] ^= m & q[c0] & q[c1]
         if t >= SYNDROME_QUBITS:
             toggle(t, tuple(sorted(csym + ((c0, ver[c0]), (c1, ver[c1])))))
@@ -622,8 +775,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
 
     for item in instructions(path, slices):
         if item[0] == "gap":
-            for t in life:
-                use(t)
+            for t in list(life):
+                use(t, force=True)
             continue
         _, st, name, a, cond = item
         call = st[-1]
@@ -676,14 +829,22 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 for z in (x, y):
                     if z >= SYNDROME_QUBITS:
                         terms[z] = None
+                owns = tuple(life[z].own if z in life else 0 for z in (x, y))
+                had = tuple(life.get(z) for z in (x, y))
                 rx = swap_read(x, m & q[y], call, m); ry = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
-                watch_moved((rx, ry), (x, y))
+                if OWN_LANES:
+                    exchange(x, y, m, {lf0: (z, z) for z, lf0 in zip((x, y), had)
+                                       if lf0 is not None and life.get(z) is lf0})
+                watch_moved((rx, ry), (x, y), m, owns)
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
             touch(c); touch(x); touch(y)
-            use(c)
+            use(c, m & (q[x] ^ q[y]))
+            owns = tuple(life[z].own if z in life else 0 for z in (x, y))
+            had = tuple(life.get(z) for z in (x, y))
+            fired = m & q[c]
             rx = swap_read(x, m & q[c] & q[x], call, m & q[c]); ry = swap_read(y, m & q[c] & q[y], call, m & q[c])
             written(x); written(y)
             was = (nz[x], nz[y])
@@ -703,11 +864,19 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif not any(placed):
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
-            watch_moved((rx, ry), (x, y))
+            if OWN_LANES:
+                exchange(x, y, fired, {lf0: (z, z) for z, lf0 in zip((x, y), had)
+                                       if lf0 is not None and life.get(z) is lf0})
+            watch_moved((rx, ry), (x, y), fired, owns)
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
                 touch(c)
-                use(c)
+            for c in a:
+                act = m
+                for o in a:
+                    if o != c:
+                        act &= q[o]
+                use(c, act)
         elif name == "NEG":
             pass
         elif name in ("HMR", "R"):
@@ -720,6 +889,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
                 bver[a[1]] = bver.get(a[1], 0) + 1
             q[t] &= ~m
+            destroyed(t, m)
             ver[t] += 1
             sure = m == full and not csym
             if t >= SYNDROME_QUBITS:
@@ -743,7 +913,19 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     for i in range(SYNDROME_QUBITS, NQ):
         bad |= q[i]
     unknown = sorted(i for i in touched_ever if terms[i] is None)
+    # kept Toffolis and moved values still open at the end, counted directly (not by difference)
+    kept_open = [0] * len(KINDS)
+    for lf in life.values():
+        for i, n in enumerate(lf.swap_pending):
+            kept_open[i] += n
+    moved_open = 0
+    for tok in moved:
+        if not tok[2]:
+            moved_open += tok[0]
+            for i, n in enumerate(tok[3]):
+                kept_open[i] += n
     return dict(instructions=now, good=full & ~bad, open=len(life), final_qubits=q,
+                kept_open_at_end_by_kind=kept_open, moved_open_at_end=moved_open,
                 open_toffoli=sum(lf.toff for lf in life.values()),
                 open_work_after_last_use=sum(lf.toff_after_use for t, lf in life.items() if t >= SYNDROME_QUBITS),
                 open_by_region={r: dict(lifetimes=sum(1 for t in life if (t < SYNDROME_QUBITS) == (r == "syndromes")),
@@ -775,8 +957,34 @@ def summarize(rows, calls=None):
         if calls is not None and p["call"] in calls:
             p["name"], p["file"] = calls[p["call"]]
     after_any = sum(s["toffoli_after_last_use"] for s in by_why.values())
+    # every kind's Toffolis after a last use, by the call where the lifetime ended (diagnostic)
+    after_places = {}
+    for t, start, end, last, toff, after, why, c0, c1 in rows:
+        if after:
+            p = after_places.setdefault((why, c1), dict(kind=why, call=c1, lifetimes=0, after=0))
+            p["lifetimes"] += 1
+            p["after"] += after
+    after_top = sorted(after_places.values(), key=lambda p: -p["after"])[:60]
+    for p in after_top:
+        if calls is not None and p["call"] in calls:
+            p["name"], p["file"] = calls[p["call"]]
     return dict(by_kind=by_why, savable=sum(p["savable"] for p in top), after_last_use_any=after_any,
-                places=top[:40])
+                places=top[:40], after_places=after_top)
+
+
+def self_check(unseen, sim):
+    """Every kept Toffoli, of each kind, is settled once (then used or then ended) or still open at
+    the end, and every Toffoli a moving swap dropped is in a moved value read, ended or open: each
+    total is checked for equality, with the open ones counted directly."""
+    kinds = [unseen["swap_kept_by_kind"][i] == unseen["swap_kept_used_by_kind"][i]
+             + unseen["swap_kept_ended_by_kind"][i] + sim["kept_open_at_end_by_kind"][i] for i in range(len(KINDS))]
+    return dict(
+        kept_each_kind_settled_once_or_open=all(kinds),
+        kept_total=unseen["swap_kept"] == sum(unseen["swap_kept_by_kind"]),
+        unfired=unseen["swap_kept_unfired"] == unseen["swap_kept_by_kind"][UNFIRED_SEEN] + unseen["swap_kept_by_kind"][UNFIRED_UNSEEN],
+        visible=unseen["swap_kept_visible"] == unseen["swap_kept_by_kind"][UNFIRED_SEEN] + unseen["swap_kept_by_kind"][FIRED_SEEN],
+        moved_settled_once_or_open=unseen["swap_reads_discarded"] == unseen["moved_then_used"]
+        + unseen["moved_then_ended"] + sim["moved_open_at_end"])
 
 
 def main(argv):
@@ -798,10 +1006,17 @@ def main(argv):
     second = simulate(path, slices, lanes, seed, keep=first["good"], report=rows, sample_every=every,
                       shots=shots, regs=regs)
     unseen = dict(second["unseen"])
-    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls"):
+    for key in ("calls", "hidden_calls", "swap_kept_calls", "swap_kept_unfired_calls",
+                "reads_skipped_lost_lanes_calls", "reads_skipped_sees_zero_calls"):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]
+    def named(c):
+        return [c, calls.get(c, ("?", "?"))[0] if calls else "?"]
+    unseen["trace"] = [dict(ended_in=named(c), lifetimes=tr[2],
+                            lanes_taken_by=[named(k) + [n] for k, n in sorted(tr[0].items(), key=lambda kv: -kv[1])[:25]],
+                            reads_skipped_in=[named(k) + [n] for k, n in sorted(tr[1].items(), key=lambda kv: -kv[1])[:25]])
+                       for c, tr in sorted(unseen["trace"].items())]
     out = dict(lanes=lanes, inputs="shots" if shots is not None else "uniform syndromes, masks zero",
                good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
@@ -814,21 +1029,15 @@ def main(argv):
     out["bound"] = (out["after_last_use_any"] + unseen["toffoli"] + unseen["hidden"]
                     + second["open_work_after_last_use"] + unseen["swap_kept"])
     out["bound_if_swaps_never_read"] = out["bound"] + unseen["swap_reads_discarded"]
-    # The kept Toffolis whose swap never fired and whose qubit a later gate used. Not an upper
-    # bound: the use is not checked to see them (the fourth re-review, R4-1).
+    # The kept Toffolis that a later use read where they sit (lane-aware since version 13), at swaps
+    # that never fired, and at any swap: neither figure alone is an upper bound (see the docstring).
     out["bound_tight_unfired_only"] = out["bound"] - unseen["swap_kept_unfired_then_used"]
-    # More generally: kept Toffolis whose qubit's content the swap left in place, nonzero, on some
-    # kept lane where it did not fire, and whose qubit a later gate used (not shown to read it).
     out["bound_tight"] = out["bound"] - unseen["swap_kept_visible_then_used"]
-    moved_open = unseen["swap_reads_discarded"] - unseen["moved_then_used"] - unseen["moved_then_ended"]
+    moved_open = second["moved_open_at_end"]
     out["moved_open_at_end"] = moved_open
+    out["kept_open_at_end_by_kind"] = second["kept_open_at_end_by_kind"]
     out["bound_tight_with_moved_values"] = out["bound_tight"] + unseen["moved_then_ended"] + moved_open
-    # Each kept Toffoli is settled at most once, and each moved value at most once.
-    out["self_check"] = dict(
-        kept_settled_at_most_once=unseen["swap_kept_then_used"] + unseen["swap_kept_then_ended"] <= unseen["swap_kept"],
-        unfired_within_kept=unseen["swap_kept_unfired_then_used"] <= unseen["swap_kept_unfired"],
-        visible_within_kept=unseen["swap_kept_visible_then_used"] <= unseen["swap_kept_visible"],
-        moved_settled_at_most_once=moved_open >= 0)
+    out["self_check"] = self_check(unseen, second)
     json.dump(out, sys.stdout, indent=1)
     print()
 
@@ -1610,29 +1819,38 @@ order = [c for c in top if c["d"] == 1 and not c["n"].endswith("stage")]
 names = [c["n"] for c in order]
 LOG["temporaries"] = {"top_parts": names}
 shots_path = WORK / "shots.json"
+SHOTS = 16384         # version 17: 16,384 shots; the first 4,096 are those of versions 15 and 16
 draw = ("import json, sys\nimport numpy as np\nsys.path.insert(0, %r)\nimport dqi_model as M\n"
         "gf = M.GF(); rng = np.random.default_rng(20261126); probs = M.weight_probs()\n"
-        "shots = [M.sample_shot(gf, rng, probs=probs) for _ in range(256)]\n"
+        "shots = [M.sample_shot(gf, rng, probs=probs) for _ in range(%d)]\n"
+        "rng = np.random.default_rng(20261126)\n"
+        "first = [M.sample_shot(gf, rng, probs=probs) for _ in range(256)]\n"
+        "assert all((a.syndromes == b.syndromes).all() and (a.masks == b.masks).all() for a, b in zip(first, shots))\n"
         "json.dump(dict(syndromes=[[int(v) for v in s.syndromes] for s in shots],\n"
         "               masks=[[int(v) for v in s.masks] for s in shots],\n"
-        "               weights=[len(s.errors) for s in shots]), open(%r, 'w'))\n") % (str(WORK), str(shots_path))
+        "               weights=[len(s.errors) for s in shots]), open(%r, 'w'))\n") % (str(WORK), SHOTS, str(shots_path))
 r = subprocess.run([sys.executable, "-I", "-c", draw], capture_output=True, text=True, timeout=3600)
 weights = json.load(open(shots_path))["weights"] if r.returncode == 0 else []
 LOG["temporaries"]["shots"] = {"code": r.returncode, "stderr": r.stderr[-2000:], "count": len(weights),
-                               "weights": sorted(weights)}
+                               "weights_first_256": sorted(weights[:256]),
+                               "weights_count": {str(k): weights.count(k) for k in sorted(set(weights))}}
 configs = {}
 if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("close_gauge")
         and names[4].endswith("install.<locals>.emit")):   # the ten parts of the full emit, in order
-    configs["whole emit, uniform"] = ([full[0]["s"]], None)
-    if weights:
-        configs["whole emit, shots"] = ([full[0]["s"]], shots_path)
+    if len(weights) == SHOTS:
+        configs["whole emit, 16,384 shots"] = ([full[0]["s"]], shots_path, SHOTS)
+        configs["whole emit, 16,384 shots, own lanes off (diagnostic)"] = ([full[0]["s"]], shots_path, SHOTS)
+        configs["whole emit, 4,096 shots, traced (diagnostic)"] = ([full[0]["s"]], shots_path, 4096)
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
-for label, (slices, shots) in configs.items():
+for label, (slices, shots, lanes) in configs.items():
     t = time.time()
     args = [sys.executable, "-I", str(WORK / "dqi_temporaries.py"), str(kmx), ",".join(map(str, slices)),
-            "256", "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
-    r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600)
+            str(lanes), "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
+    env = dict(os.environ, DQI_OWN_LANES="0") if "own lanes off" in label else None
+    if "traced" in label:     # version 16's six largest places of Toffolis after a last use (4,096 shots)
+        env = dict(os.environ, DQI_TRACE_ENDS="424709,423966,424242,423768,423531,423876")
+    r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600, env=env)
     entry = {"slices": slices, "code": r.returncode, "seconds": round(time.time() - t, 1), "stderr": r.stderr[-3000:]}
     if r.returncode == 0:
         entry["result"] = json.loads(r.stdout)

@@ -176,6 +176,65 @@ report(M, "M1-swap: M1 with SWAP x y if b0", M1s, {}, checkable=False)
 M6 = (["CX q2 q9"] + COMP + ["CZ q8 q7"] + T5 + ["CSWAP q0 q8 q9", "HMR q9 b1", "CZ q8 q7", "CCX q0 q2 q8"])
 report(M, "M6: the moved value's qubit is measured, then the other is read", M6, {}, checkable=False)
 
+# Version 16's probes (written by the author, Claude, with the reviewer's checker): a lifetime's
+# lanes come back when its content does, and only then.
+# R1: z = a.b swapped out where k = 1 and straight back; a read under k then sees z's own
+# content, so T5b (under k) is needed; only the undo after that read can go.
+COMPb = ["CCX q0 q1 q8"]
+T5b = ["CCX q2 q3 q8", "CCX q2 q4 q8", "CCX q2 q5 q8"]
+R1 = (["CX q6 q9"] + COMPb + ["CZ q8 q7"] + T5b + ["CSWAP q2 q8 q9", "CSWAP q2 q8 q9", "CCX q2 q8 q11", "CZ q11 q7",
+      "CCX q2 q8 q11"] + inv(T5b) + inv(COMPb) + ["CX q6 q9"])
+i = R1.index("CZ q8 q7") + 1
+j = len(R1) - R1[::-1].index("CCX q2 q8 q11")
+report(M, "R1: out and back, then a read where the swaps fired", R1,
+       {"z out after its first read": R1[:i] + ["MO q8"] + [g for g in R1[i:] if g not in T5b and g not in COMPb],
+        "z out after its last read": R1[:j] + ["MO q8"] + [g for g in R1[j:] if g not in T5b and g not in COMPb]})
+
+# R2: A with three swaps under k, z <-> y, y <-> w, z <-> y: z's content does not come back
+# (z holds w's old content where k = 1), so the read under k still reads only content moved in.
+COMP = ["CCX q10 q1 q8"]
+T5 = ["CCX q10 q3 q8", "CCX q10 q4 q8", "CCX q10 q5 q8", "CCX q10 q6 q8", "CCX q10 q0 q8"]
+ROT = ["CSWAP q2 q8 q9", "CSWAP q2 q9 q12", "CSWAP q2 q8 q9"]
+R2 = (NK + ["CX q3 q9", "CX q4 q12"] + COMP + ["CZ q8 q7"] + T5 + ROT + ["CCX q2 q8 q11", "CZ q11 q7",
+      "CCX q2 q8 q11"] + inv(ROT) + inv(T5) + inv(COMP) + ["CX q4 q12", "CX q3 q9"] + inv(NK))
+i = R2.index("CZ q8 q7") + 1
+report(M, "R2: three swaps, and z's content does not come back", R2,
+       {"z alone": R2[:i] + ["MO q8"] + [g for g in R2[i:] if g not in T5 and g not in COMP]})
+
+# R3: out and back, then CZ k z, which reads z's own content where the swaps fired.
+T5c = ["CCX q3 q4 q8", "CCX q3 q5 q8", "CCX q4 q5 q8"]
+R3 = (["CX q6 q9"] + COMPb + ["CZ q8 q7"] + T5c + ["CSWAP q2 q8 q9", "CSWAP q2 q8 q9", "CZ q2 q8"]
+      + inv(T5c) + inv(COMPb) + ["CX q6 q9"])
+i = R3.index("CZ q8 q7") + 1
+j = R3.index("CZ q2 q8") + 1
+report(M, "R3: out and back, then CZ k z", R3,
+       {"z out after its first read": R3[:i] + ["MO q8"] + [g for g in R3[i:] if g not in T5c and g not in COMPb],
+        "z out after the CZ": R3[:j] + ["MO q8"] + [g for g in R3[j:] if g not in T5c and g not in COMPb]})
+
+# R4 (the checker's reset stands in for the measurement): A with y free, but y is measured
+# while it holds z's content where k = 1, then given new content, and swapped back. z's lanes must not come back with it:
+# z then holds y's new content where k = 1, and the read under k sees only that. TT, on z's
+# own lanes between the swap back and that read, must stay countable. By A's argument (z is
+# zero wherever k = 1, and nothing under k reads z's own content), T5, TT and their undos and
+# COMP's undo, 17, can go.
+TT = ["CCX q10 q5 q8", "CCX q10 q6 q8", "CCX q10 q0 q8"]
+R4 = (NK + COMP + ["CZ q8 q7"] + T5 + ["CSWAP q2 q8 q9", "HMR q9 b1", "CX q4 q9", "CSWAP q2 q8 q9"]
+      + TT + ["CCX q2 q8 q11", "CZ q11 q7", "CCX q2 q8 q11"] + inv(TT) + ["CSWAP q2 q8 q9", "CX q4 q9"]
+      + inv(T5) + inv(COMP) + inv(NK))
+report(M, "R4: the moved content is measured away before the swap back", R4, {}, checkable=False)
+
+# M7 (found by the author while writing version 16): a CSWAP that fires where k = 1 leaves x's
+# value on both qubits; SWAP x y then exchanges them whole. Version 13 moved the token's two
+# masks one after the other, so it lost one and put the other on the wrong lanes: the read
+# CZ nk x, which sees y's old content (q5), settled x's value as read (10 against a true 13).
+COMPm = ["CCX q0 q1 q8"]
+Tm = ["CCX q0 q3 q8", "CCX q0 q4 q8", "CCX q0 q5 q8", "CCX q1 q3 q8", "CCX q1 q4 q8", "CCX q1 q5 q8"]
+M7 = (NK + ["CX q5 q9"] + COMPm + ["CZ q8 q7"] + Tm + ["CSWAP q2 q8 q9", "SWAP q8 q9", "CZ q10 q8",
+      "SWAP q8 q9", "CSWAP q2 q8 q9"] + inv(Tm) + inv(COMPm) + ["CX q5 q9"] + inv(NK))
+i = M7.index("CZ q8 q7") + 1
+report(M, "M7: a moved value on both qubits, then SWAP x y, then a read of the other content", M7,
+       {"x alone": M7[:i] + ["MO q8"] + [g for g in M7[i:] if g not in Tm and g not in COMPm]})
+
 
 # Outside the bound's scope: a use whose result is discarded unread (here a CX copy undone)
 # still counts as a use, as in every version; measuring the register out there also needs
@@ -270,3 +329,19 @@ def test_the_lane_rule_only_raises_the_figure(tmp_path, monkeypatch):
         assert on >= off, body
         differ += on != off
     assert differ > 0          # the switch matters on some of them
+
+
+def test_lanes_do_not_come_back_with_content_measured_away(tmp_path):
+    """R4: a measurement ends z's content where it sat on y, so the swap back does not return
+    z's lanes. Without that, the read under k would hide TT, and the figure would fall below
+    the true 17 (14 with the measurement rule taken out)."""
+    body = next(c[2] for c in CASES if c[0] == "R4")
+    claim, checks = figures(tmp_path, body)
+    assert all(checks.values()), checks
+    # the checker's reset (z := 0 on every basis input) stands in for the measurement
+    orig = ["MO q9" if g == "HMR q9 b1" else g for g in body]
+    i = orig.index("CZ q8 q7") + 1
+    drop = set(T5) | set(TT) | set(COMP)
+    ok, deg, saved = check(orig, orig[:i] + ["MO q8"] + [g for g in orig[i:] if g not in drop])
+    assert ok and deg <= 2 and saved == 17
+    assert claim >= saved, claim

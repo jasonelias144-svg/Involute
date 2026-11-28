@@ -84,6 +84,20 @@ the content a swap moved in, or a read active nowhere, is not a use (R4-1,
 R4-3), and Toffolis before it stay counted. Counting fewer reads can only
 raise the count.
 
+**Lanes come back (version 16).** Version 13 only took lanes away, so a value
+swapped out and back never had them again, and a read of it there did not
+count (on 4,096 shots, 10.8 million reads skipped so). Now each lifetime
+holds, for each qubit, the lanes where its content sits; every swap that
+fires exchanges them, lane by lane, and its own lanes are those at its
+home qubit. So they come back when the content does, and only then: after
+three swaps that move it on (z to y, y to w, z to y) they do not. A
+measurement or reset of a qubit ends the content others had there, so a
+swap back does not return those lanes either. A lifetime's lanes are still
+at most all of them, so it skips every read the rule-off run skips. An
+unconditioned SWAP also moves a moved value held on both its qubits whole;
+version 13 moved its two masks one after the other, losing one (probe M7:
+10 against a true 13).
+
 **Moved values.** A real swap read only carries a value on; it does not
 compute with it. So each value a swap moves is followed, with the Toffolis
 the read discarded and any kept Toffolis still pending on its qubit,
@@ -261,14 +275,15 @@ OWN_LANES = os.environ.get("DQI_OWN_LANES", "1") != "0"
 
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use", "before_use", "swap_pending", "own")
+                 "zero_after_use", "before_use", "swap_pending", "own", "away")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
         self.toff, self.toff_after_use, self.zero_after_use, self.before_use = 0, 0, {}, {}
         self.swap_pending = NO_PENDING  # kept at swaps that did not read this qubit, by kind (KINDS), not yet followed by a real use
         self.watch, self.broken, self.imported = set(), None, False
-        self.own = -1          # REVIEW SKETCH: lanes where the qubit holds this lifetime's own value
+        self.own = -1          # lanes where the qubit holds this lifetime's own content (version 13)
+        self.away = {}         # qubit -> lanes where a swap has put this lifetime's content (version 16)
 
 
 def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, shots=None, regs=None):
@@ -292,6 +307,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
     cond_stack = [full]
     cond_syms = [()]           # the conditions in force, as factors
     life = {}                  # qubit -> Life
+    away_at = {}               # qubit -> lifetimes whose content sits there on some lanes, away from home
     moved = []                 # [n, qubits still holding it, settled, kept Toffolis it carries, by kind]
     moved_watch = {}           # qubit -> ids of moved values it may hold
     watchers = {}              # qubit -> set of qubits whose lifetime watches it
@@ -394,7 +410,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         unseen["swap_kept_visible_then_used"] += p[UNFIRED_SEEN] + p[FIRED_SEEN]
 
     def use(c, active=None, force=False):
-        """REVIEW SKETCH: a gate read of c counts as a use of c's own value only where it is
+        """Version 13 (from the fourth re-review's sketch): a gate read of c counts as a use of c's own value only where it is
         active on a kept lane on which c holds its own, nonzero content; a moved value only
         where it is active on a lane on which c holds that value, nonzero."""
         lf = life.get(c)
@@ -480,7 +496,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         return discarded, carried
 
     def watch_moved(reads, qubits, fired, owns):
-        """REVIEW SKETCH: as before, but one token per operand read, each with the lanes on
+        """Version 13 (from the fourth re-review's sketch): one token per operand read, each with the lanes on
         which each qubit holds the value (its own lanes before the swap, split by where the
         swap fired), and the masks of earlier tokens on either qubit moved by the swap."""
         x, y = qubits
@@ -562,10 +578,43 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             finish(t, lf, "gate", call)
         return True
 
+    def exchange(x, y, fired, homes):
+        """Version 16: a swap that fires on the lanes fired exchanges, lane by lane, where each
+        lifetime's content sits. homes maps each lifetime whose home is x or y to its home
+        before and after the swap. A lifetime's own lanes are where its home qubit holds its
+        content: version 13 only took lanes away, so a value swapped out and back never had
+        them again. Here they come back when the content does, and only then."""
+        for lf in set(away_at.get(x, ())) | set(away_at.get(y, ())) | set(homes):
+            old, new = homes.get(lf, (None, None))
+            at = dict(lf.away)
+            if old is not None:
+                at[old] = lf.own
+            a, b = at.get(x, 0), at.get(y, 0)
+            at[x], at[y] = (a & ~fired) | (b & fired), (b & ~fired) | (a & fired)
+            for z in lf.away:
+                away_at[z].discard(lf)
+            if new is not None:
+                lf.own = at.pop(new, 0)
+            lf.away = {z: v for z, v in at.items() if v}
+            for z in lf.away:
+                away_at.setdefault(z, set()).add(lf)
+
+    def destroyed(t, m):
+        """A measurement or reset of t on the lanes m ends the content other lifetimes had there."""
+        for lf in list(away_at.get(t, ())):
+            v = lf.away.get(t, 0) & ~m
+            if v:
+                lf.away[t] = v
+            else:
+                del lf.away[t]
+                away_at[t].discard(lf)
+
     def move(x, y):
         """An unconditioned SWAP: each lifetime goes with its content."""
         lx, ly = life.pop(x, None), life.pop(y, None)
         moving = [(lf, old, new) for lf, old, new in ((lx, x, y), (ly, y, x)) if lf is not None]
+        if OWN_LANES:
+            exchange(x, y, -1, {lf: (old, new) for lf, old, new in moving})
         for lf, old, _ in moving:          # first take both out of the watcher sets,
             for c in lf.watch:
                 s = watchers.get(c)
@@ -576,15 +625,25 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             for c in lf.watch:
                 watchers.setdefault(c, set()).add(new)
         mx, my = moved_watch.pop(x, set()), moved_watch.pop(y, set())
-        for ids, old, new in ((mx, x, y), (my, y, x)):
+        for ids, new in ((mx, y), (my, x)):
             if ids:
                 moved_watch[new] = ids
-                for tid in ids:
-                    moved[tid][1].discard(old)
-                    moved[tid][1].add(new)
-                    moved[tid][4][new] = moved[tid][4].pop(old, 0)
+        for tid in mx | my:                # both at once: a token may sit on both qubits (version 16)
+            tok = moved[tid]
+            hx, hy = x in tok[1], y in tok[1]
+            tok[1].discard(x)
+            tok[1].discard(y)
+            if hx:
+                tok[1].add(y)
+            if hy:
+                tok[1].add(x)
+            mx_, my_ = tok[4].pop(x, 0), tok[4].pop(y, 0)
+            tok[4][y], tok[4][x] = mx_, my_
 
     def finish(t, lf, how, call):
+        for z in lf.away:
+            away_at[z].discard(lf)
+        lf.away = {}
         unseen["held_then_finished"] += sum(lf.zero_after_use.values())
         kept_then_ended(lf.swap_pending)
         for tid in moved_watch.pop(t, ()):     # a moved value's qubit ends without reading it
@@ -694,10 +753,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 rx = swap_read(x, m & q[y], call, m); ry = swap_read(y, m & q[x], call, m)   # already swapped: x's old content is in y
                 value((x, y), (wx, wy))
                 after_write(x, "CSWAP", (), call, wx); after_write(y, "CSWAP", (), call, wy)
-                for z, lf0 in zip((x, y), had):
-                    if lf0 is not None and life.get(z) is lf0:
-                        if OWN_LANES:
-                            lf0.own &= ~m
+                if OWN_LANES:
+                    exchange(x, y, m, {lf0: (z, z) for z, lf0 in zip((x, y), had)
+                                       if lf0 is not None and life.get(z) is lf0})
                 watch_moved((rx, ry), (x, y), m, owns)
         elif name == "CSWAP":                # one gate: reads c, x and y, then writes x and y
             c, x, y = a
@@ -725,10 +783,9 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             elif not any(placed):
                 unseen["toffoli"] += 1
                 unseen["calls"][call] = unseen["calls"].get(call, 0) + 1
-            for z, lf0 in zip((x, y), had):
-                if lf0 is not None and life.get(z) is lf0:
-                    if OWN_LANES:
-                        lf0.own &= ~fired
+            if OWN_LANES:
+                exchange(x, y, fired, {lf0: (z, z) for z, lf0 in zip((x, y), had)
+                                       if lf0 is not None and life.get(z) is lf0})
             watch_moved((rx, ry), (x, y), fired, owns)
         elif name in ("Z", "CZ", "CCZ", "Z_POW"):
             for c in a:
@@ -751,6 +808,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 bits[a[1]] = (bits.get(a[1], 0) & ~m) | (b & m)
                 bver[a[1]] = bver.get(a[1], 0) + 1
             q[t] &= ~m
+            destroyed(t, m)
             ver[t] += 1
             sure = m == full and not csym
             if t >= SYNDROME_QUBITS:

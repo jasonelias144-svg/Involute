@@ -345,3 +345,21 @@ def test_lanes_do_not_come_back_with_content_measured_away(tmp_path):
     ok, deg, saved = check(orig, orig[:i] + ["MO q8"] + [g for g in orig[i:] if g not in drop])
     assert ok and deg <= 2 and saved == 17
     assert claim >= saved, claim
+
+
+def test_the_trace_names_the_swap_that_took_the_lanes(tmp_path, monkeypatch):
+    """Version 17's diagnostic: probe A's z loses the lanes where k = 1 at its first CSWAP, and
+    the read under k is skipped for them; the trace of lifetimes ending in the call says so."""
+    monkeypatch.setattr(T, "TRACE_ENDS", {1})
+    old = T.SYNDROME_QUBITS, T.NQ
+    T.SYNDROME_QUBITS, T.NQ = 8, 40
+    try:
+        body = next(c[2] for c in CASES if c[0] == "A")
+        path = tmp_path / "p.kmx"
+        path.write_text("\n".join(['INFO_TAG "@e:1"'] + body + ['INFO_TAG "@x:1"']) + "\n")
+        first = T.simulate(str(path), [1], 64, 7)
+        second = T.simulate(str(path), [1], 64, 7, keep=first["good"], report=[])
+    finally:
+        T.SYNDROME_QUBITS, T.NQ = old
+    tr = second["unseen"]["trace"][1]
+    assert tr[2] >= 1 and tr[0].get(1, 0) >= 1 and tr[1].get(1, 0) >= 1

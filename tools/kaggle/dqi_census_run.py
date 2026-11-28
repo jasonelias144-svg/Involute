@@ -41,7 +41,10 @@ from the same seed (the first 256 are version 14's, checked), with the lane
 rule on and off: a figure on more shots is still an upper bound on a saving
 that holds on every input, and fewer reads see only zeros. Version 16 runs the
 tool with lanes that come back when a swap returns a lifetime's content, on
-the 4,096 shots and on the first 256.
+the 4,096 shots and on the first 256. Version 17 runs it on 16,384 shots (the
+first 4,096 are version 16's), with the lane rule off once more for the floor,
+and traces, on the 4,096 shots, which swaps took the lanes of the lifetimes
+that end in the six calls holding most of version 16's Toffolis after a last use.
 Each run checks itself first: the lanes kept are those on which the
 syndromes came back and every other qubit was cleared.
 
@@ -297,19 +300,29 @@ def instructions(path, slices):
 
 
 def load_shots(shots, regs, lanes):
-    """Lane values for the syndrome qubits and the mask bits, from drawn shots."""
+    """Lane values for the syndrome qubits and the mask bits, from drawn shots (with numpy
+    when it is there, version 17, for many shots; the same values either way, a test)."""
+    try:
+        import numpy as np
+    except ImportError:
+        np = None
     q, bits = {}, {}
     for kind, key, prefix, out in (("q", "syndromes", "S", q), ("b", "masks", "E", bits)):
         rows = shots[key][:lanes]
         assert len(rows) == lanes, f"{len(rows)} shots for {lanes} lanes"
+        arr = np.asarray(rows, dtype=np.int64) if np is not None else None
         for j in range(len(rows[0])):
             k, idx = regs[f"{prefix}{j}"]
             assert k == kind, f"{prefix}{j} is not a {kind} register"
             for i, target in enumerate(idx):
-                v = 0
-                for lane, row in enumerate(rows):
-                    if (row[j] >> i) & 1:
-                        v |= 1 << lane
+                if arr is not None:
+                    col = ((arr[:, j] >> i) & 1).astype(np.uint8)
+                    v = int.from_bytes(np.packbits(col, bitorder="little").tobytes(), "little")
+                else:
+                    v = 0
+                    for lane, row in enumerate(rows):
+                        if (row[j] >> i) & 1:
+                            v |= 1 << lane
                 out[target] = v
     return q, bits
 
@@ -325,10 +338,13 @@ NO_PENDING = (0, 0, 0, 0)
 # A diagnostic switch (version 14): DQI_OWN_LANES=0 leaves a lifetime's own lanes whole at a
 # swap that fires, to measure how much of the count that rule adds. Not a bound when off.
 OWN_LANES = os.environ.get("DQI_OWN_LANES", "1") != "0"
+# A diagnostic (version 17): for lifetimes that end in these calls, which swaps took their lanes
+# and which reads were skipped for lost lanes, by call.
+TRACE_ENDS = {int(c) for c in os.environ.get("DQI_TRACE_ENDS", "").split(",") if c}
 
 class Life:
     __slots__ = ("start", "last_use", "toff", "toff_after_use", "watch", "broken", "imported", "call",
-                 "zero_after_use", "before_use", "swap_pending", "own", "away")
+                 "zero_after_use", "before_use", "swap_pending", "own", "away", "trace")
 
     def __init__(self, now, call):
         self.start, self.last_use, self.call = now, None, call
@@ -337,6 +353,7 @@ class Life:
         self.watch, self.broken, self.imported = set(), None, False
         self.own = -1          # lanes where the qubit holds this lifetime's own content (version 13)
         self.away = {}         # qubit -> lanes where a swap has put this lifetime's content (version 16)
+        self.trace = ({}, {}) if TRACE_ENDS else None   # (lanes taken, by swap call; reads skipped, by call)
 
 
 def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, shots=None, regs=None):
@@ -375,7 +392,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                   swap_kept_ended_by_kind=[0] * len(KINDS),
                   reads_skipped_lost_lanes=0, reads_skipped_sees_zero=0,
                   reads_skipped_lost_lanes_calls={}, reads_skipped_sees_zero_calls={},
-                  moved_then_used=0, moved_then_ended=0)
+                  moved_then_used=0, moved_then_ended=0, trace={})
     nz = [(q[i] & keep) != 0 for i in range(NQ)]
     busy = [False] * NQ        # in use, ended by a clear
     held = [False] * NQ        # in use, ended only by a measurement or reset
@@ -473,6 +490,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             why = "reads_skipped_lost_lanes" if act & q[c] else "reads_skipped_sees_zero"
             unseen[why] += 1
             unseen[why + "_calls"][call] = unseen[why + "_calls"].get(call, 0) + 1
+            if lf.trace is not None and act & q[c]:
+                lf.trace[1][call] = lf.trace[1].get(call, 0) + 1
             lf = None
         # (a qubit zero on every kept lane keeps version 12's rule: its terms say it may matter)
         if lf is not None:
@@ -640,6 +659,7 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
         for lf in set(away_at.get(x, ())) | set(away_at.get(y, ())) | set(homes):
             old, new = homes.get(lf, (None, None))
             at = dict(lf.away)
+            was = lf.own if old is not None else 0
             if old is not None:
                 at[old] = lf.own
             a, b = at.get(x, 0), at.get(y, 0)
@@ -648,6 +668,8 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
                 away_at[z].discard(lf)
             if new is not None:
                 lf.own = at.pop(new, 0)
+                if lf.trace is not None and was & ~lf.own & keep:
+                    lf.trace[0][call] = lf.trace[0].get(call, 0) + 1
             lf.away = {z: v for z, v in at.items() if v}
             for z in lf.away:
                 away_at.setdefault(z, set()).add(lf)
@@ -694,6 +716,12 @@ def simulate(path, slices, lanes, seed, keep=None, report=None, sample_every=0, 
             tok[4][y], tok[4][x] = mx_, my_
 
     def finish(t, lf, how, call):
+        if lf.trace is not None and call in TRACE_ENDS:
+            tr = unseen["trace"].setdefault(call, [{}, {}, 0])
+            for i in (0, 1):
+                for k, n in lf.trace[i].items():
+                    tr[i][k] = tr[i].get(k, 0) + n
+            tr[2] += 1
         for z in lf.away:
             away_at[z].discard(lf)
         lf.away = {}
@@ -983,6 +1011,12 @@ def main(argv):
         top = sorted(unseen[key].items(), key=lambda kv: -kv[1])
         unseen[key + "_listed"] = sum(n for _, n in top[:200])
         unseen[key] = [(c, n, calls.get(c, ("?", "?"))[0] if calls else "?") for c, n in top[:200]]
+    def named(c):
+        return [c, calls.get(c, ("?", "?"))[0] if calls else "?"]
+    unseen["trace"] = [dict(ended_in=named(c), lifetimes=tr[2],
+                            lanes_taken_by=[named(k) + [n] for k, n in sorted(tr[0].items(), key=lambda kv: -kv[1])[:25]],
+                            reads_skipped_in=[named(k) + [n] for k, n in sorted(tr[1].items(), key=lambda kv: -kv[1])[:25]])
+                       for c, tr in sorted(unseen["trace"].items())]
     out = dict(lanes=lanes, inputs="shots" if shots is not None else "uniform syndromes, masks zero",
                good_lanes=bin(first["good"]).count("1"), instructions=first["instructions"],
                second_pass_good_lanes=bin(second["good"] & first["good"]).count("1"),
@@ -1785,7 +1819,7 @@ order = [c for c in top if c["d"] == 1 and not c["n"].endswith("stage")]
 names = [c["n"] for c in order]
 LOG["temporaries"] = {"top_parts": names}
 shots_path = WORK / "shots.json"
-SHOTS = 4096          # version 15: 4,096 shots; the first 256 are those of versions 5 to 14
+SHOTS = 16384         # version 17: 16,384 shots; the first 4,096 are those of versions 15 and 16
 draw = ("import json, sys\nimport numpy as np\nsys.path.insert(0, %r)\nimport dqi_model as M\n"
         "gf = M.GF(); rng = np.random.default_rng(20261126); probs = M.weight_probs()\n"
         "shots = [M.sample_shot(gf, rng, probs=probs) for _ in range(%d)]\n"
@@ -1804,8 +1838,9 @@ configs = {}
 if (len(order) == 10 and names[0].endswith("open_gauge") and names[9].endswith("close_gauge")
         and names[4].endswith("install.<locals>.emit")):   # the ten parts of the full emit, in order
     if len(weights) == SHOTS:
-        configs["whole emit, 4,096 shots"] = ([full[0]["s"]], shots_path, SHOTS)
-        configs["whole emit, shots"] = ([full[0]["s"]], shots_path, 256)     # the first 256, as in versions 5 to 14
+        configs["whole emit, 16,384 shots"] = ([full[0]["s"]], shots_path, SHOTS)
+        configs["whole emit, 16,384 shots, own lanes off (diagnostic)"] = ([full[0]["s"]], shots_path, SHOTS)
+        configs["whole emit, 4,096 shots, traced (diagnostic)"] = ([full[0]["s"]], shots_path, 4096)
 else:
     LOG["temporaries"]["skipped"] = "the full emit's ten parts were not found in order"
 for label, (slices, shots, lanes) in configs.items():
@@ -1813,6 +1848,8 @@ for label, (slices, shots, lanes) in configs.items():
     args = [sys.executable, "-I", str(WORK / "dqi_temporaries.py"), str(kmx), ",".join(map(str, slices)),
             str(lanes), "20261126", str(OUT / "calls_measured.jsonl"), "5000"] + ([str(shots)] if shots else [])
     env = dict(os.environ, DQI_OWN_LANES="0") if "own lanes off" in label else None
+    if "traced" in label:     # version 16's six largest places of Toffolis after a last use (4,096 shots)
+        env = dict(os.environ, DQI_TRACE_ENDS="424709,423966,424242,423768,423531,423876")
     r = subprocess.run(args, capture_output=True, text=True, timeout=5 * 3600, env=env)
     entry = {"slices": slices, "code": r.returncode, "seconds": round(time.time() - t, 1), "stderr": r.stderr[-3000:]}
     if r.returncode == 0:

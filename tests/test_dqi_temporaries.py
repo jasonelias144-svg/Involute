@@ -560,3 +560,26 @@ def test_the_kaggle_run_embeds_the_shot_model_unchanged():
     model = (ROOT / "vqcc" / "dqi_model.py").read_text()
     start = run_script.index("DQI_MODEL_SOURCE = r'''") + len("DQI_MODEL_SOURCE = r'''")
     assert run_script[start:run_script.index("'''", start)] == model
+
+
+def test_the_shot_loader_gives_the_same_lanes_with_numpy_and_without(monkeypatch):
+    """Version 17 packs lanes with numpy when it is there; the values must equal the plain loop's."""
+    import builtins
+    import random as _random
+    r = _random.Random(17)
+    lanes = 70
+    shots = dict(syndromes=[[r.randrange(16) for _ in range(3)] for _ in range(lanes)],
+                 masks=[[r.randrange(8) for _ in range(2)] for _ in range(lanes)])
+    regs = {"S0": ("q", [0, 1, 2, 3]), "S1": ("q", [4, 5, 6, 7]), "S2": ("q", [8, 9, 10, 11]),
+            "E0": ("b", [0, 1, 2]), "E1": ("b", [3, 4, 5])}
+    with_np = T.load_shots(shots, regs, lanes)
+    real_import = builtins.__import__
+
+    def no_numpy(name, *a, **k):
+        if name == "numpy":
+            raise ImportError("numpy hidden for the test")
+        return real_import(name, *a, **k)
+    monkeypatch.setattr(builtins, "__import__", no_numpy)
+    without = T.load_shots(shots, regs, lanes)
+    assert with_np == without
+    assert any(with_np[0].values()) and any(with_np[1].values())

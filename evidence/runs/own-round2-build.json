@@ -1,0 +1,102 @@
+{
+ "started": "2026-11-29T22:11:59Z",
+ "modules": {
+  "vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+  "vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+  "vqcc/invsqrt_v1.py": "779d8c56ca6d098f56199b662e50a78b65089ea3fd74740b4b731e64408ad5fa",
+  "vqcc/invsqrt_comparator.py": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab",
+  "vqcc/invsqrt_carry.py": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2",
+  "vqcc/invsqrt_fixed_controls.py": "3bf68f0674ae5af372be58d15ff67af6b2e2d66123b6062ba3985955f5a458fe",
+  "vqcc/kmx.py": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+  "vqcc/dfthcsos_v1.py": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74",
+  "vqcc/dqi_a0.py": "c22d75701fbcd2460466d55e1cea2c56791b8a14ea459f3b67b40d6f024022bc",
+  "vqcc/dqi_a1.py": "58a1afbba5d516d18ebc5cb4370cbeae9f3ea98f148299e8cb0044de56fca6dd",
+  "vqcc/dqi_bm_circuit.py": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+  "vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+  "vqcc/dqi_scan.py": "31963e1d80c896428155c59e3eb0f13d8880cb7e11bb302b1894dc6c92c2c2d5",
+  "vqcc/dqi_stages.py": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+  "vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+  "vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+  "vqcc/gf_tower.py": "0ec923f18b7522a9fc4490ab14191143f69181bd864f08365f8af577fc91a9bd",
+  "tools/kaggle/gate.py": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591"
+ },
+ "steps": [
+  {
+   "count": 18,
+   "step": "modules",
+   "at": "22:11:59"
+  },
+  {
+   "design": "14/34, borrows only, fixed controls folded (#94)",
+   "qubits": 115,
+   "instructions": 37264,
+   "toffolis": 2600,
+   "sha256": "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1",
+   "seconds": 0.1,
+   "step": "invsqrt",
+   "at": "22:12:00"
+  },
+  {
+   "qubits": 1828,
+   "bits": 503862,
+   "instructions": 47050535,
+   "toffolis": 853509,
+   "kmx_sha256": "a9575fa7cf2d122e963baca78ee0aadfe39c7f03dbdabd89b9cd7b083986847f",
+   "method": "tower3",
+   "seconds": 54.9,
+   "step": "dqi built",
+   "at": "22:12:55"
+  },
+  {
+   "names": [
+    "to_file"
+   ],
+   "num_qubits": 1828,
+   "step": "kickmix writers",
+   "at": "22:13:14"
+  },
+  {
+   "writer": "to_file",
+   "bytes": 417295112,
+   "sha256": "bda367ed77d9583685c7d0e1e9928e1b8b3d987840030879e764410656eadeb4",
+   "step": "dqi kmb",
+   "at": "22:13:16"
+  },
+  {
+   "table": "sample, 12 bits, gauged",
+   "chem_json": "/kaggle/input/notebooks/jaskop/involute-dfthcsos-gauge/chem_best.json",
+   "brot": 12,
+   "J": 8,
+   "words_sha256": "71a46e6424408c216f5fff3fdea5d48726a6459d09cce4a35ce2c1aeea2dbfdd",
+   "factorization_sha256": "11c96ae9cd728fd72cb637c57c49bd9e352beba7ba20bf3a205e09059acced60",
+   "round2_metrics": {
+    "error_1": 0.0031851950317994273,
+    "error_2": 0.01863957063097402,
+    "Lambda": 293.1288803351742,
+    "E_SOS": -22144.238827244295,
+    "E_gap": 3.965477244295471,
+    "lambda_eff": 48.052750175768935,
+    "gap_in_domain": true
+   },
+   "round2_T": 93237,
+   "round2_Q": 730,
+   "rows": 3976,
+   "loaders": 10,
+   "our_toffolis": 39740,
+   "sample_loaders": 10,
+   "sample_toffolis": 39740,
+   "npz_sha256": "99a6d954bcbd61b52df65f87333d25effa95f0e78a8c497960218d2b78db09c0",
+   "step": "dfthcsos",
+   "at": "22:13:19"
+  },
+  {
+   "step": "gate start",
+   "at": "22:13:19"
+  },
+  {
+   "step": "done",
+   "at": "22:39:29"
+  }
+ ],
+ "finished": "2026-11-29T22:39:29Z"
+}

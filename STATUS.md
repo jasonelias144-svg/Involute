@@ -11,11 +11,16 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: eight submissions (`docs/LEDGER.md`). The eighth, 2026-11-29
-  21:25 UTC, is our own track's first full solution, every circuit built
-  by our code (`invsqrt` v1.1, `dqi` A1.1 with #87 and #88, our chemistry
-  loaders on the hosts' table): public score 3.47307, our own track's
-  best. The seventh, 2026-11-24
+- Where: ten submissions (`docs/LEDGER.md`). The tenth, 2026-11-29
+  22:52 UTC, is our own track's third round (`invsqrt` with #95 at 98
+  qubits; `dqi` with our fifteen-product GF(64) product; the gauged
+  chemistry table): public score 3.75835, our own track's best. The ninth,
+  22:40 UTC, round 2 (#94; Gemini's GF(8) inverse; the gauge), scored
+  3.61083; the eighth, 21:25 UTC, round 1, our own track's first full
+  solution, every circuit built by our code (`invsqrt` v1.1, `dqi` A1.1
+  with #87 and #88, our chemistry loaders on the hosts' table), 3.47307.
+  Each matched its prediction. The scores and the idea list are in
+  `docs/analysis/own-track-scoreboard.md`. The seventh, 2026-11-24
   11:03 UTC, is the portfolio track's first: the public portfolio rebuilt
   from its generators, public score 28.70796, our best. Our own track's
   best is the sixth, 2026-11-24
@@ -607,6 +612,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-29: rounds 2 and 3 submitted (entries 59125617 and 59125996, `docs/LEDGER.md`): each passed 75 of 75 checks and 6 of 6 verifier runs under two salts; round 2 (`invsqrt` #94, Gemini's three-product GF(8) inverse in the scan, the gauged chemistry table at λ_eff 48.0528) scored 3.61083 and round 3 (`invsqrt` #95 at 98 qubits, our fifteen-product GF(64) product) 3.75835, both as predicted.
 - 2026-11-29: round 1 submitted (entry 59123312, `docs/LEDGER.md`): our own track's first full solution, every circuit built by our code; gate 75 of 75 checks and 6 of 6 verifier runs under two salts; public score 3.47307, as predicted, so no `dqi` shot failed in the hidden draw.
 - 2026-11-27: daily watch (`docs/watch/2026-11-27.md`, covering 11-26 too, when the session was down): top 34.66186; best public notebook 33.28959, from chemistry loaders at 13,108 Toffolis a block and a new 37-qubit inverse square root at 60,774, said to be built from scratch (ours, the portfolio's, is 72,440); no new ruling; the loader-contract and prize-eligibility questions (topics 762315, 761896) are open.
 

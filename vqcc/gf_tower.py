@@ -39,6 +39,7 @@ intermediates.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from contextlib import contextmanager
 from functools import lru_cache
 
 from vqcc.build import Builder
@@ -448,8 +449,8 @@ def sq3_inv_cols() -> list[int]:
     return [T.L_of[pw(L_val(1 << i), 4)] for i in range(3)]
 
 
-@lru_cache(maxsize=1)
-def conj_f_mul() -> Bilinear:
+@lru_cache(maxsize=2)
+def conj_f_mul(k15_products: bool = False) -> Bilinear:
     """a^64 W in the polynomial basis; A = a (12 bits, polynomial basis),
     B = W (6-bit K-coordinates). Products: two K-products."""
     T = tower()
@@ -461,7 +462,8 @@ def conj_f_mul() -> Bilinear:
     pu = _pull(lambda x: cu(x) & 7, 12); qu = _pull(lambda x: cu(x) >> 3, 12)
     pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
     bp, bq = (lambda m: m), (lambda m: m << 3)
-    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, bp, bq) + kp(pv, qv, bp, bq), 12, 6, target)
 
 
 def _copy(b: Builder, src: list[int]) -> list[int]:
@@ -477,44 +479,68 @@ def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
     b.release(out)
 
 
+_INVERSE66 = [False]
+
+
+@contextmanager
+def inverse66():
+    """Within the block, TowerInverse takes 66 Toffolis instead of 78: its
+    K-products in fifteen products (`k15`) and the GF(8) inverse in three
+    (`inv_l`). The default is unchanged."""
+    old, _INVERSE66[0] = _INVERSE66[0], True
+    try:
+        yield
+    finally:
+        _INVERSE66[0] = old
+
+
 class TowerInverse:
     """out ^= a^-1 (0 for a = 0) through the tower, kept open, with the
-    interface of `gf_circuits.OpenInverse`: 78 Toffolis, and `close` erases
-    out and every intermediate by measurement (no Toffolis). out must start
-    at 0, and a and out must be as they were when `close` is called. Holds
-    39 ancillas while open (OpenInverse holds 60)."""
+    interface of `gf_circuits.OpenInverse`: 78 Toffolis (66 under
+    `inverse66`), and `close` erases out and every intermediate by
+    measurement (no Toffolis). out must start at 0, and a and out must be as
+    they were when `close` is called. Holds 39 ancillas while open
+    (OpenInverse holds 60)."""
 
     def __init__(self, b: Builder, a: list[int], out: list[int] | None):
         from vqcc.gf_circuits import linear_in_place
         self.b, self.a, self.out = b, a, out
+        self.fast = _INVERSE66[0]
+        self.NF, self.CF = norm_f(self.fast), conj_f_mul(self.fast)
         self.ac = _copy(b, a)
         self.N = b.alloc(6)
-        norm_f().acc(b, a, self.ac, self.N)          # N = a^65
+        self.NF.acc(b, a, self.ac, self.N)           # N = a^65
         self.Nc = _copy(b, self.N)
         self.N2 = b.alloc(3)
         norm_k().acc(b, self.N, self.Nc, self.N2)    # N2 = N^9
         self.N2c = _copy(b, self.N2)
         self.C3 = b.alloc(3)
-        cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
-        linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
+        if self.fast:
+            inv_l().acc(b, self.N2c, self.N2, self.C3)   # N2^-1, three products
+        else:
+            cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
+            linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
         self.Wr = b.alloc(6)
         conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
         if out is not None:
-            conj_f_mul().acc(b, a, self.Wr, out)     # out = a^64 N^-1 = a^-1
+            self.CF.acc(b, a, self.Wr, out)          # out = a^64 N^-1 = a^-1
 
     def close(self, keep_out: bool = False) -> None:
         """Erase the intermediates, and out too unless keep_out."""
         from vqcc.gf_circuits import linear_in_place
         b = self.b
         if self.out is not None and not keep_out:
-            conj_f_mul().erase(b, self.a, self.Wr, self.out, release=False)
+            self.CF.erase(b, self.a, self.Wr, self.out, release=False)
         conj_mul().erase(b, self.N, self.C3, self.Wr)
-        linear_in_place(b, sq3_inv_cols(), self.C3)
-        cube_l().erase(b, self.N2c, self.N2, self.C3)
+        if self.fast:
+            inv_l().erase(b, self.N2c, self.N2, self.C3)
+        else:
+            linear_in_place(b, sq3_inv_cols(), self.C3)
+            cube_l().erase(b, self.N2c, self.N2, self.C3)
         _uncopy(b, self.N2, self.N2c)
         norm_k().erase(b, self.N, self.Nc, self.N2)
         _uncopy(b, self.N, self.Nc)
-        norm_f().erase(b, self.a, self.ac, self.N)
+        self.NF.erase(b, self.a, self.ac, self.N)
         _uncopy(b, self.a, self.ac)
 
     def close_selected(self, control: int) -> None:
@@ -537,7 +563,7 @@ class TowerInverse:
             b.z(f, cond=m)
             b.cz(control, out, cond=m)
             b.cx(f, out)                       # out = G
-        conj_f_mul().erase(b, self.ac, self.Wr, self.out, release=False)
+        self.CF.erase(b, self.ac, self.Wr, self.out, release=False)
         for f, a in zip(self.ac, self.a):
             b.cx(f, a)                         # restore original a=F
         self.close(keep_out=True)              # out already cleared

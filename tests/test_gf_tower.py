@@ -135,3 +135,41 @@ def test_tower_inverse_gadgets_on_every_input():
                                     rng=random.Random(v + 1))
                 assert phase % 2 == 0 and tof == 78
                 assert not any(q[k] for k in range(b.num_qubits) if k not in a)
+
+
+def test_tower_inverse_66_on_every_input():
+    """Under inverse66: the same gadgets in 66 Toffolis, on all 4,096 inputs
+    with random outcomes; the default is back to 78 afterwards."""
+    gf = gt.gf()
+    for mode in ("acc", "open"):
+        with gt.inverse66():
+            b = Builder()
+            a = b.alloc(12)
+            out = b.alloc(12)
+            if mode == "acc":
+                gt.tower_inverse_acc(b, a, out)
+                mid = len(b.lines)
+            else:
+                ti = gt.TowerInverse(b, a, out)
+                mid = len(b.lines)
+                ti.close()
+        assert b.num_qubits <= 24 + 40
+        ops_mid, ops = parse_lines(b.lines[:mid]), parse_lines(b.lines)
+        for v in range(4096):
+            x = sum(((v >> i) & 1) << q for i, q in enumerate(a))
+            q, phase, tof = run(ops_mid, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                                rng=random.Random(v))
+            assert sum(q[o] << k for k, o in enumerate(out)) == (gf.inv(v) if v else 0)
+            assert tof == 66
+            if mode == "acc":
+                assert phase % 2 == 0
+                assert not any(q[k] for k in range(b.num_qubits) if k not in a and k not in out)
+            else:
+                q, phase, tof = run(ops, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                                    rng=random.Random(v + 1))
+                assert phase % 2 == 0 and tof == 66
+                assert not any(q[k] for k in range(b.num_qubits) if k not in a)
+    b = Builder()
+    a, out = b.alloc(12), b.alloc(12)
+    gt.tower_inverse_acc(b, a, out)
+    assert sum(1 for line in b.lines if line.startswith("CCX")) == 78

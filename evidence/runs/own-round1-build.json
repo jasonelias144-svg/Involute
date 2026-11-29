@@ -1,0 +1,79 @@
+{
+ "started": "2026-11-29T20:49:36Z",
+ "modules": {
+  "vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+  "vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+  "vqcc/invsqrt_v1.py": "d1eafac57bc2902e5e33885819ad802039346103d3b1f2f78db1a9a5449e9495",
+  "vqcc/dfthcsos_v1.py": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74",
+  "vqcc/dqi_a0.py": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+  "vqcc/dqi_a1.py": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+  "vqcc/dqi_bm_circuit.py": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+  "vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+  "vqcc/dqi_scan.py": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+  "vqcc/dqi_stages.py": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+  "vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+  "vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+  "vqcc/gf_tower.py": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+  "tools/kaggle/gate.py": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591"
+ },
+ "steps": [
+  {
+   "count": 14,
+   "step": "modules",
+   "at": "20:49:36"
+  },
+  {
+   "qubits": 115,
+   "instructions": 38022,
+   "toffolis": 2828,
+   "sha256": "0e2d3084b094aae0c15c40664fe1804f5492c273c374e5eb0098a9dbe7a5defa",
+   "seconds": 0.0,
+   "step": "invsqrt",
+   "at": "20:49:37"
+  },
+  {
+   "qubits": 1828,
+   "bits": 503862,
+   "instructions": 47214335,
+   "toffolis": 865794,
+   "kmx_sha256": "97dbb2cc4986222e6974b47234fddba3acf9de84bff30690ccc9d6883198ad7c",
+   "seconds": 62.3,
+   "step": "dqi built",
+   "at": "20:50:39"
+  },
+  {
+   "names": [
+    "to_file"
+   ],
+   "num_qubits": 1828,
+   "step": "kickmix writers",
+   "at": "20:51:02"
+  },
+  {
+   "writer": "to_file",
+   "bytes": 418769312,
+   "sha256": "4b731fad201ddb5645ecdbb49464d584428c7d2ecea8b22d016729b1aeeb1c26",
+   "step": "dqi kmb",
+   "at": "20:51:05"
+  },
+  {
+   "rows": 3976,
+   "loaders": 10,
+   "our_toffolis": 39740,
+   "sample_loaders": 10,
+   "sample_toffolis": 39740,
+   "table_sha256": "14d5cc25eb3bf82a9ccb87c811db28d127bef6d28697dd190dc1e875de3bfe69",
+   "step": "dfthcsos",
+   "at": "20:51:08"
+  },
+  {
+   "step": "gate start",
+   "at": "20:51:08"
+  },
+  {
+   "step": "done",
+   "at": "21:22:13"
+  }
+ ],
+ "finished": "2026-11-29T21:22:13Z"
+}

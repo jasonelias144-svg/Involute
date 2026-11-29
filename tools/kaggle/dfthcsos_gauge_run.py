@@ -95,7 +95,7 @@ def one(label, fact, words, brot, stem):
     try:
         rec["before"] = judge(fact, words, brot)
         t = time.time()
-        W2, om2, hist = gauge_mod.gauge(fact["W"], fact["H2_I"], sweeps=30, log=lambda s: say(label, s))
+        W2, om2, hist = gauge_mod.gauge(fact["W"], fact["H2_I"], sweeps=80, log=lambda s: say(label, s))
         rec["gauge"] = {"seconds": round(time.time() - t, 1), "sweeps": len(hist) - 1, "l1_before": hist[0],
                         "l1_after": hist[-1], "history": hist}
         g = {**fact, "W": W2, "H2_I": om2}

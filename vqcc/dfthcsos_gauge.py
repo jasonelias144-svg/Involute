@@ -13,11 +13,14 @@ the rows U (the angle words, the loaders) are not touched at all.
 
 What changes is the l1 part of Lambda,
 
-    Lambda = ||h'||_* + 1/4 sum_rc (|w_rcB| + sum_b |W[r, b, c]|)^2,
-    w_rcB = omega[r, c] + sum_b W[r, b, c],
+    Lambda = ||h'||_* + 1/4 sum_rc (|omega[r, c]| + sum_b |W[r, b, c]|)^2,
 
 that is 1/4 sum_c ||M_r[:, c]||_1^2 with M_r the (B + 1) x C matrix whose
-first row is omega[r] + 1^T W[r] and whose other rows are W[r]. M_r V is
+first row is omega[r] and whose other rows are W[r]. (Gemini's packet has
+|omega + sum_b W| in place of |omega|. The verifier's own Lambda, before and
+after one gauge of the sample's table, fits |omega| exactly: it fell by
+12.98198 against 12.98198 predicted, and ||h'||_* came out 12.8802 both
+times; the packet's form predicted 14.49 and a negative ||h'||_*.) M_r V is
 M_r rotated the same way, so we lower sum_c ||(M_r V)[:, c]||_1^2 by Jacobi
 sweeps of plane rotations. For one pair of columns (u, v), the objective
 f(t) = ||u cos t + v sin t||_1^2 + ||-u sin t + v cos t||_1^2 has period
@@ -35,9 +38,8 @@ import numpy as np
 
 
 def l1_term(W: np.ndarray, H2_I: np.ndarray) -> float:
-    """1/4 sum_rc (|w_rcB| + sum_b |W[r, b, c]|)^2, the part of Lambda a gauge changes."""
-    wB = H2_I + W.sum(axis=1)
-    return 0.25 * float(np.sum((np.abs(wB) + np.abs(W).sum(axis=1)) ** 2))
+    """1/4 sum_rc (|omega[r, c]| + sum_b |W[r, b, c]|)^2, the part of Lambda a gauge changes."""
+    return 0.25 * float(np.sum((np.abs(H2_I) + np.abs(W).sum(axis=1)) ** 2))
 
 
 def _pair_objective(u: np.ndarray, v: np.ndarray, t: np.ndarray) -> np.ndarray:
@@ -66,7 +68,7 @@ def gauge(W: np.ndarray, H2_I: np.ndarray, sweeps: int = 20, tol: float = 1e-12,
     history = [l1_term(W, om)]
     for sweep in range(sweeps):
         for r in range(R):
-            M = np.vstack([om[r] + W[r].sum(axis=0), W[r]])  # (B + 1) x C
+            M = np.vstack([om[r], W[r]])  # (B + 1) x C
             for i in range(C - 1):
                 for j in range(i + 1, C):
                     t, ft, f0 = best_angle(M[:, i], M[:, j])

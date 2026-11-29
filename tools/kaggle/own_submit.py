@@ -12,9 +12,11 @@ three tasks ours: invsqrt v1.1, dqi A1.1 with Involute #87 and #88, and our
 loaders on the sample's table at 12 bits.
 
 Round 2 (this version):
-- invsqrt: Codex's four-bit terminal comparator, 34 division steps
-  (vqcc/invsqrt_comparator.py, Involute #90), its SHA-256 checked against the
-  one the module pins.
+- invsqrt: Codex's four-bit terminal comparator, 34 division steps (#90),
+  computing only the borrows (#93), with the Toffoli controls proved fixed
+  folded away (#94): vqcc/invsqrt_fixed_controls.py, its SHA-256 checked
+  against the one reviewed on #94. If the gate rejects it, the fallback is
+  #90's vqcc/invsqrt_comparator.py.
 - dqi: as in round 1, design A1.1 with #87 and #88 (vqcc/dqi_a1.py).
 - dfthcsos: our loaders (vqcc/dfthcsos_v1.py, one lookup by unary iteration
   per batch) on the best usable table of our run "Involute dfthcsos round 2"
@@ -46,6 +48,9 @@ MODULES = {
     "vqcc/build.py": (r'''@@SRC:vqcc/build.py@@''', "@@SHA256:vqcc/build.py@@"),
     "vqcc/invsqrt_v1.py": (r'''@@SRC:vqcc/invsqrt_v1.py@@''', "@@SHA256:vqcc/invsqrt_v1.py@@"),
     "vqcc/invsqrt_comparator.py": (r'''@@SRC:vqcc/invsqrt_comparator.py@@''', "@@SHA256:vqcc/invsqrt_comparator.py@@"),
+    "vqcc/invsqrt_carry.py": (r'''@@SRC:vqcc/invsqrt_carry.py@@''', "@@SHA256:vqcc/invsqrt_carry.py@@"),
+    "vqcc/invsqrt_fixed_controls.py": (r'''@@SRC:vqcc/invsqrt_fixed_controls.py@@''', "@@SHA256:vqcc/invsqrt_fixed_controls.py@@"),
+    "vqcc/kmx.py": (r'''@@SRC:vqcc/kmx.py@@''', "@@SHA256:vqcc/kmx.py@@"),
     "vqcc/dfthcsos_v1.py": (r'''@@SRC:vqcc/dfthcsos_v1.py@@''', "@@SHA256:vqcc/dfthcsos_v1.py@@"),
     "vqcc/dqi_a0.py": (r'''@@SRC:vqcc/dqi_a0.py@@''', "@@SHA256:vqcc/dqi_a0.py@@"),
     "vqcc/dqi_a1.py": (r'''@@SRC:vqcc/dqi_a1.py@@''', "@@SHA256:vqcc/dqi_a1.py@@"),
@@ -91,15 +96,16 @@ def toffolis(path):
     return n
 
 
-# 1. invsqrt: the comparator (Involute #90), checked against its pinned SHA-256.
-from vqcc import invsqrt_comparator
+# 1. invsqrt: #94 (on #93 and #90), checked against the SHA-256 reviewed on #94.
+INVSQRT_SHA256 = "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1"
+from vqcc import invsqrt_fixed_controls
 t = time.time()
-b = invsqrt_comparator.build()
+b = invsqrt_fixed_controls.build()
 text = b.to_kmx()
 digest = hashlib.sha256(text.encode("ascii")).hexdigest()
-assert digest == invsqrt_comparator.SHA256, f"comparator {digest} is not the pinned {invsqrt_comparator.SHA256}"
+assert digest == INVSQRT_SHA256, f"invsqrt {digest} is not the reviewed {INVSQRT_SHA256}"
 (CAND / "invsqrt.kmx").write_text(text)
-log("invsqrt", design="comparator 14/34", qubits=b.num_qubits, instructions=len(b.lines),
+log("invsqrt", design="14/34, borrows only, fixed controls folded (#94)", qubits=b.num_qubits, instructions=len(b.lines),
     toffolis=toffolis(CAND / "invsqrt.kmx"), sha256=digest, seconds=round(time.time() - t, 1))
 del b, text
 

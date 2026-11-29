@@ -1,0 +1,15 @@
+{
+  "parent_sha256": "bb8b88af79b64de4dce5f4b48aa6752969881f2077c876ecc568c7dc0b0e2922",
+  "candidate_sha256": "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1",
+  "basis_inputs": 4194304,
+  "chunk_inputs": 65536,
+  "checkpoints_per_input": {
+    "HMR": 2634,
+    "CZ": 2634,
+    "Z_POW": 36,
+    "PUSH_CONDITION": 2634,
+    "POP_CONDITION": 2634
+  },
+  "all_checkpoint_predicates_equal": true,
+  "all_final_wire_values_equal": true
+}

@@ -273,6 +273,23 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-29, founder, on the competition's last week: "let's get our best
+  scores our own and then stop. ... Let's get something up that is ours,
+  that's the criteria. That we should have a unique solution, even if
+  slower overall." And before it: "this was never about winning, just
+  about showing how to approach a subject with no background knowledge
+  and enter a competition and learn and develop. It was a demonstration
+  and still is." So:
+  - about a week of rounds on our own track, then the competition work
+    stops and is written up;
+  - our own track's entries may be submitted when they pass our gate,
+    within the five a day ("Yes to both");
+  - both final submissions are our own entries, not the portfolio's;
+  - the temporaries census (#77) is parked, open, with its reasons;
+  - a website, where the work continues, is aimed at 2027-01-01, with the
+    earlier projects brought together in a presentable form. What it may
+    carry before 2027-01-20 follows `docs/RULES.md` ("Publication and
+    write-ups") unless the founder decides otherwise.
 - 2026-11-27, founder, on names and the email address: "Username is fine.
   First name is fine. Last name will be fine soon. Going public end
   anonymity." Then: "my email address is the publicly available way to

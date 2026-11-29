@@ -1,0 +1,18 @@
+{
+  "lookup": {
+    "width": 8,
+    "root_assignments_per_direction": 128,
+    "directions": 2,
+    "measurement_corrections_checked_per_assignment": 18,
+    "preserves_root_and_clears_scratch": true,
+    "all_outcome_phase_corrections_cancel": true
+  },
+  "square": {
+    "width": 17,
+    "root_assignments_per_direction": 65536,
+    "directions": 2,
+    "measurement_corrections_checked_per_assignment": 134,
+    "preserves_root_and_clears_scratch": true,
+    "all_outcome_phase_corrections_cancel": true
+  }
+}

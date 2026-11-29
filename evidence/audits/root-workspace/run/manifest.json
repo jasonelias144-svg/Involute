@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "claim_id": "OWN_14_34_LOW_ROOT_REMAINDER",
+  "repository": {
+    "commit": "8316a358bf89bea4184a58980995ae14836a3fbf",
+    "dirty": false
+  },
+  "command": [
+    "/tmp/involute-loader-tools/bin/python",
+    "-m",
+    "tools.check_invsqrt_root_workspace",
+    "evidence/audits/root-workspace/run/result.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.14"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Reconstruct the low w signed remainder bits as -(q OR 1)^2 mod 2^w. Reuse them during the divider, restore them before undoing the root, and price widths 0..14. Select the lowest estimated cost at parent precision; then verify that precision and the same phases on all valid inputs in three outcome modes.",
+    "coefficient_domain": "Integer square root, Boolean algebraic normal form, integer phases modulo 2^64.",
+    "conventions": "After extracting q the signed remainder is radicand minus the square of the last odd trial root. At j=14 the radicand has 28 low zeros. Every physical width is taken from the full emitted circuit.",
+    "inputs": [
+      "Pinned #94 circuit and all width variants",
+      "Complete legal x domain for baseline zero outcomes and the chosen width at zero, one and seeded random outcomes."
+    ],
+    "bounds": {
+      "x": [
+        1,
+        3133452
+      ],
+      "width": [
+        0,
+        14
+      ],
+      "root_extra_pairs": 14,
+      "division_steps": 34
+    },
+    "non_claims": [
+      "Full phase checks on all width variants",
+      "Globally minimum workspace or score",
+      "Official two-salt gate or competition submission"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "NumPy default_rng PCG64; chunk seed is seed plus first x",
+    "seed": 1756
+  },
+  "run": {
+    "started_at": "2026-11-29T21:59:40.405923+00:00",
+    "runtime_seconds": 20.633264,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 540,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "vqcc/__init__.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_comparator.py",
+    "vqcc/invsqrt_carry.py",
+    "vqcc/invsqrt_fixed_controls.py",
+    "vqcc/build.py",
+    "vqcc/bitsim.py",
+    "vqcc/kmx.py",
+    "tools/check_terminal_borrow.py",
+    "vqcc/loader_anf.py",
+    "vqcc/invsqrt_root_workspace.py",
+    "tools/check_invsqrt_root_workspace.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "vqcc/invsqrt_v1.py",
+      "sha256": "8df9b3b7b339b6f99c6f00d50801a63dfb0393b8e1a732b4e3a8e2d14b2d3013",
+      "sha256_after": "8df9b3b7b339b6f99c6f00d50801a63dfb0393b8e1a732b4e3a8e2d14b2d3013"
+    },
+    {
+      "path": "vqcc/invsqrt_comparator.py",
+      "sha256": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab",
+      "sha256_after": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab"
+    },
+    {
+      "path": "vqcc/invsqrt_carry.py",
+      "sha256": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2",
+      "sha256_after": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2"
+    },
+    {
+      "path": "vqcc/invsqrt_fixed_controls.py",
+      "sha256": "3bf68f0674ae5af372be58d15ff67af6b2e2d66123b6062ba3985955f5a458fe",
+      "sha256_after": "3bf68f0674ae5af372be58d15ff67af6b2e2d66123b6062ba3985955f5a458fe"
+    },
+    {
+      "path": "vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "vqcc/bitsim.py",
+      "sha256": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a",
+      "sha256_after": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a"
+    },
+    {
+      "path": "vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+    },
+    {
+      "path": "tools/check_terminal_borrow.py",
+      "sha256": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1",
+      "sha256_after": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1"
+    },
+    {
+      "path": "vqcc/loader_anf.py",
+      "sha256": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908",
+      "sha256_after": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908"
+    },
+    {
+      "path": "vqcc/invsqrt_root_workspace.py",
+      "sha256": "4debcef4b2b993e4dc1d3cfd0a9c0d9f436823c1a99f1ecbd5a68a39b030bdde",
+      "sha256_after": "4debcef4b2b993e4dc1d3cfd0a9c0d9f436823c1a99f1ecbd5a68a39b030bdde"
+    },
+    {
+      "path": "tools/check_invsqrt_root_workspace.py",
+      "sha256": "0d99c0fb50b727481680fd9ce6bb89e090070b91bd821ca3ce890979e35fc0a5",
+      "sha256_after": "0d99c0fb50b727481680fd9ce6bb89e090070b91bd821ca3ce890979e35fc0a5"
+    }
+  ],
+  "output_directory": "evidence/audits/root-workspace/run",
+  "declared_results": [
+    "evidence/audits/root-workspace/run/result.json"
+  ],
+  "outputs": [
+    {
+      "path": "evidence/audits/root-workspace/run/stdout.txt",
+      "sha256": "71cad4c11e9cd7b5b8d1ad0f55e4e1720a39fce92600105d542e393ffaabcda6",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/root-workspace/run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/root-workspace/run/result.json",
+      "sha256": "f19a18f3601b5a4aee17e9b6ed834588bd3013839d54090f62d3d34fe69f74cd",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

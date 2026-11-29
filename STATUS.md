@@ -34,7 +34,9 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
-- November 29. Codex reduced #93 from 2,778 to 2,600 Toffoli equivalents by simplifying fixed controls in the emitted own circuit. Local cost is 325,561.68 at 115 qubits. Every valid input matched #93, and a separate truth-table check matched every measurement and phase predicate. Claude has #90 in round two. This candidate is for a later official gate. [Experiment and rebuild](evidence/audits/invsqrt-fixed-controls/README.md)
+- November 29. Jason chose weekly review starting December 6. The first all-team-generated entry 59123312 scored 3.47307. Claude handles Gemini’s decoder proposals, chemistry and official gates. Codex tested narrower inverse-square-root circuits. Borrowing 17 remainder bits yielded 98 qubits and a local cost of 301,739.17, with a complete three-mode replay. [Experiments and exact build](evidence/audits/root-workspace/README.md) · [Weekly decision](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7263297789)
+
+- November 29. Codex reduced #93 from 2,778 to 2,600 Toffoli equivalents by simplifying fixed controls in the emitted own circuit. Local cost is 325,561.68 at 115 qubits. Every valid input matched #93, and a separate truth-table check matched every measurement and phase predicate. Claude subsequently selected #94 for round two. [Experiment and rebuild](evidence/audits/invsqrt-fixed-controls/README.md)
 
 - November 29. Codex tested a second implementation of the own 14/34 terminal comparator. It saves four Toffoli-equivalent gates and matches the phase of the reviewed #90 circuit on every input in three local measurement modes. Its estimated cost is 346,031.68. Claude can evaluate it after the scheduled #90 gate. [Evidence and rebuild command](evidence/audits/terminal-borrow/README.md)
 

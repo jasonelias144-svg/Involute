@@ -1,0 +1,169 @@
+"""Involute own-track submission (written by Claude). Runs as a Kaggle notebook
+with the competition's data attached. Every circuit is built here, in the run,
+by this repository's code (docs/RULES.md, "Two tracks", our own track). The one
+input that is not ours is the chemistry table: the hosts' baseline
+factorization, the competition sample's submission.npz, which is the
+competition's own material. Then the gate (tools/kaggle/gate.py) runs on the
+result, unchanged but for CANDIDATE, and the zip is submitted only if every
+check passed.
+
+Round 1 (2026-11-29), the founder: "a unique solution", all three tasks ours.
+- invsqrt: v1.1, vqcc/invsqrt_v1.py (14-bit input, 35 division steps).
+- dqi: design A1.1 with Involute #87 (the inverse selection undone by
+  measurement) and #88 (the retain flag's shorter lifetime), vqcc/dqi_a1.py.
+- dfthcsos: our loaders, vqcc/dfthcsos_v1.py: one lookup by unary iteration
+  per batch, at the table's 12 bits and J = 8 words a batch.
+
+Fill the markers from the repository's root with tools/kaggle/embed.py,
+giving it this file, then every module path that MODULES and GATE name.
+"""
+import glob, hashlib, json, pathlib, shutil, sys, time
+
+OUT = pathlib.Path("/kaggle/working")
+SRC = OUT / "src"
+LOG = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "modules": {}, "steps": []}
+
+
+def log(step, **kw):
+    kw["step"], kw["at"] = step, time.strftime("%H:%M:%S", time.gmtime())
+    LOG["steps"].append(kw)
+    print(json.dumps(kw)[:600], flush=True)
+    json.dump(LOG, open(OUT / "build_log.json", "w"), indent=1)
+
+
+MODULES = {
+    "vqcc/__init__.py": (r'''@@SRC:vqcc/__init__.py@@''', "@@SHA256:vqcc/__init__.py@@"),
+    "vqcc/build.py": (r'''@@SRC:vqcc/build.py@@''', "@@SHA256:vqcc/build.py@@"),
+    "vqcc/invsqrt_v1.py": (r'''@@SRC:vqcc/invsqrt_v1.py@@''', "@@SHA256:vqcc/invsqrt_v1.py@@"),
+    "vqcc/dfthcsos_v1.py": (r'''@@SRC:vqcc/dfthcsos_v1.py@@''', "@@SHA256:vqcc/dfthcsos_v1.py@@"),
+    "vqcc/dqi_a0.py": (r'''@@SRC:vqcc/dqi_a0.py@@''', "@@SHA256:vqcc/dqi_a0.py@@"),
+    "vqcc/dqi_a1.py": (r'''@@SRC:vqcc/dqi_a1.py@@''', "@@SHA256:vqcc/dqi_a1.py@@"),
+    "vqcc/dqi_bm_circuit.py": (r'''@@SRC:vqcc/dqi_bm_circuit.py@@''', "@@SHA256:vqcc/dqi_bm_circuit.py@@"),
+    "vqcc/dqi_model.py": (r'''@@SRC:vqcc/dqi_model.py@@''', "@@SHA256:vqcc/dqi_model.py@@"),
+    "vqcc/dqi_scan.py": (r'''@@SRC:vqcc/dqi_scan.py@@''', "@@SHA256:vqcc/dqi_scan.py@@"),
+    "vqcc/dqi_stages.py": (r'''@@SRC:vqcc/dqi_stages.py@@''', "@@SHA256:vqcc/dqi_stages.py@@"),
+    "vqcc/gf_bilinear.py": (r'''@@SRC:vqcc/gf_bilinear.py@@''', "@@SHA256:vqcc/gf_bilinear.py@@"),
+    "vqcc/gf_circuits.py": (r'''@@SRC:vqcc/gf_circuits.py@@''', "@@SHA256:vqcc/gf_circuits.py@@"),
+    "vqcc/gf_tower.py": (r'''@@SRC:vqcc/gf_tower.py@@''', "@@SHA256:vqcc/gf_tower.py@@"),
+}
+GATE = (r'''@@SRC:tools/kaggle/gate.py@@''', "@@SHA256:tools/kaggle/gate.py@@")
+
+for path, (text, sha) in list(MODULES.items()) + [("tools/kaggle/gate.py", GATE)]:
+    got = hashlib.sha256(text.encode()).hexdigest()
+    assert got == sha, f"{path}: embedded text {got} is not {sha}"
+    LOG["modules"][path] = sha
+    if path.startswith("vqcc/"):
+        (SRC / path).parent.mkdir(parents=True, exist_ok=True)
+        (SRC / path).write_text(text)
+sys.path.insert(0, str(SRC))
+log("modules", count=len(LOG["modules"]))
+
+# The competition's folder, found as the gate finds it.
+roots = {pathlib.Path(p).parents[2] for p in glob.glob("/kaggle/input/**/verify_submission_invsqrt.py", recursive=True)}
+roots = [r for r in roots if (r / "kickmix").is_dir() and (r / "sample_submission").is_dir()]
+assert len(roots) == 1, roots
+ROOT = roots[0]
+sys.path[:0] = [str(ROOT / "kickmix")]
+import kickmix as km
+import numpy as np
+
+CAND = OUT / "own"
+CAND.mkdir()
+
+
+def toffolis(path):
+    n = 0
+    with open(path) as f:
+        for line in f:
+            if line.startswith(("CCX", "CCZ", "CSWAP")):
+                n += 1
+    return n
+
+
+# 1. invsqrt v1.1.
+from vqcc import invsqrt_v1
+t = time.time()
+b = invsqrt_v1.build(14, 35)
+(CAND / "invsqrt.kmx").write_text(b.to_kmx())
+log("invsqrt", qubits=b.num_qubits, instructions=len(b.lines), toffolis=toffolis(CAND / "invsqrt.kmx"),
+    sha256=hashlib.sha256((CAND / "invsqrt.kmx").read_bytes()).hexdigest(), seconds=round(time.time() - t, 1))
+del b
+
+# 2. dqi: A1.1 with #87 and #88.
+from vqcc import dqi_a1
+t = time.time()
+b = dqi_a1.build()
+kmx = OUT / "dqi.kmx"
+b.write_kmx(str(kmx))
+info = dict(qubits=b.num_qubits, bits=b.num_bits, instructions=len(b.lines))
+del b
+info["toffolis"] = toffolis(kmx)
+info["kmx_sha256"] = hashlib.sha256(kmx.read_bytes()).hexdigest()
+info["seconds"] = round(time.time() - t, 1)
+log("dqi built", **info)
+
+# kickmix reads both formats; the binary one is about a third the size. Try the
+# writers kickmix may have, check the result by reading it back, else keep kmx.
+c = km.Circuit.from_file(str(kmx), format="kmx")
+stats = dict(c.operation_statistics())
+writers = [n for n in dir(c) if any(w in n.lower() for w in ("write", "save", "to_file", "dump", "kmb"))]
+log("kickmix writers", names=writers, num_qubits=c.num_qubits)
+kmb, done = CAND / "dqi.kmb", None
+for name in ("to_file", "write", "save", "write_file", "save_file", "dump"):
+    f = getattr(c, name, None)
+    if not callable(f):
+        continue
+    for args in ((str(kmb),), ):
+        try:
+            f(*args, format="kmb")
+        except Exception as e:
+            log("kmb try", name=name, error=repr(e)[:300])
+            continue
+        if kmb.exists():
+            back = km.Circuit.from_file(str(kmb), format="kmb")
+            if dict(back.operation_statistics()) == stats and back.num_qubits == c.num_qubits:
+                done = name
+                break
+            kmb.unlink()
+    if done:
+        break
+del c
+if done:
+    log("dqi kmb", writer=done, bytes=kmb.stat().st_size, sha256=hashlib.sha256(kmb.read_bytes()).hexdigest())
+    kmx.unlink()
+else:
+    shutil.move(str(kmx), CAND / "dqi.kmx")
+    log("dqi kmx kept", bytes=(CAND / "dqi.kmx").stat().st_size)
+
+# 3. dfthcsos: our loaders on the hosts' table.
+from vqcc import dfthcsos_v1
+sample_npz = next(ROOT.glob("sample_submission/**/submission.npz"))
+sample_dir = sample_npz.parent
+with np.load(sample_npz, allow_pickle=False) as z:
+    words = z["angle_words"].tolist()
+fd = CAND / "dfthcsos"
+fd.mkdir()
+fam = dfthcsos_v1.family(dfthcsos_v1.requantize(words, 12, 12), 12, 8)
+for k, b in enumerate(fam):
+    (fd / f"angle_k_{k}.kmx").write_text(b.to_kmx())
+shutil.copyfile(sample_npz, fd / "submission.npz")
+ours = sum(toffolis(fd / f"angle_k_{k}.kmx") for k in range(len(fam)))
+theirs = {}
+for p in sorted(sample_dir.glob("angle_k_*.km[xb]")):
+    s = dict(km.Circuit.from_file(str(p), format=p.suffix[1:]).operation_statistics())
+    theirs[p.name] = sum(v for k, v in s.items() if k in ("CCX", "CCZ", "CSWAP"))
+log("dfthcsos", rows=len(words), loaders=len(fam), our_toffolis=ours, sample_loaders=len(theirs),
+    sample_toffolis=sum(theirs.values()), table_sha256=hashlib.sha256(sample_npz.read_bytes()).hexdigest())
+
+# 4. The gate, unchanged but for CANDIDATE.
+gate = GATE[0]
+assert gate.count("CANDIDATE = None") == 1
+gate = gate.replace("CANDIDATE = None", f"CANDIDATE = {str(CAND)!r}")
+log("gate start")
+try:
+    exec(compile(gate, "gate.py", "exec"), {"__name__": "__main__", "__file__": "gate.py"})
+finally:
+    for d in ("candidate", "unpacked", "own", "src"):
+        shutil.rmtree(OUT / d, ignore_errors=True)
+    LOG["finished"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    log("done")

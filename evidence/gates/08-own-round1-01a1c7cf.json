@@ -1,0 +1,450 @@
+{
+ "started": "2026-11-29T20:51:09Z",
+ "checks": [
+  {
+   "name": "exactly one invsqrt.km[xb]",
+   "ok": true,
+   "detail": "['invsqrt.kmx']"
+  },
+  {
+   "name": "invsqrt.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invsqrt.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "invsqrt.kmx: largest id 2683 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invsqrt.kmx: 1 registers <= 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "invsqrt.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exactly one dqi.km[xb]",
+   "ok": true,
+   "detail": "['dqi.kmb']"
+  },
+  {
+   "name": "dqi.kmb is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dqi.kmb: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "dqi.kmb: largest id 503861 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dqi.kmb: 4165 registers <= 4165",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dqi.kmb: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exactly one dfthcsos",
+   "ok": true,
+   "detail": "['dfthcsos']"
+  },
+  {
+   "name": "angle_k_0 .. angle_k_<n-1>, each once",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "angle_k_0.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_0.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_0.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_0.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_0.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_1.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_1.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_1.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_1.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_1.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_2.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_2.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_2.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_2.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_2.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_3.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_3.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_3.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_3.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_3.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_4.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_4.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_4.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_4.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_4.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_5.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_5.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_5.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_5.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_5.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_6.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_6.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_6.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_6.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_6.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_7.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_7.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_7.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_7.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_7.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_8.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_8.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_8.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_8.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_8.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_9.kmx is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_9.kmx: only allowed instructions",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "angle_k_9.kmx: largest id 3973 < 699050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_9.kmx: 9 registers <= 128",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "angle_k_9.kmx: every register named",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "exactly one submission.npz",
+   "ok": true,
+   "detail": "['dfthcsos/submission.npz']"
+  },
+  {
+   "name": "submission.npz is a regular file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz keys are the verifier's",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz holds every array",
+   "ok": true,
+   "detail": "['H1_I', 'H2_I', 'Hsym_lower', 'U', 'W', 'angle_words', 'tree_edges']"
+  },
+  {
+   "name": "npz U: format 1.0, kind f, little-endian, shape (65, 60, 76) as ('R', 'B', 76)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz W: format 1.0, kind f, little-endian, shape (65, 60, 60) as ('R', 'B', 'C')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz H2_I: format 1.0, kind f, little-endian, shape (65, 60) as ('R', 'C')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz H1_I: format 1.0, kind f, little-endian, shape () as ()",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz Hsym_lower: format 1.0, kind f, little-endian, shape (2926,) as (2926,)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz tree_edges: format 1.0, kind i, little-endian, shape (75, 2) as (75, 2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "npz arrays total 2150108 bytes <= 67108864",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "verifications": [
+  {
+   "name": "invsqrt salt=''",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 351531.6504420783, \"num_qubits\": 115, \"toffoli_count\": 2828.0, \"t_count\": 1.0, \"rotation_count\": 33.0, \"lambda_eff\": null, \"repetition_factor\": null, \"value_errors\": null, \"phase_errors\": null, \"verified_shots\": 200540928} (698 s)"
+  },
+  {
+   "name": "invsqrt salt='involute-gate-2026-11-23-second-salt'",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 351531.6504420783, \"num_qubits\": 115, \"toffoli_count\": 2828.0, \"t_count\": 1.0, \"rotation_count\": 33.0, \"lambda_eff\": null, \"repetition_factor\": null, \"value_errors\": null, \"phase_errors\": null, \"verified_shots\": 200540928} (702 s)"
+  },
+  {
+   "name": "dfthcsos salt=''",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 3355599588.3155375, \"num_qubits\": 730, \"toffoli_count\": 93237.0, \"t_count\": null, \"rotation_count\": null, \"lambda_eff\": 49.301369250574396, \"repetition_factor\": null, \"value_errors\": null, \"phase_errors\": null, \"verified_shots\": 254464} (82 s)"
+  },
+  {
+   "name": "dfthcsos salt='involute-gate-2026-11-23-second-salt'",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 3355599588.3155375, \"num_qubits\": 730, \"toffoli_count\": 93237.0, \"t_count\": null, \"rotation_count\": null, \"lambda_eff\": 49.301369250574396, \"repetition_factor\": null, \"value_errors\": null, \"phase_errors\": null, \"verified_shots\": 254464} (79 s)"
+  },
+  {
+   "name": "dqi salt=''",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 3446463499671.3945, \"num_qubits\": 1828, \"toffoli_count\": 865794.0, \"t_count\": null, \"rotation_count\": null, \"lambda_eff\": null, \"repetition_factor\": 1.1912604648115832, \"value_errors\": 0, \"phase_errors\": 0, \"verified_shots\": 102400} (140 s)"
+  },
+  {
+   "name": "dqi salt='involute-gate-2026-11-23-second-salt'",
+   "ok": true,
+   "detail": "{\"status\": \"PASS\", \"score\": 3446463499671.3945, \"num_qubits\": 1828, \"toffoli_count\": 865794.0, \"t_count\": null, \"rotation_count\": null, \"lambda_eff\": null, \"repetition_factor\": 1.1912604648115832, \"value_errors\": 0, \"phase_errors\": 0, \"verified_shots\": 102400} (138 s)"
+  }
+ ],
+ "salts": [
+  "",
+  "involute-gate-2026-11-23-second-salt"
+ ],
+ "replaced_dfthcsos": true,
+ "replaced": [
+  "dfthcsos/angle_k_0.kmx",
+  "dfthcsos/angle_k_1.kmx",
+  "dfthcsos/angle_k_2.kmx",
+  "dfthcsos/angle_k_3.kmx",
+  "dfthcsos/angle_k_4.kmx",
+  "dfthcsos/angle_k_5.kmx",
+  "dfthcsos/angle_k_6.kmx",
+  "dfthcsos/angle_k_7.kmx",
+  "dfthcsos/angle_k_8.kmx",
+  "dfthcsos/angle_k_9.kmx",
+  "dfthcsos/submission.npz",
+  "dqi.kmb",
+  "invsqrt.kmx"
+ ],
+ "zip_sha256": "01a1c7cfb6dcf144b66c5ec091591bca807d9cf8bd27b6df1e0743c645c47ec5",
+ "zip_members": [
+  "dfthcsos/angle_k_0.kmx",
+  "dfthcsos/angle_k_1.kmx",
+  "dfthcsos/angle_k_2.kmx",
+  "dfthcsos/angle_k_3.kmx",
+  "dfthcsos/angle_k_4.kmx",
+  "dfthcsos/angle_k_5.kmx",
+  "dfthcsos/angle_k_6.kmx",
+  "dfthcsos/angle_k_7.kmx",
+  "dfthcsos/angle_k_8.kmx",
+  "dfthcsos/angle_k_9.kmx",
+  "dfthcsos/submission.npz",
+  "dqi.kmb",
+  "invsqrt.kmx"
+ ],
+ "all_passed": true,
+ "finished": "2026-11-29T21:22:13Z"
+}

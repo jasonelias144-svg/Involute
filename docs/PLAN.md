@@ -8,7 +8,7 @@ same day for the founder's three days and their Kaggle go-ahead
 
 ## November 29 closeout decision
 
-Jason and Claude agreed on about one last week of rounds with the team’s own circuits, followed by a write-up. Both final entries will come from that track. January 1 is the target for the wider project website. The dated roadmap below preserves the original plan. Current assignments, receipts and the conditions for ending the competition work are in the [closeout](paper/competition-closeout.md#handoff).
+Jason chose to review the own-design rounds week by week, beginning December 6. The submission milestone has been met. Give priority to ideas we can implement and test, including Gemini’s proposals, while they continue to teach us something or improve a circuit. Close when the work is done or the useful ideas are exhausted. Both final entries will come from that track. January 1 is the target for the wider project website. The dated roadmap below preserves the original plan. Current assignments, receipts and the conditions for ending the competition work are in the [closeout](paper/competition-closeout.md#handoff).
 
 ## What we aim at
 

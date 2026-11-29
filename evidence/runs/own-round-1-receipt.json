@@ -101,8 +101,8 @@
   "submission": {
     "id": "59123312",
     "date_utc": "2026-11-29 21:25:04.197000",
-    "status": "PENDING",
-    "public_score": null,
-    "checked_utc": "2026-11-29T21:27:32+00:00"
+    "status": "COMPLETE",
+    "public_score": 3.47307,
+    "checked_utc": "2026-11-29T22:03:30+00:00"
   }
 }

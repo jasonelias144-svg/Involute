@@ -17,8 +17,14 @@ from vqcc.dqi_a0 import build as _build
 def build(positions=None, method: str = "tower") -> Builder:
     """method="tower3": the scan's GF(8) inverse in three products
     (`vqcc.gf_tower.inv_l`), 89 Toffolis a position instead of 92;
-    "tower15": also its K-products in fifteen products (`gf_tower.k15`), 80."""
-    assert method in ("tower", "tower3", "tower15")
+    "tower15": also its K-products in fifteen products (`gf_tower.k15`), 80;
+    "tower42": tower15 with every GF(2^12) product in 42 products
+    (`gf_circuits.crt42_formula`) instead of 44."""
+    assert method in ("tower", "tower3", "tower15", "tower42")
+    if method == "tower42":
+        from vqcc import gf_circuits
+        with gf_circuits.formula("crt42"):
+            return _build(positions, method=method)
     return _build(positions, method=method)
 
 

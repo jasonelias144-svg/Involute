@@ -17,13 +17,18 @@ from vqcc.kmx import parse_lines, run
                          [("itoh-tsujii", 353_238, 166_760, 243, 1_849),
                           ("tower", 322_578, 166_476, 92, 1_828),
                           ("tower3", 322_578, 166_476, 89, 1_828),
-                          ("tower15", 322_578, 166_476, 80, 1_828)])
+                          ("tower15", 322_578, 166_476, 80, 1_828),
+                          ("tower42", 311_130, 158_916, 80, 1_828)])
 def test_whole_circuit_on_a_shot(method, locator, stages, per_position, qubits):
     gf = GF()
     rng = np.random.default_rng(23 if method == "itoh-tsujii" else 29)
     shot = sample_shot(gf, rng, weight=31)
     positions = sorted(set(shot.errors) | {0, 1, 2, 4094})
-    b = build(positions, method)
+    if method == "tower42":
+        from vqcc.dqi_a1 import build as build_a1
+        b = build_a1(positions, method)
+    else:
+        b = build(positions, method)
     assert [n for n, _ in b.registers] == [f"S{i}" for i in range(70)]
     assert [n for n, _ in b.bit_registers] == [f"E{j}" for j in range(4095)]
     assert all(len(bits) == 12 for _, bits in b.bit_registers)

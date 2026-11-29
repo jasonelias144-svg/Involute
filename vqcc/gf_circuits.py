@@ -16,11 +16,13 @@ of `vqcc.dqi_model` (kickmix's own modulus).
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from functools import lru_cache
+from itertools import product
 
 from vqcc.build import Builder
 from vqcc.dqi_model import GF, MODULUS
-from vqcc.gf_bilinear import Formula, candidates, prune
+from vqcc.gf_bilinear import Formula, _outer, _solve, candidates, prune, target_forms
 
 N = 12
 
@@ -41,6 +43,96 @@ def product_formula() -> Formula:
     return best
 
 
+@lru_cache(maxsize=1)
+def crt42_formula() -> Formula:
+    """A 42-product formula, our construction: GF(2^12) = GF(4)[y]/(p) with
+    p of degree 6 over GF(4) = {0, 1, w, w^2}. The product of two quintics
+    over GF(4) has 11 coefficients, so it is fixed by its values at the five
+    points of P^1(GF(4)) (a GF(4) product each, Karatsuba's 3 ANDs) and its
+    residues modulo three irreducible quadratics over GF(4) (a GF(16)
+    product each, 3 GF(4) products, 9 ANDs): 15 + 27 = 42, against
+    product_formula's 44. The output map W is solved over GF(2) and the
+    formula checked on all 144 basis pairs (enough for a bilinear map)."""
+    gf = GF()
+    mul = gf.mul
+
+    def pw(a, e):
+        r = 1
+        for _ in range(e):
+            r = mul(r, a)
+        return r
+
+    w = next(c for c in range(2, 4096) if mul(mul(c, c), c) == 1)
+    f4 = [0, 1, w, mul(w, w)]
+    y = next(c for c in range(2, 4096) if pw(c, 16) != c and pw(c, 64) != c)
+    ypow = [1]
+    for _ in range(5):
+        ypow.append(mul(ypow[-1], y))
+    coord = {}
+    for cs in product(f4, repeat=6):
+        v = 0
+        for c, yp in zip(cs, ypow):
+            v ^= mul(c, yp)
+        coord[v] = cs
+    assert len(coord) == 4096
+    bits4 = {0: 0, 1: 1, w: 2, mul(w, w): 3}
+
+    def ev(cs, t):
+        r = 0
+        for k, c in enumerate(cs):
+            r ^= mul(c, pw(t, k))
+        return r
+
+    def rem2(cs, g0, g1):           # cs mod z^2 + g1 z + g0, over GF(4)
+        cs = list(cs)
+        for k in range(len(cs) - 1, 1, -1):
+            c, cs[k] = cs[k], 0
+            cs[k - 1] ^= mul(c, g1)
+            cs[k - 2] ^= mul(c, g0)
+        return cs[0], cs[1]
+
+    def form(fn, bit):
+        return sum(1 << i for i in range(N) if (bits4[fn(coord[1 << i])] >> bit) & 1)
+
+    def f4_product(fn):             # (g0 + g1 w)(h0 + h1 w): g0 h0, g1 h1, (g0 + g1)(h0 + h1)
+        g0, g1 = form(fn, 0), form(fn, 1)
+        return [(g0, g0), (g1, g1), (g0 ^ g1, g0 ^ g1)]
+
+    pairs = []
+    for t in f4:
+        pairs += f4_product(lambda cs, t=t: ev(cs, t))
+    pairs += f4_product(lambda cs: cs[5])            # the point at infinity
+    quads = [(g0, g1) for g0 in f4 for g1 in f4
+             if g0 and all(mul(z, z) ^ mul(g1, z) ^ g0 for z in f4)][:3]
+    for g0, g1 in quads:
+        for part in (lambda r: r[0], lambda r: r[1], lambda r: r[0] ^ r[1]):
+            pairs += f4_product(lambda cs, g0=g0, g1=g1, part=part: part(rem2(cs, g0, g1)))
+    W = _solve([_outer(u, v) for u, v in pairs], target_forms(MODULUS))
+    assert W is not None and len(pairs) == 42
+    f = Formula([u for u, _ in pairs], [v for _, v in pairs], W)
+    assert all(f.apply(1 << i, 1 << j) == mul(1 << i, 1 << j) for i in range(N) for j in range(N))
+    return f
+
+
+_KIND = ["kar44"]
+
+
+@contextmanager
+def formula(kind: str):
+    """Within the block, mul_acc uses the given formula: "kar44"
+    (product_formula, the default) or "crt42" (crt42_formula)."""
+    assert kind in ("kar44", "crt42")
+    old, _KIND[0] = _KIND[0], kind
+    try:
+        yield
+    finally:
+        _KIND[0] = old
+
+
+def current_formula() -> Formula:
+    return crt42_formula() if _KIND[0] == "crt42" else product_formula()
+
+
 def _gather(b: Builder, reg: list[int], form: int) -> tuple[int, list[tuple[int, int]]]:
     """Put the parity of reg's bits in `form` on one of them; return it and
     the CNOTs to undo."""
@@ -55,7 +147,7 @@ def _gather(b: Builder, reg: list[int], form: int) -> tuple[int, list[tuple[int,
 
 def mul_acc(b: Builder, a: list[int], bb: list[int], c: list[int], f: Formula | None = None) -> None:
     """c ^= a * b. a, b and c are distinct 12-qubit registers."""
-    f = f or product_formula()
+    f = f or current_formula()
     for t, (u, v) in enumerate(zip(f.u, f.v)):
         pa, undo_a = _gather(b, a, u)
         pb, undo_b = _gather(b, bb, v)

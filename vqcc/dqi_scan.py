@@ -323,9 +323,9 @@ def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int
         for k in range(len(w)):
             w[k] = advance(b, w[k], k * (j - at))
         at = j
-        if method in ("tower", "tower3", "tower15"):
+        if method in ("tower", "tower3", "tower15", "tower42"):
             position_tower(b, j, r, w, masks[j], h, inv8="cube" if method == "tower" else "formula",
-                           k15=method == "tower15")
+                           k15=method in ("tower15", "tower42"))
         else:
             position(b, j, r, w, masks[j], h)
     for k in range(1, len(r)):

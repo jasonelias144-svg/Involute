@@ -11,15 +11,15 @@ Round 1 (2026-11-29, commit 6460a67), the founder: "a unique solution", all
 three tasks ours: invsqrt v1.1, dqi A1.1 with Involute #87 and #88, and our
 loaders on the sample's table at 12 bits.
 
-Round 2 (this version):
-- invsqrt: Codex's four-bit terminal comparator, 34 division steps (#90),
-  computing only the borrows (#93), with the Toffoli controls proved fixed
-  folded away (#94): vqcc/invsqrt_fixed_controls.py, its SHA-256 checked
-  against the one reviewed on #94. If the gate rejects it, the fallback is
-  #90's vqcc/invsqrt_comparator.py.
-- dqi: round 1's A1.1 with #87 and #88 (vqcc/dqi_a1.py), with the scan's
-  GF(8) inverse in three products (method "tower3", Gemini's explicit
-  inverter): 853,509 Toffolis on 1,828 qubits, its kmx SHA-256 checked.
+Round 2 (commit 99f0cb8): invsqrt #94; dqi "tower3"; the gauged hosts' table.
+
+Round 3 (this version):
+- invsqrt: #94 with the low square-root remainder lent to the divider
+  (#95, vqcc/invsqrt_root_workspace.py, the arithmetic version at width 17):
+  98 qubits, its SHA-256 checked against the one reviewed on #95.
+- dqi: A1.1 with #87 and #88 (vqcc/dqi_a1.py), the scan's GF(8) inverse in
+  three products and its K-products in fifteen (method "tower15"):
+  816,654 Toffolis on 1,828 qubits, its kmx SHA-256 checked.
 - dfthcsos: our loaders (vqcc/dfthcsos_v1.py, one lookup by unary iteration
   per batch) on the best usable table of our run "Involute dfthcsos round 2"
   (tools/kaggle/dfthcsos_round2.py), attached as input: its factorization
@@ -52,6 +52,8 @@ MODULES = {
     "vqcc/invsqrt_comparator.py": (r'''@@SRC:vqcc/invsqrt_comparator.py@@''', "@@SHA256:vqcc/invsqrt_comparator.py@@"),
     "vqcc/invsqrt_carry.py": (r'''@@SRC:vqcc/invsqrt_carry.py@@''', "@@SHA256:vqcc/invsqrt_carry.py@@"),
     "vqcc/invsqrt_fixed_controls.py": (r'''@@SRC:vqcc/invsqrt_fixed_controls.py@@''', "@@SHA256:vqcc/invsqrt_fixed_controls.py@@"),
+    "vqcc/invsqrt_root_workspace.py": (r'''@@SRC:vqcc/invsqrt_root_workspace.py@@''', "@@SHA256:vqcc/invsqrt_root_workspace.py@@"),
+    "vqcc/loader_anf.py": (r'''@@SRC:vqcc/loader_anf.py@@''', "@@SHA256:vqcc/loader_anf.py@@"),
     "vqcc/kmx.py": (r'''@@SRC:vqcc/kmx.py@@''', "@@SHA256:vqcc/kmx.py@@"),
     "vqcc/dfthcsos_v1.py": (r'''@@SRC:vqcc/dfthcsos_v1.py@@''', "@@SHA256:vqcc/dfthcsos_v1.py@@"),
     "vqcc/dqi_a0.py": (r'''@@SRC:vqcc/dqi_a0.py@@''', "@@SHA256:vqcc/dqi_a0.py@@"),
@@ -98,21 +100,21 @@ def toffolis(path):
     return n
 
 
-# 1. invsqrt: #94 (on #93 and #90), checked against the SHA-256 reviewed on #94.
-INVSQRT_SHA256 = "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1"
-from vqcc import invsqrt_fixed_controls
+# 1. invsqrt: #95 (on #94, #93 and #90), checked against the SHA-256 reviewed on #95.
+INVSQRT_SHA256 = "0070ead0e38498e0a139e5a7691e71b2be762211313388630c47456d85e63a0f"
+from vqcc import invsqrt_root_workspace
 t = time.time()
-b = invsqrt_fixed_controls.build()
+b = invsqrt_root_workspace.build(17, "square")
 text = b.to_kmx()
 digest = hashlib.sha256(text.encode("ascii")).hexdigest()
 assert digest == INVSQRT_SHA256, f"invsqrt {digest} is not the reviewed {INVSQRT_SHA256}"
 (CAND / "invsqrt.kmx").write_text(text)
-log("invsqrt", design="14/34, borrows only, fixed controls folded (#94)", qubits=b.num_qubits, instructions=len(b.lines),
+log("invsqrt", design="14/34, borrows only, fixed controls folded, root remainder lent (#95)", qubits=b.num_qubits, instructions=len(b.lines),
     toffolis=toffolis(CAND / "invsqrt.kmx"), sha256=digest, seconds=round(time.time() - t, 1))
 del b, text
 
-# 2. dqi: A1.1 with #87 and #88, and the three-product GF(8) inverse in the scan.
-DQI_METHOD, DQI_KMX_SHA256 = "tower3", "a9575fa7cf2d122e963baca78ee0aadfe39c7f03dbdabd89b9cd7b083986847f"
+# 2. dqi: A1.1 with #87 and #88; in the scan, the three-product GF(8) inverse and fifteen-product K-products.
+DQI_METHOD, DQI_KMX_SHA256 = "tower15", "5ff7594f8f4d330400ad7cb69b6eb1d12a743986264719ddc859b732752e873d"
 from vqcc import dqi_a1
 t = time.time()
 b = dqi_a1.build(method=DQI_METHOD)

@@ -19,8 +19,10 @@ Round 2 (this version):
 - dfthcsos: our loaders (vqcc/dfthcsos_v1.py, one lookup by unary iteration
   per batch) on the best usable table of our run "Involute dfthcsos round 2"
   (tools/kaggle/dfthcsos_round2.py), attached as input: its factorization
-  and its words, at its own width. If that output is not attached, the
-  sample's table at 12 bits, as in round 1.
+  and its words, at its own width. If the output of "Involute dfthcsos gauge"
+  (tools/kaggle/dfthcsos_gauge_run.py) is attached, its chem_best.json is
+  used instead. If neither is attached, the sample's table at 12 bits, as in
+  round 1.
 
 Fill the markers from the repository's root with tools/kaggle/embed.py,
 giving it this file, then every module path that MODULES and GATE name.
@@ -153,7 +155,9 @@ sample_npz = next(ROOT.glob("sample_submission/**/submission.npz"))
 sample_dir = sample_npz.parent
 fd = CAND / "dfthcsos"
 fd.mkdir()
-found = [pathlib.Path(p) for p in glob.glob("/kaggle/input/**/round2.json", recursive=True)]
+# the gauge run's choice (tools/kaggle/dfthcsos_gauge_run.py) first, else round 2's own
+found = [pathlib.Path(p) for p in glob.glob("/kaggle/input/**/chem_best.json", recursive=True)]
+found = found or [pathlib.Path(p) for p in glob.glob("/kaggle/input/**/round2.json", recursive=True)]
 best = json.loads(found[0].read_text()).get("best_usable") if len(found) == 1 else None
 if best:
     here = found[0].parent
@@ -166,7 +170,7 @@ if best:
             arrays[k] = np.asarray(f[k], dtype=z[k].dtype)  # the arm's factorization, in the sample's dtypes
     arrays["angle_words"] = table.astype(arrays["angle_words"].dtype)  # for the record; the verifier reads the loaders
     np.savez(fd / "submission.npz", **arrays)
-    source = {"table": best["label"], "round2_json": str(found[0]), "brot": brot, "J": J,
+    source = {"table": best["label"], "chem_json": str(found[0]), "brot": brot, "J": J,
               "words_sha256": hashlib.sha256(words_file.read_bytes()).hexdigest(),
               "factorization_sha256": hashlib.sha256(npz_file.read_bytes()).hexdigest(),
               "round2_metrics": best["metrics"], "round2_T": best["T"], "round2_Q": best["Q"]}

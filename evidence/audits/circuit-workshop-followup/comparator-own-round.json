@@ -1,0 +1,80 @@
+{
+  "kind": "Local emitted-circuit replay; official Kaggle gate pending",
+  "date": "2026-11-29",
+  "source_base": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+  "engine": "vqcc.bitsim.invsqrt_errors, seed 1975",
+  "runs": [
+    {
+      "sha256": "57891fd984a5bdc9147405374ea9e02b91eae82e37e9495dbc284b85c9cf8fcb",
+      "bytes": 461041,
+      "inputs": 3133452,
+      "outcome": "zero",
+      "measurement_seed": 1975,
+      "clean": true,
+      "same_phase_as_zero": true,
+      "min_margin_units": 126762483,
+      "local_cost": 346491.67601443885,
+      "counts": {
+        "qubits": 115,
+        "toffolis": 2782,
+        "t_gates": 1,
+        "rotations": 33
+      },
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    },
+    {
+      "sha256": "57891fd984a5bdc9147405374ea9e02b91eae82e37e9495dbc284b85c9cf8fcb",
+      "bytes": 461041,
+      "inputs": 3133452,
+      "outcome": "one",
+      "measurement_seed": 1975,
+      "clean": true,
+      "same_phase_as_zero": true,
+      "min_margin_units": 126762483,
+      "local_cost": 346491.67601443885,
+      "counts": {
+        "qubits": 115,
+        "toffolis": 2782,
+        "t_gates": 1,
+        "rotations": 33
+      },
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    },
+    {
+      "sha256": "57891fd984a5bdc9147405374ea9e02b91eae82e37e9495dbc284b85c9cf8fcb",
+      "bytes": 461041,
+      "inputs": 3133452,
+      "outcome": "random",
+      "measurement_seed": 1975,
+      "clean": true,
+      "same_phase_as_zero": true,
+      "min_margin_units": 126762483,
+      "local_cost": 346491.67601443885,
+      "counts": {
+        "qubits": 115,
+        "toffolis": 2782,
+        "t_gates": 1,
+        "rotations": 33
+      },
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    }
+  ]
+}

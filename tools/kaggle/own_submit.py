@@ -7,12 +7,20 @@ competition's own material. Then the gate (tools/kaggle/gate.py) runs on the
 result, unchanged but for CANDIDATE, and the zip is submitted only if every
 check passed.
 
-Round 1 (2026-11-29), the founder: "a unique solution", all three tasks ours.
-- invsqrt: v1.1, vqcc/invsqrt_v1.py (14-bit input, 35 division steps).
-- dqi: design A1.1 with Involute #87 (the inverse selection undone by
-  measurement) and #88 (the retain flag's shorter lifetime), vqcc/dqi_a1.py.
-- dfthcsos: our loaders, vqcc/dfthcsos_v1.py: one lookup by unary iteration
-  per batch, at the table's 12 bits and J = 8 words a batch.
+Round 1 (2026-11-29, commit 6460a67), the founder: "a unique solution", all
+three tasks ours: invsqrt v1.1, dqi A1.1 with Involute #87 and #88, and our
+loaders on the sample's table at 12 bits.
+
+Round 2 (this version):
+- invsqrt: Codex's four-bit terminal comparator, 34 division steps
+  (vqcc/invsqrt_comparator.py, Involute #90), its SHA-256 checked against the
+  one the module pins.
+- dqi: as in round 1, design A1.1 with #87 and #88 (vqcc/dqi_a1.py).
+- dfthcsos: our loaders (vqcc/dfthcsos_v1.py, one lookup by unary iteration
+  per batch) on the best usable table of our run "Involute dfthcsos round 2"
+  (tools/kaggle/dfthcsos_round2.py), attached as input: its factorization
+  and its words, at its own width. If that output is not attached, the
+  sample's table at 12 bits, as in round 1.
 
 Fill the markers from the repository's root with tools/kaggle/embed.py,
 giving it this file, then every module path that MODULES and GATE name.
@@ -35,6 +43,7 @@ MODULES = {
     "vqcc/__init__.py": (r'''@@SRC:vqcc/__init__.py@@''', "@@SHA256:vqcc/__init__.py@@"),
     "vqcc/build.py": (r'''@@SRC:vqcc/build.py@@''', "@@SHA256:vqcc/build.py@@"),
     "vqcc/invsqrt_v1.py": (r'''@@SRC:vqcc/invsqrt_v1.py@@''', "@@SHA256:vqcc/invsqrt_v1.py@@"),
+    "vqcc/invsqrt_comparator.py": (r'''@@SRC:vqcc/invsqrt_comparator.py@@''', "@@SHA256:vqcc/invsqrt_comparator.py@@"),
     "vqcc/dfthcsos_v1.py": (r'''@@SRC:vqcc/dfthcsos_v1.py@@''', "@@SHA256:vqcc/dfthcsos_v1.py@@"),
     "vqcc/dqi_a0.py": (r'''@@SRC:vqcc/dqi_a0.py@@''', "@@SHA256:vqcc/dqi_a0.py@@"),
     "vqcc/dqi_a1.py": (r'''@@SRC:vqcc/dqi_a1.py@@''', "@@SHA256:vqcc/dqi_a1.py@@"),
@@ -80,14 +89,17 @@ def toffolis(path):
     return n
 
 
-# 1. invsqrt v1.1.
-from vqcc import invsqrt_v1
+# 1. invsqrt: the comparator (Involute #90), checked against its pinned SHA-256.
+from vqcc import invsqrt_comparator
 t = time.time()
-b = invsqrt_v1.build(14, 35)
-(CAND / "invsqrt.kmx").write_text(b.to_kmx())
-log("invsqrt", qubits=b.num_qubits, instructions=len(b.lines), toffolis=toffolis(CAND / "invsqrt.kmx"),
-    sha256=hashlib.sha256((CAND / "invsqrt.kmx").read_bytes()).hexdigest(), seconds=round(time.time() - t, 1))
-del b
+b = invsqrt_comparator.build()
+text = b.to_kmx()
+digest = hashlib.sha256(text.encode("ascii")).hexdigest()
+assert digest == invsqrt_comparator.SHA256, f"comparator {digest} is not the pinned {invsqrt_comparator.SHA256}"
+(CAND / "invsqrt.kmx").write_text(text)
+log("invsqrt", design="comparator 14/34", qubits=b.num_qubits, instructions=len(b.lines),
+    toffolis=toffolis(CAND / "invsqrt.kmx"), sha256=digest, seconds=round(time.time() - t, 1))
+del b, text
 
 # 2. dqi: A1.1 with #87 and #88.
 from vqcc import dqi_a1
@@ -135,25 +147,46 @@ else:
     shutil.move(str(kmx), CAND / "dqi.kmx")
     log("dqi kmx kept", bytes=(CAND / "dqi.kmx").stat().st_size)
 
-# 3. dfthcsos: our loaders on the hosts' table.
+# 3. dfthcsos: our loaders, on round 2's best usable table if attached, else the sample's.
 from vqcc import dfthcsos_v1
 sample_npz = next(ROOT.glob("sample_submission/**/submission.npz"))
 sample_dir = sample_npz.parent
-with np.load(sample_npz, allow_pickle=False) as z:
-    words = z["angle_words"].tolist()
 fd = CAND / "dfthcsos"
 fd.mkdir()
-fam = dfthcsos_v1.family(dfthcsos_v1.requantize(words, 12, 12), 12, 8)
+found = [pathlib.Path(p) for p in glob.glob("/kaggle/input/**/round2.json", recursive=True)]
+best = json.loads(found[0].read_text()).get("best_usable") if len(found) == 1 else None
+if best:
+    here = found[0].parent
+    npz_file, words_file = (here / f for f in best["files"])
+    table = np.load(words_file, allow_pickle=False)
+    brot, J = int(best["brot"]), int(best["J"])
+    with np.load(sample_npz, allow_pickle=False) as z, np.load(npz_file, allow_pickle=False) as f:
+        arrays = {k: np.array(z[k]) for k in z.files}
+        for k in ("U", "W", "H2_I", "H1_I", "Hsym_lower"):
+            arrays[k] = np.asarray(f[k], dtype=z[k].dtype)  # the arm's factorization, in the sample's dtypes
+    arrays["angle_words"] = table.astype(arrays["angle_words"].dtype)  # for the record; the verifier reads the loaders
+    np.savez(fd / "submission.npz", **arrays)
+    source = {"table": best["label"], "round2_json": str(found[0]), "brot": brot, "J": J,
+              "words_sha256": hashlib.sha256(words_file.read_bytes()).hexdigest(),
+              "factorization_sha256": hashlib.sha256(npz_file.read_bytes()).hexdigest(),
+              "round2_metrics": best["metrics"], "round2_T": best["T"], "round2_Q": best["Q"]}
+    words = table.tolist()
+else:
+    with np.load(sample_npz, allow_pickle=False) as z:
+        words = z["angle_words"].tolist()
+    brot, J = 12, 8
+    shutil.copyfile(sample_npz, fd / "submission.npz")
+    source = {"table": "the sample's, at 12 bits", "round2_json_found": len(found)}
+fam = dfthcsos_v1.family(dfthcsos_v1.requantize(words, brot, brot), brot, J)
 for k, b in enumerate(fam):
     (fd / f"angle_k_{k}.kmx").write_text(b.to_kmx())
-shutil.copyfile(sample_npz, fd / "submission.npz")
 ours = sum(toffolis(fd / f"angle_k_{k}.kmx") for k in range(len(fam)))
 theirs = {}
 for p in sorted(sample_dir.glob("angle_k_*.km[xb]")):
     s = dict(km.Circuit.from_file(str(p), format=p.suffix[1:]).operation_statistics())
     theirs[p.name] = sum(v for k, v in s.items() if k in ("CCX", "CCZ", "CSWAP"))
-log("dfthcsos", rows=len(words), loaders=len(fam), our_toffolis=ours, sample_loaders=len(theirs),
-    sample_toffolis=sum(theirs.values()), table_sha256=hashlib.sha256(sample_npz.read_bytes()).hexdigest())
+log("dfthcsos", **source, rows=len(words), loaders=len(fam), our_toffolis=ours, sample_loaders=len(theirs),
+    sample_toffolis=sum(theirs.values()), npz_sha256=hashlib.sha256((fd / "submission.npz").read_bytes()).hexdigest())
 
 # 4. The gate, unchanged but for CANDIDATE.
 gate = GATE[0]

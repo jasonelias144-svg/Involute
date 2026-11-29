@@ -294,12 +294,55 @@ def _kmul_prods(a_p, a_q, b_p, b_q):
             + _kar(lambda m: a_p(m) ^ a_q(m), lambda m: b_p(m) ^ b_q(m)))
 
 
+@lru_cache(maxsize=1)
+def k15() -> tuple:
+    """Fifteen products (masks over 6-bit K-coordinates, for a and for b)
+    whose span holds every K-coordinate of a K-product, against Karatsuba
+    over L's eighteen. Our construction: K = GF(4)(eta) with [K : GF(4)] = 3,
+    so a product of two quadratics in eta is fixed by its values at the five
+    points 0, 1, w, w^2 and infinity of P^1(GF(4)), and each GF(4) product
+    is Karatsuba's three ANDs. `make` checks the span on every basis pair."""
+    T = tower()
+    els = sorted(T.K_of)
+    w = next(c for c in els if c not in (0, 1) and pw(c, 3) == 1)
+    f4 = [0, 1, w, mul(w, w)]
+    eta = next(c for c in els if c not in f4)
+    coord = {}
+    for c0 in f4:
+        for c1 in f4:
+            for c2 in f4:
+                coord[c0 ^ mul(c1, eta) ^ mul(c2, mul(eta, eta))] = (c0, c1, c2)
+    assert len(coord) == 64
+    bits4 = {0: 0, 1: 1, w: 2, mul(w, w): 3}
+
+    def form(point, bit):
+        m = 0
+        for i in range(6):
+            c0, c1, c2 = coord[K_val(1 << i)]
+            g = c2 if point is None else c0 ^ mul(c1, point) ^ mul(c2, mul(point, point))
+            if (bits4[g] >> bit) & 1:
+                m |= 1 << i
+        return m
+
+    prods = []
+    for point in f4 + [None]:                 # None: the point at infinity
+        g0, g1 = form(point, 0), form(point, 1)
+        prods += [(g0, g0), (g1, g1), (g0 ^ g1, g0 ^ g1)]
+    return tuple(prods)
+
+
+def _kmul15_prods(a_p, a_q, b_p, b_q):
+    """The 15 products of a K-product (`k15`), pulled back to the registers
+    through the same L-coordinate maps as `_kmul_prods`."""
+    return [(a_p(u & 7) ^ a_q(u >> 3), b_p(v & 7) ^ b_q(v >> 3)) for u, v in k15()]
+
+
 def _Fc(x: int) -> int:
     return tower().F_of[x]
 
 
-@lru_cache(maxsize=1)
-def norm_f() -> Bilinear:
+@lru_cache(maxsize=2)
+def norm_f(k15_products: bool = False) -> Bilinear:
     """N(D) = u^2 + t u v + n v^2 in K-coordinates; A = D, B = a copy of D,
     both 12 bits in the polynomial basis. Products: one K-product."""
     T = tower()
@@ -316,7 +359,8 @@ def norm_f() -> Bilinear:
         for k in range(6):
             if (w >> k) & 1:
                 lin[k] |= 1 << i
-    return make(_kmul_prods(pu, qu, pv, qv), 12, 12, target, lin)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, pv, qv), 12, 12, target, lin)
 
 
 @lru_cache(maxsize=1)
@@ -377,8 +421,8 @@ def conj_mul() -> Bilinear:
     return make(_kar(pa, lambda m: m) + _kar(qa, lambda m: m), 6, 3, target)
 
 
-@lru_cache(maxsize=1)
-def y_map() -> Bilinear:
+@lru_cache(maxsize=2)
+def y_map(k15_products: bool = False) -> Bilinear:
     """(Omega W)^64 in the polynomial basis; A = Omega (12 bits, polynomial
     basis), B = W (6-bit K-coordinates). Products: two K-products."""
     def target(a, b):
@@ -386,7 +430,8 @@ def y_map() -> Bilinear:
     pu = _pull(lambda x: _Fc(x) & 7, 12); qu = _pull(lambda x: (_Fc(x) >> 3) & 7, 12)
     pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
     bp, bq = (lambda m: m), (lambda m: m << 3)
-    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, bp, bq) + kp(pv, qv, bp, bq), 12, 6, target)
 
 
 @lru_cache(maxsize=1)

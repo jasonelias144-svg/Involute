@@ -16,8 +16,9 @@ from vqcc.dqi_a0 import build as _build
 
 def build(positions=None, method: str = "tower") -> Builder:
     """method="tower3": the scan's GF(8) inverse in three products
-    (`vqcc.gf_tower.inv_l`), 89 Toffolis a position instead of 92."""
-    assert method in ("tower", "tower3")
+    (`vqcc.gf_tower.inv_l`), 89 Toffolis a position instead of 92;
+    "tower15": also its K-products in fifteen products (`gf_tower.k15`), 80."""
+    assert method in ("tower", "tower3", "tower15")
     return _build(positions, method=method)
 
 

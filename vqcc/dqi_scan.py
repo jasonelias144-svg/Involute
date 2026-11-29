@@ -204,7 +204,7 @@ def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
 
 
 def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[int]],
-                   mask: list[int], h: list[int], inv8: str = "cube") -> None:
+                   mask: list[int], h: list[int], inv8: str = "cube", k15: bool = False) -> None:
     """As `position`, with D's inverse through the tower GF(8) < GF(64) <
     GF(2^12) (`vqcc.gf_tower`): 92 Toffolis instead of 243.
 
@@ -214,6 +214,8 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     - inv8="formula" (method "tower3"): N2^-1 in three products by
       `gf_tower.inv_l`, Gemini's explicit GF(8) inverter, in place of
       (N2^3)^2: 89 Toffolis a position.
+    - k15=True as well (method "tower15"): the K-products of N(D) and of Y'
+      in fifteen products each (`gf_tower.k15`) instead of eighteen: 80.
 
     At a root, e = Omega / s'(beta) = beta Omega D^-1 = beta Y D^64.
     Everywhere else Y = 0.
@@ -241,7 +243,7 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     for q in A[2:]:
         chain.append(b.and_(chain[-1], q))
     f = chain[-1]
-    NF, NK, CL, CM, YM = gt.norm_f(), gt.norm_k(), gt.cube_l(), gt.conj_mul(), gt.y_map()
+    NF, NK, CL, CM, YM = gt.norm_f(k15), gt.norm_k(), gt.cube_l(), gt.conj_mul(), gt.y_map(k15)
     Dc = _copy(b, D)
     Nr = b.alloc(6)
     NF.acc(b, D, Dc, Nr)                     # N = D conj(D), in GF(64)
@@ -321,8 +323,9 @@ def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int
         for k in range(len(w)):
             w[k] = advance(b, w[k], k * (j - at))
         at = j
-        if method in ("tower", "tower3"):
-            position_tower(b, j, r, w, masks[j], h, inv8="formula" if method == "tower3" else "cube")
+        if method in ("tower", "tower3", "tower15"):
+            position_tower(b, j, r, w, masks[j], h, inv8="cube" if method == "tower" else "formula",
+                           k15=method == "tower15")
         else:
             position(b, j, r, w, masks[j], h)
     for k in range(1, len(r)):

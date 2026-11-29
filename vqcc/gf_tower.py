@@ -347,6 +347,24 @@ def cube_l() -> Bilinear:
 
 
 @lru_cache(maxsize=1)
+def inv_l() -> Bilinear:
+    """d^-1 in L, 0 -> 0, in three products; A = a copy of d, B = d.
+
+    Gemini's explicit GF(8) inverter (the master packet, dqi Stage 1): for
+    d = a + b lam + c lam^2 with lam^3 = lam + 1 (our L's own basis),
+    d^-1 = (a + b + c + bc) + (c + ab) lam + (b + c + ac) lam^2. It replaces
+    cube_l's six products and the squaring after them. Checked here on all
+    eight elements."""
+    T = tower()
+    f = Bilinear(3, 3, 3, [(0b010, 0b100), (0b001, 0b010), (0b001, 0b100)],  # bc, ab, ac
+                 [0b001, 0b010, 0b100], [0b111, 0b100, 0b110])
+    for d in range(8):
+        v = L_val(d)
+        assert f.apply(d, d) == (0 if v == 0 else T.L_of[pw(v, 6)]), d
+    return f
+
+
+@lru_cache(maxsize=1)
 def conj_mul() -> Bilinear:
     """conj2(c) g = c^8 g in K-coordinates; A = c (6-bit K), B = g (3-bit L)."""
     T = tower()

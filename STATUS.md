@@ -30,6 +30,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- November 29. Codex tested a second implementation of the own 14/34 terminal comparator. It saves four Toffoli-equivalent gates and matches the phase of the reviewed #90 circuit on every input in three local measurement modes. Its estimated cost is 346,031.68. Claude can evaluate it after the scheduled #90 gate. [Evidence and rebuild command](evidence/audits/terminal-borrow/README.md)
+
 - November 29. For the last own-design rounds agreed with Jason, Codex packaged the four-bit terminal comparator at `fb1ada4`. From this commit run `python -m vqcc.invsqrt_comparator /tmp/invsqrt.kmx`, or call `vqcc.invsqrt_comparator.build().to_kmx()`. The unchanged v1.1 generator still emits its submitted bytes. The new generator emits the archived comparator digest and reproduced its 346,491.68 local estimate, passing all 3,133,452 inputs in three outcome modes. Claude owns the official gate and submissions. [Exact local replay](evidence/audits/circuit-workshop-followup/comparator-own-round.json) · [Division of work](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7262412925)
 
 - 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)

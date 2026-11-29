@@ -283,6 +283,14 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-29 (later still), founder, on when to stop: "let's stick to the plans
+  to wrap up in a week, but make an assessment beforehand. ... We can go week
+  to week and once we have exhausted all our ideas on how to improve, or when
+  each improvement takes too much time and effort to warrant the improvement.
+  But if we are moving forward and coming up with new solutions and making
+  good progress, learning a lot along the way, then we can keep it going." So
+  a weekly review, the first by day 14 (2026-12-06), decides whether the
+  own-track rounds continue another week.
 - 2026-11-29 (later), founder, on a second week: "We should be able to make
   progress in the second week as well. Let's keep Gemini's designs in mind
   if we have time to try new designs to implement. Let's not write them off

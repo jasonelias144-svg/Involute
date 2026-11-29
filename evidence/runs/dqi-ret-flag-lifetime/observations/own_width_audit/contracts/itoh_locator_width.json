@@ -1,0 +1,57 @@
+{
+  "claim_id": "DQI_RETAIN_LIFETIME_ITOH_LOCATOR_WIDTH",
+  "mathematics": {
+    "assertion_tested": "Count the actual complete Itoh\u2013Tsujii locator: all70forward and70reverse rounds, with no scan or normalization. Establish its live, allocated and referenced width and opcode totals.",
+    "coefficient_domain": "Exact integer counts and SHA256 UTF-8 streams; unchanged source GF(4096) arithmetic",
+    "conventions": "CCX,CCZ,CSWAP each count as one static Toffoli-like instruction. Width is allocated/referenced/peak-live quantum count. No state simulation.",
+    "inputs": [
+      "worktree",
+      "itoh-tsujii",
+      "all70rounds in both directions; no scan positions"
+    ],
+    "bounds": {
+      "rounds_each_direction": 70,
+      "scan_positions": 0,
+      "wall_seconds": 90,
+      "cpu_seconds": 60,
+      "memory_bytes": 2147483648,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No quantum state-equivalence assertion from counting",
+      "No official verifier result or observed repetition factor",
+      "No portfolio improvement",
+      "No full Itoh\u2013Tsujii A0 circuit count; prior full attempts exhausted150CPU seconds."
+    ]
+  },
+  "execution_artifacts": [
+    "own_width_audit/count_full_backends.py",
+    "worktree/vqcc/__init__.py",
+    "worktree/vqcc/build.py",
+    "worktree/vqcc/dqi_a0.py",
+    "worktree/vqcc/dqi_a1.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "worktree/vqcc/dqi_model.py",
+    "worktree/vqcc/dqi_scan.py",
+    "worktree/vqcc/dqi_stages.py",
+    "worktree/vqcc/gf_bilinear.py",
+    "worktree/vqcc/gf_circuits.py",
+    "worktree/vqcc/gf_tower.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random in unchanged product_formula pruning",
+    "seed": "all300deterministic seeds0..299"
+  }
+}

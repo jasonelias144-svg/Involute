@@ -1,0 +1,655 @@
+{
+  "status": "completed",
+  "comparisons": [
+    {
+      "label": "main_width_only",
+      "mode": "full",
+      "baseline_receipt": "own_width_audit/baseline/evidence/runs/dqi-selected-cleanup/baseline_counts.json",
+      "candidate_receipt": "own_width_audit/counts_main_width/counts.json",
+      "metrics": {
+        "allocated_width": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "referenced_width": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "peak_live_allocations": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "toffoli_like_static": {
+          "baseline": 866634,
+          "candidate": 866634,
+          "delta": 0
+        },
+        "body_instructions": {
+          "baseline": 47210135,
+          "candidate": 47210135,
+          "delta": 0
+        },
+        "classical_bits": {
+          "baseline": 503022,
+          "candidate": 503022,
+          "delta": 0
+        }
+      },
+      "opcode_counts": [
+        {
+          "opcode": "BIT_INVERT",
+          "baseline": 565248,
+          "candidate": 565248,
+          "delta": 0
+        },
+        {
+          "opcode": "BIT_STORE0",
+          "baseline": 94185,
+          "candidate": 94185,
+          "delta": 0
+        },
+        {
+          "opcode": "CCX",
+          "baseline": 828882,
+          "candidate": 828882,
+          "delta": 0
+        },
+        {
+          "opcode": "CSWAP",
+          "baseline": 37752,
+          "candidate": 37752,
+          "delta": 0
+        },
+        {
+          "opcode": "CX",
+          "baseline": 37609469,
+          "candidate": 37609469,
+          "delta": 0
+        },
+        {
+          "opcode": "CZ",
+          "baseline": 4996773,
+          "candidate": 4996773,
+          "delta": 0
+        },
+        {
+          "opcode": "HMR",
+          "baseline": 953472,
+          "candidate": 953472,
+          "delta": 0
+        },
+        {
+          "opcode": "POP_CONDITION",
+          "baseline": 905697,
+          "candidate": 905697,
+          "delta": 0
+        },
+        {
+          "opcode": "PUSH_CONDITION",
+          "baseline": 905697,
+          "candidate": 905697,
+          "delta": 0
+        },
+        {
+          "opcode": "SWAP",
+          "baseline": 288,
+          "candidate": 288,
+          "delta": 0
+        },
+        {
+          "opcode": "X",
+          "baseline": 120434,
+          "candidate": 120434,
+          "delta": 0
+        },
+        {
+          "opcode": "Z",
+          "baseline": 192238,
+          "candidate": 192238,
+          "delta": 0
+        }
+      ],
+      "conditioned_opcode_counts_equal": true,
+      "unconditioned_opcode_counts_equal": true,
+      "quantum_interface_equal": true,
+      "classical_interface_equal": true,
+      "coverage_equal": true,
+      "forward_rounds": 70,
+      "reverse_rounds": 70,
+      "scan_positions": 4095,
+      "exact_kmx_sha256": {
+        "baseline": "0988e07aaabdba8573109bf8d6a82c7dd0a6766d7d570c77aa9afb69be2c319e",
+        "candidate": "74cf2b762840eef15391d18f2071d82fe1935520086cbaf8ee1da3f34fc0b9d9"
+      },
+      "fixed_R_Q_squared_T_ratio": {
+        "numerator": 3341584,
+        "denominator": 3345241,
+        "decimal": 0.9989068052197136,
+        "percent_reduction": 0.1093194780286383
+      }
+    },
+    {
+      "label": "combined_relative_to_PR87",
+      "mode": "full",
+      "baseline_receipt": "own_width_audit/source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+      "candidate_receipt": "own_width_audit/counts_combined/counts.json",
+      "metrics": {
+        "allocated_width": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "referenced_width": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "peak_live_allocations": {
+          "baseline": 1829,
+          "candidate": 1828,
+          "delta": -1
+        },
+        "toffoli_like_static": {
+          "baseline": 865794,
+          "candidate": 865794,
+          "delta": 0
+        },
+        "body_instructions": {
+          "baseline": 47214335,
+          "candidate": 47214335,
+          "delta": 0
+        },
+        "classical_bits": {
+          "baseline": 503862,
+          "candidate": 503862,
+          "delta": 0
+        }
+      },
+      "opcode_counts": [
+        {
+          "opcode": "BIT_INVERT",
+          "baseline": 565248,
+          "candidate": 565248,
+          "delta": 0
+        },
+        {
+          "opcode": "BIT_STORE0",
+          "baseline": 94185,
+          "candidate": 94185,
+          "delta": 0
+        },
+        {
+          "opcode": "CCX",
+          "baseline": 828882,
+          "candidate": 828882,
+          "delta": 0
+        },
+        {
+          "opcode": "CSWAP",
+          "baseline": 36912,
+          "candidate": 36912,
+          "delta": 0
+        },
+        {
+          "opcode": "CX",
+          "baseline": 37611989,
+          "candidate": 37611989,
+          "delta": 0
+        },
+        {
+          "opcode": "CZ",
+          "baseline": 4997613,
+          "candidate": 4997613,
+          "delta": 0
+        },
+        {
+          "opcode": "HMR",
+          "baseline": 954312,
+          "candidate": 954312,
+          "delta": 0
+        },
+        {
+          "opcode": "POP_CONDITION",
+          "baseline": 905697,
+          "candidate": 905697,
+          "delta": 0
+        },
+        {
+          "opcode": "PUSH_CONDITION",
+          "baseline": 905697,
+          "candidate": 905697,
+          "delta": 0
+        },
+        {
+          "opcode": "SWAP",
+          "baseline": 288,
+          "candidate": 288,
+          "delta": 0
+        },
+        {
+          "opcode": "X",
+          "baseline": 120434,
+          "candidate": 120434,
+          "delta": 0
+        },
+        {
+          "opcode": "Z",
+          "baseline": 193078,
+          "candidate": 193078,
+          "delta": 0
+        }
+      ],
+      "conditioned_opcode_counts_equal": true,
+      "unconditioned_opcode_counts_equal": true,
+      "quantum_interface_equal": true,
+      "classical_interface_equal": true,
+      "coverage_equal": true,
+      "forward_rounds": 70,
+      "reverse_rounds": 70,
+      "scan_positions": 4095,
+      "exact_kmx_sha256": {
+        "baseline": "baebf39c80e4030e9e56e9ebc9fa276268c36e435fe4eb0e0736c40e64ddff2d",
+        "candidate": "97dbb2cc4986222e6974b47234fddba3acf9de84bff30690ccc9d6883198ad7c"
+      },
+      "fixed_R_Q_squared_T_ratio": {
+        "numerator": 3341584,
+        "denominator": 3345241,
+        "decimal": 0.9989068052197136,
+        "percent_reduction": 0.1093194780286383
+      }
+    },
+    {
+      "label": "itoh_locator_only",
+      "mode": "locator",
+      "baseline_receipt": "own_width_audit/counts_itoh_locator_baseline/counts.json",
+      "candidate_receipt": "own_width_audit/counts_itoh_locator_width/counts.json",
+      "metrics": {
+        "allocated_width": {
+          "baseline": 1850,
+          "candidate": 1849,
+          "delta": -1
+        },
+        "referenced_width": {
+          "baseline": 1850,
+          "candidate": 1849,
+          "delta": -1
+        },
+        "peak_live_allocations": {
+          "baseline": 1850,
+          "candidate": 1849,
+          "delta": -1
+        },
+        "toffoli_like_static": {
+          "baseline": 353238,
+          "candidate": 353238,
+          "delta": 0
+        },
+        "body_instructions": {
+          "baseline": 9969370,
+          "candidate": 9969370,
+          "delta": 0
+        },
+        "classical_bits": {
+          "baseline": 324306,
+          "candidate": 324306,
+          "delta": 0
+        }
+      },
+      "opcode_counts": [
+        {
+          "opcode": "CCX",
+          "baseline": 315486,
+          "candidate": 315486,
+          "delta": 0
+        },
+        {
+          "opcode": "CSWAP",
+          "baseline": 37752,
+          "candidate": 37752,
+          "delta": 0
+        },
+        {
+          "opcode": "CX",
+          "baseline": 7900904,
+          "candidate": 7900904,
+          "delta": 0
+        },
+        {
+          "opcode": "CZ",
+          "baseline": 714696,
+          "candidate": 714696,
+          "delta": 0
+        },
+        {
+          "opcode": "HMR",
+          "baseline": 324306,
+          "candidate": 324306,
+          "delta": 0
+        },
+        {
+          "opcode": "POP_CONDITION",
+          "baseline": 321576,
+          "candidate": 321576,
+          "delta": 0
+        },
+        {
+          "opcode": "PUSH_CONDITION",
+          "baseline": 321576,
+          "candidate": 321576,
+          "delta": 0
+        },
+        {
+          "opcode": "X",
+          "baseline": 30344,
+          "candidate": 30344,
+          "delta": 0
+        },
+        {
+          "opcode": "Z",
+          "baseline": 2730,
+          "candidate": 2730,
+          "delta": 0
+        }
+      ],
+      "conditioned_opcode_counts_equal": true,
+      "unconditioned_opcode_counts_equal": true,
+      "quantum_interface_equal": true,
+      "classical_interface_equal": true,
+      "coverage_equal": true,
+      "forward_rounds": 70,
+      "reverse_rounds": 70,
+      "scan_positions": 0,
+      "exact_kmx_sha256": {
+        "baseline": "2e4a50712a3777d238fc443df206a5c95867b85f8dc6b44295be8417fd8f5b0e",
+        "candidate": "fd5413e6145faaff45ef4543e3ebcef9938c34c3932ad96af26982cdcf6d11df"
+      },
+      "fixed_R_Q_squared_T_ratio": {
+        "numerator": 3418801,
+        "denominator": 3422500,
+        "decimal": 0.9989192111029949,
+        "percent_reduction": 0.10807888970051133
+      }
+    }
+  ],
+  "combined_relative_to_main": {
+    "baseline_Q": 1829,
+    "candidate_Q": 1828,
+    "baseline_T": 866634,
+    "candidate_T": 865794,
+    "fixed_R_Q_squared_T_ratio": {
+      "numerator": 482187229616,
+      "denominator": 483183264799,
+      "decimal": 0.997938597514518,
+      "percent_reduction": 0.20614024854820703
+    }
+  },
+  "receipts": {
+    "own_width_audit/baseline/evidence/runs/dqi-selected-cleanup/baseline_counts.json": {
+      "sha256": "bd54625f5845b17cc40ee59b164ea5f91b39d7d226dc2b66e51bc6d6d5e1daf2"
+    },
+    "own_width_audit/counts_main_width/counts.json": {
+      "sha256": "1cb6fcf705b8e660a87aeccaceb997d561d528cf926d0479f028b63c90416e20"
+    },
+    "own_width_audit/source/evidence/runs/dqi-selected-cleanup/candidate_counts.json": {
+      "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587"
+    },
+    "own_width_audit/counts_combined/counts.json": {
+      "sha256": "c1345d5e921da2fdbf0acde77eb2d9efe683e2f67163c9a6805c250b71eb10ba"
+    },
+    "own_width_audit/counts_itoh_locator_baseline/counts.json": {
+      "sha256": "5d2c6e3e1897104dedccba252588c1241b29189308a4320e5409fab75f48489f"
+    },
+    "own_width_audit/counts_itoh_locator_width/counts.json": {
+      "sha256": "e8bd29379a93e94236b7847a1a33ac7e95a0be700f726ed00bf7e064477d3276"
+    }
+  },
+  "manifests": {
+    "own_width_audit/counts_main_width/manifest.json": {
+      "sha256": "281d021a94ff6dc6544a8a3cb2fb3f71de47fca1e622b8aa7dc319b0cd41b31a",
+      "run": {
+        "started_at": "2026-11-28T09:48:38.810380+00:00",
+        "runtime_seconds": 51.778303,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 150,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": true
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": true
+        }
+      ]
+    },
+    "own_width_audit/counts_combined/manifest.json": {
+      "sha256": "89f66855a8fd8a67fcc66be9ba3d775b99913aebc6da033c5d5b349f683ba2d2",
+      "run": {
+        "started_at": "2026-11-28T09:48:38.789548+00:00",
+        "runtime_seconds": 52.351978,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 150,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": true
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": true
+        }
+      ]
+    },
+    "own_width_audit/counts_itoh_locator_baseline/manifest.json": {
+      "sha256": "4e92a1364728d75ee298265984a7dc6f3ac03ae848d969b9c40e6dbd04dc88a6",
+      "run": {
+        "started_at": "2026-11-28T09:51:59.449375+00:00",
+        "runtime_seconds": 17.935136,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 90.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 60,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": true
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": true
+        }
+      ]
+    },
+    "own_width_audit/counts_itoh_locator_width/manifest.json": {
+      "sha256": "55b546adeb6c0cf5fc0a7c2eb0ba308373a6e96240edd5b3a26db52f5ed6abad",
+      "run": {
+        "started_at": "2026-11-28T09:51:59.452554+00:00",
+        "runtime_seconds": 17.882376,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 90.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 60,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": true
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": true
+        }
+      ]
+    },
+    "own_width_audit/counts_itoh_baseline/manifest.json": {
+      "sha256": "f19ad0a1b75d65c56e65348c7a886f64eee9bbe600654ccb8d96665bd515c55b",
+      "run": {
+        "started_at": "2026-11-28T09:48:38.810998+00:00",
+        "runtime_seconds": 152.406309,
+        "exit_status": -24,
+        "status": "resource-limit",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 150,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [
+          "own_width_audit/counts_itoh_baseline/counts.json"
+        ],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": false
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": false
+        }
+      ]
+    },
+    "own_width_audit/counts_itoh_width/manifest.json": {
+      "sha256": "71d1a148177db629b4dea9915f979d8bf978cbc0c1c1eb88e40189c66f7f74c8",
+      "run": {
+        "started_at": "2026-11-28T09:48:38.805197+00:00",
+        "runtime_seconds": 151.941354,
+        "exit_status": -24,
+        "status": "resource-limit",
+        "timeout_seconds": 180.0,
+        "max_output_bytes": 1048576,
+        "resource_limits": {
+          "memory_bytes": 2147483648,
+          "cpu_seconds": 150,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [
+          "own_width_audit/counts_itoh_width/counts.json"
+        ],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": false
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": false
+        }
+      ]
+    }
+  },
+  "source_and_counter_sha256": {
+    "own_width_audit/count_full_backends.py": "bf2467ec73f0e813ff6293a9f7f8c1d23a1441f37f426255154c7bdf184e8b04",
+    "worktree/vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+    "worktree/vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+    "worktree/vqcc/dqi_a0.py": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+    "worktree/vqcc/dqi_a1.py": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+    "worktree/vqcc/dqi_bm_circuit.py": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+    "worktree/vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+    "worktree/vqcc/dqi_scan.py": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+    "worktree/vqcc/dqi_stages.py": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+    "worktree/vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+    "worktree/vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+    "worktree/vqcc/gf_tower.py": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+    "combined_candidate/vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+    "combined_candidate/vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+    "combined_candidate/vqcc/dqi_a0.py": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+    "combined_candidate/vqcc/dqi_a1.py": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+    "combined_candidate/vqcc/dqi_bm_circuit.py": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+    "combined_candidate/vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+    "combined_candidate/vqcc/dqi_scan.py": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+    "combined_candidate/vqcc/dqi_stages.py": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+    "combined_candidate/vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+    "combined_candidate/vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+    "combined_candidate/vqcc/gf_tower.py": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+    "own_width_audit/main_source/vqcc/__init__.py": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+    "own_width_audit/main_source/vqcc/build.py": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+    "own_width_audit/main_source/vqcc/dqi_a0.py": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+    "own_width_audit/main_source/vqcc/dqi_a1.py": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+    "own_width_audit/main_source/vqcc/dqi_bm_circuit.py": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1",
+    "own_width_audit/main_source/vqcc/dqi_model.py": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+    "own_width_audit/main_source/vqcc/dqi_scan.py": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+    "own_width_audit/main_source/vqcc/dqi_stages.py": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+    "own_width_audit/main_source/vqcc/gf_bilinear.py": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+    "own_width_audit/main_source/vqcc/gf_circuits.py": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+    "own_width_audit/main_source/vqcc/gf_tower.py": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+  },
+  "limitations": [
+    "Full Itoh\u2013Tsujii attempts exhausted their 150-second CPU caps and establish no full count.",
+    "The Itoh\u2013Tsujii comparison is for the complete locator only, with zero scan positions.",
+    "Resource counting does not prove state equivalence or supply official verifier results.",
+    "Cost ratios hold at unchanged repetition factor; no observed score or portfolio improvement is claimed."
+  ]
+}

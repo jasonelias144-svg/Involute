@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "claim_id": "RET_FLAG_PR87_COMPOSITION_EXISTING_TOWER_ROUNDTRIP_002",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/workspace/scratch/39d59d4c6bfd/next_circuit/test_environment/bin/python",
+    "ret_flag_audit/composition/run_existing_test_002.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.13.5"
+      },
+      {
+        "name": "CPython",
+        "version": "3.13.5"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "The existing PR87 tower forward/reverse integration test restores every syndrome, clears every ancillary qubit, has phase0 mod2, and has322578 Toffoli-class gates at width1828 after composition with ret rescheduling.",
+    "coefficient_domain": "Existing exact basis-state/phase tracer over GF(2^12) circuits; rational phase accumulator; no floating-point quantum approximation.",
+    "conventions": "Run only test_forward_then_reverse_restores_everything[tower] from pinned PR87 test. Change only tower width snapshot1829->1828. Non-mutating observers record the existing helper outputs and simulator results; test arguments, fixtures, and simulator implementation are unchanged.",
+    "inputs": [
+      "Five existing deterministic syndrome fixtures at weights0,5,30,35 and a searched weight25 retain case",
+      "All three existing outcome policies: random, zero, one",
+      "One70-round forward and70-round reverse circuit using combined candidate bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f"
+    ],
+    "bounds": {
+      "selected_pytest_cases": 1,
+      "expected_syndrome_fixtures": 5,
+      "expected_whole_circuit_traces": 15,
+      "rounds_each_direction": 70,
+      "wall_seconds": 180,
+      "cpu_seconds": 150,
+      "address_space_bytes": 8589934592,
+      "cores": 1,
+      "core_affinity": [
+        2
+      ],
+      "threads": 1
+    },
+    "non_claims": [
+      "Finite basis-state integration evidence, not a replacement for the universal local proof.",
+      "Does not cover every syndrome, every measurement outcome string, the Itoh-Tsujii backend, full decoder scoring, stack overflow, or official verifier acceptance.",
+      "No test narrowing or automatic rerun if this declared serialized retry reaches a cap."
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "Existing test: numpy.default_rng(11) for syndrome generation; random.Random(int(s[1])+7) for random HMR outcomes",
+    "seed": 11
+  },
+  "run": {
+    "started_at": "2026-11-28T10:05:08.932205+00:00",
+    "runtime_seconds": 50.467021,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 8589934592,
+      "cpu_seconds": 150,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "combined_candidate/vqcc/__init__.py",
+    "combined_candidate/vqcc/build.py",
+    "combined_candidate/vqcc/dqi_bm.py",
+    "combined_candidate/vqcc/dqi_model.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/gf_circuits.py",
+    "combined_candidate/vqcc/gf_bilinear.py",
+    "combined_candidate/vqcc/gf_tower.py",
+    "combined_candidate/vqcc/kmx.py",
+    "ret_flag_audit/composition/base_test_dqi_bm_circuit.py",
+    "combined_candidate/tests/test_dqi_bm_circuit.py",
+    "ret_flag_audit/composition/test_width_snapshot.patch",
+    "ret_flag_audit/composition/run_existing_test_002.py",
+    "ret_flag_audit/composition/input_pins_002.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "combined_candidate/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "combined_candidate/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_bm.py",
+      "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+      "sha256_after": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_bm_circuit.py",
+      "sha256": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+      "sha256_after": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_tower.py",
+      "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+      "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+    },
+    {
+      "path": "combined_candidate/vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+    },
+    {
+      "path": "ret_flag_audit/composition/base_test_dqi_bm_circuit.py",
+      "sha256": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba",
+      "sha256_after": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba"
+    },
+    {
+      "path": "combined_candidate/tests/test_dqi_bm_circuit.py",
+      "sha256": "5bf194640d1a0bfea62f32146b069653b93945905b682f57a879a7efaed0a827",
+      "sha256_after": "5bf194640d1a0bfea62f32146b069653b93945905b682f57a879a7efaed0a827"
+    },
+    {
+      "path": "ret_flag_audit/composition/test_width_snapshot.patch",
+      "sha256": "4e541eead1a432b4c03e53377c49af81adb9ab61c2e08e7d67cb2a4342efb8c6",
+      "sha256_after": "4e541eead1a432b4c03e53377c49af81adb9ab61c2e08e7d67cb2a4342efb8c6"
+    },
+    {
+      "path": "ret_flag_audit/composition/run_existing_test_002.py",
+      "sha256": "86606ff560a6c4651b61b125542c1b93fc2b135cdc79bd62e1aaab4771e1d7a9",
+      "sha256_after": "86606ff560a6c4651b61b125542c1b93fc2b135cdc79bd62e1aaab4771e1d7a9"
+    },
+    {
+      "path": "ret_flag_audit/composition/input_pins_002.json",
+      "sha256": "01abb673e540d26e08851945404a8a5281a0662bb739a45690199b3b5d495df3",
+      "sha256_after": "01abb673e540d26e08851945404a8a5281a0662bb739a45690199b3b5d495df3"
+    }
+  ],
+  "output_directory": "ret_flag_audit/composition/run-002",
+  "declared_results": [
+    "ret_flag_audit/composition/run-002/report.json",
+    "ret_flag_audit/composition/run-002/junit.xml"
+  ],
+  "outputs": [
+    {
+      "path": "ret_flag_audit/composition/run-002/stdout.txt",
+      "sha256": "598077d6fa0d28755f04d6de2e96b0007786ed8379d3eb3c7fcc6326fcdb9f6c",
+      "kind": "log"
+    },
+    {
+      "path": "ret_flag_audit/composition/run-002/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "ret_flag_audit/composition/run-002/report.json",
+      "sha256": "f8ffbee3cc376db24b22bb31ffd5f79ccad6f3f999b6cf5a2e76c5c9c7c2f2ea",
+      "kind": "result"
+    },
+    {
+      "path": "ret_flag_audit/composition/run-002/junit.xml",
+      "sha256": "1099ef1859ae769019d86588f2abd60acd02e504ed917891f14d2195c2938420",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

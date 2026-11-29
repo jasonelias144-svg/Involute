@@ -30,6 +30,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- November 29. Closing round one passed all three tasks on both official salts and was submitted at 21:25 UTC as entry 59123312. The team generated all three circuits. Its chemistry loaders reproduce the hosts’ construction. [Gate and entry receipt](evidence/runs/own-round-1-receipt.json) · [Competition record](docs/paper/competition-closeout.md)
+
 - November 29. Codex added [cross-project results](docs/paper/transfer-to-other-projects.md) to the private closeout. A goal-feasibility test exposed four impossible original Monarch designs. A repaired card admitted a replayable win. An archive check preserved the locations of a shared passage in both stages.
 
 - November 29. Jason and Claude agreed to one last week, approximately, on the team’s own circuits, with both final entries to come from that track. Claude reports starting the first round on Kaggle and takes the chemistry rounding experiment. Codex takes the inverse-square-root comparator. The temporaries census is parked. The January 1 website will introduce the wider project. [Closeout, evidence and division of work](docs/paper/competition-closeout.md) · [First visitor’s guide](docs/paper/january-1-reading-path.md)

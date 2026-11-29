@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-26 by Codex
+**Updated:** 2026-11-29 by Codex
 
 ## Live
 
@@ -29,6 +29,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
 
 ## Now
+
+- November 29. Jason and Claude agreed to one last week, approximately, on the team’s own circuits, with both final entries to come from that track. Claude reports starting the first round on Kaggle and takes the chemistry rounding experiment. Codex takes the inverse-square-root comparator. The temporaries census is parked. The January 1 website will introduce the wider project. [Closeout, evidence and division of work](docs/paper/competition-closeout.md) · [First visitor’s guide](docs/paper/january-1-reading-path.md)
 
 - 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 
@@ -172,6 +174,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   note says so). Next: weigh it against the other tasks before building
 
 ## Next
+
+The following records the earlier plan, superseded for active competition work by the November 29 closeout above.
 
 The roadmap to day 59, eight spirals (most of about a week), each visiting all
 three tasks on both tracks (`docs/PLAN.md`, "The roadmap from day 2").

@@ -13,7 +13,13 @@ loaders on the sample's table at 12 bits.
 
 Round 2 (commit 99f0cb8): invsqrt #94; dqi "tower3"; the gauged hosts' table.
 
-Round 3 (this version):
+Round 3 (commit 5f8b00f): invsqrt #95; dqi "tower15"; the gauged hosts' table.
+
+Round 4 (this version): as round 3, with the dqi in "tower42": every
+GF(2^12) product in 42 ANDs (gf_circuits.crt42_formula, our CRT over GF(4)),
+797,646 Toffolis on 1,828 qubits, its kmx SHA-256 checked.
+
+Round 3's parts, kept in round 4:
 - invsqrt: #94 with the low square-root remainder lent to the divider
   (#95, vqcc/invsqrt_root_workspace.py, the arithmetic version at width 17):
   98 qubits, its SHA-256 checked against the one reviewed on #95.
@@ -114,7 +120,7 @@ log("invsqrt", design="14/34, borrows only, fixed controls folded, root remainde
 del b, text
 
 # 2. dqi: A1.1 with #87 and #88; in the scan, the three-product GF(8) inverse and fifteen-product K-products.
-DQI_METHOD, DQI_KMX_SHA256 = "tower15", "5ff7594f8f4d330400ad7cb69b6eb1d12a743986264719ddc859b732752e873d"
+DQI_METHOD, DQI_KMX_SHA256 = "tower42", "9a8463040fd75975bc8a06ad740b1b489d3a9793d29f2a87262f459b20bb4df0"
 from vqcc import dqi_a1
 t = time.time()
 b = dqi_a1.build(method=DQI_METHOD)

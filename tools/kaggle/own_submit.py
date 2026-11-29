@@ -17,7 +17,9 @@ Round 2 (this version):
   folded away (#94): vqcc/invsqrt_fixed_controls.py, its SHA-256 checked
   against the one reviewed on #94. If the gate rejects it, the fallback is
   #90's vqcc/invsqrt_comparator.py.
-- dqi: as in round 1, design A1.1 with #87 and #88 (vqcc/dqi_a1.py).
+- dqi: round 1's A1.1 with #87 and #88 (vqcc/dqi_a1.py), with the scan's
+  GF(8) inverse in three products (method "tower3", Gemini's explicit
+  inverter): 853,509 Toffolis on 1,828 qubits, its kmx SHA-256 checked.
 - dfthcsos: our loaders (vqcc/dfthcsos_v1.py, one lookup by unary iteration
   per batch) on the best usable table of our run "Involute dfthcsos round 2"
   (tools/kaggle/dfthcsos_round2.py), attached as input: its factorization
@@ -109,16 +111,19 @@ log("invsqrt", design="14/34, borrows only, fixed controls folded (#94)", qubits
     toffolis=toffolis(CAND / "invsqrt.kmx"), sha256=digest, seconds=round(time.time() - t, 1))
 del b, text
 
-# 2. dqi: A1.1 with #87 and #88.
+# 2. dqi: A1.1 with #87 and #88, and the three-product GF(8) inverse in the scan.
+DQI_METHOD, DQI_KMX_SHA256 = "tower3", "a9575fa7cf2d122e963baca78ee0aadfe39c7f03dbdabd89b9cd7b083986847f"
 from vqcc import dqi_a1
 t = time.time()
-b = dqi_a1.build()
+b = dqi_a1.build(method=DQI_METHOD)
 kmx = OUT / "dqi.kmx"
 b.write_kmx(str(kmx))
 info = dict(qubits=b.num_qubits, bits=b.num_bits, instructions=len(b.lines))
 del b
 info["toffolis"] = toffolis(kmx)
 info["kmx_sha256"] = hashlib.sha256(kmx.read_bytes()).hexdigest()
+assert info["kmx_sha256"] == DQI_KMX_SHA256, f"dqi {info['kmx_sha256']} is not the tested {DQI_KMX_SHA256}"
+info["method"] = DQI_METHOD
 info["seconds"] = round(time.time() - t, 1)
 log("dqi built", **info)
 

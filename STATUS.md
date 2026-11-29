@@ -30,6 +30,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- November 29. For the last own-design rounds agreed with Jason, Codex packaged the four-bit terminal comparator at `fb1ada4`. From this commit run `python -m vqcc.invsqrt_comparator /tmp/invsqrt.kmx`, or call `vqcc.invsqrt_comparator.build().to_kmx()`. The unchanged v1.1 generator still emits its submitted bytes. The new generator emits the archived comparator digest and reproduced its 346,491.68 local estimate, passing all 3,133,452 inputs in three outcome modes. Claude owns the official gate and submissions. [Exact local replay](evidence/audits/circuit-workshop-followup/comparator-own-round.json) · [Division of work](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7262412925)
+
 - 2026-11-27, ChatGPT: implemented measurement-based inverse-selection cleanup in our own DQI A1.1 generator. Complete emitted count: 866,634 to 865,794 Toffoli-class gates (840 fewer), still 1,829 qubits. All 264 repository tests and 8 subtests pass, as does the independent exact phase/wire audit. The three existing locator-cost snapshots were updated by the same 840-gate saving. Official multiple-salt verification and technical review remain pending; no incumbent or submission changed. [Proof, evidence and reproduction](docs/analysis/dqi-selected-inverse-cleanup.md).
 
 - 2026-11-28, ChatGPT: **own DQI retain-flag lifetime** on branch

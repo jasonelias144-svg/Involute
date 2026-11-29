@@ -72,9 +72,11 @@ def place_power(b: Builder, r: list[int], p0: int, s: list[int], undo: bool = Fa
             b.cswap(c, r[a], r[z])
 
 
-def build(j: int = 14, steps: int = 35, *, phase_edit=None) -> Builder:
+def build(j: int = 14, steps: int = 35, *, phase_edit=None,
+          center_half_turns: Fraction | None = None) -> Builder:
     """j: extra pairs of root precision (D has 12 + j bits).
-    steps: division steps; the digits run to weight 2^-(steps + 1) turn."""
+    steps: division steps; the digits run to weight 2^-(steps + 1) turn.
+    center_half_turns: optional constant phase before the terminal edit."""
     b = Builder()
     x = b.alloc(WIDTH)
     b.register("x", x)
@@ -101,7 +103,9 @@ def build(j: int = 14, steps: int = 35, *, phase_edit=None) -> Builder:
     for k in range(1, steps):
         r = b.div_step(r, d, pads, Fraction(-1, 2 ** (k - 1)))
     b.z_pow(r[w], Fraction(-1, 2 ** (steps - 1)))  # the last digit, from R's sign
-    b.z_pow(one, Fraction(-1, 2 ** steps))  # centre the truncation error
+    if center_half_turns is None:
+        center_half_turns = Fraction(-1, 2 ** steps)
+    b.z_pow(one, center_half_turns)  # centre the truncation error
     if phase_edit is not None:
         phase_edit(b, r, d, s, one)
     for k in range(steps - 1, 0, -1):

@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "claim_id": "OWN_14_34_FIXED_CONTROLS",
+  "repository": {
+    "commit": "dd751418aa6aecc49a06a043eec2388d99e2a2af",
+    "dirty": false
+  },
+  "command": [
+    "/tmp/involute-loader-tools/bin/python",
+    "-m",
+    "tools.check_invsqrt_fixed_controls",
+    "evidence/audits/invsqrt-fixed-controls/run/result.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.14"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "An XOR expression for each basis wire, with a fresh uninterpreted symbol for each unresolved product, certifies at least 118 CCX rewrites on the pinned own-track divider. Compare the emitted parent and candidate phases exactly on every valid input with identical measurement streams.",
+    "coefficient_domain": "Boolean wires over GF(2); integer phase modulo 2^64",
+    "conventions": "Only CCX gates can be removed or replaced by X or CX. Input x occupies wires 0..21. Other wires start at zero. Every measurement, condition, non-CCX nonlinear gate, and phase instruction must be retained in order.",
+    "inputs": [
+      "Parent generator from PR 93, hash bb8b88af79b64de4dce5f4b48aa6752969881f2077c876ecc568c7dc0b0e2922",
+      "All valid inputs; zero, one and seeded random measurements for both circuits"
+    ],
+    "bounds": {
+      "x": [
+        1,
+        3133452
+      ],
+      "input_bits": 22,
+      "minimum_ccx_savings": 118,
+      "qubits": 115
+    },
+    "non_claims": [
+      "Official two-salt gate or submission for the new bytes",
+      "All joint measurement histories empirically exhausted",
+      "Optimal arithmetic or improved portfolio result"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "NumPy default_rng PCG64; chunk seed is seed plus first x",
+    "seed": 20261129
+  },
+  "run": {
+    "started_at": "2026-11-29T21:35:49.204354+00:00",
+    "runtime_seconds": 30.376031,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 540,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "vqcc/__init__.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_comparator.py",
+    "vqcc/invsqrt_carry.py",
+    "vqcc/invsqrt_fixed_controls.py",
+    "vqcc/build.py",
+    "vqcc/bitsim.py",
+    "vqcc/kmx.py",
+    "tools/check_terminal_borrow.py",
+    "tools/check_invsqrt_fixed_controls.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "vqcc/invsqrt_v1.py",
+      "sha256": "779d8c56ca6d098f56199b662e50a78b65089ea3fd74740b4b731e64408ad5fa",
+      "sha256_after": "779d8c56ca6d098f56199b662e50a78b65089ea3fd74740b4b731e64408ad5fa"
+    },
+    {
+      "path": "vqcc/invsqrt_comparator.py",
+      "sha256": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab",
+      "sha256_after": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab"
+    },
+    {
+      "path": "vqcc/invsqrt_carry.py",
+      "sha256": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2",
+      "sha256_after": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2"
+    },
+    {
+      "path": "vqcc/invsqrt_fixed_controls.py",
+      "sha256": "3bf68f0674ae5af372be58d15ff67af6b2e2d66123b6062ba3985955f5a458fe",
+      "sha256_after": "3bf68f0674ae5af372be58d15ff67af6b2e2d66123b6062ba3985955f5a458fe"
+    },
+    {
+      "path": "vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "vqcc/bitsim.py",
+      "sha256": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a",
+      "sha256_after": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a"
+    },
+    {
+      "path": "vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+    },
+    {
+      "path": "tools/check_terminal_borrow.py",
+      "sha256": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1",
+      "sha256_after": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1"
+    },
+    {
+      "path": "tools/check_invsqrt_fixed_controls.py",
+      "sha256": "280b60636addbbcc5c6c9aaa6bc4fd5ae6af6175cb604325cab712eb2d2020dc",
+      "sha256_after": "280b60636addbbcc5c6c9aaa6bc4fd5ae6af6175cb604325cab712eb2d2020dc"
+    }
+  ],
+  "output_directory": "evidence/audits/invsqrt-fixed-controls/run",
+  "declared_results": [
+    "evidence/audits/invsqrt-fixed-controls/run/result.json"
+  ],
+  "outputs": [
+    {
+      "path": "evidence/audits/invsqrt-fixed-controls/run/stdout.txt",
+      "sha256": "7ba22b2b0476a254949d209109d70540926b1ffe8fa088d75112f9434841ce85",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/invsqrt-fixed-controls/run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/invsqrt-fixed-controls/run/result.json",
+      "sha256": "8ad06a4f6e0bbefbff8f990e52b51f3a8d620cd24981c6476b094699d4f4f1dd",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

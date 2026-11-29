@@ -1,0 +1,68 @@
+{
+  "source_sha256": "bb8b88af79b64de4dce5f4b48aa6752969881f2077c876ecc568c7dc0b0e2922",
+  "candidate_sha256": "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1",
+  "candidate_bytes": 458890,
+  "inputs_per_mode": 3133452,
+  "seed": 20261129,
+  "rewritten_ccx": {
+    "to_cx": 133,
+    "removed": 44,
+    "to_x": 1
+  },
+  "ccx_controlled_by_dedicated_one": 118,
+  "same_measurement_condition_and_phase_instructions": true,
+  "modes": {
+    "zero": {
+      "input_restored_and_scratch_clear": true,
+      "phase_mismatches": 0,
+      "error_vector_sha256_le_i64": "89cf270c70615e37a4fce3a77b5f0c3a551a022ac279fd265f4e91fd5ea7f65a",
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    },
+    "one": {
+      "input_restored_and_scratch_clear": true,
+      "phase_mismatches": 0,
+      "error_vector_sha256_le_i64": "89cf270c70615e37a4fce3a77b5f0c3a551a022ac279fd265f4e91fd5ea7f65a",
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    },
+    "random": {
+      "input_restored_and_scratch_clear": true,
+      "phase_mismatches": 0,
+      "error_vector_sha256_le_i64": "89cf270c70615e37a4fce3a77b5f0c3a551a022ac279fd265f4e91fd5ea7f65a",
+      "failing_inputs": 0,
+      "worst_ratio": 0.8630371094132232,
+      "worst_x": 1075369,
+      "min_margin_turns": 6.871807972912841e-12,
+      "min_margin_x": 2369753,
+      "eps": 6.541945892297804e-13,
+      "t_per_rotation": 27.966193427603528
+    }
+  },
+  "parent_local": {
+    "qubits": 115,
+    "toffolis": 2778,
+    "t_gates": 1,
+    "rotations": 33,
+    "C": 3008.9710957777293,
+    "score": 346031.67601443885
+  },
+  "candidate_local": {
+    "qubits": 115,
+    "toffolis": 2600,
+    "t_gates": 1,
+    "rotations": 33,
+    "C": 2830.9710957777293,
+    "score": 325561.67601443885
+  }
+}

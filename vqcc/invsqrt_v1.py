@@ -77,7 +77,7 @@ def build(j: int = 14, steps: int = 35, *, phase_edit=None,
     """j: extra pairs of root precision (D has 12 + j bits).
     steps: division steps; the digits run to weight 2^-(steps + 1) turn.
     center_half_turns: optional constant phase before the terminal edit.
-    division_prefix: optional self-inverse XOR on the root remainder. Its first
+    division_prefix: optional self-inverse operation on the root remainder. Its first
     call returns borrowed, now-zero wires. Its second restores them after division."""
     b = Builder()
     x = b.alloc(WIDTH)

@@ -1,0 +1,58 @@
+{
+  "claim_id": "OWN_14_34_ROOT_SQUARE_REFLECTION",
+  "mathematics": {
+    "assertion_tested": "Compare 26 complete circuits which reflect r to -(q OR 1)^2-r mod 2^width using arithmetic rows. Select the least estimated task cost and test its phase, input restoration and cleanup with a full replay.",
+    "coefficient_domain": "Integer square root, Boolean algebraic normal form, integer phases modulo 2^64.",
+    "conventions": "After extracting q the signed remainder is radicand minus the square of the last odd trial root. At j=14 the radicand has 28 low zeros. Every physical width is taken from the full emitted circuit.",
+    "inputs": [
+      "Pinned #94 circuit and all width variants",
+      "Complete legal x domain for baseline zero outcomes and the chosen width at zero, one and seeded random outcomes."
+    ],
+    "bounds": {
+      "x": [
+        1,
+        3133452
+      ],
+      "width": [
+        1,
+        26
+      ],
+      "root_extra_pairs": 14,
+      "division_steps": 34
+    },
+    "non_claims": [
+      "Full phase checks on all width variants",
+      "Globally minimum workspace or score",
+      "Official two-salt gate or competition submission"
+    ]
+  },
+  "execution_artifacts": [
+    "vqcc/__init__.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_comparator.py",
+    "vqcc/invsqrt_carry.py",
+    "vqcc/invsqrt_fixed_controls.py",
+    "vqcc/build.py",
+    "vqcc/bitsim.py",
+    "vqcc/kmx.py",
+    "tools/check_terminal_borrow.py",
+    "vqcc/loader_anf.py",
+    "vqcc/invsqrt_root_workspace.py",
+    "tools/check_invsqrt_root_workspace.py"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.14"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "NumPy default_rng PCG64; chunk seed is seed plus first x",
+    "seed": 1756
+  }
+}

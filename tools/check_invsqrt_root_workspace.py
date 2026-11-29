@@ -14,7 +14,7 @@ PARENT = "dbe24048eb2ff5720d24651cbf3c76a13e3a7870e4080fcade98dc895619bba1"
 SEED = 1756
 
 
-def check(output):
+def check(output, method):
     baseline = invsqrt_fixed_controls.build()
     assert baseline.kmx_sha256() == PARENT
     ops = kmx.parse_lines(baseline.lines)
@@ -22,8 +22,8 @@ def check(output):
     assert base_clean
     summary = bitsim.summarize(base_errors, tol, 33)
     sweep = []
-    for width in range(15):
-        circuit = invsqrt_root_workspace.build(width)
+    for width in (range(15) if method == "lookup" else range(1, 27)):
+        circuit = invsqrt_root_workspace.build(width, method)
         digest = circuit.kmx_sha256()
         if width == 0:
             assert digest == PARENT
@@ -33,7 +33,7 @@ def check(output):
         sweep.append({"width": width, "sha256": digest, **price})
     winner = min(sweep, key=lambda row: row["score"])
     print("sweep", [(r["width"], r["qubits"], r["toffolis"]) for r in sweep], flush=True)
-    circuit = invsqrt_root_workspace.build(winner["width"])
+    circuit = invsqrt_root_workspace.build(winner["width"], method)
     candidate_ops = kmx.parse_lines(circuit.lines)
     assert circuit.kmx_sha256() == winner["sha256"]
     assert circuit.registers == baseline.registers
@@ -47,7 +47,7 @@ def check(output):
         modes[mode] = {"clean": bool(clean), "phase_mismatches": diff, **precision}
         assert clean and diff == 0 and precision["failing_inputs"] == 0
         print(mode, "passed", flush=True)
-    receipt = {"parent": PARENT, "sweep_using_parent_precision": sweep, "verified_width": winner["width"],
+    receipt = {"method": method, "parent": PARENT, "sweep_using_parent_precision": sweep, "verified_width": winner["width"],
                "inputs_per_mode": bitsim.INVSQRT_MAX_X, "modes": modes,
                "candidate_bytes": len(circuit.to_kmx().encode("ascii")), "seed": SEED,
                "phase_error_vector_sha256_le_i64": hashlib.sha256(base_errors.astype("<i8").tobytes()).hexdigest()}
@@ -57,4 +57,6 @@ def check(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    check(parser.parse_args().output)
+    parser.add_argument("--method", choices=("lookup", "square"), default="lookup")
+    args = parser.parse_args()
+    check(args.output, args.method)

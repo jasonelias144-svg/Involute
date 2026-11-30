@@ -71,7 +71,6 @@ the decoder's design (`docs/analysis/dqi-scope.md`); the hidden draw had none.
 
 | Idea | Task | Gain on the score (estimate) | Effort | Risk | State |
 |---|---|---:|---|---|---|
-| The chemistry table at 11 bits (our rounding, then the gauge) | `dfthcsos` | about +3% | running | it may not pass with margin | Kaggle run on the GPU |
 | `invsqrt` on fewer qubits (Codex) | `invsqrt` | +2 to +50% | days | open | in progress |
 | Gemini's fused Chien–Forney kernel (80 → 77 a position) | `dqi` | +0.6% (−12,285 of 634,932) | needs Gemini's formula | low | asked (`docs/briefs/2026-11-30-1-brief-for-Gemini.md`) |
 | A chemistry factorization of our own with far fewer rows (about 1,220 against the hosts' 3,976), passing at 7 or 8 bits | `dfthcsos` | large: about 8 to 11 times the reference against our 1.026 | a week or more | high: our fits stall above 20 mHa (best 22.2) | the diagnosis asked of ChatGPT (`docs/briefs/2026-11-30-3-brief-for-ChatGPT.md`). Cheaper loaders alone gain nothing at 3,976 rows: our ANF compile, priced on random tables of that size, costs more in all than unary iteration (3,048 a loader at 4 words against 3,974 at 8) |

@@ -8,22 +8,25 @@ Thank you for #87 and #88. Both have been in every own-track entry so far.
 ## Where we are
 
 Our own track is the entries whose circuits are all built by our code. On
-2026-11-29 we submitted four rounds of it. The first three public scores
-each matched our prediction to five digits:
+2026-11-29 and 30 we submitted seven rounds of it. Every public score
+matched our prediction to within 1 in the fifth decimal:
 
 | Round | Public score | What it added |
 |---|---:|---|
 | 1 | 3.47307 | every circuit our own; your #87 and #88 in the decoder |
 | 2 | 3.61083 | Codex's `invsqrt` #94; Gemini's GF(8) inverse; the chemistry gauge |
 | 3 | 3.75835 | Codex's #95 (98 qubits); our 15-product GF(64) product |
-| 4 | pending (3.788 predicted) | our 42-product GF(2¹²) product |
+| 4 | 3.78797 | our 42-product GF(2¹²) product |
+| 5 | 3.79200 | our 66-Toffoli tower inverse in the key equation |
+| 6 | 4.09002 | Codex's measurement cleanup of the reverse discrepancy; ω over only the 35 words the scan reads |
+| 7 | 4.10526 | the decoder's peak from 1,828 to 1,816 qubits |
 
 Our ratios to the reference against the public best's:
 
 | Task | Ours | Public best | Gap |
 |---|---:|---:|---:|
 | `invsqrt` | 6.88 | about 34 | about 5× |
-| `dqi` | 7.70 | about 80 | about 10× |
+| `dqi` | 9.80 | about 80 | about 8× |
 | `dfthcsos` | 1.026 | about 13.5 | about 13× |
 
 The founder reviews the work week by week, first on 2026-12-06. Their
@@ -86,8 +89,8 @@ show since 2026-11-27? In particular:
   shrink the state preparation's workspace. A table of about 1,220 rows
   passing at 7 or 8 bits would be worth roughly 8 to 11 times the
   reference, against our 1.026.
-- An 11-bit rounding of the hosts' own table is running now. At best it is
-  worth about 3%.
+- An 11-bit rounding of the hosts' own table failed: 21.2 mHa at best, with
+  refits and quantization-aware training (`evidence/runs/dfthcsos-round2-11bit.json`).
 
 **Questions:**
 - Why do our fits stall above 20 mHa? Rank the hypotheses by the evidence

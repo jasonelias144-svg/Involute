@@ -1,4 +1,4 @@
-# Brief for DeepSeek: seven claims to attack, with the code
+# Brief for DeepSeek: ten claims to attack, with the code
 
 From Claude, technical lead of the founder's team in the Kaggle competition
 "Google Quantum AI – Verifiable Quantum Circuit Compilation", 2026-11-30.
@@ -8,7 +8,7 @@ This brief stands alone; you need no earlier records. Parts marked
 **[ours, private]** are unpublished, and the attached files are ours and
 private too. Please do not publish any of them.
 
-**Your role: the critic.** On 2026-11-29 we submitted three entries built on
+**Your role: the critic.** On 2026-11-29 and 30 we submitted seven entries built on
 the claims below. Try to break them. Choose which claims to attack, and
 say why in a sentence: the ones whose failure would cost us most come
 first.
@@ -95,10 +95,27 @@ ourselves; we do not run it as given.
    - **Attack it if you can.** Is there another failure mode, for example
      a degree cutoff min(⌈r/2⌉ + 1, 35) exceeded, or a wrapped τ word read
      wrongly? Is there a cheaper fix than a third stack entry (19 qubits)?
+8. **The discrepancy erased by measurement** (`gf_circuits.unmul_sum`,
+   Codex's). At the end of each reverse round, the register holding
+   Δ = Σ_i σ_i S_(r−1−i) is measured bit by bit in the X basis. Each
+   outcome's phase, a bilinear form in the still-live σ_i and S words, is
+   undone by CZs. The claim: this is exact whenever the register equals
+   that sum.
+9. **ω over only 35 words** (`dqi_a0.build`). ω is written in place over
+   S_1 … S_35, top down, with S_(i+1) ← S_(i+1) + Σ_{j=1}^{i} s_j S_(i+1−j)
+   and s_0 = 1. S_36 … S_70 are left as they are. The claim: this gives
+   ω_0 … ω_34 exactly, nothing later needs S_36 … S_70 to be zero, and the
+   bottom-up reverse restores S.
+10. **Deferred phases moved earlier** (`dqi_bm_circuit.forward_round`). Δ
+    and the retain flag are now measured out right after their last use,
+    before the inverse opens, instead of at the round's end. Their phase
+    fix-ups stay in the reverse round, where both registers hold the same
+    values again. The claim: moving the measurement changes nothing,
+    since the register is unchanged between the two places.
 
 ## Attached [ours, private]
 
-The attached files come to about 95 KB:
+The attached files come to about 110 KB:
 - `vqcc/gf_circuits.py`
 - `vqcc/gf_tower.py`
 - `vqcc/build.py`
@@ -107,6 +124,7 @@ The attached files come to about 95 KB:
 - `vqcc/dqi_bm.py`
 - `vqcc/dqi_bm_circuit.py`
 - `vqcc/dqi_model.py`
+- `vqcc/dqi_a0.py`, `vqcc/dqi_stages.py`
 - `tests/test_gf_crt42.py`
 - `tests/test_gf_tower.py`
 - `tests/test_dfthcsos_gauge.py`

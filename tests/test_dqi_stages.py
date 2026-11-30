@@ -27,7 +27,7 @@ def _x(S, s):
 
 
 # inverse gadget: (locator Toffolis, stage Toffolis, qubits)
-COSTS = {"itoh-tsujii": (353_238, 166_760, 1_849), "tower": (322_578, 166_476, 1_828)}
+COSTS = {"itoh-tsujii": (291_902, 58_960, 1_849), "tower": (261_242, 58_676, 1_828)}
 
 
 @pytest.mark.parametrize("inverse", ["itoh-tsujii", "tower"])
@@ -38,9 +38,9 @@ def test_normalise_and_omega_then_undo(inverse):
     L = Layout.alloc(b, S, inverse=inverse)
     deferred = forward(b, L)
     s_regs = normalise(b, L.sigma, L.open_inverse)
-    omega(b, s_regs, S)
+    omega(b, s_regs, S[:35])
     mid = len(b.lines)
-    unomega(b, s_regs, S)
+    unomega(b, s_regs, S[:35])
     L.sigma = unnormalise(b, s_regs, L.open_inverse)
     reverse(b, L, deferred)
     b.x(L.sigma[0][0])
@@ -64,8 +64,9 @@ def test_normalise_and_omega_then_undo(inverse):
         q, _, _ = run(ops_mid, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes="random",
                       rng=random.Random(w))
         assert [_word(q, reg) for reg in s_regs[1:]] == loc[1:36]
-        assert [_word(q, reg) for reg in S] == om
-        assert all(v == 0 for v in om[35:])
+        assert [_word(q, reg) for reg in S[:35]] == om[:35]
+        assert [_word(q, reg) for reg in S[35:]] == [int(v) for v in s[35:]]
+        assert all(v == 0 for v in om[35:])            # the key equation, in the model
         for outcomes in (("random", "zero", "one") if w == 30 else ("random",)):
             q, phase, tof = run(ops, b.num_qubits, _x(S, s), width=b.num_qubits, outcomes=outcomes,
                                 rng=random.Random(w + 1))

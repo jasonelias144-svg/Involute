@@ -10,7 +10,10 @@ traced against the classical model (tests/test_dqi_stages.py).
   to 0, with s the normalised sigma (s_0 = 1). Top down, every syndrome read
   is still the original. On a correct decode the first 35 words then hold
   omega_0..omega_34 and the last 35 are zero (the key equation). 1,820
-  products, about 80,000 Toffolis.
+  products, about 80,000 Toffolis. Design A passes only S[:35], the words
+  the scan reads: 595 products, and the last 35 syndromes stay as they
+  are. (Zeroing them freed room for a half-degree Euclid that design A
+  dropped; since then nothing used it, 2026-11-30.)
 Each has an exact reverse.
 """
 from __future__ import annotations

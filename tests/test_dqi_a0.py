@@ -14,12 +14,12 @@ from vqcc.kmx import parse_lines, run
 
 
 @pytest.mark.parametrize("method,locator,stages,per_position,qubits",
-                         [("itoh-tsujii", 353_238, 166_760, 243, 1_849),
-                          ("tower", 322_578, 166_476, 92, 1_828),
-                          ("tower3", 322_578, 166_476, 89, 1_828),
-                          ("tower15", 322_578, 166_476, 80, 1_828),
-                          ("tower42", 311_130, 158_916, 80, 1_828),
-                          ("tower66", 308_610, 158_892, 80, 1_828)])
+                         [("itoh-tsujii", 291_902, 58_960, 243, 1_849),
+                          ("tower", 261_242, 58_676, 92, 1_828),
+                          ("tower3", 261_242, 58_676, 89, 1_828),
+                          ("tower15", 261_242, 58_676, 80, 1_828),
+                          ("tower42", 252_582, 56_016, 80, 1_828),
+                          ("tower66", 250_062, 55_992, 80, 1_828)])
 def test_whole_circuit_on_a_shot(method, locator, stages, per_position, qubits):
     gf = GF()
     rng = np.random.default_rng(23 if method == "itoh-tsujii" else 29)

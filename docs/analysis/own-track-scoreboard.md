@@ -66,6 +66,6 @@ the decoder's design (`docs/analysis/dqi-scope.md`); the hidden draw had none.
 | The 66-Toffoli tower inverse in the key equation (282 inverses) | `dqi` | +0.11% | done | low | built ("tower66"); to gate with the next round |
 | Gemini's fused Chien–Forney kernel (80 → 77 a position) | `dqi` | +0.4% | needs Gemini's formula | low | asked |
 | Chemistry loaders closer to the public ones (Gemini's Stage 7) | `dfthcsos` | large | a week or more | medium | listed |
-| Gemini's key-equation solver (Block-Schur) | `dqi` | up to +25% | weeks | high | listed |
-| Design B: the decoder inside the syndrome registers (σ and τ written over S as it is consumed; `docs/analysis/dqi-scope.md`, the brief of 2026-11-24) | `dqi` | +49% at 1,000 qubits, +60% at 900 (`dqi`'s cost goes as the square of the qubits: 1,828 now) | weeks | high | studied (ChatGPT's packet 034), not designed |
+| Codex's measurement cleanup of each reverse round's discrepancy (their Block-Schur experiment, 2026-11-26; never merged until now) | `dqi` | +2.6% (1,394 products of 42 Toffolis: 795,102 → 736,554) | done; tests and the gate | low | round 6 |
+| Gemini's Hybrid 2: the Block-Schur decoder, in place in the syndrome registers (their table: 1,146 qubits, 1,039,329 Toffolis at B = 5) | `dqi` | +22% against round 6 (Q²T 1.37 × 10¹² against 2.46 × 10¹²), if it holds | weeks | high: Codex found a weight-7 counterexample to its lookahead (Theorem 24) | the fix and the whole schedule asked of Gemini (`docs/briefs/2026-11-30-1-brief-for-Gemini.md`) |
 | The forward and reverse rounds' open inverse (39 qubits over the 1,789 of the rest) | `dqi` | +0.4% if the peak falls to the scan's 1,816 | a day | low | listed |

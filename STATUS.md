@@ -11,10 +11,11 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: eleven submissions (`docs/LEDGER.md`). The eleventh, 2026-11-29
-  23:26 UTC, is our own track's fourth round (round 3 with our 42-product
-  GF(2¹²) product in the decoder): public score 3.78797, our own track's
-  best. The tenth, 22:52 UTC, round 3 (`invsqrt` with #95 at 98 qubits;
+- Where: twelve submissions (`docs/LEDGER.md`). The twelfth, 2026-11-30
+  00:10 UTC, is our own track's fifth round (round 4 with the 66-Toffoli
+  tower inverse in the key equation): public score 3.79200, our own
+  track's best. The eleventh, 2026-11-29 23:26 UTC, round 4 (our 42-product
+  GF(2¹²) product in the decoder), scored 3.78797. The tenth, 22:52 UTC, round 3 (`invsqrt` with #95 at 98 qubits;
   `dqi` with our fifteen-product GF(64) product), scored 3.75835. The ninth,
   22:40 UTC, round 2 (#94; Gemini's GF(8) inverse; the gauge), scored
   3.61083; the eighth, 21:25 UTC, round 1, our own track's first full
@@ -613,6 +614,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-30: round 5 submitted (entry 59129512): the 66-Toffoli tower inverse in the key equation (795,102 Toffolis); gate 75 of 75 and 6 of 6, no failed shot under either salt; public score 3.79200, against 3.79201 predicted.
 - 2026-11-29: round 4 submitted (entry 59127063): our 42-product GF(2¹²) product; gate 75 of 75 and 6 of 6, with one failed `dqi` shot under the empty salt, traced to the decoder's two-entry stack (a shot with three retain rounds; round 3's decoder fails it too; `evidence/runs/dqi-failure-1.json`); public score 3.78797, as predicted, none failed in the hidden draw.
 - 2026-11-29: rounds 2 and 3 submitted (entries 59125617 and 59125996, `docs/LEDGER.md`): each passed 75 of 75 checks and 6 of 6 verifier runs under two salts; round 2 (`invsqrt` #94, Gemini's three-product GF(8) inverse in the scan, the gauged chemistry table at λ_eff 48.0528) scored 3.61083 and round 3 (`invsqrt` #95 at 98 qubits, our fifteen-product GF(64) product) 3.75835, both as predicted.
 - 2026-11-29: round 1 submitted (entry 59123312, `docs/LEDGER.md`): our own track's first full solution, every circuit built by our code; gate 75 of 75 checks and 6 of 6 verifier runs under two salts; public score 3.47307, as predicted, so no `dqi` shot failed in the hidden draw.

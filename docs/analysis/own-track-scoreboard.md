@@ -17,7 +17,7 @@ cube root of the product of the three ratios.
 | 1, 2026-11-29 | 59123312 | 351,531.65 (5.91) | 865,794, 1,828 (7.09) | 49.3014 (1.000) | 3.47307 |
 | 2, 2026-11-29 | 59125617 | 325,561.68 (6.38) | 853,509, 1,828 (7.19) | 48.0528 (1.026) | 3.61083 (3.61083 predicted) |
 | 3, 2026-11-29 | 59125996 | 301,739.17 (6.88) | 816,654, 1,828 (7.52) | 48.0528 (1.026) | 3.75835 (3.75835 predicted) |
-| 4, 2026-11-29 | gating | as round 3 | 797,646, 1,828 (7.70) | as round 3 | (3.78797 predicted) |
+| 4, 2026-11-29 | 59127063 | as round 3 | 797,646, 1,828 (7.70) | as round 3 | 3.78797 (3.78797 predicted) |
 
 What each round added:
 
@@ -45,7 +45,9 @@ What each round added:
 
 A prediction is the cube root of the three ratios, with each verifier's
 cost from our gate and the hosts' reference costs; `dqi`'s also assumes no
-failed shot in the hidden draw. Rounds 1 to 3 matched to five digits.
+failed shot in the hidden draw. Rounds 1 to 4 matched to five digits.
+Round 4's gate saw one failed shot under the empty salt, a known limit of
+the decoder's design (`docs/analysis/dqi-scope.md`); the hidden draw had none.
 
 ## Ready, not yet gated
 

@@ -27,7 +27,7 @@ def _x(S, s):
 
 
 # inverse gadget: (locator Toffolis, stage Toffolis, qubits)
-COSTS = {"itoh-tsujii": (291_902, 58_960, 1_849), "tower": (261_242, 58_676, 1_828)}
+COSTS = {"itoh-tsujii": (291_902, 58_960, 1_849), "tower": (262_922, 58_700, 1_816)}
 
 
 @pytest.mark.parametrize("inverse", ["itoh-tsujii", "tower"])

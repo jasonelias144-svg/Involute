@@ -1,7 +1,10 @@
 """The tower GF(8) < GF(64) < GF(2^12): every map exact on every input, and
 each map's circuit (product into a register, then erased by measurement)
 exact and clean."""
+import contextlib
 import random
+
+import pytest
 
 from vqcc import gf_tower as gt
 from vqcc.build import Builder
@@ -173,3 +176,48 @@ def test_tower_inverse_66_on_every_input():
     a, out = b.alloc(12), b.alloc(12)
     gt.tower_inverse_acc(b, a, out)
     assert sum(1 for line in b.lines if line.startswith("CCX")) == 78
+
+
+@pytest.mark.parametrize("fast", [False, True])
+def test_lean_tower_inverse_on_every_input(fast):
+    """The lean form with its own output (the decoder's reverse rounds):
+    out = a^-1 (0 for 0) on all 4,096 inputs; close and close_selected (after
+    a CSWAP with the control 0 or 1) leave a restored and every other qubit
+    at 0 with no phase, under random outcomes, and under all-zero and all-one
+    outcomes on a sample. The chain's middle is remade on closing, 12
+    Toffolis (9 under inverse66); the width never exceeds a's 12 plus 40."""
+    gf = gt.gf()
+    opened, remade = (66, 9) if fast else (78, 12)
+    for how in ("close", "selected0", "selected1"):
+        with gt.inverse66() if fast else contextlib.nullcontext():
+            b = Builder()
+            a = b.alloc(12)
+            c = b.alloc(1)[0]
+            if how == "selected1":
+                b.x(c)
+            ti = gt.TowerInverse(b, a, None, lean=True, alloc_out=True)
+            out = ti.out
+            mid = len(b.lines)
+            if how == "close":
+                ti.close()
+            else:
+                for x, y in zip(a, out):
+                    b.cswap(c, x, y)
+                ti.close_selected(c)
+            if how == "selected1":
+                b.x(c)
+        assert b.num_qubits <= 13 + 40
+        ops_mid, ops = parse_lines(b.lines[:mid]), parse_lines(b.lines)
+        for v in range(4096):
+            x = sum(((v >> i) & 1) << q for i, q in enumerate(a))
+            q, phase, tof = run(ops_mid, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                                rng=random.Random(v))
+            assert sum(q[o] << k for k, o in enumerate(out)) == (gf.inv(v) if v else 0)
+            assert tof == opened
+            for outcomes in (("random", "zero", "one") if v % 257 == 0 else ("random",)):
+                q, phase, tof = run(ops, b.num_qubits, x, width=b.num_qubits, outcomes=outcomes,
+                                    rng=random.Random(v + 1))
+                swaps = 0 if how == "close" else 12   # the test's own CSWAPs
+                assert phase % 2 == 0 and tof == opened + remade + swaps
+                assert sum(q[k] << i for i, k in enumerate(a)) == v
+                assert not any(q[k] for k in range(b.num_qubits) if k not in a)

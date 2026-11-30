@@ -500,16 +500,42 @@ class TowerInverse:
     `inverse66`), and `close` erases out and every intermediate by
     measurement (no Toffolis). out must start at 0, and a and out must be as
     they were when `close` is called. Holds 39 ancillas while open
-    (OpenInverse holds 60)."""
+    (OpenInverse holds 60).
 
-    def __init__(self, b: Builder, a: list[int], out: list[int] | None):
-        from vqcc.gf_circuits import linear_in_place
+    lean=True (2026-11-30): once W = N^-1 is made, the middle of the chain
+    (Nc, N2, N2c, C3: 15 qubits) is erased by measurement, and remade when
+    `close` needs it, for norm_k's and the GF(8) inverse's products again
+    (9 Toffolis under `inverse66`). Only a's copy, N and W stay open: 24
+    qubits. With alloc_out=True (and out=None) the output is allocated
+    after that erasure, as `self.out`, so it never coexists with the whole
+    chain; the inverse then owns it, and `close` and `close_selected`
+    release it once cleared, before the chain is remade."""
+
+    def __init__(self, b: Builder, a: list[int], out: list[int] | None,
+                 lean: bool = False, alloc_out: bool = False):
+        assert not (alloc_out and out is not None)
         self.b, self.a, self.out = b, a, out
         self.fast = _INVERSE66[0]
+        self.lean = lean
+        self.owns_out = alloc_out
         self.NF, self.CF = norm_f(self.fast), conj_f_mul(self.fast)
         self.ac = _copy(b, a)
         self.N = b.alloc(6)
         self.NF.acc(b, a, self.ac, self.N)           # N = a^65
+        self._chain_make()
+        self.Wr = b.alloc(6)
+        conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
+        if lean:
+            self._chain_erase()
+        if alloc_out:
+            self.out = b.alloc(12)
+        if self.out is not None:
+            self.CF.acc(b, a, self.Wr, self.out)     # out = a^64 N^-1 = a^-1
+
+    def _chain_make(self) -> None:
+        """Nc, N2 = N^9, N2c and C3 = N2^-1, from the live N."""
+        from vqcc.gf_circuits import linear_in_place
+        b = self.b
         self.Nc = _copy(b, self.N)
         self.N2 = b.alloc(3)
         norm_k().acc(b, self.N, self.Nc, self.N2)    # N2 = N^9
@@ -520,18 +546,11 @@ class TowerInverse:
         else:
             cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
             linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
-        self.Wr = b.alloc(6)
-        conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
-        if out is not None:
-            self.CF.acc(b, a, self.Wr, out)          # out = a^64 N^-1 = a^-1
 
-    def close(self, keep_out: bool = False) -> None:
-        """Erase the intermediates, and out too unless keep_out."""
+    def _chain_erase(self) -> None:
+        """Undo `_chain_make` by measurement (no Toffolis); N stays."""
         from vqcc.gf_circuits import linear_in_place
         b = self.b
-        if self.out is not None and not keep_out:
-            self.CF.erase(b, self.a, self.Wr, self.out, release=False)
-        conj_mul().erase(b, self.N, self.C3, self.Wr)
         if self.fast:
             inv_l().erase(b, self.N2c, self.N2, self.C3)
         else:
@@ -540,6 +559,16 @@ class TowerInverse:
         _uncopy(b, self.N2, self.N2c)
         norm_k().erase(b, self.N, self.Nc, self.N2)
         _uncopy(b, self.N, self.Nc)
+
+    def close(self, keep_out: bool = False) -> None:
+        """Erase the intermediates, and out too unless keep_out."""
+        b = self.b
+        if self.out is not None and not keep_out:
+            self.CF.erase(b, self.a, self.Wr, self.out, release=self.owns_out)
+        if self.lean:
+            self._chain_make()                       # W's erasure needs C3
+        conj_mul().erase(b, self.N, self.C3, self.Wr)
+        self._chain_erase()
         self.NF.erase(b, self.a, self.ac, self.N)
         _uncopy(b, self.a, self.ac)
 
@@ -563,7 +592,7 @@ class TowerInverse:
             b.z(f, cond=m)
             b.cz(control, out, cond=m)
             b.cx(f, out)                       # out = G
-        self.CF.erase(b, self.ac, self.Wr, self.out, release=False)
+        self.CF.erase(b, self.ac, self.Wr, self.out, release=self.owns_out)
         for f, a in zip(self.ac, self.a):
             b.cx(f, a)                         # restore original a=F
         self.close(keep_out=True)              # out already cleared

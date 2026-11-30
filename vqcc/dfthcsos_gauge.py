@@ -26,7 +26,15 @@ sweeps of plane rotations. For one pair of columns (u, v), the objective
 f(t) = ||u cos t + v sin t||_1^2 + ||-u sin t + v cos t||_1^2 has period
 pi/2, and its minimum lies at one of the angles where an entry changes sign
 (Gemini's claim; we checked it on random pairs, tests/test_dfthcsos_gauge.py).
-So each pair is solved exactly by evaluating f at those angles.
+Proved by Codex (meetings #7, 2026-11-30; checked by Claude): with
+a = u cos t + v sin t and b = -u sin t + v cos t, a' = b and b' = -a. Where
+no entry changes sign, A = |a|_1 = s.a and B = |b|_1 = r.b for fixed sign
+vectors s, r, so A'' = -A, B'' = -B, and
+(A^2 + B^2)''/2 = (s.b)^2 + (r.a)^2 - A^2 - B^2 <= 0, since |s.b| <= B and
+|r.a| <= A. f is concave between sign changes, so an endpoint is a minimum.
+So each pair is solved exactly by evaluating f at those angles. (A sweep
+over all pairs is a coordinate descent; it is not claimed to reach the
+global optimum.)
 
 The verifier remains the judge: the Kaggle run that uses this checks that the
 errors and the gap are unchanged and that Lambda falls by what this module

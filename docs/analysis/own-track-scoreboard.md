@@ -19,7 +19,7 @@ cube root of the product of the three ratios.
 | 3, 2026-11-29 | 59125996 | 301,739.17 (6.88) | 816,654, 1,828 (7.52) | 48.0528 (1.026) | 3.75835 (3.75835 predicted) |
 | 4, 2026-11-29 | 59127063 | as round 3 | 797,646, 1,828 (7.70) | as round 3 | 3.78797 (3.78797 predicted) |
 | 5, 2026-11-30 | 59129512 | as round 3 | 795,102, 1,828 (7.72) | as round 3 | 3.79200 (3.79201 predicted) |
-| 6, 2026-11-30 | 59131008 | as round 3 | 633,654, 1,828 (9.69) | as round 3 | pending (4.09003 predicted) |
+| 6, 2026-11-30 | 59131008 | as round 3 | 633,654, 1,828 (9.69) | as round 3 | 4.09002 (4.09003 predicted) |
 | 7, 2026-11-30 | gating | as round 3 | 634,932, 1,816 (9.80) | as round 3 | (4.10527 predicted) |
 
 What each round added:

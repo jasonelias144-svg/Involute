@@ -24,13 +24,22 @@ inverse of the key equation in 66 Toffolis instead of 78 (gf_tower.inverse66:
 the fifteen-product K-products and the three-product GF(8) inverse inside it),
 795,102 Toffolis on 1,828 qubits.
 
-Round 6 (this version): as round 5, with two changes to the decoder's
+Round 6 (commit 793ed30): as round 5, with two changes to the decoder's
 stages, 633,654 Toffolis on 1,828 qubits, its kmx SHA-256 checked:
 - Codex's measurement cleanup of each reverse round's discrepancy
   (gf_circuits.unmul_sum, from their Block-Schur experiment of 2026-11-26):
   the 1,394 products that cleared it are gone, -58,548 Toffolis;
 - omega written over only the 35 words the scan reads (dqi_a0.build):
   595 products each way instead of 1,820, -102,900 Toffolis.
+
+Round 7 (this version): as round 6, with the decoder's peak lowered from
+1,828 to 1,816 qubits (the scan's), 634,932 Toffolis, its kmx SHA-256
+checked: in the forward rounds Delta is pushed and measured out before the
+inverse opens; in the reverse rounds the tower inverse is lean (the middle
+of its chain erased once N^-1 is made, remade on closing, 9 Toffolis) and
+owns its output, allocated after that erasure and released before the
+remaking; Delta is allocated after the first inverse opens. +1,278
+Toffolis.
 
 Round 3's parts, kept in round 4:
 - invsqrt: #94 with the low square-root remainder lent to the divider
@@ -133,7 +142,7 @@ log("invsqrt", design="14/34, borrows only, fixed controls folded, root remainde
 del b, text
 
 # 2. dqi: A1.1 with #87 and #88; in the scan, the three-product GF(8) inverse and fifteen-product K-products.
-DQI_METHOD, DQI_KMX_SHA256 = "tower66", "240a96a5f002df67eaeefb9b248c7b9d5041407b07bb36664896a5d2d82e994e"
+DQI_METHOD, DQI_KMX_SHA256 = "tower66", "e51403a10a9cc35b8284f455bd97986ae925aa1224b5aabe806ca5c23797b5eb"
 from vqcc import dqi_a1
 t = time.time()
 b = dqi_a1.build(method=DQI_METHOD)

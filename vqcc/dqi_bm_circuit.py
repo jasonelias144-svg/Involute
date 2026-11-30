@@ -40,7 +40,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from vqcc.build import Builder
-from vqcc.gf_circuits import OpenInverse, inverse_acc, mul_acc, unmul
+from vqcc.gf_circuits import OpenInverse, inverse_acc, mul_acc, unmul, unmul_sum
 
 W = 12
 D_BITS = 8
@@ -349,9 +349,8 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.x(nz)
     b.zero_flag(delta, nz)
     b.release([nz])
-    for i in range(min(k, r - 1) + 1):
-        mul_acc(b, L.sigma[i], L.S[r - 1 - i], delta)
-    b.release(delta)
+    pairs = [(L.sigma[i], L.S[r - 1 - i]) for i in range(min(k, r - 1) + 1)]
+    unmul_sum(b, pairs, delta)
     L.tau = L.tau[1:] + [L.tau[0]]
 
 

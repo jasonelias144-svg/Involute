@@ -221,14 +221,19 @@ def unmul(b: Builder, x: list[int], y: list[int], r: list[int]) -> None:
     """Erase r = x * y (x, y live and unchanged since) by measurement: each
     bit is measured in the X basis, and its phase kick, a bilinear form in
     x and y, is undone by CZs. No Toffolis; r is released."""
-    forms = _product_forms()
-    for k in range(N):
+    unmul_sum(b, [(x, y)], r)
+
+
+def unmul_sum(b: Builder, pairs: list[tuple[list[int], list[int]]], r: list[int]) -> None:
+    """Erase r = XOR_i x_i*y_i. All factor registers must still be live."""
+    for k, form in enumerate(_product_forms()):
         m = b.hmr(r[k])
         b.push(m)
-        for i in range(N):
-            for j in range(N):
-                if (forms[k] >> (N * i + j)) & 1:
-                    b.cz(x[i], y[j])
+        for x, y in pairs:
+            for i in range(N):
+                for j in range(N):
+                    if (form >> (N * i + j)) & 1:
+                        b.cz(x[i], y[j])
         b.pop()
     b.release(r)
 

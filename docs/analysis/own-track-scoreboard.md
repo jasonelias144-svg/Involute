@@ -19,6 +19,8 @@ cube root of the product of the three ratios.
 | 3, 2026-11-29 | 59125996 | 301,739.17 (6.88) | 816,654, 1,828 (7.52) | 48.0528 (1.026) | 3.75835 (3.75835 predicted) |
 | 4, 2026-11-29 | 59127063 | as round 3 | 797,646, 1,828 (7.70) | as round 3 | 3.78797 (3.78797 predicted) |
 | 5, 2026-11-30 | 59129512 | as round 3 | 795,102, 1,828 (7.72) | as round 3 | 3.79200 (3.79201 predicted) |
+| 6, 2026-11-30 | 59131008 | as round 3 | 633,654, 1,828 (9.69) | as round 3 | pending (4.09003 predicted) |
+| 7, 2026-11-30 | gating | as round 3 | 634,932, 1,816 (9.80) | as round 3 | (4.10527 predicted) |
 
 What each round added:
 
@@ -43,6 +45,21 @@ What each round added:
     points of P¹(GF(4)) (three ANDs each) and three quadratic places (nine
     each), in place of our 44-product formula, in every product of the
     decoder.
+- **Round 5:** `dqi`: the tower inverse in 66 Toffolis in place of 78 (our
+  fifteen-product GF(64) product and Gemini's three-product GF(8) inverse
+  inside it), in the key equation's 282 inverses.
+- **Round 6:** `dqi`, two changes to the stages:
+  - Codex's measurement cleanup of each reverse round's discrepancy (their
+    Block-Schur experiment of 2026-11-26, never merged until now): 1,394
+    products fewer, −58,548 Toffolis;
+  - ω written over only the 35 words the scan reads: the stage made all 70
+    coefficients to zero the top 35, room for a Euclid dropped on
+    2026-11-23 that nothing used since; 595 products each way instead of
+    1,820, −102,900 Toffolis.
+- **Round 7:** `dqi`: the key equation's peak lowered to the scan's 1,816
+  qubits (Δ pushed and measured out before the forward inverse; the tower
+  inverse's chain partly erased while open, and its output allocated
+  late, in the reverse rounds), +1,278 Toffolis.
 
 A prediction is the cube root of the three ratios, with each verifier's
 cost from our gate and the hosts' reference costs; `dqi`'s also assumes no
@@ -50,23 +67,12 @@ failed shot in the hidden draw. Rounds 1 to 4 matched to five digits.
 Round 4's gate saw one failed shot under the empty salt, a known limit of
 the decoder's design (`docs/analysis/dqi-scope.md`); the hidden draw had none.
 
-## Ready, not yet gated
-
-- **`dqi` "tower66":** the tower inverse in 66 Toffolis in place of 78 (our
-  fifteen-product GF(64) product and Gemini's three-product GF(8) inverse
-  inside it), in the key equation's 282 inverses. 795,102 Toffolis at
-  1,828 qubits, a score of about 3.7920 with round 4's other circuits
-  (+0.11%). Checked on every input of the inverse; the full suite passes.
-
 ## The idea list
 
 | Idea | Task | Gain on the score (estimate) | Effort | Risk | State |
 |---|---|---:|---|---|---|
 | The chemistry table at 11 bits (our rounding, then the gauge) | `dfthcsos` | about +3% | running | it may not pass with margin | Kaggle run on the GPU |
 | `invsqrt` on fewer qubits (Codex) | `invsqrt` | +2 to +50% | days | open | in progress |
-| The 66-Toffoli tower inverse in the key equation (282 inverses) | `dqi` | +0.11% | done | low | built ("tower66"); to gate with the next round |
-| Gemini's fused Chien–Forney kernel (80 → 77 a position) | `dqi` | +0.4% | needs Gemini's formula | low | asked |
-| Chemistry loaders closer to the public ones (Gemini's Stage 7) | `dfthcsos` | large | a week or more | medium | listed |
-| Codex's measurement cleanup of each reverse round's discrepancy (their Block-Schur experiment, 2026-11-26; never merged until now) | `dqi` | +2.6% (1,394 products of 42 Toffolis: 795,102 → 736,554) | done; tests and the gate | low | round 6 |
-| Gemini's Hybrid 2: the Block-Schur decoder, in place in the syndrome registers (their table: 1,146 qubits, 1,039,329 Toffolis at B = 5) | `dqi` | +22% against round 6 (Q²T 1.37 × 10¹² against 2.46 × 10¹²), if it holds | weeks | high: Codex found a weight-7 counterexample to its lookahead (Theorem 24) | the fix and the whole schedule asked of Gemini (`docs/briefs/2026-11-30-1-brief-for-Gemini.md`) |
-| The forward and reverse rounds' open inverse (39 qubits over the 1,789 of the rest) | `dqi` | +0.4% if the peak falls to the scan's 1,816 | a day | low | listed |
+| Gemini's fused Chien–Forney kernel (80 → 77 a position) | `dqi` | +0.6% (−12,285 of 634,932) | needs Gemini's formula | low | asked (`docs/briefs/2026-11-30-1-brief-for-Gemini.md`) |
+| A chemistry factorization of our own with far fewer rows (about 1,220 against the hosts' 3,976), passing at 7 or 8 bits | `dfthcsos` | large: about 8 to 11 times the reference against our 1.026 | a week or more | high: our fits stall above 20 mHa (best 22.2) | the diagnosis asked of ChatGPT (`docs/briefs/2026-11-30-3-brief-for-ChatGPT.md`). Cheaper loaders alone gain nothing at 3,976 rows: our ANF compile, priced on random tables of that size, costs more in all than unary iteration (3,048 a loader at 4 words against 3,974 at 8) |
+| Gemini's Hybrid 2: the Block-Schur decoder, in place in the syndrome registers (their table: 1,146 qubits, 1,039,329 Toffolis at B = 5) | `dqi` | +15% against round 7 (Q²T 1.37 × 10¹² against 2.09 × 10¹²), if it holds | weeks | high: Codex found a weight-7 counterexample to its lookahead (Theorem 24) | the fix and the whole schedule asked of Gemini (`docs/briefs/2026-11-30-1-brief-for-Gemini.md`) |

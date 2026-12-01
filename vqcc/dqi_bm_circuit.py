@@ -91,6 +91,12 @@ class Layout:
     inverse: str = "itoh-tsujii"      # or "tower" (vqcc.gf_tower)
     early_degree: int = 0
 
+    def discrepancy_degree(self, r: int, extra: int) -> int:
+        """sigma is read before this round writes it; only tau is rotated."""
+        if self.early_degree == 0:
+            return min(r - 1, cutoff(r, extra))
+        return cutoff(r - 1, extra, early_degree=self.early_degree)
+
     def open_inverse(self, b: Builder, a: list[int], out: list[int] | None = None):
         """out=None: the inverse allocates its output itself, as `.out`, and
         releases it when it closes (the tower's lean form allocates it after
@@ -181,7 +187,7 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     k = cutoff(r, extra, early_degree=L.early_degree)
     L.tau = [L.tau[-1]] + L.tau[:-1]          # tau~ = z tau, by relabelling
     delta = b.alloc(W)
-    for i in range(min(k, r - 1) + 1):
+    for i in range(L.discrepancy_degree(r, extra) + 1):
         mul_acc(b, L.sigma[i], L.S[r - 1 - i], delta)
     nz = b.alloc(1)[0]
     b.zero_flag(delta, nz)
@@ -384,7 +390,7 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.x(nz)
     b.zero_flag(delta, nz)
     b.release([nz])
-    pairs = [(L.sigma[i], L.S[r - 1 - i]) for i in range(min(k, r - 1) + 1)]
+    pairs = [(L.sigma[i], L.S[r - 1 - i]) for i in range(L.discrepancy_degree(r, extra) + 1)]
     unmul_sum(b, pairs, delta)
     L.tau = L.tau[1:] + [L.tau[0]]
 

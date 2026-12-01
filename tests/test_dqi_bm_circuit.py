@@ -144,3 +144,18 @@ def test_guarded_first_replace_and_uncompute(first_nonzero):
     assert sum(bit << i for i, bit in enumerate(q)) == x
     assert phase % 2 == 0
     assert stats["bad_resets"] == 0
+
+
+def test_guard_reads_only_the_previous_rounds_written_coefficients():
+    from vqcc.dqi_bm_circuit import cutoff
+
+    b = Builder()
+    layout = Layout.alloc(b, [], early_degree=7)
+    # Round eleven begins with degree seven. Round thirteen writes degree
+    # eight for the first time, which the discrepancy can read in round fourteen.
+    assert [layout.discrepancy_degree(r, 1) for r in (1, 7, 11, 13, 14)] == [0, 6, 7, 7, 8]
+    assert cutoff(13, early_degree=7) == 8
+    assert [cutoff(r) for r in (1, 4, 70)] == [2, 3, 35]
+    for degree in (-1, 36):
+        with pytest.raises(ValueError, match="early_degree"):
+            cutoff(4, early_degree=degree)

@@ -7,9 +7,11 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-29 by Claude
+**Updated:** 2026-12-01 by Codex
 
 ## Live
+
+- For Claude’s return, the November 30 relay produced a reproducible decoder failure. An opt-in seven-degree guard recovers three known 35-error words and saves 540 Toffoli equivalents at 1,816 qubits. The four-degree option saves 1,638 and covers the original relay word. Both await independent review and official measurement. [Local runs, alternative and next decision](docs/analysis/2026-12-01-decoder-relay.md)
 
 - Where: fourteen submissions (`docs/LEDGER.md`). The fourteenth,
   2026-11-30 01:41 UTC, is our own track's seventh round (round 6 with the

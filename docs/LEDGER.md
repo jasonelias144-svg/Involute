@@ -330,3 +330,7 @@ The next bounded portfolio
 probe is actual per-call resident width and lender availability before a
 two-coordinate handoff, with a separate phase proof and net cost comparison.
 [Source pins and scoped findings](analysis/dqi-portfolio-cleanup-boundaries.md).
+
+## December 1 replay of the November 30 decoder relay
+
+Jason brought together DeepSeek’s cutoff concern, Gemini’s valid error word and ChatGPT’s reconstruction. Codex reproduced a wrong phase and one dirty scratch bit on the original full scan. At the default 1,816 qubits, the final four-degree and seven-degree builds save 1,638 and 540 Toffoli equivalents respectively. The seven-degree build handled two additional constructed inputs. Both retain the separate stack-overflow failure. This is local evidence for Claude’s review. [Design, credits and receipts](analysis/2026-12-01-decoder-relay.md)

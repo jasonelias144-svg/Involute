@@ -177,3 +177,31 @@ def test_guarded_first_seven_rounds_on_all_binary_syndrome_prefixes():
         assert [_word(q, reg) for reg in layout.sigma] == sigma[:36]
         assert [_word(q, reg) for reg in layout.tau] == tau[:36]
         assert _word(q, layout.d) == d % 256
+
+
+def test_seven_degree_guard_recovers_all_35_locator_roots_on_each_delayed_input():
+    from tools.check_dqi_early_degree import cases
+    from vqcc import gf_circuits, gf_tower
+    from vqcc.dqi_model import syndromes
+
+    gf = GF()
+    b = Builder()
+    words = [b.alloc(12) for _ in range(70)]
+    layout = Layout.alloc(b, words, inverse="tower", early_degree=7)
+    with gf_circuits.formula("crt42"), gf_tower.inverse66():
+        forward(b, layout)
+    ops = parse_lines(b.lines)
+    errors_by_case = {name: errors for name, errors, _ in cases(gf)}
+    for name in ("relay_one_bit", "delayed_5", "delayed_7"):
+        errors = errors_by_case[name]
+        s = syndromes(gf, errors)
+        x = sum(int(v) << reg[0] for reg, v in zip(words, s))
+        q, _, _ = run(ops, b.num_qubits, x, width=b.num_qubits)
+        locator = [_word(q, reg) for reg in layout.sigma]
+        # Independent of BM: sigma/sigma[0] must be the product of (1 + X_j*z).
+        expected = [1]
+        for pos in errors:
+            xj = int(gf.antilog[pos])
+            expected = [a ^ gf.mul(xj, c) for a, c in zip(expected + [0], [0] + expected)]
+        assert locator[0] != 0
+        assert locator == [gf.mul(locator[0], c) for c in expected]

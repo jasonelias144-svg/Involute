@@ -103,7 +103,7 @@ def trace(degree, full_scan=False):
         ops = streamed_ops(b.lines)
     else:
         ops = parse_lines(b.lines)
-        del b.lines
+        b.lines.clear()
     results = []
     for name, errors, sparse_masks in panel:
         s = syndromes(gf, errors)

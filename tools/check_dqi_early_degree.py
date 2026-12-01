@@ -2,7 +2,7 @@
 
 From the repo root run python -m tools.check_dqi_early_degree DEGREE.
 Add --full-build for the full 4,095-position emission and its resource counts.
-Use --full-trace to check the one-bit relay mask over every scan position.
+Use --full-trace [zero|one|random] to trace the one-bit relay mask at every position.
 The normal run traces the actual circuit over the union of nonzero masks.
 """
 import argparse
@@ -86,13 +86,14 @@ def readout(b, ops, s, sparse_masks, mode):
 
 
 def streamed_ops(lines):
-    # The scalar tracer consumes its input once. Bound the full-scan parser's memory.
+    # Small chunks avoid retaining parsed gates or repeatedly collecting the full tape.
     source = iter(lines)
-    while chunk := list(islice(source, 16384)):
+    while chunk := list(islice(source, 128)):
         yield from parse_lines(chunk)
 
 
-def trace(degree, full_scan=False):
+def trace(degree, full_mode=None):
+    full_scan = full_mode is not None
     gf = GF()
     panel = list(cases(gf))
     if full_scan:
@@ -113,7 +114,7 @@ def trace(degree, full_scan=False):
         for p, mask in sparse_masks.items():
             masks[p] = mask
         expected = int(phase(errors, masks))
-        modes = ("zero",) if full_scan else ("zero", "one", "random")
+        modes = (full_mode,) if full_scan else ("zero", "one", "random")
         observations = [readout(b, ops, s, sparse_masks, mode) for mode in modes]
         results.append(dict(case=name, expected_phase=expected,
                             retain_rounds=[r for r, case in enumerate(rounds.case, 1)
@@ -129,7 +130,7 @@ if __name__ == "__main__":
     parser.add_argument("degree", type=int, choices=range(36), metavar="0..35")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--full-build", action="store_true")
-    action.add_argument("--full-trace", action="store_true")
+    action.add_argument("--full-trace", nargs="?", const="zero", choices=("zero", "one", "random"))
     args = parser.parse_args()
-    result = full_build(args.degree) if args.full_build else trace(args.degree, full_scan=args.full_trace)
+    result = full_build(args.degree) if args.full_build else trace(args.degree, full_mode=args.full_trace)
     print(json.dumps(result, indent=2))

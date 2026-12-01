@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "description": "Valid 35-error fixture exposing the degree cutoff in the classical forward word semantics of the pinned DQI BM circuit.",
+  "provenance": {
+    "origin": "Gemini conversation make_real_rs construction, independently reconstructed in this review; exact error dictionary retained by the parent review.",
+    "construction_parameters": {"weight": 35, "n_zero_start": 3, "n_zero_after": 3, "seed": 233},
+    "source_conversation": "013-06-06-GMNI-Quantum_AI(1).txt",
+    "scope": "Classical algebra and forward word-model replay only; no quantum simulation, phase verification, or official verifier run."
+  },
+  "field": {"degree": 12, "modulus": 4179, "primitive": 2, "positions": 4095, "syndrome_count": 70},
+  "expected_syndrome_prefix": [0, 0, 0, 1, 0, 0, 0, 1916],
+  "expected_full_bm_retains": 0,
+  "errors": {
+    "3074": 436, "583": 3519, "1923": 1261, "3619": 1208, "2599": 2392,
+    "2930": 3104, "1737": 2202, "151": 3846, "805": 1399, "3745": 458,
+    "240": 3153, "24": 2482, "2533": 494, "2884": 55, "2519": 2364,
+    "2746": 1171, "3010": 2166, "3536": 3802, "1901": 480, "3984": 868,
+    "1082": 773, "2869": 3355, "802": 734, "575": 2777, "4080": 804,
+    "744": 476, "3370": 984, "2874": 1842, "3813": 2808, "2866": 3744,
+    "991": 2326, "2387": 3266, "368": 2514, "2305": 2314, "2309": 2681
+  }
+}

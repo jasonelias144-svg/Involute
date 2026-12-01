@@ -118,3 +118,29 @@ def test_forward_then_reverse_restores_everything(inverse):
             assert not any(q[840:]), "an ancilla is left set"
             assert phase % 2 == 0
     assert tof == COSTS[inverse][1] and b.num_qubits == COSTS[inverse][2]
+
+
+@pytest.mark.parametrize("first_nonzero", [4, 5])
+def test_guarded_first_replace_and_uncompute(first_nonzero):
+    """A delayed first discrepancy must write the top coefficient and undo it."""
+    from vqcc.dqi_bm_circuit import reverse
+
+    b = Builder()
+    words = [b.alloc(12) for _ in range(first_nonzero)]
+    layout = Layout.alloc(b, words, inverse="tower", early_degree=first_nonzero)
+    deferred = forward(b, layout, rounds=first_nonzero)
+    x = 1 << words[-1][0]
+    q, _, _ = run(parse_lines(b.lines), b.num_qubits, x, width=b.num_qubits)
+    assert [_word(q, reg) for reg in layout.sigma] == [
+        int(j in (0, first_nonzero)) for j in range(36)
+    ]
+
+    reverse(b, layout, deferred, rounds=first_nonzero)
+    b.x(layout.sigma[0][0])
+    b.x(layout.tau[0][0])
+    stats = {}
+    q, phase, _ = run(parse_lines(b.lines), b.num_qubits, x, width=b.num_qubits,
+                      outcomes="random", rng=random.Random(20261201), stats=stats)
+    assert sum(bit << i for i, bit in enumerate(q)) == x
+    assert phase % 2 == 0
+    assert stats["bad_resets"] == 0

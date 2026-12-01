@@ -47,8 +47,19 @@ D_BITS = 8
 R_BITS = 7
 
 
-def cutoff(r: int, extra: int = 1) -> int:
-    return min((r + 1) // 2 + extra, 35)
+def cutoff(r: int, extra: int = 1, *, early_degree: int = 0) -> int:
+    """Highest coefficient updated in both directions of round r.
+
+    Zero selects the original schedule. For an early-degree guard g, keep
+    at least degrees 0..g once reachable, until the original range catches
+    up. Neither polynomial can reach a degree above r after r shifts.
+    """
+    if not isinstance(early_degree, int) or not 0 <= early_degree <= 35:
+        raise ValueError("early_degree must be in 0..35")
+    original = min((r + 1) // 2 + extra, 35)
+    if early_degree == 0:
+        return original
+    return min(r, max(original, early_degree))
 
 
 @dataclass
@@ -78,6 +89,7 @@ class Layout:
     d: list[int]
     stack: list[tuple[list[int], list[int]]]
     inverse: str = "itoh-tsujii"      # or "tower" (vqcc.gf_tower)
+    early_degree: int = 0
 
     def open_inverse(self, b: Builder, a: list[int], out: list[int] | None = None):
         """out=None: the inverse allocates its output itself, as `.out`, and
@@ -100,14 +112,15 @@ class Layout:
             inverse_acc(b, a, out)
 
     @classmethod
-    def alloc(cls, b: Builder, S: list[list[int]], inverse: str = "itoh-tsujii") -> "Layout":
+    def alloc(cls, b: Builder, S: list[list[int]], inverse: str = "itoh-tsujii",
+              *, early_degree: int = 0) -> "Layout":
         sigma = [b.alloc(W) for _ in range(36)]
         tau = [b.alloc(W) for _ in range(36)]
         b.x(sigma[0][0])            # sigma = 1
         b.x(tau[0][0])              # tau = 1
         d = b.alloc(D_BITS)
         stack = [(b.alloc(W), b.alloc(R_BITS)) for _ in range(2)]
-        return cls(S, sigma, tau, d, stack, inverse)
+        return cls(S, sigma, tau, d, stack, inverse, early_degree)
 
 
 def _measure_out(b: Builder, reg: list[int]) -> list[int]:
@@ -165,7 +178,7 @@ def _push(b: Builder, L: Layout, ret: int, delta: list[int], r: int) -> None:
 
 
 def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int = 1) -> None:
-    k = cutoff(r, extra)
+    k = cutoff(r, extra, early_degree=L.early_degree)
     L.tau = [L.tau[-1]] + L.tau[:-1]          # tau~ = z tau, by relabelling
     delta = b.alloc(W)
     for i in range(min(k, r - 1) + 1):
@@ -259,7 +272,7 @@ def _pop(b: Builder, L: Layout, ret: int, delta: list[int], r: int) -> None:
 
 
 def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int = 1) -> None:
-    k = cutoff(r, extra)
+    k = cutoff(r, extra, early_degree=L.early_degree)
     m = deferred.rounds.pop(r)
     sign = L.d[-1]
     (d1, r1), (d2, r2) = L.stack

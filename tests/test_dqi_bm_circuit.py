@@ -159,3 +159,21 @@ def test_guard_reads_only_the_previous_rounds_written_coefficients():
     for degree in (-1, 36):
         with pytest.raises(ValueError, match="early_degree"):
             cutoff(4, early_degree=degree)
+
+
+def test_guarded_first_seven_rounds_on_all_binary_syndrome_prefixes():
+    """Exercise zero, retain and replace paths through the omitted top products."""
+    gf = GF()
+    b = Builder()
+    words = [b.alloc(12) for _ in range(7)]
+    layout = Layout.alloc(b, words, inverse="tower", early_degree=7)
+    forward(b, layout, rounds=7)
+    ops = parse_lines(b.lines)
+    for pattern in range(128):
+        s = [(pattern >> i) & 1 for i in range(7)]
+        x = sum(v << reg[0] for v, reg in zip(s, words))
+        q, _, _ = run(ops, b.num_qubits, x, width=b.num_qubits)
+        sigma, tau, d, _ = reference(gf, s, rounds=7)
+        assert [_word(q, reg) for reg in layout.sigma] == sigma[:36]
+        assert [_word(q, reg) for reg in layout.tau] == tau[:36]
+        assert _word(q, layout.d) == d % 256

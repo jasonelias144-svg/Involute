@@ -97,6 +97,17 @@ class Layout:
             return min(r - 1, cutoff(r, extra))
         return cutoff(r - 1, extra, early_degree=self.early_degree)
 
+    def update_products(self, r: int, k: int) -> range:
+        """Include the top swap, but omit its zero product in guarded prefix rounds.
+
+        If a replace has already happened, tau has lost a shift and cannot
+        reach degree r. Otherwise d >= 0. A zero discrepancy gives alpha=0,
+        and a replace moves the old (zero) sigma[r] into tau[r].
+        """
+        if r <= self.early_degree and k == r:
+            return range(r)
+        return range(k + 1)
+
     def open_inverse(self, b: Builder, a: list[int], out: list[int] | None = None):
         """out=None: the inverse allocates its output itself, as `.out`, and
         releases it when it closes (the tower's lean form allocates it after
@@ -213,7 +224,7 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     for i in range(k + 1):
         for j in range(W):
             b.cswap(rep, L.sigma[i][j], L.tau[i][j])
-    for i in range(k + 1):
+    for i in L.update_products(r, k):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
     for q in L.d:
         b.cx(rep, q)
@@ -368,7 +379,7 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
                       ([rep], "rep"), ([nz], "nz")):
         _fix(b, reg, m[name])
     # undo the round
-    for i in range(k + 1):
+    for i in L.update_products(r, k):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
     for i in range(k + 1):
         for j in range(W):

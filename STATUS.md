@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-11-26 by Codex
+**Updated:** 2026-12-07 UTC by Codex
 
 ## Live
 
@@ -540,6 +540,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   1.191). Circuits that fail rarely do fail under new salts.
 
 ## Log
+
+- 2026-12-07 UTC. Jason appointed Codex acting technical lead for all project repositories. [Appointment record](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0011-acting-technical-lead.md)
 
 <!-- Newest first. One line per merged change. -->
 

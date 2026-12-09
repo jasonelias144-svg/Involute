@@ -271,3 +271,56 @@ The full repository regression passed locally: 264 tests and 8 subtests, zero fa
 
 **Stage:** implemented and locally verified candidate; official multiple-salt verification and technical-lead review pending. No score or submission claim. [Details, source provenance, counts and reproduction](analysis/dqi-selected-inverse-cleanup.md). The construction develops Gemini's sequential cleanup and ChatGPT's exact closure work. Related published method: Craig Gidney, *Halving the cost of quantum addition*, Quantum 2, 74 (2018), https://doi.org/10.22331/q-2018-06-18-74.
 
+
+## Own DQI: shorter retain-flag lifetime (2026-11-28)
+
+ChatGPT, with separately assigned resource and phase audits. Starting at
+main `003d8fd0d9460526079781dcb3f1a01d9fc15482`, move the forward retain-flag
+AND to its first use and move its reverse deferred-Z plus measurement
+erasure to immediately after its last algorithmic use. The complete own
+A1.1 tower generator drops from **1,829 to 1,828 qubits** while preserving
+every opcode total: **866,634 Toffolis**, 47,210,135 body instructions and
+503,022 classical bits. A separate composition with PR #87 at `e7216f7`
+uses **865,794 Toffolis and 1,828 qubits**. Both new complete counts cover
+all 70 rounds in each direction and all 4,095 scan positions. The modified
+Itoh locator separately drops from 1,850 to 1,849 qubits with 353,238
+Toffolis unchanged.
+
+The proof treats each measurement branch as a linear operator, including
+entangled inputs. It moves the stored phase correction together with flag
+erasure and crosses the replacement flag's complete sign-flip block.
+An independently authored exact check also passes its 512 reverse, 128
+valid-graph phase and 32 forward comparisons and detects two deliberately
+incorrect phase variants. The actual pinned source diffs were audited.
+
+The complete main-based suite passed **259 tests, with no skips**, in
+455.22 seconds on Python 3.13.5 (pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1,
+JAX 0.12.1 and Optax 0.2.9). The separately composed-source tower
+round-trip test also passed in 50.23 seconds: five syndromes times three
+measurement-outcome policies, including retain round 19. All 15 traces
+restore the syndromes, clear ancillas and leave zero residual phase.
+Complete receipts and failed attempts remain in the linked
+[evidence index](../evidence/runs/dqi-ret-flag-lifetime/README.md).
+The first concurrent full-regression/composition attempts were SIGKILLed
+and are preserved as incomplete. Two full Itoh count attempts also hit
+their declared CPU cap; the subsequent measured Itoh claim is locator-only.
+None of these incomplete attempts is counted as a pass.
+
+At fixed repetition factor, the width-only Q-squared cost reduction is
+0.109319478%; with PR #87, the combined Q-squared-times-Toffoli reduction
+against main is 0.206140249%. Neither figure is an observed official score.
+The new circuits still need exact-head technical-lead approval and official
+multiple-salt verification. No merge, paid run or competition submission
+was performed. [Implementation and proof](analysis/dqi-ret-flag-lifetime.md).
+
+The source-level follow-up of *VQCC Own-Circuit Portfolio*, version 17
+(Apache 2.0; public dataset cited in the portfolio rebuild entries), inspects
+`inverse_deferred_keep_nu0`, `scalar_seed.emit_closing` and `closing_d69h`.
+No direct instance of PR #87's selected-pair prerequisites is present at
+those boundaries. Their census figures attribute lifetimes to ending calls;
+they are not local removable gate counts. The current one-coordinate norm
+handoff maximizes omitted reconstruction terms for its fixed 42-term kernel.
+The next bounded portfolio
+probe is actual per-call resident width and lender availability before a
+two-coordinate handoff, with a separate phase proof and net cost comparison.
+[Source pins and scoped findings](analysis/dqi-portfolio-cleanup-boundaries.md).

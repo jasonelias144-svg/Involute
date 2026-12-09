@@ -1,0 +1,68 @@
+{
+  "claim_id": "RET_FLAG_PR87_COMPOSITION_EXISTING_TOWER_ROUNDTRIP_002",
+  "mathematics": {
+    "assertion_tested": "The existing PR87 tower forward/reverse integration test restores every syndrome, clears every ancillary qubit, has phase0 mod2, and has322578 Toffoli-class gates at width1828 after composition with ret rescheduling.",
+    "coefficient_domain": "Existing exact basis-state/phase tracer over GF(2^12) circuits; rational phase accumulator; no floating-point quantum approximation.",
+    "conventions": "Run only test_forward_then_reverse_restores_everything[tower] from pinned PR87 test. Change only tower width snapshot1829->1828. Non-mutating observers record the existing helper outputs and simulator results; test arguments, fixtures, and simulator implementation are unchanged.",
+    "inputs": [
+      "Five existing deterministic syndrome fixtures at weights0,5,30,35 and a searched weight25 retain case",
+      "All three existing outcome policies: random, zero, one",
+      "One70-round forward and70-round reverse circuit using combined candidate bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f"
+    ],
+    "bounds": {
+      "selected_pytest_cases": 1,
+      "expected_syndrome_fixtures": 5,
+      "expected_whole_circuit_traces": 15,
+      "rounds_each_direction": 70,
+      "wall_seconds": 180,
+      "cpu_seconds": 150,
+      "address_space_bytes": 8589934592,
+      "cores": 1,
+      "core_affinity": [
+        2
+      ],
+      "threads": 1
+    },
+    "non_claims": [
+      "Finite basis-state integration evidence, not a replacement for the universal local proof.",
+      "Does not cover every syndrome, every measurement outcome string, the Itoh-Tsujii backend, full decoder scoring, stack overflow, or official verifier acceptance.",
+      "No test narrowing or automatic rerun if this declared serialized retry reaches a cap."
+    ]
+  },
+  "execution_artifacts": [
+    "combined_candidate/vqcc/__init__.py",
+    "combined_candidate/vqcc/build.py",
+    "combined_candidate/vqcc/dqi_bm.py",
+    "combined_candidate/vqcc/dqi_model.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/gf_circuits.py",
+    "combined_candidate/vqcc/gf_bilinear.py",
+    "combined_candidate/vqcc/gf_tower.py",
+    "combined_candidate/vqcc/kmx.py",
+    "ret_flag_audit/composition/base_test_dqi_bm_circuit.py",
+    "combined_candidate/tests/test_dqi_bm_circuit.py",
+    "ret_flag_audit/composition/test_width_snapshot.patch",
+    "ret_flag_audit/composition/run_existing_test_002.py",
+    "ret_flag_audit/composition/input_pins_002.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.13.5"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "Existing test: numpy.default_rng(11) for syndrome generation; random.Random(int(s[1])+7) for random HMR outcomes",
+    "seed": 11
+  },
+  "execution_notes": "Authorized serialized retry after parent full suite259 passed in455.22s. No other large project run active. Core2; same180s wall/150s CPU,8GiB address space. Exact test and combined production source unchanged. Run-001 preserved. No broader tests or external jobs."
+}

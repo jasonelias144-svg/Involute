@@ -1,0 +1,11 @@
+--- a/tests/test_dqi_bm_circuit.py
++++ b/tests/test_dqi_bm_circuit.py
+@@ -36,7 +36,7 @@
+     return sigma, tau, d, stack
+ 
+ 
+-COSTS = {"itoh-tsujii": (163_844, 353_238, 1_850), "tower": (153_904, 322_578, 1_829)}
++COSTS = {"itoh-tsujii": (163_844, 353_238, 1_850), "tower": (153_904, 322_578, 1_828)}
+ 
+ 
+ @pytest.fixture(scope="module", params=sorted(COSTS))

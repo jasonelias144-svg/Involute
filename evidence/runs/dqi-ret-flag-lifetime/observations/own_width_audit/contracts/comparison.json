@@ -1,0 +1,85 @@
+{
+  "claim_id": "DQI_RETAIN_RESOURCE_COMPARISON",
+  "mathematics": {
+    "assertion_tested": "Exact before/after opcode, width, interface and coverage comparison of two complete tower candidates and one locator-only Itoh pair, preserving failed full Itoh attempts.",
+    "coefficient_domain": "Exact JSON integer counts and rational Q-squared-T ratios",
+    "conventions": "Only completed counts establish comparisons. Failed full Itoh runs remain resource-inconclusive. Fixed repetition factor is an explicit cost-ratio assumption.",
+    "inputs": [
+      "Four completed candidate/baseline runs and two published complete tower baseline receipts",
+      "Two failed full Itoh manifests"
+    ],
+    "bounds": {
+      "comparisons": 3,
+      "wall_seconds": 30,
+      "cpu_seconds": 20,
+      "memory_bytes": 268435456,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No full Itoh candidate count",
+      "No official verifier/state-equivalence check",
+      "No observed score or portfolio improvement"
+    ]
+  },
+  "execution_artifacts": [
+    "combined_candidate/vqcc/__init__.py",
+    "combined_candidate/vqcc/build.py",
+    "combined_candidate/vqcc/dqi_a0.py",
+    "combined_candidate/vqcc/dqi_a1.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/dqi_model.py",
+    "combined_candidate/vqcc/dqi_scan.py",
+    "combined_candidate/vqcc/dqi_stages.py",
+    "combined_candidate/vqcc/gf_bilinear.py",
+    "combined_candidate/vqcc/gf_circuits.py",
+    "combined_candidate/vqcc/gf_tower.py",
+    "own_width_audit/baseline/evidence/runs/dqi-selected-cleanup/baseline_counts.json",
+    "own_width_audit/compare_counts.py",
+    "own_width_audit/count_full_backends.py",
+    "own_width_audit/counts_combined/counts.json",
+    "own_width_audit/counts_combined/manifest.json",
+    "own_width_audit/counts_itoh_baseline/manifest.json",
+    "own_width_audit/counts_itoh_locator_baseline/counts.json",
+    "own_width_audit/counts_itoh_locator_baseline/manifest.json",
+    "own_width_audit/counts_itoh_locator_width/counts.json",
+    "own_width_audit/counts_itoh_locator_width/manifest.json",
+    "own_width_audit/counts_itoh_width/manifest.json",
+    "own_width_audit/counts_main_width/counts.json",
+    "own_width_audit/counts_main_width/manifest.json",
+    "own_width_audit/main_source/vqcc/__init__.py",
+    "own_width_audit/main_source/vqcc/build.py",
+    "own_width_audit/main_source/vqcc/dqi_a0.py",
+    "own_width_audit/main_source/vqcc/dqi_a1.py",
+    "own_width_audit/main_source/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/main_source/vqcc/dqi_model.py",
+    "own_width_audit/main_source/vqcc/dqi_scan.py",
+    "own_width_audit/main_source/vqcc/dqi_stages.py",
+    "own_width_audit/main_source/vqcc/gf_bilinear.py",
+    "own_width_audit/main_source/vqcc/gf_circuits.py",
+    "own_width_audit/main_source/vqcc/gf_tower.py",
+    "own_width_audit/source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+    "worktree/vqcc/__init__.py",
+    "worktree/vqcc/build.py",
+    "worktree/vqcc/dqi_a0.py",
+    "worktree/vqcc/dqi_a1.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "worktree/vqcc/dqi_model.py",
+    "worktree/vqcc/dqi_scan.py",
+    "worktree/vqcc/dqi_stages.py",
+    "worktree/vqcc/gf_bilinear.py",
+    "worktree/vqcc/gf_circuits.py",
+    "worktree/vqcc/gf_tower.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

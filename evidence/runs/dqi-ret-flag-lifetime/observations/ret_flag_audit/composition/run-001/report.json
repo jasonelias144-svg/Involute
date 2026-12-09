@@ -1,0 +1,9 @@
+{
+  "status": "running",
+  "test": "tests/test_dqi_bm_circuit.py::test_forward_then_reverse_restores_everything[tower]",
+  "affinity": [
+    2
+  ],
+  "fixtures": [],
+  "completed_traces": []
+}

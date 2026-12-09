@@ -1,0 +1,141 @@
+{
+ "run": "Involute dqi census 2, version 2 (Kaggle)",
+ "started": "2026-11-26T10:48:45Z",
+ "finished": "2026-11-26T11:19:17Z",
+ "tool": "tools/dqi_temporaries.py as embedded in tools/kaggle/dqi_census_run.py at 80fa7eb",
+ "published_sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+ "top_parts": [
+  "Provider.open_gauge",
+  "install.<locals>.prefix",
+  "make_d61a_outer_finish_seam.<locals>.emit_outer_prefix_d61a",
+  "make_d61a_outer_finish_seam.<locals>.emit_finish_prefix_d61a",
+  "install.<locals>.emit",
+  "make_d61a_outer_finish_seam.<locals>.emit_finish_closing_keep_inverse_d61a",
+  "make_d68a_seam_closing.<locals>.outer_closing_with_inverse_d68a",
+  "NoOpGaugeCarrier.clean_boundary",
+  "emit_closing",
+  "Provider.close_gauge"
+ ],
+ "configurations": {
+  "key equation": {
+   "slices": [
+    250062,
+    419444
+   ],
+   "seconds": 229.2,
+   "code": 0,
+   "result": {
+    "lanes": 256,
+    "good_lanes": 256,
+    "instructions": 23118591,
+    "second_pass_good_lanes": 256,
+    "open_at_end": 840,
+    "open_toffoli": 4978,
+    "by_kind": {
+     "savable": {
+      "lifetimes": 9454,
+      "toffoli": 0,
+      "toffoli_after_last_use": 0
+     },
+     "measured": {
+      "lifetimes": 13913,
+      "toffoli": 185527,
+      "toffoli_after_last_use": 0
+     },
+     "control changed": {
+      "lifetimes": 142,
+      "toffoli": 312,
+      "toffoli_after_last_use": 1
+     },
+     "imported": {
+      "lifetimes": 708,
+      "toffoli": 2269,
+      "toffoli_after_last_use": 0
+     }
+    },
+    "savable": 0,
+    "places": []
+   }
+  },
+  "key equation, converter and finish": {
+   "slices": [
+    250062,
+    252451,
+    289532,
+    406740,
+    418815,
+    419442,
+    419444
+   ],
+   "seconds": 294.6,
+   "code": 0,
+   "result": {
+    "lanes": 256,
+    "good_lanes": 256,
+    "instructions": 31358983,
+    "second_pass_good_lanes": 256,
+    "open_at_end": 840,
+    "open_toffoli": 4978,
+    "by_kind": {
+     "savable": {
+      "lifetimes": 18097,
+      "toffoli": 24,
+      "toffoli_after_last_use": 16
+     },
+     "measured": {
+      "lifetimes": 25177,
+      "toffoli": 280073,
+      "toffoli_after_last_use": 0
+     },
+     "control changed": {
+      "lifetimes": 552,
+      "toffoli": 282,
+      "toffoli_after_last_use": 1
+     },
+     "imported": {
+      "lifetimes": 1332,
+      "toffoli": 11174,
+      "toffoli_after_last_use": 0
+     }
+    },
+    "savable": 16,
+    "places": [
+     {
+      "call": 283469,
+      "lifetimes": 8,
+      "savable": 8,
+      "qubits": [
+       864,
+       868,
+       871,
+       872,
+       883,
+       885,
+       886,
+       889
+      ],
+      "name": "make_d56ef_transpose14_core.<locals>.frame_d56e",
+      "file": "design56_key_padding_window_upgrade.py"
+     },
+     {
+      "call": 419013,
+      "lifetimes": 8,
+      "savable": 8,
+      "qubits": [
+       865,
+       868,
+       871,
+       875,
+       878,
+       881,
+       882,
+       887
+      ],
+      "name": "make_d56ef_transpose14_core.<locals>.frame_d56e",
+      "file": "design56_key_padding_window_upgrade.py"
+     }
+    ]
+   }
+  }
+ }
+}

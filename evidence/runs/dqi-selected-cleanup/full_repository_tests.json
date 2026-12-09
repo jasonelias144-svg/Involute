@@ -1,0 +1,1440 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "schema_version": 1,
+    "scope": "Full repository regression gate for the selected inverse cleanup patch; no official competition-verifier qualification.",
+    "base_main_ref": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+    "initial_draft_pr_head_before_cost_snapshot_updates": "bc5291e0f70233d7ff430be55874ad962a793b42",
+    "final": {
+      "status": "passed",
+      "pytest_exit_status": 0,
+      "terminal_summary": "264 passed, 8 subtests passed in 457.91s (0:07:37)",
+      "test_cases_passed": 264,
+      "subtests_passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_counts": {
+        "tests": 272,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_testcase_elements": 264,
+      "pytest_seconds": 457.91,
+      "wrapper_seconds": 458.65311784499954,
+      "runner_seconds": 458.827995,
+      "manifest": "full_suite_checks/run-002/manifest.json",
+      "run": {
+        "started_at": "2026-11-28T03:51:39.175441+00:00",
+        "runtime_seconds": 458.827995,
+        "exit_status": 0,
+        "status": "completed",
+        "timeout_seconds": 600.0,
+        "max_output_bytes": 2097152,
+        "resource_limits": {
+          "memory_bytes": 8589934592,
+          "cpu_seconds": 540,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "missing_results": [],
+        "invalid_results": []
+      },
+      "checks": [
+        {
+          "check": "input hashes unchanged",
+          "passed": true
+        },
+        {
+          "check": "process exited successfully within enforced limits",
+          "passed": true
+        },
+        {
+          "check": "declared result files are present and regular",
+          "passed": true
+        }
+      ],
+      "pinned_input_count": 130,
+      "command": [
+        "/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-cache",
+        "--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-temp",
+        "--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/junit.xml",
+        "-x",
+        "--tb=short",
+        "-p",
+        "progress_plugin"
+      ],
+      "versions": {
+        "python": "3.13.5",
+        "pytest": "9.2.0",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "jax": "0.12.1",
+        "jaxlib": "0.12.1",
+        "optax": "0.2.9"
+      },
+      "manifest_validation": "passed"
+    },
+    "history": {
+      "initial_full_attempt": {
+        "status": "incomplete: CPU limit exhausted after one failure report",
+        "pytest_exit_status": -24,
+        "signal": "SIGXCPU",
+        "wrapper_seconds": 155.96477470800028,
+        "runner_seconds": 156.064423,
+        "passed_reports_before_termination": 119,
+        "failed_reports_before_termination": 1,
+        "first_failure_collection_index_1based": 106,
+        "traceback_available": false,
+        "junit_available": false,
+        "resource_limits": {
+          "memory_bytes": 8589934592,
+          "cpu_seconds": 150,
+          "max_cores": 1,
+          "max_threads": 1
+        },
+        "wall_limit_seconds": 180.0,
+        "input_hashes_unchanged": true,
+        "receipt": "full_suite_checks/run-001/manifest.json"
+      },
+      "collection_diagnostic": {
+        "status": "passed",
+        "collected_cases": 264,
+        "nodeid_at_106": "tests/test_dqi_a0.py::test_whole_circuit_on_a_shot[tower-323418-166476-92-1829]",
+        "receipt": "full_suite_checks/collect-001/manifest.json"
+      },
+      "isolated_failure_diagnostic": {
+        "status": "failed",
+        "pytest_exit_status": 1,
+        "wrapper_seconds": 41.520062847999725,
+        "failure": "tests/test_dqi_a0.py:42: assert tof == locator + stages + per_position * len(positions)",
+        "observed_toffoli_like_count": 492274,
+        "old_expected_toffoli_like_count": 493114,
+        "difference": -840,
+        "old_locator_cost": 323418,
+        "corrected_locator_cost": 322578,
+        "stages_cost": 166476,
+        "per_position_cost": 92,
+        "number_of_positions": 35,
+        "preceding_assertions_passed": [
+          "Register names and bit register sizes",
+          "Expected phase on the sampled shot",
+          "All syndrome values restored",
+          "Every non-syndrome workspace qubit zero"
+        ],
+        "cause": "The existing resource snapshot still expected the baseline cost. The observed saving exactly matches the intentional 840-CSWAP reduction. No missing fixture or runtime exception caused this failure.",
+        "receipt": "full_suite_checks/failing-case-001/manifest.json"
+      }
+    },
+    "source_changes_between_full_attempts": [
+      {
+        "path": "worktree/tests/test_dqi_a0.py",
+        "before": "977de69f3e04ec703b2d30a5fea3ad7d0fcd16cdc4b67fa0a3805a47bc85494c",
+        "after": "876d84baa9bfbb32c6be077cc00346146ba3057652d79d5dd36fc20259e1937a"
+      },
+      {
+        "path": "worktree/tests/test_dqi_bm_circuit.py",
+        "before": "5a35e15296ff8e04103a9e4fd724bdb1c1af9ad016a0930c5a62bae19171717f",
+        "after": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba"
+      },
+      {
+        "path": "worktree/tests/test_dqi_stages.py",
+        "before": "4c3c4e6fb1d2f8e0869bae0ceb1388a3de539d6e77d411326d3819bc9992518a",
+        "after": "7373336bda4626b5872e00ec466152a3a79f2ca34874de87df121b31028441fe"
+      }
+    ],
+    "source_change_interpretation": "Exactly three existing tests changed the locator cost expectation from 323418 to 322578. Production source and every other common pinned input were unchanged. Root performed those three updates; audit agent did not modify repository source.",
+    "versions": {
+      "python": "3.13.5",
+      "pytest": "9.2.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "jax": "0.12.1",
+      "jaxlib": "0.12.1",
+      "optax": "0.2.9"
+    },
+    "relevant_file_hashes": {
+      "full_suite_checks/execute_pytest.py": {
+        "sha256": "6ec1bc20e479ab0ffd3f8e90a9ba600cfce112089513f55c9bba3fc2cef5e08c",
+        "size_bytes": 2348
+      },
+      "full_suite_checks/diagnose_pytest.py": {
+        "sha256": "d4f7c2ad987b9d0f9a14cfb2ad67e3d27686be4fa57d8d8a90cf51bec1b82cbb",
+        "size_bytes": 2557
+      },
+      "full_suite_checks/execute_full_progress.py": {
+        "sha256": "1d4e6c8fa62c66bb436ed5f032b6920eb172a8ef807fac9a926fe7353ec91e23",
+        "size_bytes": 2585
+      },
+      "full_suite_checks/progress_plugin.py": {
+        "sha256": "ba26fdd8a608bc1a65caa35e96e52ad02fd4570b64f805311f270f39003dc885",
+        "size_bytes": 860
+      },
+      "full_suite_checks/contract_full_updated_costs.json": {
+        "sha256": "f4236f0588f0adf1b5fc9a6f23ebf5e5ad2b05dfa4d0f491e95e62d1236f6859",
+        "size_bytes": 7497
+      },
+      "worktree/vqcc/gf_tower.py": {
+        "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+        "size_bytes": 17677
+      },
+      "worktree/vqcc/dqi_bm_circuit.py": {
+        "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+        "size_bytes": 12216
+      },
+      "worktree/tests/test_selected_inverse_cleanup.py": {
+        "sha256": "899d1bbc7b4f095882556c5f98d818d83123493729416ed63138493cd4d1b3fd",
+        "size_bytes": 6952
+      },
+      "worktree/tests/test_dqi_a0.py": {
+        "sha256": "876d84baa9bfbb32c6be077cc00346146ba3057652d79d5dd36fc20259e1937a",
+        "size_bytes": 2058
+      },
+      "worktree/tests/test_dqi_bm_circuit.py": {
+        "sha256": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba",
+        "size_bytes": 4328
+      },
+      "worktree/tests/test_dqi_stages.py": {
+        "sha256": "7373336bda4626b5872e00ec466152a3a79f2ca34874de87df121b31028441fe",
+        "size_bytes": 2943
+      },
+      "worktree/evidence/runs/f4-n5-11-terms.json": {
+        "sha256": "4bc2fcce36f7408e793603b8df096a610e8b6dd1b6bb232d2405a7a161d047a8",
+        "size_bytes": 669
+      },
+      "full_suite_checks/run-001/manifest.json": {
+        "sha256": "77d7fd49ccb7d8a56a625181e18d47f9281ff55f3af0a24ddcc8579d3dedca9e",
+        "size_bytes": 40587
+      },
+      "full_suite_checks/run-001/result.json": {
+        "sha256": "7eaeafa5a686af3bf8371570dd264985d14a8c80a5b969c76495120afad7046e",
+        "size_bytes": 1012
+      },
+      "full_suite_checks/run-001/stdout.txt": {
+        "sha256": "84ea1c04920dae01d96986117193ef6b6abdc90fff033a62996c237b0b833fb8",
+        "size_bytes": 1700
+      },
+      "full_suite_checks/run-001/stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "full_suite_checks/collect-001/manifest.json": {
+        "sha256": "b5e40c63ab8cbacf7ec572489cda4a598a2ffa9385caacc14e94b08ced2ed48e",
+        "size_bytes": 40527
+      },
+      "full_suite_checks/collect-001/result.json": {
+        "sha256": "cfda8c7bb1da1d1f45ef528e318f8a903b7417c422fcff237afbef88c084741e",
+        "size_bytes": 1188
+      },
+      "full_suite_checks/collect-001/stdout.txt": {
+        "sha256": "48ce58e3af041a29fb72f29799c3a189a67c602b0e07403970def2d8bd0c4257",
+        "size_bytes": 19924
+      },
+      "full_suite_checks/collect-001/stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "full_suite_checks/collect-001/junit.xml": {
+        "sha256": "d1a8ca404226f29491018951d26ab21f6908000e3e7a45090379d8ae31540cd9",
+        "size_bytes": 238
+      },
+      "full_suite_checks/failing-case-001/manifest.json": {
+        "sha256": "cd7b3579a6587da56814bd8a3db5b05ce6d5489188c1cfeb61c2b7fdafd47e52",
+        "size_bytes": 40725
+      },
+      "full_suite_checks/failing-case-001/result.json": {
+        "sha256": "c1fb918d3191577360ab70d931676c332867eaab0b76537766474f6b0c26500a",
+        "size_bytes": 1605
+      },
+      "full_suite_checks/failing-case-001/stdout.txt": {
+        "sha256": "378a4d1cab57a7c8fc312967a1fc0477ea950f79b9512a6db603dade789fd47f",
+        "size_bytes": 2839
+      },
+      "full_suite_checks/failing-case-001/stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "full_suite_checks/failing-case-001/junit.xml": {
+        "sha256": "fd05e43c0fc96ef9e4d95e69fefc27cde73444c12b278020668112fcf11ebf58",
+        "size_bytes": 735
+      },
+      "full_suite_checks/run-002/manifest.json": {
+        "sha256": "3fafa9a8eda1c70871c017866ec967a6ec7dc9d750b32326042f5c57e3c73c19",
+        "size_bytes": 41208
+      },
+      "full_suite_checks/run-002/result.json": {
+        "sha256": "bdc28c9ed21d97a00d15e7baabbcf9f8000d88b8242d7925447ed6ac67e99fca",
+        "size_bytes": 1220
+      },
+      "full_suite_checks/run-002/stdout.txt": {
+        "sha256": "740ec48379c6db9764ae507791972c6f3bb73e0d859f6d2a868981a02db4cca4",
+        "size_bytes": 2146
+      },
+      "full_suite_checks/run-002/stderr.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      "full_suite_checks/run-002/junit.xml": {
+        "sha256": "d661705d8cc15287a1e2e533a13a58ddd8e66306eabdfb3c51da1b013b921a24",
+        "size_bytes": 28964
+      },
+      "full_suite_checks/run-002/progress.jsonl": {
+        "sha256": "ca011615477c26ac1144f539813ae1784d782d3dc56a6f24fb2cc926c5f05be8",
+        "size_bytes": 202062
+      }
+    },
+    "limitations": [
+      "Local full-suite success is not an official Kickmix/competition-verifier result.",
+      "The early full run was incomplete; only the final run establishes the full repository gate.",
+      "Gate counts remain static generator counts, not an official mean-score measurement."
+    ]
+  },
+  "final_manifest": {
+    "schema_version": 2,
+    "claim_id": "DQI_SELECTED_CLEANUP_FULL_REPOSITORY_GATE_COST_REFRESH",
+    "repository": {
+      "commit": "unavailable",
+      "dirty": true
+    },
+    "command": [
+      "/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python",
+      "-B",
+      "full_suite_checks/execute_full_progress.py",
+      "--result-dir",
+      "full_suite_checks/run-002"
+    ],
+    "environment": {
+      "software": [
+        {
+          "name": "runner-python",
+          "version": "3.12.14"
+        },
+        {
+          "name": "computation Python",
+          "version": "3.13.5"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1"
+        },
+        {
+          "name": "jax",
+          "version": "0.12.1"
+        },
+        {
+          "name": "jaxlib",
+          "version": "0.12.1"
+        },
+        {
+          "name": "optax",
+          "version": "0.2.9"
+        }
+      ],
+      "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+    },
+    "mathematics": {
+      "assertion_tested": "Run all 264 collected repository pytest cases after the confirmed 840-CSWAP saving is reflected in three existing locator cost expectations; stop on first failure.",
+      "coefficient_domain": "Software regression tests; each test has its own numerical/exact conventions",
+      "conventions": "python -m pytest -q -x --tb=short, with an output-only live progress plugin and output-location/JUnit options. Full pytest.ini tests discovery preserved; no case filtering.",
+      "inputs": [
+        "Pinned main repository test and supporting source snapshot 003d8fd0d9460526079781dcb3f1a01d9fc15482 plus the current two production edits and new selected-inverse test; three existing cost snapshots refreshed from 323418 to 322578 after exact diagnostic traceback",
+        "Existing f4-n5-11-terms.json fixture"
+      ],
+      "bounds": {
+        "wall_seconds": 600,
+        "cpu_seconds": 540,
+        "memory_bytes": 8589934592,
+        "cores": 1,
+        "threads": 1
+      },
+      "non_claims": [
+        "No official competition-verifier pass",
+        "No new score measurement",
+        "A stopped or failed run does not establish the full regression gate"
+      ]
+    },
+    "randomness": {
+      "used": true,
+      "generator": "Any RNG used by the existing repository tests retains its source-defined generator and seeds; this runner does not override them.",
+      "seed": "Per pinned tests: explicit constants and deterministic case-derived seeds; see tests/*.py. No single global seed; no override."
+    },
+    "run": {
+      "started_at": "2026-11-28T03:51:39.175441+00:00",
+      "runtime_seconds": 458.827995,
+      "exit_status": 0,
+      "status": "completed",
+      "timeout_seconds": 600.0,
+      "max_output_bytes": 2097152,
+      "resource_limits": {
+        "memory_bytes": 8589934592,
+        "cpu_seconds": 540,
+        "max_cores": 1,
+        "max_threads": 1
+      },
+      "missing_results": [],
+      "invalid_results": []
+    },
+    "execution_artifacts": [
+      "full_suite_checks/execute_full_progress.py",
+      "full_suite_checks/progress_plugin.py",
+      "worktree/tests/test_build.py",
+      "worktree/tests/test_check_f4_algorithm.py",
+      "worktree/tests/test_check_gemini_towers42.py",
+      "worktree/tests/test_check_packet050.py",
+      "worktree/tests/test_circuit_workshop.py",
+      "worktree/tests/test_confluent_knots.py",
+      "worktree/tests/test_dfthcsos_costs.py",
+      "worktree/tests/test_dfthcsos_qat.py",
+      "worktree/tests/test_dfthcsos_v1.py",
+      "worktree/tests/test_dfthcsos_words.py",
+      "worktree/tests/test_dqi_a0.py",
+      "worktree/tests/test_dqi_bm.py",
+      "worktree/tests/test_dqi_bm_circuit.py",
+      "worktree/tests/test_dqi_costs.py",
+      "worktree/tests/test_dqi_model.py",
+      "worktree/tests/test_dqi_profile.py",
+      "worktree/tests/test_dqi_scan.py",
+      "worktree/tests/test_dqi_stages.py",
+      "worktree/tests/test_flip_tensor_f4.py",
+      "worktree/tests/test_gf2_delta.py",
+      "worktree/tests/test_gf_circuits.py",
+      "worktree/tests/test_gf_tower.py",
+      "worktree/tests/test_invsqrt_v1.py",
+      "worktree/tests/test_invsqrt_v2_model.py",
+      "worktree/tests/test_kaggle_embed.py",
+      "worktree/tests/test_loader_anf.py",
+      "worktree/tests/test_loader_selector.py",
+      "worktree/tests/test_loader_transition.py",
+      "worktree/tests/test_pairq_tools.py",
+      "worktree/tests/test_selected_inverse_cleanup.py",
+      "worktree/tests/test_stage4_parts.py",
+      "worktree/tests/test_stage4_wrapper.py",
+      "worktree/tests/test_stage6_bits.py",
+      "worktree/tests/test_thiele_knots.py",
+      "worktree/tests/test_vqcc.py",
+      "worktree/tools/check_f4_algorithm.py",
+      "worktree/tools/check_gemini_gf16.py",
+      "worktree/tools/check_gemini_mu12.py",
+      "worktree/tools/check_gemini_q1.py",
+      "worktree/tools/check_gemini_r62.py",
+      "worktree/tools/check_gemini_shared.py",
+      "worktree/tools/check_gemini_towers.py",
+      "worktree/tools/check_gemini_towers42.py",
+      "worktree/tools/check_gemini_trace.py",
+      "worktree/tools/check_packet040.py",
+      "worktree/tools/check_packet041.py",
+      "worktree/tools/check_packet041_product.py",
+      "worktree/tools/check_packet042.py",
+      "worktree/tools/check_packet043.py",
+      "worktree/tools/check_packet044.py",
+      "worktree/tools/check_packet045.py",
+      "worktree/tools/check_packet048.py",
+      "worktree/tools/check_packet049.py",
+      "worktree/tools/check_packet050.py",
+      "worktree/tools/check_packets046_047.py",
+      "worktree/tools/check_selected_cleanup.py",
+      "worktree/tools/confluent_knots.py",
+      "worktree/tools/count_dqi_selected_cleanup.py",
+      "worktree/tools/dqi_bm_stats.py",
+      "worktree/tools/dqi_profile.py",
+      "worktree/tools/emit_selected_cleanup.py",
+      "worktree/tools/flip_shared_factor.py",
+      "worktree/tools/flip_tensor.py",
+      "worktree/tools/flip_tensor_f4.py",
+      "worktree/tools/gfield.py",
+      "worktree/tools/inverse_trace_derivatives.py",
+      "worktree/tools/kaggle/dfthcsos_fit.py",
+      "worktree/tools/kaggle/dfthcsos_fit1b.py",
+      "worktree/tools/kaggle/dfthcsos_fit1b_worker.py",
+      "worktree/tools/kaggle/dfthcsos_fit1c.py",
+      "worktree/tools/kaggle/dfthcsos_fit2.py",
+      "worktree/tools/kaggle/dfthcsos_fit3a.py",
+      "worktree/tools/kaggle/dfthcsos_fit3a_worker.py",
+      "worktree/tools/kaggle/dfthcsos_onebody.py",
+      "worktree/tools/kaggle/dfthcsos_scan.py",
+      "worktree/tools/kaggle/dqi_compare.py",
+      "worktree/tools/kaggle/dqi_gadget_check.py",
+      "worktree/tools/kaggle/dqi_probe.py",
+      "worktree/tools/kaggle/embed.py",
+      "worktree/tools/kaggle/gate.py",
+      "worktree/tools/kaggle/loader4.py",
+      "worktree/tools/kaggle/loader4_selector.py",
+      "worktree/tools/kaggle/pairq_read.py",
+      "worktree/tools/kaggle/portfolio_rebuild.py",
+      "worktree/tools/kaggle/qwen_probe.py",
+      "worktree/tools/kaggle/qwen_search.py",
+      "worktree/tools/kaggle/stage3_trace.py",
+      "worktree/tools/kaggle/stage4_trace.py",
+      "worktree/tools/kaggle/stage5_read.py",
+      "worktree/tools/kaggle/stage6_price.py",
+      "worktree/tools/kaggle/stage6_table.py",
+      "worktree/tools/pairq_tensor.py",
+      "worktree/tools/stage4_parts.py",
+      "worktree/tools/stage6_bits.py",
+      "worktree/tools/thiele_knots.py",
+      "worktree/tools/workshop/circuits.py",
+      "worktree/tools/workshop/collect.py",
+      "worktree/tools/workshop/field.py",
+      "worktree/tools/workshop/package.py",
+      "worktree/tools/workshop/search.py",
+      "worktree/unit/__init__.py",
+      "worktree/unit/gf2_delta.py",
+      "worktree/vqcc/__init__.py",
+      "worktree/vqcc/bitsim.py",
+      "worktree/vqcc/build.py",
+      "worktree/vqcc/dfthcsos_costs.py",
+      "worktree/vqcc/dfthcsos_qat.py",
+      "worktree/vqcc/dfthcsos_v1.py",
+      "worktree/vqcc/dfthcsos_words.py",
+      "worktree/vqcc/dqi_a0.py",
+      "worktree/vqcc/dqi_a1.py",
+      "worktree/vqcc/dqi_bm.py",
+      "worktree/vqcc/dqi_bm_circuit.py",
+      "worktree/vqcc/dqi_costs.py",
+      "worktree/vqcc/dqi_model.py",
+      "worktree/vqcc/dqi_scan.py",
+      "worktree/vqcc/dqi_stages.py",
+      "worktree/vqcc/gf_bilinear.py",
+      "worktree/vqcc/gf_circuits.py",
+      "worktree/vqcc/gf_tower.py",
+      "worktree/vqcc/invsqrt_v1.py",
+      "worktree/vqcc/invsqrt_v2_model.py",
+      "worktree/vqcc/kmx.py",
+      "worktree/vqcc/loader_anf.py",
+      "worktree/vqcc/loader_selector.py",
+      "worktree/vqcc/loader_transition.py",
+      "worktree/pytest.ini",
+      "worktree/evidence/runs/f4-n5-11-terms.json"
+    ],
+    "input_artifacts": [
+      {
+        "path": "full_suite_checks/execute_full_progress.py",
+        "sha256": "1d4e6c8fa62c66bb436ed5f032b6920eb172a8ef807fac9a926fe7353ec91e23",
+        "sha256_after": "1d4e6c8fa62c66bb436ed5f032b6920eb172a8ef807fac9a926fe7353ec91e23"
+      },
+      {
+        "path": "full_suite_checks/progress_plugin.py",
+        "sha256": "ba26fdd8a608bc1a65caa35e96e52ad02fd4570b64f805311f270f39003dc885",
+        "sha256_after": "ba26fdd8a608bc1a65caa35e96e52ad02fd4570b64f805311f270f39003dc885"
+      },
+      {
+        "path": "worktree/tests/test_build.py",
+        "sha256": "813d34586a7787d617eba5a9219e1ecca7b93f99a9a104d12311c36114e340b9",
+        "sha256_after": "813d34586a7787d617eba5a9219e1ecca7b93f99a9a104d12311c36114e340b9"
+      },
+      {
+        "path": "worktree/tests/test_check_f4_algorithm.py",
+        "sha256": "1313011463848c616a4507fb28466573e78d97381f27fcb8d99f19ee40db0805",
+        "sha256_after": "1313011463848c616a4507fb28466573e78d97381f27fcb8d99f19ee40db0805"
+      },
+      {
+        "path": "worktree/tests/test_check_gemini_towers42.py",
+        "sha256": "73b74ebec74459c5b80f82a4063f4650d43c014c0603d3c8db1f156d9c85c938",
+        "sha256_after": "73b74ebec74459c5b80f82a4063f4650d43c014c0603d3c8db1f156d9c85c938"
+      },
+      {
+        "path": "worktree/tests/test_check_packet050.py",
+        "sha256": "74c4f7bdcb8b7f6fcb44b784db2957d4f57c06a6c25d01457fb46b007f60f596",
+        "sha256_after": "74c4f7bdcb8b7f6fcb44b784db2957d4f57c06a6c25d01457fb46b007f60f596"
+      },
+      {
+        "path": "worktree/tests/test_circuit_workshop.py",
+        "sha256": "cbca54f525fe985c2948c51b39a540ce003b514fa5df463c135d0ab5c3c19938",
+        "sha256_after": "cbca54f525fe985c2948c51b39a540ce003b514fa5df463c135d0ab5c3c19938"
+      },
+      {
+        "path": "worktree/tests/test_confluent_knots.py",
+        "sha256": "36bf4b46a9a5ddc2231917056ea08e14293c62e6e529b50e19a30c3ce938fe9f",
+        "sha256_after": "36bf4b46a9a5ddc2231917056ea08e14293c62e6e529b50e19a30c3ce938fe9f"
+      },
+      {
+        "path": "worktree/tests/test_dfthcsos_costs.py",
+        "sha256": "e6126e705054ca6ae3d61f7d9e5a08726588efdae4871cb953d2fbdcb60dc9ae",
+        "sha256_after": "e6126e705054ca6ae3d61f7d9e5a08726588efdae4871cb953d2fbdcb60dc9ae"
+      },
+      {
+        "path": "worktree/tests/test_dfthcsos_qat.py",
+        "sha256": "919e8c4ecd91a65e2baabe2f804e7cbe0dc93a7d10aed54e18fa0b4660b75943",
+        "sha256_after": "919e8c4ecd91a65e2baabe2f804e7cbe0dc93a7d10aed54e18fa0b4660b75943"
+      },
+      {
+        "path": "worktree/tests/test_dfthcsos_v1.py",
+        "sha256": "09b6eb1b64f8ef9c2f21ac9c86996d1a8cc13ceea21c59a6398115fde6ace102",
+        "sha256_after": "09b6eb1b64f8ef9c2f21ac9c86996d1a8cc13ceea21c59a6398115fde6ace102"
+      },
+      {
+        "path": "worktree/tests/test_dfthcsos_words.py",
+        "sha256": "9d9a6fc03cb5dc98f2f575dc2acc60f712aa2471adc80ba1e6dd63d773f51679",
+        "sha256_after": "9d9a6fc03cb5dc98f2f575dc2acc60f712aa2471adc80ba1e6dd63d773f51679"
+      },
+      {
+        "path": "worktree/tests/test_dqi_a0.py",
+        "sha256": "876d84baa9bfbb32c6be077cc00346146ba3057652d79d5dd36fc20259e1937a",
+        "sha256_after": "876d84baa9bfbb32c6be077cc00346146ba3057652d79d5dd36fc20259e1937a"
+      },
+      {
+        "path": "worktree/tests/test_dqi_bm.py",
+        "sha256": "2403f769a28d04856d08939b47a4d5cc3f8f425bcd91445ea44eeef276afb319",
+        "sha256_after": "2403f769a28d04856d08939b47a4d5cc3f8f425bcd91445ea44eeef276afb319"
+      },
+      {
+        "path": "worktree/tests/test_dqi_bm_circuit.py",
+        "sha256": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba",
+        "sha256_after": "6ff510a9e0bddeaa39c85c84194318a2853bf82abecead60a9db9de56f089fba"
+      },
+      {
+        "path": "worktree/tests/test_dqi_costs.py",
+        "sha256": "ebb899b696cca78f034d46ec325a4d0271eeea2f772e7f2491a467a97548d568",
+        "sha256_after": "ebb899b696cca78f034d46ec325a4d0271eeea2f772e7f2491a467a97548d568"
+      },
+      {
+        "path": "worktree/tests/test_dqi_model.py",
+        "sha256": "04bbbbbda74cad4a17f671213318206da106bf9689d05becae7a8fba8074df6a",
+        "sha256_after": "04bbbbbda74cad4a17f671213318206da106bf9689d05becae7a8fba8074df6a"
+      },
+      {
+        "path": "worktree/tests/test_dqi_profile.py",
+        "sha256": "7aebc17c96b2c6edf8ad4dd36c6313853f8365e0b29f3324d74f163d016b89bd",
+        "sha256_after": "7aebc17c96b2c6edf8ad4dd36c6313853f8365e0b29f3324d74f163d016b89bd"
+      },
+      {
+        "path": "worktree/tests/test_dqi_scan.py",
+        "sha256": "f68964140f14a1af57034c1c4c457a34bcea9dfd564267f92846a9f7bf130a92",
+        "sha256_after": "f68964140f14a1af57034c1c4c457a34bcea9dfd564267f92846a9f7bf130a92"
+      },
+      {
+        "path": "worktree/tests/test_dqi_stages.py",
+        "sha256": "7373336bda4626b5872e00ec466152a3a79f2ca34874de87df121b31028441fe",
+        "sha256_after": "7373336bda4626b5872e00ec466152a3a79f2ca34874de87df121b31028441fe"
+      },
+      {
+        "path": "worktree/tests/test_flip_tensor_f4.py",
+        "sha256": "ecdb9ce2098f0fe9acf55dc503e51ff210d478580eb0ef05f4ab1550113c718d",
+        "sha256_after": "ecdb9ce2098f0fe9acf55dc503e51ff210d478580eb0ef05f4ab1550113c718d"
+      },
+      {
+        "path": "worktree/tests/test_gf2_delta.py",
+        "sha256": "3670f9d1796afa7e9cdf52d57ba06fa187337399a4c4860771316a7214789c4a",
+        "sha256_after": "3670f9d1796afa7e9cdf52d57ba06fa187337399a4c4860771316a7214789c4a"
+      },
+      {
+        "path": "worktree/tests/test_gf_circuits.py",
+        "sha256": "e491bf0bc78cc6efcce23631accc205f5c7b6bb1c8ac43ffc3af5586f3d55388",
+        "sha256_after": "e491bf0bc78cc6efcce23631accc205f5c7b6bb1c8ac43ffc3af5586f3d55388"
+      },
+      {
+        "path": "worktree/tests/test_gf_tower.py",
+        "sha256": "fe7e8b49a7d24583d22978af45b8e3d256fc78cfb6ca1068710e02b78054b7a4",
+        "sha256_after": "fe7e8b49a7d24583d22978af45b8e3d256fc78cfb6ca1068710e02b78054b7a4"
+      },
+      {
+        "path": "worktree/tests/test_invsqrt_v1.py",
+        "sha256": "053b8b446810dd834b1696aa2ca05af1dc25081d1f134e6c6b374b854d5455f3",
+        "sha256_after": "053b8b446810dd834b1696aa2ca05af1dc25081d1f134e6c6b374b854d5455f3"
+      },
+      {
+        "path": "worktree/tests/test_invsqrt_v2_model.py",
+        "sha256": "b0dbd8e5d7336f40504bfa8843ba5a43fa82f88c60af32b33b73dfd5c34bf891",
+        "sha256_after": "b0dbd8e5d7336f40504bfa8843ba5a43fa82f88c60af32b33b73dfd5c34bf891"
+      },
+      {
+        "path": "worktree/tests/test_kaggle_embed.py",
+        "sha256": "c075871b48221a8822ffff50deb7f2b06c897ee22f6de0b57dfeccfd3cbebdb4",
+        "sha256_after": "c075871b48221a8822ffff50deb7f2b06c897ee22f6de0b57dfeccfd3cbebdb4"
+      },
+      {
+        "path": "worktree/tests/test_loader_anf.py",
+        "sha256": "5dcb0892acb6676ec0b5e24e8d2c19d9a9efef138c39625fc4e790a575cec9f6",
+        "sha256_after": "5dcb0892acb6676ec0b5e24e8d2c19d9a9efef138c39625fc4e790a575cec9f6"
+      },
+      {
+        "path": "worktree/tests/test_loader_selector.py",
+        "sha256": "88739257ea1e653ed92391b7381317382b1d48621069677bd10d992aa509229b",
+        "sha256_after": "88739257ea1e653ed92391b7381317382b1d48621069677bd10d992aa509229b"
+      },
+      {
+        "path": "worktree/tests/test_loader_transition.py",
+        "sha256": "58afdbe7b8ff076dd99270d3f97e05df8d272b33c456f0f5a83ca21b7e188b8c",
+        "sha256_after": "58afdbe7b8ff076dd99270d3f97e05df8d272b33c456f0f5a83ca21b7e188b8c"
+      },
+      {
+        "path": "worktree/tests/test_pairq_tools.py",
+        "sha256": "76a162bc94b023015a794b5eac792eb18128f18b161ffc1c174fa5a515b73447",
+        "sha256_after": "76a162bc94b023015a794b5eac792eb18128f18b161ffc1c174fa5a515b73447"
+      },
+      {
+        "path": "worktree/tests/test_selected_inverse_cleanup.py",
+        "sha256": "899d1bbc7b4f095882556c5f98d818d83123493729416ed63138493cd4d1b3fd",
+        "sha256_after": "899d1bbc7b4f095882556c5f98d818d83123493729416ed63138493cd4d1b3fd"
+      },
+      {
+        "path": "worktree/tests/test_stage4_parts.py",
+        "sha256": "1ae7c31f38d3f83fa3d17d531956842670711d3a150b385ecb38538c8c511cc7",
+        "sha256_after": "1ae7c31f38d3f83fa3d17d531956842670711d3a150b385ecb38538c8c511cc7"
+      },
+      {
+        "path": "worktree/tests/test_stage4_wrapper.py",
+        "sha256": "dd12699c79fc718c6ad84d2f40a0555dad4543549d331820e5ceceddb19d2aab",
+        "sha256_after": "dd12699c79fc718c6ad84d2f40a0555dad4543549d331820e5ceceddb19d2aab"
+      },
+      {
+        "path": "worktree/tests/test_stage6_bits.py",
+        "sha256": "6e920f82e0f6a68124bc3149f6e1a4f812929ceae0f7497d803309e9485fd7f9",
+        "sha256_after": "6e920f82e0f6a68124bc3149f6e1a4f812929ceae0f7497d803309e9485fd7f9"
+      },
+      {
+        "path": "worktree/tests/test_thiele_knots.py",
+        "sha256": "916377d6291817251f1b2a27e7f9b4184738af1775e9f90bfe83a724406fdf3a",
+        "sha256_after": "916377d6291817251f1b2a27e7f9b4184738af1775e9f90bfe83a724406fdf3a"
+      },
+      {
+        "path": "worktree/tests/test_vqcc.py",
+        "sha256": "9b9c55ab1bf7255e8a9c88cbde52674b86816fc774553e5db23163a837ddd83a",
+        "sha256_after": "9b9c55ab1bf7255e8a9c88cbde52674b86816fc774553e5db23163a837ddd83a"
+      },
+      {
+        "path": "worktree/tools/check_f4_algorithm.py",
+        "sha256": "450888c095e5e74994ff0d5150bd12c75eea47702541c83404d50f6fd7937db2",
+        "sha256_after": "450888c095e5e74994ff0d5150bd12c75eea47702541c83404d50f6fd7937db2"
+      },
+      {
+        "path": "worktree/tools/check_gemini_gf16.py",
+        "sha256": "d24cb2293173ba174f25ad923120c03cc0b1d57db6f444790f3f09a2f9538681",
+        "sha256_after": "d24cb2293173ba174f25ad923120c03cc0b1d57db6f444790f3f09a2f9538681"
+      },
+      {
+        "path": "worktree/tools/check_gemini_mu12.py",
+        "sha256": "1d75449606e5fc4cd55428778487b45e8bdb72a81759b5e5d885a3295f96e2b4",
+        "sha256_after": "1d75449606e5fc4cd55428778487b45e8bdb72a81759b5e5d885a3295f96e2b4"
+      },
+      {
+        "path": "worktree/tools/check_gemini_q1.py",
+        "sha256": "3498863e9472bb2eae32b328ea710b690771e96f8d26ec44224540060eda997a",
+        "sha256_after": "3498863e9472bb2eae32b328ea710b690771e96f8d26ec44224540060eda997a"
+      },
+      {
+        "path": "worktree/tools/check_gemini_r62.py",
+        "sha256": "77b47c2578da95149d7f625ae0e8ab05d90ee393c2e90ce368f568a44e6a4489",
+        "sha256_after": "77b47c2578da95149d7f625ae0e8ab05d90ee393c2e90ce368f568a44e6a4489"
+      },
+      {
+        "path": "worktree/tools/check_gemini_shared.py",
+        "sha256": "eca05d3efe3f3b92660c4cadebc0eae255c3177752dd800686086b0e032e23ee",
+        "sha256_after": "eca05d3efe3f3b92660c4cadebc0eae255c3177752dd800686086b0e032e23ee"
+      },
+      {
+        "path": "worktree/tools/check_gemini_towers.py",
+        "sha256": "2e6693baf2a7965682af3f7c49ab11d051f650607196c0d1558fad8116f80df6",
+        "sha256_after": "2e6693baf2a7965682af3f7c49ab11d051f650607196c0d1558fad8116f80df6"
+      },
+      {
+        "path": "worktree/tools/check_gemini_towers42.py",
+        "sha256": "bf2e4dc63a893024615ccfd18c8c0bc3b9a1c156db4bfce31f24d565c757e656",
+        "sha256_after": "bf2e4dc63a893024615ccfd18c8c0bc3b9a1c156db4bfce31f24d565c757e656"
+      },
+      {
+        "path": "worktree/tools/check_gemini_trace.py",
+        "sha256": "f45e8c24d2b1c9dc9d48bc6bbba72a722a9b34ff08e4de046721f435f4bf73a6",
+        "sha256_after": "f45e8c24d2b1c9dc9d48bc6bbba72a722a9b34ff08e4de046721f435f4bf73a6"
+      },
+      {
+        "path": "worktree/tools/check_packet040.py",
+        "sha256": "b0584491ce7764f3956308de84c826051ed65e9cd41ba0bc1db02651bb18eaca",
+        "sha256_after": "b0584491ce7764f3956308de84c826051ed65e9cd41ba0bc1db02651bb18eaca"
+      },
+      {
+        "path": "worktree/tools/check_packet041.py",
+        "sha256": "7821ba3d8ab25064442350448eb5ae104823ea18461e5594c2fc1c4b187f0b33",
+        "sha256_after": "7821ba3d8ab25064442350448eb5ae104823ea18461e5594c2fc1c4b187f0b33"
+      },
+      {
+        "path": "worktree/tools/check_packet041_product.py",
+        "sha256": "e463f0090056271923efbbd90dec5dec5773eedfd008489c7d4f73b285a21574",
+        "sha256_after": "e463f0090056271923efbbd90dec5dec5773eedfd008489c7d4f73b285a21574"
+      },
+      {
+        "path": "worktree/tools/check_packet042.py",
+        "sha256": "2d3eb7f2ad918c0574638c7d08f8dbb80f215e9a5f2a3d4af5761802122406c7",
+        "sha256_after": "2d3eb7f2ad918c0574638c7d08f8dbb80f215e9a5f2a3d4af5761802122406c7"
+      },
+      {
+        "path": "worktree/tools/check_packet043.py",
+        "sha256": "41f2ff7dfb80975c5d353d0cbb784d930bef0c0ceef3e836c3b84b0f1be885bc",
+        "sha256_after": "41f2ff7dfb80975c5d353d0cbb784d930bef0c0ceef3e836c3b84b0f1be885bc"
+      },
+      {
+        "path": "worktree/tools/check_packet044.py",
+        "sha256": "112398275f13dce31291bed492a7de300e2456f72d4aa334c8838171ae7fb5d6",
+        "sha256_after": "112398275f13dce31291bed492a7de300e2456f72d4aa334c8838171ae7fb5d6"
+      },
+      {
+        "path": "worktree/tools/check_packet045.py",
+        "sha256": "d8b4290dd747db786a74496746522f2098ebd42650737cfe58639bce859be37b",
+        "sha256_after": "d8b4290dd747db786a74496746522f2098ebd42650737cfe58639bce859be37b"
+      },
+      {
+        "path": "worktree/tools/check_packet048.py",
+        "sha256": "0eb056a5917c08088dea75b1346df144a776e940f41cedff5b9fa36b34efe8f1",
+        "sha256_after": "0eb056a5917c08088dea75b1346df144a776e940f41cedff5b9fa36b34efe8f1"
+      },
+      {
+        "path": "worktree/tools/check_packet049.py",
+        "sha256": "de587c1880018e20b1db00b90eb83ed9da9fb46d0f18cc21546103fa1d9cc004",
+        "sha256_after": "de587c1880018e20b1db00b90eb83ed9da9fb46d0f18cc21546103fa1d9cc004"
+      },
+      {
+        "path": "worktree/tools/check_packet050.py",
+        "sha256": "40ac3c48facb9c4459103f0b47bfa78f077fb4557d2195ea01bae1d83900a2c7",
+        "sha256_after": "40ac3c48facb9c4459103f0b47bfa78f077fb4557d2195ea01bae1d83900a2c7"
+      },
+      {
+        "path": "worktree/tools/check_packets046_047.py",
+        "sha256": "f77a4cc2942030336d6ce90a21250ed77adfc2d4a415ac9d8415aad340a5c6b8",
+        "sha256_after": "f77a4cc2942030336d6ce90a21250ed77adfc2d4a415ac9d8415aad340a5c6b8"
+      },
+      {
+        "path": "worktree/tools/check_selected_cleanup.py",
+        "sha256": "1fcb3022ee93147b38a0458017167a04d3afdc239eb7a234fd842eb4f59333a5",
+        "sha256_after": "1fcb3022ee93147b38a0458017167a04d3afdc239eb7a234fd842eb4f59333a5"
+      },
+      {
+        "path": "worktree/tools/confluent_knots.py",
+        "sha256": "9bac69216262ea84958af28946fbff5a453bd63131784396f3e29e3f4e93b0ae",
+        "sha256_after": "9bac69216262ea84958af28946fbff5a453bd63131784396f3e29e3f4e93b0ae"
+      },
+      {
+        "path": "worktree/tools/count_dqi_selected_cleanup.py",
+        "sha256": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148",
+        "sha256_after": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148"
+      },
+      {
+        "path": "worktree/tools/dqi_bm_stats.py",
+        "sha256": "9f70e19b718c5df68e9a43688fb676e975aaae6d5a2cccba18c225792c99e32f",
+        "sha256_after": "9f70e19b718c5df68e9a43688fb676e975aaae6d5a2cccba18c225792c99e32f"
+      },
+      {
+        "path": "worktree/tools/dqi_profile.py",
+        "sha256": "0f1db6ea2a00e37528c05a75efb90b52b77d5cd0f011c011b5885416e2fbd2ad",
+        "sha256_after": "0f1db6ea2a00e37528c05a75efb90b52b77d5cd0f011c011b5885416e2fbd2ad"
+      },
+      {
+        "path": "worktree/tools/emit_selected_cleanup.py",
+        "sha256": "dd4d042c185effa57f5a75a8635a46de4bcea7eda7894847628ab84e6bdcffd0",
+        "sha256_after": "dd4d042c185effa57f5a75a8635a46de4bcea7eda7894847628ab84e6bdcffd0"
+      },
+      {
+        "path": "worktree/tools/flip_shared_factor.py",
+        "sha256": "dd8514513cc1240996fb35c3f952e76890801d0cc8953418acb2c271ef4c7710",
+        "sha256_after": "dd8514513cc1240996fb35c3f952e76890801d0cc8953418acb2c271ef4c7710"
+      },
+      {
+        "path": "worktree/tools/flip_tensor.py",
+        "sha256": "9e557cbdec198f58634f08de5e0aab847f9a6b290d9d43283f426881880f650c",
+        "sha256_after": "9e557cbdec198f58634f08de5e0aab847f9a6b290d9d43283f426881880f650c"
+      },
+      {
+        "path": "worktree/tools/flip_tensor_f4.py",
+        "sha256": "3659fb7c7d21be0209974a5a66f3dae300c7317ac94115a56f763c4738c2186e",
+        "sha256_after": "3659fb7c7d21be0209974a5a66f3dae300c7317ac94115a56f763c4738c2186e"
+      },
+      {
+        "path": "worktree/tools/gfield.py",
+        "sha256": "a2563e5472312a4a4d80e6d29768ee889a9f1d11dacf3261560a4ca25fa1fa4e",
+        "sha256_after": "a2563e5472312a4a4d80e6d29768ee889a9f1d11dacf3261560a4ca25fa1fa4e"
+      },
+      {
+        "path": "worktree/tools/inverse_trace_derivatives.py",
+        "sha256": "cd7f3e908b481ece01567a6000aead9d91f679ea5ef94b4343149ef456007adb",
+        "sha256_after": "cd7f3e908b481ece01567a6000aead9d91f679ea5ef94b4343149ef456007adb"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit.py",
+        "sha256": "7fb87bbbc6517fd7c810527557f389f0285338ee9fa41583830c591395898a59",
+        "sha256_after": "7fb87bbbc6517fd7c810527557f389f0285338ee9fa41583830c591395898a59"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit1b.py",
+        "sha256": "2298ebd01301cac532dc0c456086a1dac59a7d957d13a99b188853b78d371864",
+        "sha256_after": "2298ebd01301cac532dc0c456086a1dac59a7d957d13a99b188853b78d371864"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit1b_worker.py",
+        "sha256": "7d11b154c16555a83405fc0916164b18458d751f7c81859c2a491e7d79c6b546",
+        "sha256_after": "7d11b154c16555a83405fc0916164b18458d751f7c81859c2a491e7d79c6b546"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit1c.py",
+        "sha256": "388491ae17ad655756714fba52926183fc8e08d47adcce0c0498e52d872936fc",
+        "sha256_after": "388491ae17ad655756714fba52926183fc8e08d47adcce0c0498e52d872936fc"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit2.py",
+        "sha256": "5c6e83c47b78577d67dd85054cc846c6c42ffe1479a95f5686759eb108e329b9",
+        "sha256_after": "5c6e83c47b78577d67dd85054cc846c6c42ffe1479a95f5686759eb108e329b9"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit3a.py",
+        "sha256": "3d7dda9389bc9de14741af00fc2f0c3322e22462c431afda7eafeed01eac46ba",
+        "sha256_after": "3d7dda9389bc9de14741af00fc2f0c3322e22462c431afda7eafeed01eac46ba"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_fit3a_worker.py",
+        "sha256": "1b1e89ae16fd7eb1113e8807cc038409fe5b9f15ee09f287d3500d05ee60ca2b",
+        "sha256_after": "1b1e89ae16fd7eb1113e8807cc038409fe5b9f15ee09f287d3500d05ee60ca2b"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_onebody.py",
+        "sha256": "7a311ccd49e6c4a6a419d0d7861a57568faff2ac85fc79f59b3e88a0fe26e503",
+        "sha256_after": "7a311ccd49e6c4a6a419d0d7861a57568faff2ac85fc79f59b3e88a0fe26e503"
+      },
+      {
+        "path": "worktree/tools/kaggle/dfthcsos_scan.py",
+        "sha256": "7f2876909b43033a42999b7c0a002756a2d23bed72d52e797a4b3fadf81735f2",
+        "sha256_after": "7f2876909b43033a42999b7c0a002756a2d23bed72d52e797a4b3fadf81735f2"
+      },
+      {
+        "path": "worktree/tools/kaggle/dqi_compare.py",
+        "sha256": "18f4a5c9cd02621f640a5390e3daac402af74550a92636fb1b86d392f52dcd81",
+        "sha256_after": "18f4a5c9cd02621f640a5390e3daac402af74550a92636fb1b86d392f52dcd81"
+      },
+      {
+        "path": "worktree/tools/kaggle/dqi_gadget_check.py",
+        "sha256": "76b3f2af19dd3c3a3f87af5af9d5a34a4d6d873b50207ce08e4e502ff48b04a1",
+        "sha256_after": "76b3f2af19dd3c3a3f87af5af9d5a34a4d6d873b50207ce08e4e502ff48b04a1"
+      },
+      {
+        "path": "worktree/tools/kaggle/dqi_probe.py",
+        "sha256": "db25ba4c80ba8dd8b37498837ff5209794e9288b7ad3b81eee6e1fa15519a150",
+        "sha256_after": "db25ba4c80ba8dd8b37498837ff5209794e9288b7ad3b81eee6e1fa15519a150"
+      },
+      {
+        "path": "worktree/tools/kaggle/embed.py",
+        "sha256": "b8a63317545349ab7078dd6e5ca48fd80ec8273eaac958261f71440baf33b52e",
+        "sha256_after": "b8a63317545349ab7078dd6e5ca48fd80ec8273eaac958261f71440baf33b52e"
+      },
+      {
+        "path": "worktree/tools/kaggle/gate.py",
+        "sha256": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591",
+        "sha256_after": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591"
+      },
+      {
+        "path": "worktree/tools/kaggle/loader4.py",
+        "sha256": "d79415ad0e683a29b850cf1b028de40544ee90193011d002e35dc9d88cc75f81",
+        "sha256_after": "d79415ad0e683a29b850cf1b028de40544ee90193011d002e35dc9d88cc75f81"
+      },
+      {
+        "path": "worktree/tools/kaggle/loader4_selector.py",
+        "sha256": "57c2c4d710d65d23419246a466ab26675a77d332c6b689552a99cf3b8b0a8c55",
+        "sha256_after": "57c2c4d710d65d23419246a466ab26675a77d332c6b689552a99cf3b8b0a8c55"
+      },
+      {
+        "path": "worktree/tools/kaggle/pairq_read.py",
+        "sha256": "3ff975a7625657da88a685e4a572194480b794a52a37010dd6c071b8c3c60d20",
+        "sha256_after": "3ff975a7625657da88a685e4a572194480b794a52a37010dd6c071b8c3c60d20"
+      },
+      {
+        "path": "worktree/tools/kaggle/portfolio_rebuild.py",
+        "sha256": "5b2df88addf306a40c716d60385a7133a1e377144e9d51666a951a649aac9864",
+        "sha256_after": "5b2df88addf306a40c716d60385a7133a1e377144e9d51666a951a649aac9864"
+      },
+      {
+        "path": "worktree/tools/kaggle/qwen_probe.py",
+        "sha256": "0f1cbbb34b9b57f1df12cb2f1b994eae95face6532fa2b24e8971a1758be8bca",
+        "sha256_after": "0f1cbbb34b9b57f1df12cb2f1b994eae95face6532fa2b24e8971a1758be8bca"
+      },
+      {
+        "path": "worktree/tools/kaggle/qwen_search.py",
+        "sha256": "4263d69a8d8d4be55817e80f9adb7f8c59653a693014bfc0461450504c185713",
+        "sha256_after": "4263d69a8d8d4be55817e80f9adb7f8c59653a693014bfc0461450504c185713"
+      },
+      {
+        "path": "worktree/tools/kaggle/stage3_trace.py",
+        "sha256": "e48b7fed887193a233a078bedd0916f2d98e5a8b2de64a1da777d9ebf287c8df",
+        "sha256_after": "e48b7fed887193a233a078bedd0916f2d98e5a8b2de64a1da777d9ebf287c8df"
+      },
+      {
+        "path": "worktree/tools/kaggle/stage4_trace.py",
+        "sha256": "f0e4590510a85946995075f45b3321efe0f585f7a8f86bddff91a3fe382483ca",
+        "sha256_after": "f0e4590510a85946995075f45b3321efe0f585f7a8f86bddff91a3fe382483ca"
+      },
+      {
+        "path": "worktree/tools/kaggle/stage5_read.py",
+        "sha256": "33d6457dfe7fd6cc82f0615ee385b5833f00cf43a74b7e13251cbcecc79053ee",
+        "sha256_after": "33d6457dfe7fd6cc82f0615ee385b5833f00cf43a74b7e13251cbcecc79053ee"
+      },
+      {
+        "path": "worktree/tools/kaggle/stage6_price.py",
+        "sha256": "ed272bf7e9d905f3b609e2df755620bdb9b42cc191e5080ac517dacd68e756f7",
+        "sha256_after": "ed272bf7e9d905f3b609e2df755620bdb9b42cc191e5080ac517dacd68e756f7"
+      },
+      {
+        "path": "worktree/tools/kaggle/stage6_table.py",
+        "sha256": "3a9a9c1d3f509bf80561f9ab9940f5d2402578c8e506dee145e272f0f10f3c36",
+        "sha256_after": "3a9a9c1d3f509bf80561f9ab9940f5d2402578c8e506dee145e272f0f10f3c36"
+      },
+      {
+        "path": "worktree/tools/pairq_tensor.py",
+        "sha256": "6098ca17cceb51967fdacd14b04d3fd9966efd4cc7a5efdc9785c48f51c66604",
+        "sha256_after": "6098ca17cceb51967fdacd14b04d3fd9966efd4cc7a5efdc9785c48f51c66604"
+      },
+      {
+        "path": "worktree/tools/stage4_parts.py",
+        "sha256": "e425da4d8f9571b2da53ea16922c5c878ef772a4b7d05168942bcf8df939ec9b",
+        "sha256_after": "e425da4d8f9571b2da53ea16922c5c878ef772a4b7d05168942bcf8df939ec9b"
+      },
+      {
+        "path": "worktree/tools/stage6_bits.py",
+        "sha256": "95129f73ea7c9dd2865e3bfc268274cda963e7d800cdc0ed011938aecd1bb5ce",
+        "sha256_after": "95129f73ea7c9dd2865e3bfc268274cda963e7d800cdc0ed011938aecd1bb5ce"
+      },
+      {
+        "path": "worktree/tools/thiele_knots.py",
+        "sha256": "f105032dc377e2a9fe0f914cb008459842ccf18c64f816a8d024fefbfc27ded3",
+        "sha256_after": "f105032dc377e2a9fe0f914cb008459842ccf18c64f816a8d024fefbfc27ded3"
+      },
+      {
+        "path": "worktree/tools/workshop/circuits.py",
+        "sha256": "3b0da86416df5bd29344e873863d906c261bbe79e61dd77cb88fd2465e2f619f",
+        "sha256_after": "3b0da86416df5bd29344e873863d906c261bbe79e61dd77cb88fd2465e2f619f"
+      },
+      {
+        "path": "worktree/tools/workshop/collect.py",
+        "sha256": "7c374ff11d08731c076de9eaa121504fe7da58675b2d14b1006fd3045b1e8d58",
+        "sha256_after": "7c374ff11d08731c076de9eaa121504fe7da58675b2d14b1006fd3045b1e8d58"
+      },
+      {
+        "path": "worktree/tools/workshop/field.py",
+        "sha256": "eb7ba571ab6433febb1047cf14447b30ec524562a65fa52079d430f9eaf598ec",
+        "sha256_after": "eb7ba571ab6433febb1047cf14447b30ec524562a65fa52079d430f9eaf598ec"
+      },
+      {
+        "path": "worktree/tools/workshop/package.py",
+        "sha256": "5a15daaebd7c3c555271e4edeb05c7b437393ed4cb32d71a91055edaa24b8ca6",
+        "sha256_after": "5a15daaebd7c3c555271e4edeb05c7b437393ed4cb32d71a91055edaa24b8ca6"
+      },
+      {
+        "path": "worktree/tools/workshop/search.py",
+        "sha256": "ac35688be4ab52ef37480eb96728fda67cf12aad7fe9f931315b36b93d966e63",
+        "sha256_after": "ac35688be4ab52ef37480eb96728fda67cf12aad7fe9f931315b36b93d966e63"
+      },
+      {
+        "path": "worktree/unit/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "worktree/unit/gf2_delta.py",
+        "sha256": "da6f7cf73312d8df44a89a64715dc63309c5673dc4b95f7f4b66221cb3369f55",
+        "sha256_after": "da6f7cf73312d8df44a89a64715dc63309c5673dc4b95f7f4b66221cb3369f55"
+      },
+      {
+        "path": "worktree/vqcc/__init__.py",
+        "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+        "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+      },
+      {
+        "path": "worktree/vqcc/bitsim.py",
+        "sha256": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a",
+        "sha256_after": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a"
+      },
+      {
+        "path": "worktree/vqcc/build.py",
+        "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+        "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+      },
+      {
+        "path": "worktree/vqcc/dfthcsos_costs.py",
+        "sha256": "e0cad8f07f8cc7780613503abd4e1aa77074f9926f27978ca0743d0bbae2ef51",
+        "sha256_after": "e0cad8f07f8cc7780613503abd4e1aa77074f9926f27978ca0743d0bbae2ef51"
+      },
+      {
+        "path": "worktree/vqcc/dfthcsos_qat.py",
+        "sha256": "7c346d4595574fc8172cbacde05a1e964f7914bcb980e6c4091b055772a57800",
+        "sha256_after": "7c346d4595574fc8172cbacde05a1e964f7914bcb980e6c4091b055772a57800"
+      },
+      {
+        "path": "worktree/vqcc/dfthcsos_v1.py",
+        "sha256": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74",
+        "sha256_after": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74"
+      },
+      {
+        "path": "worktree/vqcc/dfthcsos_words.py",
+        "sha256": "d79f7c7c87dcb68e37d46a107d33fa05e667cb34502f33df147ffd39e0408c8b",
+        "sha256_after": "d79f7c7c87dcb68e37d46a107d33fa05e667cb34502f33df147ffd39e0408c8b"
+      },
+      {
+        "path": "worktree/vqcc/dqi_a0.py",
+        "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+        "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+      },
+      {
+        "path": "worktree/vqcc/dqi_a1.py",
+        "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+        "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+      },
+      {
+        "path": "worktree/vqcc/dqi_bm.py",
+        "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+        "sha256_after": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725"
+      },
+      {
+        "path": "worktree/vqcc/dqi_bm_circuit.py",
+        "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+        "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+      },
+      {
+        "path": "worktree/vqcc/dqi_costs.py",
+        "sha256": "07f2af76ed2f9660b8472cecc2de3ad2424ee5bc866572e91797ff75e2263e1b",
+        "sha256_after": "07f2af76ed2f9660b8472cecc2de3ad2424ee5bc866572e91797ff75e2263e1b"
+      },
+      {
+        "path": "worktree/vqcc/dqi_model.py",
+        "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+        "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+      },
+      {
+        "path": "worktree/vqcc/dqi_scan.py",
+        "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+        "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+      },
+      {
+        "path": "worktree/vqcc/dqi_stages.py",
+        "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+        "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+      },
+      {
+        "path": "worktree/vqcc/gf_bilinear.py",
+        "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+        "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+      },
+      {
+        "path": "worktree/vqcc/gf_circuits.py",
+        "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+        "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+      },
+      {
+        "path": "worktree/vqcc/gf_tower.py",
+        "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+        "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+      },
+      {
+        "path": "worktree/vqcc/invsqrt_v1.py",
+        "sha256": "d1eafac57bc2902e5e33885819ad802039346103d3b1f2f78db1a9a5449e9495",
+        "sha256_after": "d1eafac57bc2902e5e33885819ad802039346103d3b1f2f78db1a9a5449e9495"
+      },
+      {
+        "path": "worktree/vqcc/invsqrt_v2_model.py",
+        "sha256": "3ecc7c9752038ab8c66de2aff7b52781164050746b9a0df0bce9a6c17deb72f5",
+        "sha256_after": "3ecc7c9752038ab8c66de2aff7b52781164050746b9a0df0bce9a6c17deb72f5"
+      },
+      {
+        "path": "worktree/vqcc/kmx.py",
+        "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+        "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+      },
+      {
+        "path": "worktree/vqcc/loader_anf.py",
+        "sha256": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908",
+        "sha256_after": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908"
+      },
+      {
+        "path": "worktree/vqcc/loader_selector.py",
+        "sha256": "10754ab3ac5ea68df9618a7c2247861298e65cc86550e50a89a09d3b950292ea",
+        "sha256_after": "10754ab3ac5ea68df9618a7c2247861298e65cc86550e50a89a09d3b950292ea"
+      },
+      {
+        "path": "worktree/vqcc/loader_transition.py",
+        "sha256": "1449f3471a2f8f06e3611298c4747ccc4e782da74cb9b009ac8a7b0421db6311",
+        "sha256_after": "1449f3471a2f8f06e3611298c4747ccc4e782da74cb9b009ac8a7b0421db6311"
+      },
+      {
+        "path": "worktree/pytest.ini",
+        "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+        "sha256_after": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003"
+      },
+      {
+        "path": "worktree/evidence/runs/f4-n5-11-terms.json",
+        "sha256": "4bc2fcce36f7408e793603b8df096a610e8b6dd1b6bb232d2405a7a161d047a8",
+        "sha256_after": "4bc2fcce36f7408e793603b8df096a610e8b6dd1b6bb232d2405a7a161d047a8"
+      }
+    ],
+    "output_directory": "full_suite_checks/run-002",
+    "declared_results": [
+      "full_suite_checks/run-002/result.json",
+      "full_suite_checks/run-002/junit.xml",
+      "full_suite_checks/run-002/progress.jsonl"
+    ],
+    "outputs": [
+      {
+        "path": "full_suite_checks/run-002/stdout.txt",
+        "sha256": "740ec48379c6db9764ae507791972c6f3bb73e0d859f6d2a868981a02db4cca4",
+        "kind": "log"
+      },
+      {
+        "path": "full_suite_checks/run-002/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kind": "log"
+      },
+      {
+        "path": "full_suite_checks/run-002/result.json",
+        "sha256": "bdc28c9ed21d97a00d15e7baabbcf9f8000d88b8242d7925447ed6ac67e99fca",
+        "kind": "result"
+      },
+      {
+        "path": "full_suite_checks/run-002/junit.xml",
+        "sha256": "d661705d8cc15287a1e2e533a13a58ddd8e66306eabdfb3c51da1b013b921a24",
+        "kind": "result"
+      },
+      {
+        "path": "full_suite_checks/run-002/progress.jsonl",
+        "sha256": "ca011615477c26ac1144f539813ae1784d782d3dc56a6f24fb2cc926c5f05be8",
+        "kind": "result"
+      }
+    ],
+    "checks": [
+      {
+        "check": "input hashes unchanged",
+        "passed": true
+      },
+      {
+        "check": "process exited successfully within enforced limits",
+        "passed": true
+      },
+      {
+        "check": "declared result files are present and regular",
+        "passed": true
+      }
+    ],
+    "result": "Run completed; mathematical assertion requires interpretation and review.",
+    "residual_risks": [
+      "Command success does not establish the mathematical interpretation.",
+      "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+      "The thread cap uses conventional environment variables; a child program may ignore them.",
+      "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+    ]
+  },
+  "final_contract": {
+    "claim_id": "DQI_SELECTED_CLEANUP_FULL_REPOSITORY_GATE_COST_REFRESH",
+    "mathematics": {
+      "assertion_tested": "Run all 264 collected repository pytest cases after the confirmed 840-CSWAP saving is reflected in three existing locator cost expectations; stop on first failure.",
+      "coefficient_domain": "Software regression tests; each test has its own numerical/exact conventions",
+      "conventions": "python -m pytest -q -x --tb=short, with an output-only live progress plugin and output-location/JUnit options. Full pytest.ini tests discovery preserved; no case filtering.",
+      "inputs": [
+        "Pinned main repository test and supporting source snapshot 003d8fd0d9460526079781dcb3f1a01d9fc15482 plus the current two production edits and new selected-inverse test; three existing cost snapshots refreshed from 323418 to 322578 after exact diagnostic traceback",
+        "Existing f4-n5-11-terms.json fixture"
+      ],
+      "bounds": {
+        "wall_seconds": 600,
+        "cpu_seconds": 540,
+        "memory_bytes": 8589934592,
+        "cores": 1,
+        "threads": 1
+      },
+      "non_claims": [
+        "No official competition-verifier pass",
+        "No new score measurement",
+        "A stopped or failed run does not establish the full regression gate"
+      ]
+    },
+    "execution_artifacts": [
+      "full_suite_checks/execute_full_progress.py",
+      "full_suite_checks/progress_plugin.py",
+      "worktree/tests/test_build.py",
+      "worktree/tests/test_check_f4_algorithm.py",
+      "worktree/tests/test_check_gemini_towers42.py",
+      "worktree/tests/test_check_packet050.py",
+      "worktree/tests/test_circuit_workshop.py",
+      "worktree/tests/test_confluent_knots.py",
+      "worktree/tests/test_dfthcsos_costs.py",
+      "worktree/tests/test_dfthcsos_qat.py",
+      "worktree/tests/test_dfthcsos_v1.py",
+      "worktree/tests/test_dfthcsos_words.py",
+      "worktree/tests/test_dqi_a0.py",
+      "worktree/tests/test_dqi_bm.py",
+      "worktree/tests/test_dqi_bm_circuit.py",
+      "worktree/tests/test_dqi_costs.py",
+      "worktree/tests/test_dqi_model.py",
+      "worktree/tests/test_dqi_profile.py",
+      "worktree/tests/test_dqi_scan.py",
+      "worktree/tests/test_dqi_stages.py",
+      "worktree/tests/test_flip_tensor_f4.py",
+      "worktree/tests/test_gf2_delta.py",
+      "worktree/tests/test_gf_circuits.py",
+      "worktree/tests/test_gf_tower.py",
+      "worktree/tests/test_invsqrt_v1.py",
+      "worktree/tests/test_invsqrt_v2_model.py",
+      "worktree/tests/test_kaggle_embed.py",
+      "worktree/tests/test_loader_anf.py",
+      "worktree/tests/test_loader_selector.py",
+      "worktree/tests/test_loader_transition.py",
+      "worktree/tests/test_pairq_tools.py",
+      "worktree/tests/test_selected_inverse_cleanup.py",
+      "worktree/tests/test_stage4_parts.py",
+      "worktree/tests/test_stage4_wrapper.py",
+      "worktree/tests/test_stage6_bits.py",
+      "worktree/tests/test_thiele_knots.py",
+      "worktree/tests/test_vqcc.py",
+      "worktree/tools/check_f4_algorithm.py",
+      "worktree/tools/check_gemini_gf16.py",
+      "worktree/tools/check_gemini_mu12.py",
+      "worktree/tools/check_gemini_q1.py",
+      "worktree/tools/check_gemini_r62.py",
+      "worktree/tools/check_gemini_shared.py",
+      "worktree/tools/check_gemini_towers.py",
+      "worktree/tools/check_gemini_towers42.py",
+      "worktree/tools/check_gemini_trace.py",
+      "worktree/tools/check_packet040.py",
+      "worktree/tools/check_packet041.py",
+      "worktree/tools/check_packet041_product.py",
+      "worktree/tools/check_packet042.py",
+      "worktree/tools/check_packet043.py",
+      "worktree/tools/check_packet044.py",
+      "worktree/tools/check_packet045.py",
+      "worktree/tools/check_packet048.py",
+      "worktree/tools/check_packet049.py",
+      "worktree/tools/check_packet050.py",
+      "worktree/tools/check_packets046_047.py",
+      "worktree/tools/check_selected_cleanup.py",
+      "worktree/tools/confluent_knots.py",
+      "worktree/tools/count_dqi_selected_cleanup.py",
+      "worktree/tools/dqi_bm_stats.py",
+      "worktree/tools/dqi_profile.py",
+      "worktree/tools/emit_selected_cleanup.py",
+      "worktree/tools/flip_shared_factor.py",
+      "worktree/tools/flip_tensor.py",
+      "worktree/tools/flip_tensor_f4.py",
+      "worktree/tools/gfield.py",
+      "worktree/tools/inverse_trace_derivatives.py",
+      "worktree/tools/kaggle/dfthcsos_fit.py",
+      "worktree/tools/kaggle/dfthcsos_fit1b.py",
+      "worktree/tools/kaggle/dfthcsos_fit1b_worker.py",
+      "worktree/tools/kaggle/dfthcsos_fit1c.py",
+      "worktree/tools/kaggle/dfthcsos_fit2.py",
+      "worktree/tools/kaggle/dfthcsos_fit3a.py",
+      "worktree/tools/kaggle/dfthcsos_fit3a_worker.py",
+      "worktree/tools/kaggle/dfthcsos_onebody.py",
+      "worktree/tools/kaggle/dfthcsos_scan.py",
+      "worktree/tools/kaggle/dqi_compare.py",
+      "worktree/tools/kaggle/dqi_gadget_check.py",
+      "worktree/tools/kaggle/dqi_probe.py",
+      "worktree/tools/kaggle/embed.py",
+      "worktree/tools/kaggle/gate.py",
+      "worktree/tools/kaggle/loader4.py",
+      "worktree/tools/kaggle/loader4_selector.py",
+      "worktree/tools/kaggle/pairq_read.py",
+      "worktree/tools/kaggle/portfolio_rebuild.py",
+      "worktree/tools/kaggle/qwen_probe.py",
+      "worktree/tools/kaggle/qwen_search.py",
+      "worktree/tools/kaggle/stage3_trace.py",
+      "worktree/tools/kaggle/stage4_trace.py",
+      "worktree/tools/kaggle/stage5_read.py",
+      "worktree/tools/kaggle/stage6_price.py",
+      "worktree/tools/kaggle/stage6_table.py",
+      "worktree/tools/pairq_tensor.py",
+      "worktree/tools/stage4_parts.py",
+      "worktree/tools/stage6_bits.py",
+      "worktree/tools/thiele_knots.py",
+      "worktree/tools/workshop/circuits.py",
+      "worktree/tools/workshop/collect.py",
+      "worktree/tools/workshop/field.py",
+      "worktree/tools/workshop/package.py",
+      "worktree/tools/workshop/search.py",
+      "worktree/unit/__init__.py",
+      "worktree/unit/gf2_delta.py",
+      "worktree/vqcc/__init__.py",
+      "worktree/vqcc/bitsim.py",
+      "worktree/vqcc/build.py",
+      "worktree/vqcc/dfthcsos_costs.py",
+      "worktree/vqcc/dfthcsos_qat.py",
+      "worktree/vqcc/dfthcsos_v1.py",
+      "worktree/vqcc/dfthcsos_words.py",
+      "worktree/vqcc/dqi_a0.py",
+      "worktree/vqcc/dqi_a1.py",
+      "worktree/vqcc/dqi_bm.py",
+      "worktree/vqcc/dqi_bm_circuit.py",
+      "worktree/vqcc/dqi_costs.py",
+      "worktree/vqcc/dqi_model.py",
+      "worktree/vqcc/dqi_scan.py",
+      "worktree/vqcc/dqi_stages.py",
+      "worktree/vqcc/gf_bilinear.py",
+      "worktree/vqcc/gf_circuits.py",
+      "worktree/vqcc/gf_tower.py",
+      "worktree/vqcc/invsqrt_v1.py",
+      "worktree/vqcc/invsqrt_v2_model.py",
+      "worktree/vqcc/kmx.py",
+      "worktree/vqcc/loader_anf.py",
+      "worktree/vqcc/loader_selector.py",
+      "worktree/vqcc/loader_transition.py",
+      "worktree/pytest.ini",
+      "worktree/evidence/runs/f4-n5-11-terms.json"
+    ],
+    "software": [
+      {
+        "name": "computation Python",
+        "version": "3.13.5"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "jax",
+        "version": "0.12.1"
+      },
+      {
+        "name": "jaxlib",
+        "version": "0.12.1"
+      },
+      {
+        "name": "optax",
+        "version": "0.2.9"
+      }
+    ],
+    "randomness": {
+      "used": true,
+      "generator": "Any RNG used by the existing repository tests retains its source-defined generator and seeds; this runner does not override them.",
+      "seed": "Per pinned tests: explicit constants and deterministic case-derived seeds; see tests/*.py. No single global seed; no override."
+    }
+  },
+  "audit_driver_sources": {
+    "execute_full_progress.py": "\"\"\"Run the complete repository gate with incremental progress outside the source tree.\"\"\"\nfrom __future__ import annotations\nimport argparse\nimport importlib.metadata\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport subprocess\nimport sys\nimport time\nimport xml.etree.ElementTree as ET\n\n\ndef main():\n    p=argparse.ArgumentParser();p.add_argument('--result-dir',required=True)\n    args=p.parse_args()\n    root=Path(__file__).resolve().parents[1]\n    source=root/'worktree'\n    dest=(root/args.result_dir).resolve();dest.mkdir(parents=True,exist_ok=True)\n    packages=('pytest','numpy','scipy','jax','jaxlib','optax')\n    versions={'python':platform.python_version(),**{x:importlib.metadata.version(x) for x in packages}}\n    cmd=[sys.executable,'-B','-m','pytest','-q','-o',f'cache_dir={dest / \"pytest-cache\"}',\n         f'--basetemp={dest / \"pytest-temp\"}',f'--junitxml={dest / \"junit.xml\"}']\n    cmd.extend(['-x','--tb=short','-p','progress_plugin'])\n    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1', DQI_PYTEST_PROGRESS=str(dest/'progress.jsonl'))\n    env['PYTHONPATH']=str(Path(__file__).resolve().parent)+(os.pathsep+env['PYTHONPATH'] if env.get('PYTHONPATH') else '')\n    record={'command':cmd,'cwd':str(source),'versions':versions,'collection':'pytest.ini testpaths=tests; no test filter',\n            'non_claims':['No official competition verifier','Full gate only; no new mathematical correctness claim']}\n    print(json.dumps({'versions':versions,'command':cmd,'cwd':str(source)}),flush=True)\n    started=time.monotonic()\n    proc=subprocess.run(cmd,cwd=source,env=env)\n    record.update(exit_status=proc.returncode,elapsed_seconds=time.monotonic()-started,status='passed' if proc.returncode==0 else 'failed')\n    if (dest/'junit.xml').exists():\n        tree=ET.parse(dest/'junit.xml').getroot()\n        suites=[tree] if tree.tag=='testsuite' else list(tree.findall('testsuite'))\n        record['junit_counts']={k:sum(int(s.get(k,'0')) for s in suites) for k in ('tests','failures','errors','skipped')}\n        record['testcase_count']=sum(1 for _ in tree.iter('testcase'))\n        record['unsuccessful_cases']=[{'classname':t.get('classname'),'name':t.get('name'),\n          'failures':[(f.tag,f.get('message','')) for f in t if f.tag in ('failure','error','skipped')]}\n          for t in tree.iter('testcase') if any(f.tag in ('failure','error','skipped') for f in t)]\n    (dest/'result.json').write_text(json.dumps(record,indent=2)+'\\n')\n    print(json.dumps(record),flush=True)\n    return proc.returncode\n\nif __name__=='__main__':sys.exit(main())\n",
+    "progress_plugin.py": "\"\"\"Output-only pytest progress hook; no modification of cases or outcomes.\"\"\"\nimport json\nimport os\nimport time\n\n\ndef _record(**data):\n    data['wall_time'] = time.time()\n    with open(os.environ['DQI_PYTEST_PROGRESS'], 'a') as stream:\n        stream.write(json.dumps(data, sort_keys=True) + '\\n')\n\n\ndef pytest_collection_finish(session):\n    _record(event='collection', tests_collected=len(session.items))\n\n\ndef pytest_runtest_logstart(nodeid, location):\n    _record(event='start', nodeid=nodeid)\n\n\ndef pytest_runtest_logreport(report):\n    _record(event='report', nodeid=report.nodeid, when=report.when,\n            outcome=report.outcome, duration=report.duration)\n\n\ndef pytest_sessionfinish(session, exitstatus):\n    _record(event='finish', exit_status=int(exitstatus),\n            tests_failed=session.testsfailed, tests_collected=session.testscollected)\n"
+  },
+  "logs": {
+    "run-001/stdout.txt": "{\"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/junit.xml\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\"}\n........................................................................ [ 27%]\n.................................F..............{\"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-001/junit.xml\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\", \"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"collection\": \"pytest.ini testpaths=tests; no test filter\", \"non_claims\": [\"No official competition verifier\", \"Full gate only; no new mathematical correctness claim\"], \"exit_status\": -24, \"elapsed_seconds\": 155.96477470800028, \"status\": \"failed\"}\n",
+    "failing-case-001/stdout.txt": "{\"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/junit.xml\", \"-x\", \"--tb=short\", \"tests/test_dqi_a0.py::test_whole_circuit_on_a_shot[tower-323418-166476-92-1829]\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\"}\nF\n=================================== FAILURES ===================================\n__________ test_whole_circuit_on_a_shot[tower-323418-166476-92-1829] ___________\ntests/test_dqi_a0.py:42: in test_whole_circuit_on_a_shot\n    assert tof == locator + stages + per_position * len(positions)\nE   assert 492274 == ((323418 + 166476) + (92 * 35))\nE    +  where 35 = len([0, 1, 2, 18, 84, 95, ...])\n=========================== short test summary info ============================\nFAILED tests/test_dqi_a0.py::test_whole_circuit_on_a_shot[tower-323418-166476-92-1829]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 32.56s\n{\"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/failing-case-001/junit.xml\", \"-x\", \"--tb=short\", \"tests/test_dqi_a0.py::test_whole_circuit_on_a_shot[tower-323418-166476-92-1829]\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\", \"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"collection\": \"Declared diagnostic arguments; see command\", \"non_claims\": [\"No official competition verifier\", \"Full gate only; no new mathematical correctness claim\"], \"exit_status\": 1, \"elapsed_seconds\": 41.520062847999725, \"status\": \"failed\", \"junit_counts\": {\"tests\": 1, \"failures\": 1, \"errors\": 0, \"skipped\": 0}, \"testcase_count\": 1, \"unsuccessful_cases\": [{\"classname\": \"tests.test_dqi_a0\", \"name\": \"test_whole_circuit_on_a_shot[tower-323418-166476-92-1829]\", \"failures\": [[\"failure\", \"assert 492274 == ((323418 + 166476) + (92 * 35))\\n +  where 35 = len([0, 1, 2, 18, 84, 95, ...])\"]]}]}\n",
+    "run-002/stdout.txt": "{\"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/junit.xml\", \"-x\", \"--tb=short\", \"-p\", \"progress_plugin\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\"}\n........................................................................ [ 27%]\n........................................................................ [ 54%]\n........................................................................ [ 81%]\n................................................                 [100%]\n264 passed, 8 subtests passed in 457.91s (0:07:37)\n{\"command\": [\"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/test_environment/bin/python\", \"-B\", \"-m\", \"pytest\", \"-q\", \"-o\", \"cache_dir=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-cache\", \"--basetemp=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/pytest-temp\", \"--junitxml=/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/full_suite_checks/run-002/junit.xml\", \"-x\", \"--tb=short\", \"-p\", \"progress_plugin\"], \"cwd\": \"/workspace/scratch/39d59d4c6bfd/circuit_cleanup_impl/worktree\", \"versions\": {\"python\": \"3.13.5\", \"pytest\": \"9.2.0\", \"numpy\": \"2.5.5\", \"scipy\": \"1.18.1\", \"jax\": \"0.12.1\", \"jaxlib\": \"0.12.1\", \"optax\": \"0.2.9\"}, \"collection\": \"pytest.ini testpaths=tests; no test filter\", \"non_claims\": [\"No official competition verifier\", \"Full gate only; no new mathematical correctness claim\"], \"exit_status\": 0, \"elapsed_seconds\": 458.65311784499954, \"status\": \"passed\", \"junit_counts\": {\"tests\": 272, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"testcase_count\": 264, \"unsuccessful_cases\": []}\n",
+    "run-002/stderr.txt": ""
+  },
+  "initial_github_actions": {
+    "run_id": 46103844895,
+    "job_id": 140852066233,
+    "url": "https://github.com/jasonelias144-svg/Involute/actions/runs/46103844895",
+    "conclusion": "failure",
+    "job_steps": [],
+    "interpretation": "No job step ran; no code-test result was produced. The reason was not exposed by available endpoints."
+  }
+}

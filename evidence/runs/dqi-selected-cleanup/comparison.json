@@ -1,0 +1,79 @@
+{
+  "status": "completed",
+  "assertion_tested": "Exact full-generator static resource comparison; same quantum/classical interface and all non-reverse stages byte-identical.",
+  "counts": {
+    "body_instructions": {
+      "baseline": 47210135,
+      "candidate": 47214335,
+      "delta": 4200
+    },
+    "toffoli_like_static": {
+      "baseline": 866634,
+      "candidate": 865794,
+      "delta": -840
+    },
+    "allocated_width": {
+      "baseline": 1829,
+      "candidate": 1829,
+      "delta": 0
+    },
+    "referenced_width": {
+      "baseline": 1829,
+      "candidate": 1829,
+      "delta": 0
+    },
+    "peak_live_allocations": {
+      "baseline": 1829,
+      "candidate": 1829,
+      "delta": 0
+    },
+    "classical_bits": {
+      "baseline": 503022,
+      "candidate": 503862,
+      "delta": 840
+    }
+  },
+  "gate_count_deltas": {
+    "CSWAP": -840,
+    "CX": 2520,
+    "CZ": 840,
+    "HMR": 840,
+    "Z": 840
+  },
+  "stage_hashes_equal": {
+    "forward": true,
+    "normalise": true,
+    "omega": true,
+    "scan": true,
+    "unomega": true,
+    "unnormalise": true,
+    "reverse": false
+  },
+  "full_kmx_sha256": {
+    "baseline": "0988e07aaabdba8573109bf8d6a82c7dd0a6766d7d570c77aa9afb69be2c319e",
+    "candidate": "baebf39c80e4030e9e56e9ebc9fa276268c36e435fe4eb0e0736c40e64ddff2d"
+  },
+  "input_files": {
+    "resource_checks/baseline-full-001/counts.json": {
+      "sha256": "bd54625f5845b17cc40ee59b164ea5f91b39d7d226dc2b66e51bc6d6d5e1daf2",
+      "bytes": 69605
+    },
+    "resource_checks/candidate-full-001/counts.json": {
+      "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587",
+      "bytes": 69543
+    }
+  },
+  "fixed_R_static_cost_ratio": {
+    "numerator": 144299,
+    "denominator": 144439,
+    "decimal": 0.9990307326968478,
+    "percent_reduction": 0.09692673031521659
+  },
+  "coverage_equal": true,
+  "non_claims": [
+    "No official verifier run",
+    "No measured R or benchmark score",
+    "No portfolio improvement",
+    "No state correctness assertion from resource counting"
+  ]
+}

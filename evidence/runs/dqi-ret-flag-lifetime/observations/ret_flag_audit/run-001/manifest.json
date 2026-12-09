@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "claim_id": "RET_FLAG_LOCAL_SCHEDULING_SANITY_001",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "ret_flag_audit/check_flag_schedule.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact branchwise equality of old and early-ret schedules on every basis column of a five-register fragment, and forward AND retiming across the declared payload.",
+    "coefficient_domain": "Exact computational bits and sign exponents in F_2; normalization represented by an exact integer power of 1/sqrt(2).",
+    "conventions": "Registers n=nz, s=restored sign, p=rep, t=ret, x=payload; HMR maps |v> to (-1)^(h*v)|0>/sqrt(2); CZ(a,b) contributes (-1)^(a*b); m is the earlier ret measurement outcome.",
+    "inputs": [
+      "All 32 assignments to n,s,p,t,x",
+      "All 16 assignments to m,h,k,v",
+      "Payload CX(p,x), then CZ(n,x) conditioned on v",
+      "All 32 assignments to n,s,p,x,v for forward retiming with t initially zero"
+    ],
+    "bounds": {
+      "qubits": 5,
+      "reverse_comparisons": 512,
+      "valid_graph_subset_checks": 128,
+      "forward_comparisons": 32,
+      "deliberate_mutations": 2
+    },
+    "non_claims": [
+      "The finite check does not prove commutation with every possible middle channel; the separate mathematical proof does.",
+      "Does not execute or verify the production decoder tape.",
+      "Does not establish global width, full decoder correctness, failure or stack-overflow behavior, contest score, or official acceptance.",
+      "Production files are pinned audit inputs but are not imported by the independent checker."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-28T09:49:25.099775+00:00",
+    "runtime_seconds": 0.034391,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 15.0,
+    "max_output_bytes": 262144,
+    "resource_limits": {
+      "memory_bytes": 268435456,
+      "cpu_seconds": 10,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "ret_flag_audit/check_flag_schedule.py",
+    "own_width_audit/baseline/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/source/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/source/vqcc/build.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "ret_flag_audit/check_flag_schedule.py",
+      "sha256": "f2605c250d86fa92c0be57b4f8d7139d1d1a163343ad89b0ce0318a5976eb625",
+      "sha256_after": "f2605c250d86fa92c0be57b4f8d7139d1d1a163343ad89b0ce0318a5976eb625"
+    },
+    {
+      "path": "own_width_audit/baseline/vqcc/dqi_bm_circuit.py",
+      "sha256": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1",
+      "sha256_after": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1"
+    },
+    {
+      "path": "own_width_audit/source/vqcc/dqi_bm_circuit.py",
+      "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+      "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+    },
+    {
+      "path": "own_width_audit/source/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "worktree/vqcc/dqi_bm_circuit.py",
+      "sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+      "sha256_after": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_bm_circuit.py",
+      "sha256": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+      "sha256_after": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f"
+    }
+  ],
+  "output_directory": "ret_flag_audit/run-001",
+  "declared_results": [
+    "ret_flag_audit/run-001/report.json"
+  ],
+  "outputs": [
+    {
+      "path": "ret_flag_audit/run-001/stdout.txt",
+      "sha256": "80a20358e229ee713c2ea072ddd1586482de188b1777bc14870edf06e751e9ca",
+      "kind": "log"
+    },
+    {
+      "path": "ret_flag_audit/run-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "ret_flag_audit/run-001/report.json",
+      "sha256": "d2ebe80a11454342933b633985742a5f59a88c5826f31f95e662996058a8496b",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

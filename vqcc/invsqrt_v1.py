@@ -73,10 +73,12 @@ def place_power(b: Builder, r: list[int], p0: int, s: list[int], undo: bool = Fa
 
 
 def build(j: int = 14, steps: int = 35, *, phase_edit=None,
-          center_half_turns: Fraction | None = None) -> Builder:
+          center_half_turns: Fraction | None = None, division_prefix=None) -> Builder:
     """j: extra pairs of root precision (D has 12 + j bits).
     steps: division steps; the digits run to weight 2^-(steps + 1) turn.
-    center_half_turns: optional constant phase before the terminal edit."""
+    center_half_turns: optional constant phase before the terminal edit.
+    division_prefix: optional self-inverse operation on the root remainder. Its first
+    call returns borrowed, now-zero wires. Its second restores them after division."""
     b = Builder()
     x = b.alloc(WIDTH)
     b.register("x", x)
@@ -94,7 +96,9 @@ def build(j: int = 14, steps: int = 35, *, phase_edit=None,
     d = [one] + root  # D = 2 isqrt(m 4^j) + 1
     w = len(d)
 
-    r = b.alloc(w + 2)
+    prefix = division_prefix(b, rem, root) if division_prefix else []
+    fresh = b.alloc(w + 2 - len(prefix))
+    r = prefix + fresh
     place_power(b, r, j + 1, s)
     r = b.div_first(r, d, pads)
     # Digit k is +1 or -1 with weight 2^-(k+1) turn; where it is -1 the
@@ -112,7 +116,9 @@ def build(j: int = 14, steps: int = 35, *, phase_edit=None,
         r = b.undiv_step(r, d, pads)
     r = b.undiv_first(r, d, pads)
     place_power(b, r, j + 1, s, undo=True)
-    b.release(r)
+    b.release(fresh)
+    if division_prefix:
+        division_prefix(b, rem, root)
 
     [t1] = b.alloc(1)
     b.unsqrt(reg, one, t1, pads)

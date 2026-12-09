@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "claim_id": "OWN_14_34_TERMINAL_BORROW",
+  "repository": {
+    "commit": "75cbb44cab214897b25698511c1569273b09a7f5",
+    "dirty": false
+  },
+  "command": [
+    "/tmp/involute-loader-tools/bin/python",
+    "-m",
+    "tools.check_terminal_borrow",
+    "evidence/audits/terminal-borrow/run/result.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "CPython",
+        "version": "3.12.14"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Four temporary products implement the signed inclusive-tie terminal phase exactly. The complete generated successor agrees bit for bit in output phase with the reviewed 14/34 circuit's zero-outcome trace, preserves x, clears scratch, and saves four Toffoli-equivalent gates.",
+    "coefficient_domain": "Boolean wires and integer phases modulo 2^64",
+    "conventions": "Little-endian wires. Phase when (magnitude > threshold) == sign. The register magnitude here is raw XOR (15 times sign). Angles in KMX are half turns. Resource cost is the existing local inverse-square-root estimate.",
+    "inputs": [
+      "All terminal wire assignments crossed with all four measurement outcomes' bit patterns",
+      "Every valid inverse-square-root input; reviewed circuit in zero mode, candidate in zero, one and seeded random modes"
+    ],
+    "bounds": {
+      "raw": [
+        0,
+        15
+      ],
+      "threshold": [
+        0,
+        7
+      ],
+      "sign": [
+        0,
+        1
+      ],
+      "measurement_patterns": 16,
+      "x": [
+        1,
+        3133452
+      ]
+    },
+    "non_claims": [
+      "Official two-salt verification or submission",
+      "Portfolio improvement",
+      "An optimal comparator",
+      "Exhaustive measurement histories for the surrounding divider"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "NumPy default_rng PCG64; full-circuit chunk seed is seed + first x",
+    "seed": 1975
+  },
+  "run": {
+    "started_at": "2026-11-29T21:22:24.584515+00:00",
+    "runtime_seconds": 19.669421,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 3221225472,
+      "cpu_seconds": 540,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "vqcc/__init__.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_comparator.py",
+    "vqcc/invsqrt_carry.py",
+    "vqcc/build.py",
+    "vqcc/bitsim.py",
+    "vqcc/kmx.py",
+    "tools/check_terminal_borrow.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "vqcc/invsqrt_v1.py",
+      "sha256": "779d8c56ca6d098f56199b662e50a78b65089ea3fd74740b4b731e64408ad5fa",
+      "sha256_after": "779d8c56ca6d098f56199b662e50a78b65089ea3fd74740b4b731e64408ad5fa"
+    },
+    {
+      "path": "vqcc/invsqrt_comparator.py",
+      "sha256": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab",
+      "sha256_after": "44fdc12c7096b389788327819eee4a072e603820e50e73be4ccae0c549a046ab"
+    },
+    {
+      "path": "vqcc/invsqrt_carry.py",
+      "sha256": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2",
+      "sha256_after": "ce21fe9d98c81d8d07d288570d48b58387f9594c4c060e3abad27068b05b54c2"
+    },
+    {
+      "path": "vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "vqcc/bitsim.py",
+      "sha256": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a",
+      "sha256_after": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a"
+    },
+    {
+      "path": "vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+    },
+    {
+      "path": "tools/check_terminal_borrow.py",
+      "sha256": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1",
+      "sha256_after": "a062e37a2f28dcb64ced007b3ccc73cb815672a572490aeb25390f8f765436d1"
+    }
+  ],
+  "output_directory": "evidence/audits/terminal-borrow/run",
+  "declared_results": [
+    "evidence/audits/terminal-borrow/run/result.json"
+  ],
+  "outputs": [
+    {
+      "path": "evidence/audits/terminal-borrow/run/stdout.txt",
+      "sha256": "7ba22b2b0476a254949d209109d70540926b1ffe8fa088d75112f9434841ce85",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/terminal-borrow/run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/audits/terminal-borrow/run/result.json",
+      "sha256": "e1d3fd8724112965cd020244516a5577ef4a5b3f0bd700328e622ae6325a624c",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

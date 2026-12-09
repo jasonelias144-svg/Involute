@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-12-01 by Codex
+**Updated:** 2026-12-09 UTC by Codex
 
 ## Live
 
@@ -29,8 +29,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   Each matched its prediction. The scores and the idea list are in
   `docs/analysis/own-track-scoreboard.md`. The seventh, 2026-11-24
   11:03 UTC, is the portfolio track's first: the public portfolio rebuilt
-  from its generators, public score 28.70796, our best. Our own track's
-  best is the sixth, 2026-11-24
+  from its generators, public score 28.70796, our best. The earlier own-track
+  baseline was the sixth, 2026-11-24
   00:04 UTC, which carries our own `dqi` design A1.1 (the official verifier:
   3.454 × 10¹², 7.08 times better than the reference, 0 failures) and
   `invsqrt` v1.1 (351,531.65, 5.91 times), with the sample's `dfthcsos`;
@@ -46,6 +46,17 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+The dated research notes below preserve the decisions as they were made. The [own-track scoreboard](docs/analysis/own-track-scoreboard.md) records all seven rounds. The December 1 decoder experiments were opt-in local builds. The latest reported own-track submission remains round seven.
+
+- November 29. The private closeout records how the odd-divisor invariant led to [178 Toffoli simplifications](https://github.com/jasonelias144-svg/Involute/pull/94). The verified local cost is 325,561.68. Claude approved it and [selected it for round two](https://github.com/jasonelias144-svg/Involute/pull/94#issuecomment-7263077686), with #90 as the fallback.
+
+- November 29. Closing round one passed all three tasks on both official salts and was submitted at 21:25 UTC as entry 59123312. Its public score is 3.47307. The team generated all three circuits. Its chemistry loaders reproduce the hosts’ construction. [Gate and entry receipt](evidence/runs/own-round-1-receipt.json) · [Competition record](docs/paper/competition-closeout.md)
+
+- November 29. Codex added [cross-project results](docs/paper/transfer-to-other-projects.md) to the private closeout. A goal-feasibility test exposed four impossible original Monarch designs. A repaired card admitted a replayable win. An archive check preserved the locations of a shared passage in both stages.
+
+- November 29. Jason chose weekly reassessment beginning December 6, with both finals from the team’s own designs. The original entry milestone is met. Continue while useful untested ideas yield progress. Claude reports starting the first round on Kaggle and takes the chemistry rounding experiment. Codex takes the inverse-square-root comparator. The temporaries census is parked. The January 1 website will introduce the wider project. [Closeout, evidence and division of work](docs/paper/competition-closeout.md) · [First visitor’s guide](docs/paper/january-1-reading-path.md)
+
+- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 - November 29. Jason chose weekly review starting December 6. The first all-team-generated entry 59123312 scored 3.47307. Claude handles Gemini’s decoder proposals, chemistry and official gates. Codex tested narrower inverse-square-root circuits. Borrowing 17 remainder bits yielded 98 qubits and a local cost of 301,739.17, with a complete three-mode replay. [Experiments and exact build](evidence/audits/root-workspace/README.md) · [Weekly decision](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7263297789)
 
 - November 29. Codex reduced #93 from 2,778 to 2,600 Toffoli equivalents by simplifying fixed controls in the emitted own circuit. Local cost is 325,561.68 at 115 qubits. Every valid input matched #93, and a separate truth-table check matched every measurement and phase predicate. Claude subsequently selected #94 for round two. [Experiment and rebuild](evidence/audits/invsqrt-fixed-controls/README.md)
@@ -72,7 +83,21 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   narrows the next experiment to per-call width/lender availability before
   an additional retained norm coordinate. This is branch-local evidence.
 
-- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
+
+- Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census has
+  no candidate yet, and one idea is open.** Four ideas are closed, each
+  with its reason (`docs/analysis/dqi-census.md`,
+  `docs/analysis/dqi-finish.md`; PRs #77 and #81). The temporaries a
+  measurement could clear are open. The fourth re-review broke the tight
+  bound of 1,742. Versions 13 to 17 followed: on 16,384 shots the figure is
+  4,385, over the bar, and probe F1 shows it is not a bound either.
+  The team parked this analysis on November 29, with the gap recorded. Beyond these, what
+  remains needs a new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
+  GF(2²⁴) division was asked on 11-25 and closed by packet 045 with no
+  saving; the finish only adds how often it runs (41 times a shot). The
+  use of the 11-30 and 12-01 slots (option A, an independent check of the
+  closures, or option B, a design question) is with Codex on meetings PR
+  #7.
 
 
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
@@ -214,6 +239,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   note says so). Next: weigh it against the other tasks before building
 
 ## Next
+
+The following records the earlier plan, superseded for active competition work by the November 29 closeout above.
 
 The roadmap to day 59, eight spirals (most of about a week), each visiting all
 three tasks on both tracks (`docs/PLAN.md`, "The roadmap from day 2").
@@ -616,6 +643,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 ## Log
 
 - 2026-11-27: ChatGPT implemented the own-track selected-inverse cleanup, removing 840 emitted CSWAPs at unchanged 1,829-qubit width; exact local audit, full-generator counts and full local regression (264 tests plus 8 subtests) recorded. Official qualification pending (`docs/analysis/dqi-selected-inverse-cleanup.md`).
+- 2026-12-07 UTC. Jason appointed Codex acting technical lead for all project repositories. [Appointment record](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0011-acting-technical-lead.md)
 
 <!-- Newest first. One line per merged change. -->
 
@@ -625,7 +653,14 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 - 2026-11-29: round 4 submitted (entry 59127063): our 42-product GF(2¹²) product; gate 75 of 75 and 6 of 6, with one failed `dqi` shot under the empty salt, traced to the decoder's two-entry stack (a shot with three retain rounds; round 3's decoder fails it too; `evidence/runs/dqi-failure-1.json`); public score 3.78797, as predicted, none failed in the hidden draw.
 - 2026-11-29: rounds 2 and 3 submitted (entries 59125617 and 59125996, `docs/LEDGER.md`): each passed 75 of 75 checks and 6 of 6 verifier runs under two salts; round 2 (`invsqrt` #94, Gemini's three-product GF(8) inverse in the scan, the gauged chemistry table at λ_eff 48.0528) scored 3.61083 and round 3 (`invsqrt` #95 at 98 qubits, our fifteen-product GF(64) product) 3.75835, both as predicted.
 - 2026-11-29: round 1 submitted (entry 59123312, `docs/LEDGER.md`): our own track's first full solution, every circuit built by our code; gate 75 of 75 checks and 6 of 6 verifier runs under two salts; public score 3.47307, as predicted, so no `dqi` shot failed in the hidden draw.
+- 2026-11-30: daily watch (`docs/watch/2026-11-30.md`): a third-party snapshot lists 34.9573; current official standings, rule replies and notebook descriptions could not be verified.
+
+- 2026-11-29: daily watch (`docs/watch/2026-11-29.md`): top unchanged at 34.83858; best public notebooks about 33.314, with the 37-qubit inverse square root at 60,640 (half a Toffoli a shot less; embedded, no generator) and chemistry weight refits; a new forum question (topic 762844) asks whether the chemistry bounds must hold for the weights the 10-bit alias prepares, which bears on round 2's margin; the daily briefing explains the DQI draw (seeded by the file's SHA-256 and a hidden salt); no new ruling.
+- 2026-11-28: daily watch (`docs/watch/2026-11-28.md`): top 34.83858; best public notebook 33.31064, with a 37-qubit inverse square root at 60,658 (embedded, no generator; ours, the portfolio's, is 72,440); an exchange-rate notebook prices one DQI failure at about 1,450 Toffolis a shot; a public DQI design note (one shared 24-qubit denominator) to read against our decoder; no new ruling, and topics 761896, 762315 and 762400 are unanswered.
+- 2026-11-28: the dqi census, temporaries, versions 13 to 17 (Kaggle "Involute dqi census 2"; `evidence/runs/census2-v13.json` to `census2-v17.json`; `docs/analysis/dqi-census.md`, section 5). A read counts only where it sees the lifetime's own content, lanes come back with the content (version 16), and each run checks its totals. On 16,384 shots the figure is 4,385 Toffolis a shot, over the 2,000 bar; with that rule off it is 783, which is not a bound. Probe F1, found after version 17, shows that a Toffoli on content a swap moved in can drop out of the count (10 against a true 11), so no figure is a proven bound. The temporaries stay open. Parking them, or a version 18 that follows each value lane by lane, is the founder's choice.
 - 2026-11-27: daily watch (`docs/watch/2026-11-27.md`, covering 11-26 too, when the session was down): top 34.66186; best public notebook 33.28959, from chemistry loaders at 13,108 Toffolis a block and a new 37-qubit inverse square root at 60,774, said to be built from scratch (ours, the portfolio's, is 72,440); no new ruling; the loader-contract and prize-eligibility questions (topics 762315, 761896) are open.
+
+- 2026-11-26: engineering item 2, avenue 1, the dqi census (`docs/analysis/dqi-census.md`; Kaggle "Involute dqi census 2", versions 1 to 12): the founder's method recorded (indexing and divide-and-conquer, "combine-up and divide-down"); the key equation by piece and all 359,597 Toffolis in 106 classes; the converter's core divided into nine levels each way; three ideas closed with their reasons (the pair queries' order, by a proof; the scan's cell, at its floor for one CCZ; renaming, all 890 qubits nonzero at once), the temporaries a measurement could clear open (the tight figure, 1,742 Toffolis a shot, rests on two rules the fourth re-review broke; the figures without them, 5,104 and 5,447, are over the bar), and a fourth, idle qubits, closed by dividing the finish's undo down (`docs/analysis/dqi-finish.md`; Kaggle "Involute dqi finish read", versions 1 and 2): the one stretch with room holds no Toffolis and each of the 16 divisions runs at the peak; the undo costs 3,973 more than its forward because it divides in place, by values no inverse can serve together. Avenue 1 has no candidate yet. Five independent reviews found the temporaries bound unsound (17, then 1,689, then 1,692, then 1,742 as first argued, then the tight 1,742 of version 12); the tool now follows exact terms, drawn shots, undos whose terms do not cancel or whose value was never used, each CSWAP as one gate, and a swap as a read only where it moves its operand, and the earlier claims were withdrawn on meetings PR #7.
 
 - 2026-11-26: Codex added a [Google Quantum AI reading guide](docs/references/google-quantum-ai.md) for all three competition tasks, with links to the full papers and suggested circuit checks. Gemini’s follow-up expands it to 21 papers and identifies a smaller test of the P450 angle selector.
 

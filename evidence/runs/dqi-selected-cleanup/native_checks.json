@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "field_values": 4096,
+  "selector_values": 2,
+  "measurement_patterns_per_circuit": [
+    "zero",
+    "one",
+    "random-1",
+    "random-2"
+  ],
+  "complete_roundtrip_lane_checks": 65536,
+  "counts": {
+    "baseline": {
+      "num_qubits": 65,
+      "num_bits": 108,
+      "instructions": 2451,
+      "gates": {
+        "CX": 1070,
+        "CCX": 78,
+        "HMR": 108,
+        "PUSH_CONDITION": 108,
+        "CZ": 911,
+        "POP_CONDITION": 108,
+        "CSWAP": 24,
+        "Z": 44
+      }
+    },
+    "candidate": {
+      "num_qubits": 65,
+      "num_bits": 120,
+      "instructions": 2511,
+      "gates": {
+        "CX": 1106,
+        "CCX": 78,
+        "HMR": 120,
+        "PUSH_CONDITION": 108,
+        "CZ": 923,
+        "POP_CONDITION": 108,
+        "CSWAP": 12,
+        "Z": 56
+      }
+    }
+  },
+  "scope": "finite native-gate checks; universal measurement outcome identity is audited separately"
+}

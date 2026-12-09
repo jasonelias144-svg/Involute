@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-12-07 UTC by Codex
+**Updated:** 2026-12-09 UTC by Codex
 
 ## Live
 
@@ -26,10 +26,13 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   none under two salts. A1's implies no failure. The cause is not yet
   known
 - Version: none
-- Last check: 2026-11-23, CI's full test suite (`python -m pytest -q`) passed on `main` at dd90769
+- Last check: 2026-11-27, the full local repository suite passed for the selected-inverse cleanup candidate: 264 tests and 8 subtests, no failures or skips (Python 3.13.5). The initial GitHub Actions job failed before any steps ran; official multiple-salt qualification remains pending.
 
 ## Now
 
+- 2026-11-27, ChatGPT: implemented measurement-based inverse-selection cleanup in our own DQI A1.1 generator. Complete emitted count: 866,634 to 865,794 Toffoli-class gates (840 fewer), still 1,829 qubits. All 264 repository tests and 8 subtests pass, as does the independent exact phase/wire audit. The three existing locator-cost snapshots were updated by the same 840-gate saving. Official multiple-salt verification and technical review remain pending; no incumbent or submission changed. [Proof, evidence and reproduction](docs/analysis/dqi-selected-inverse-cleanup.md).
+
+- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 - Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census has
   no candidate yet, and one idea is open.** Four ideas are closed, each
   with its reason (`docs/analysis/dqi-census.md`,
@@ -556,6 +559,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-11-27: ChatGPT implemented the own-track selected-inverse cleanup, removing 840 emitted CSWAPs at unchanged 1,829-qubit width; exact local audit, full-generator counts and full local regression (264 tests plus 8 subtests) recorded. Official qualification pending (`docs/analysis/dqi-selected-inverse-cleanup.md`).
 - 2026-12-07 UTC. Jason appointed Codex acting technical lead for all project repositories. [Appointment record](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0011-acting-technical-lead.md)
 
 <!-- Newest first. One line per merged change. -->
@@ -857,3 +861,4 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 - 2026-11-23: the repository set up (#1): governance, the plan, the
   rules we keep, the ledger, the unit's design with its quantum form,
   the GF(2) delta rule and its tests.
+

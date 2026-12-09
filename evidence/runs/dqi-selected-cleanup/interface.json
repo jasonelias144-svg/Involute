@@ -1,0 +1,72 @@
+{
+  "backend": "tower",
+  "modulus": 4179,
+  "wires": {
+    "c": 18,
+    "A": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "B": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "Fcopy": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "W": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "precondition": "A=F+c(F+G), B=G+c(F+G), G=F^64*embed_K(W)",
+  "postcondition": "A=F, B=0, retained F,W,c unchanged, phase zero",
+  "gate_counts": {
+    "CX": 36,
+    "HMR": 24,
+    "Z": 12,
+    "CZ": 406,
+    "PUSH_CONDITION": 12,
+    "POP_CONDITION": 12
+  },
+  "num_qubits": 43,
+  "num_bits": 24,
+  "sha256": "5ec4173c9050351e56219615582c3af17f20d7f03dc2d18202b3fe8c5522bb0c",
+  "source": "worktree/vqcc/gf_tower.py::TowerInverse.close_selected",
+  "close_call": "close(keep_out=True)"
+}

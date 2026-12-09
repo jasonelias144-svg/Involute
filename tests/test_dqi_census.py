@@ -138,6 +138,65 @@ def test_the_profile_by_part_on_made_up_samples():
     ]
 
 
+def _children(rows, parent):
+    return [r for r in rows if r["p"] == parent["s"]]
+
+
+def test_the_finish_divides_down_as_docs_analysis_dqi_finish_says():
+    by_name = {r["n"].split(".")[-1]: r for r in ROWS if r["d"] == 1}
+    forward, undo = by_name["emit_finish_prefix_d61a"], by_name["emit_finish_closing_keep_inverse_d61a"]
+    assert (forward["toff"], undo["toff"], undo["toff"] - forward["toff"]) == (1752, 5725, 3973)
+    f = _children(ROWS, forward)
+    slots = [r for r in f if r["n"] == "emit_prefix"]
+    assert [r["toff"] for r in slots] == [99] * 16
+    assert sorted(r["toff"] for r in f if r not in slots) == [42, 126]
+    (inner,) = _children(ROWS, undo)
+    u = _children(ROWS, inner)
+    closings = [r for r in u if r["n"].endswith("make_coupled_closing.<locals>.closing")]
+    assert [r["toff"] for r in closings] == [338] * 16
+    assert sorted(r["toff"] for r in u if r not in closings) == [42] * 6 + [65]
+
+
+def test_the_in_place_division_runs_41_times():
+    by_s = {r["s"]: r for r in ROWS}
+    calls = [r for r in ROWS if r["n"].endswith("make_coupled_closing.<locals>.closing")]
+    assert {r["toff"] for r in calls} == {338} and len(calls) == 41
+    files = sorted(by_s[r["p"]]["f"] for r in calls)
+    assert files.count("fused_crt_synthesis.py") == 25 and files.count("design61_outer_finish_seam_upgrade.py") == 16
+
+
+def test_the_free_stretch_lies_mostly_in_the_scans_last_call():
+    import collections
+    import json
+    profile = json.loads((ROOT / "evidence" / "runs" / "census2-v5-profile.json").read_text())
+    inside = collections.Counter(tuple(s[3][1:3]) for s in profile["samples"] if 80_165_000 <= s[0] <= 82_210_000)
+    assert inside[(302266, 393181)] == 380 and inside[(407380, 407381)] == 14
+    undo = [s[0] for s in profile["samples"] if len(s[3]) > 1 and s[3][1] == 407380]
+    assert (min(undo), max(undo)) == (82_145_000, 82_810_000)
+
+
+def test_the_free_stretch_holds_no_toffolis_after_the_scans_main_call():
+    by_name = {r["n"].split(".")[-1]: r for r in ROWS if r["d"] == 1}
+    scan, undo = by_name["emit"], by_name["emit_finish_closing_keep_inverse_d61a"]
+    (main,) = [r for r in ROWS if r["p"] == scan["s"] and r["n"].endswith("emit_scan")]
+    assert main["tx"] == scan["tx"] and scan["instr"] - main["instr"] > 1_900_000   # the tail: no Toffolis
+    assert undo["te"] == scan["tx"]                                                  # nothing between
+    (inner,) = [r for r in ROWS if r["p"] == undo["s"]]
+    first = min((r for r in ROWS if r["p"] == inner["s"]), key=lambda r: r["at"])
+    assert first["te"] == undo["te"]                                                 # the opening map: none
+
+
+def test_the_25_other_divisions_sit_in_the_key_equations_undo():
+    by_s = {r["s"]: r for r in ROWS}
+
+    def top(r):
+        while r["d"] > 1:
+            r = by_s[r["p"]]
+        return r["n"].split(".")[-1]
+    calls = [r for r in ROWS if r["n"].endswith("make_coupled_closing.<locals>.closing")]
+    assert sorted(top(r) for r in calls) == ["emit_closing"] * 25 + ["emit_finish_closing_keep_inverse_d61a"] * 16
+
+
 def test_the_free_stretches_of_section_7a():
     import json
     samples = json.loads((ROOT / "evidence" / "runs" / "census2-v5-profile.json").read_text())["samples"]

@@ -894,14 +894,19 @@ inside a lowered CSWAP. Work qubits in use, by part
   against its forward's 1,752: 3,973 more (stage-4 trace). Its function
   is `emit_finish_closing_keep_inverse_d61a`, so some of that extra may
   be an inverse kept for later, not recomputation. Why it costs more,
-  and whether the room can help, is the census's one open lead.
+  and whether the room can help, was the census's last open lead.
+  `docs/analysis/dqi-finish.md` closes it. The room holds no Toffolis at
+  394 of its 410 samples (the scan's tail and the undo's opening map).
+  Each of the finish's 16 divisions runs at 49 or 50 work qubits. The undo
+  divides in place what the forward multiplied in place, by values no
+  inverse can serve together.
 
 ## The census's outcome
 
 Avenue 1 asked for a saving of 2,000 Toffolis a shot or more that needs
 no new construction: a reordering, a measurement in place of an undo, or
-qubits used better. Three ideas are closed, each with its reason, and two
-are open:
+qubits used better. Four ideas are closed, each with its reason, and one
+is open, so there is no candidate yet:
 
 | Chunk or idea | Outcome | Why |
 |---|---|---|
@@ -909,7 +914,7 @@ are open:
 | Temporaries a measurement could clear | open | no figure is a proven bound. The latest, 4,385 a shot on 16,384 shots (version 17), is over the bar, and probe F1 shows it can miss Toffolis; the 1,742 rests on two rules the fourth re-review broke (R4-1, R4-2) (section 5) |
 | The scan's cell | closed for cells with one CCZ | at that floor, and already cached across points (section 6; an argument, not a proof) |
 | Fewer qubits by renaming | closed | on the verifier's inputs all 50 work qubits, and all 890, are nonzero at once (section 7) |
-| Idle qubits holding values | open, one lead | at least 17 work qubits free at every sample for about 2 million instructions, mostly in the scan's tail; the finish's undo just after costs 3,973 more than its forward (section 7a) |
+| Idle qubits holding values | closed | the one stretch with at least 17 free holds no Toffolis at 394 of its 410 samples (the scan's tail and the undo's opening map), and each of the finish's 16 divisions runs at 49 or 50 work qubits; the undo costs 3,973 more than its forward because it divides in place what the forward multiplied in place (section 7a; `docs/analysis/dqi-finish.md`) |
 
 What remains beyond these needs a new construction, each a design
 question:
@@ -918,6 +923,13 @@ question:
 - **fewer products a converter level**, or a converter with fewer levels;
 - **the 24-qubit value held through the middle,** recomputed instead of
   held, which pays only if the key equation's own peaks come down too.
+
+A cheaper exact GF(2²⁴) division is not on this list. It was asked on
+2026-11-25 (our brief, avenue B) and closed by packet 045 with no saving
+(`docs/LEDGER.md`). The finish adds only how often it runs: 41 times a
+shot (measured), perhaps 49, at 338 against 99 for the in-place product.
+That is 13,858 Toffolis, so 49 off each would pass the bar
+(`docs/analysis/dqi-finish.md`).
 
 ## Next
 
@@ -930,10 +942,9 @@ question:
     as reads, then a fifth review. It is a rewrite of the tool's core, and
     every version so far has had a gap that a review or a new probe found.
     So it is likely to take several rounds.
-- **The finish's undo, divided down** (by 2026-11-29): where its 3,973
-  extra Toffolis go, and whether the free stretch beside it can hold what
-  it computes again. If a saving of 2,000 or more is there, it becomes the
-  candidate for Codex's check, with its register map and criteria.
+- **Done: the finish's undo, divided down** (`docs/analysis/dqi-finish.md`).
+  The lead is closed. With the temporaries open, avenue 1 has no
+  candidate yet, but is not closed either.
 - **The check of the closures** (meeting 4): sections 5 and 7 rest on our
   simulator, so an independent implementation is still the strongest test
   of them. Proposed to Codex on meetings PR #7, with the corrected claims;

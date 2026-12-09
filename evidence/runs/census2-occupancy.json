@@ -1,0 +1,90 @@
+{
+ "run": "Involute dqi census 2, version 3 (Kaggle)",
+ "started": "2026-11-26T11:34:41Z",
+ "finished": "2026-11-26T12:17:21Z",
+ "tool": "tools/dqi_temporaries.py as embedded in tools/kaggle/dqi_census_run.py at d8e9a0c",
+ "published_sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+ "configuration": "whole emit",
+ "slices": [
+  0
+ ],
+ "seconds": 687.7,
+ "result": {
+  "lanes": 256,
+  "good_lanes": 256,
+  "second_pass_good_lanes": 256,
+  "instructions": 105681907,
+  "open_at_end": 840,
+  "open_toffoli": 4978,
+  "work_qubits_touched": 50,
+  "highest_qubit": 889,
+  "peak": {
+   "value": {
+    "qubits": 49,
+    "at": 60189926,
+    "stack": [
+     0,
+     250062,
+     250068,
+     250073,
+     250075,
+     250115,
+     250162
+    ]
+   },
+   "touched": {
+    "qubits": 50,
+    "at": 64175332,
+    "stack": [
+     0,
+     250062,
+     250068,
+     250073,
+     250075,
+     252324,
+     252325,
+     252326,
+     252327
+    ]
+   },
+   "reset_only": {
+    "qubits": 50,
+    "at": 64175332,
+    "stack": [
+     0,
+     250062,
+     250068,
+     250073,
+     250075,
+     252324,
+     252325,
+     252326,
+     252327
+    ]
+   }
+  },
+  "by_kind": {
+   "savable": {
+    "lifetimes": 18097,
+    "toffoli": 24,
+    "toffoli_after_last_use": 16
+   },
+   "measured": {
+    "lifetimes": 44277,
+    "toffoli": 303821,
+    "toffoli_after_last_use": 0
+   },
+   "control changed": {
+    "lifetimes": 540,
+    "toffoli": 312,
+    "toffoli_after_last_use": 1
+   },
+   "imported": {
+    "lifetimes": 1344,
+    "toffoli": 6240,
+    "toffoli_after_last_use": 0
+   }
+  },
+  "savable": 16
+ }
+}

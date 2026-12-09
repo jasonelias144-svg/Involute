@@ -1,0 +1,56 @@
+{
+  "claim_id": "DQI_RETAIN_LIFETIME_COMBINED",
+  "mathematics": {
+    "assertion_tested": "Count every emitted instruction and allocation of the actual complete tower generator at pinned source; every70forward/70reverse round and4095scan position must execute.",
+    "coefficient_domain": "Exact integer counts and SHA256 UTF-8 streams; unchanged source GF(4096) arithmetic",
+    "conventions": "CCX,CCZ,CSWAP each count as one static Toffoli-like instruction. Width is allocated/referenced/peak-live quantum count. No state simulation.",
+    "inputs": [
+      "combined_candidate",
+      "tower",
+      "all70rounds in both directions; all4095positions"
+    ],
+    "bounds": {
+      "rounds_each_direction": 70,
+      "scan_positions": 4095,
+      "wall_seconds": 180,
+      "cpu_seconds": 150,
+      "memory_bytes": 2147483648,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No quantum state-equivalence assertion from counting",
+      "No official verifier result or observed repetition factor",
+      "No portfolio improvement"
+    ]
+  },
+  "execution_artifacts": [
+    "own_width_audit/count_full_backends.py",
+    "combined_candidate/vqcc/__init__.py",
+    "combined_candidate/vqcc/build.py",
+    "combined_candidate/vqcc/dqi_a0.py",
+    "combined_candidate/vqcc/dqi_a1.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/dqi_model.py",
+    "combined_candidate/vqcc/dqi_scan.py",
+    "combined_candidate/vqcc/dqi_stages.py",
+    "combined_candidate/vqcc/gf_bilinear.py",
+    "combined_candidate/vqcc/gf_circuits.py",
+    "combined_candidate/vqcc/gf_tower.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random in unchanged product_formula pruning",
+    "seed": "all300deterministic seeds0..299"
+  }
+}

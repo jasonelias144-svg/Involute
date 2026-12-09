@@ -1,0 +1,14 @@
+{
+  "claim_id": "OWN_14_34_FIXED_CONTROLS",
+  "mathematics": {
+    "assertion_tested": "An XOR expression for each basis wire, with a fresh uninterpreted symbol for each unresolved product, certifies at least 118 CCX rewrites on the pinned own-track divider. Compare the emitted parent and candidate phases exactly on every valid input with identical measurement streams.",
+    "coefficient_domain": "Boolean wires over GF(2); integer phase modulo 2^64",
+    "conventions": "Only CCX gates can be removed or replaced by X or CX. Input x occupies wires 0..21. Other wires start at zero. Every measurement, condition, non-CCX nonlinear gate, and phase instruction must be retained in order.",
+    "inputs": ["Parent generator from PR 93, hash bb8b88af79b64de4dce5f4b48aa6752969881f2077c876ecc568c7dc0b0e2922", "All valid inputs; zero, one and seeded random measurements for both circuits"],
+    "bounds": {"x":[1,3133452],"input_bits":22,"minimum_ccx_savings":118,"qubits":115},
+    "non_claims": ["Official two-salt gate or submission for the new bytes", "All joint measurement histories empirically exhausted", "Optimal arithmetic or improved portfolio result"]
+  },
+  "execution_artifacts": ["vqcc/__init__.py","vqcc/invsqrt_v1.py","vqcc/invsqrt_comparator.py","vqcc/invsqrt_carry.py","vqcc/invsqrt_fixed_controls.py","vqcc/build.py","vqcc/bitsim.py","vqcc/kmx.py","tools/check_terminal_borrow.py","tools/check_invsqrt_fixed_controls.py"],
+  "software": [{"name":"CPython","version":"3.12.14"},{"name":"NumPy","version":"2.3.5"}],
+  "randomness": {"used":true,"generator":"NumPy default_rng PCG64; chunk seed is seed plus first x","seed":20261129}
+}

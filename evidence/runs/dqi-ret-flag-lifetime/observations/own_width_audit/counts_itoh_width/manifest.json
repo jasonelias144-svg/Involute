@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "claim_id": "DQI_RETAIN_LIFETIME_ITOH_WIDTH",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "own_width_audit/count_full_backends.py",
+    "--source-root",
+    "worktree",
+    "--method",
+    "itoh-tsujii",
+    "--mode",
+    "full",
+    "--output",
+    "own_width_audit/counts_itoh_width/counts.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "computation Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Count every emitted instruction and allocation of the actual complete itoh-tsujii generator at pinned source; every70forward/70reverse round and4095scan position must execute.",
+    "coefficient_domain": "Exact integer counts and SHA256 UTF-8 streams; unchanged source GF(4096) arithmetic",
+    "conventions": "CCX,CCZ,CSWAP each count as one static Toffoli-like instruction. Width is allocated/referenced/peak-live quantum count. No state simulation.",
+    "inputs": [
+      "worktree",
+      "itoh-tsujii",
+      "all70rounds in both directions; all4095positions"
+    ],
+    "bounds": {
+      "rounds_each_direction": 70,
+      "scan_positions": 4095,
+      "wall_seconds": 180,
+      "cpu_seconds": 150,
+      "memory_bytes": 2147483648,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No quantum state-equivalence assertion from counting",
+      "No official verifier result or observed repetition factor",
+      "No portfolio improvement"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random in unchanged product_formula pruning",
+    "seed": "all300deterministic seeds0..299"
+  },
+  "run": {
+    "started_at": "2026-11-28T09:48:38.805197+00:00",
+    "runtime_seconds": 151.941354,
+    "exit_status": -24,
+    "status": "resource-limit",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 150,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [
+      "own_width_audit/counts_itoh_width/counts.json"
+    ],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "own_width_audit/count_full_backends.py",
+    "worktree/vqcc/__init__.py",
+    "worktree/vqcc/build.py",
+    "worktree/vqcc/dqi_a0.py",
+    "worktree/vqcc/dqi_a1.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "worktree/vqcc/dqi_model.py",
+    "worktree/vqcc/dqi_scan.py",
+    "worktree/vqcc/dqi_stages.py",
+    "worktree/vqcc/gf_bilinear.py",
+    "worktree/vqcc/gf_circuits.py",
+    "worktree/vqcc/gf_tower.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "own_width_audit/count_full_backends.py",
+      "sha256": "bf2467ec73f0e813ff6293a9f7f8c1d23a1441f37f426255154c7bdf184e8b04",
+      "sha256_after": "bf2467ec73f0e813ff6293a9f7f8c1d23a1441f37f426255154c7bdf184e8b04"
+    },
+    {
+      "path": "worktree/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "worktree/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "worktree/vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "worktree/vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "worktree/vqcc/dqi_bm_circuit.py",
+      "sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+      "sha256_after": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214"
+    },
+    {
+      "path": "worktree/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "worktree/vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "worktree/vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "worktree/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "worktree/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "worktree/vqcc/gf_tower.py",
+      "sha256": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+      "sha256_after": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+    }
+  ],
+  "output_directory": "own_width_audit/counts_itoh_width",
+  "declared_results": [
+    "own_width_audit/counts_itoh_width/counts.json"
+  ],
+  "outputs": [
+    {
+      "path": "own_width_audit/counts_itoh_width/stdout.txt",
+      "sha256": "0f16b89ca3de9b4ac8912712b3ac03aae9435cb3f7dcad34e0312d638526c4fe",
+      "kind": "log"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_width/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": false
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": false
+    }
+  ],
+  "result": "Run resource-limit; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget.",
+    "The child reached its POSIX CPU-time limit.",
+    "Declared results were not produced: own_width_audit/counts_itoh_width/counts.json"
+  ]
+}

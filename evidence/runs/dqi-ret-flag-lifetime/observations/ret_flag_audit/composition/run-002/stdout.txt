@@ -1,0 +1,5 @@
+.                                                                        [100%]
+============================= slowest 1 durations ==============================
+50.16s call     tests/test_dqi_bm_circuit.py::test_forward_then_reverse_restores_everything[tower]
+1 passed in 50.23s
+{"status": "passed", "pytest_exit_code": 0, "coverage_complete": true, "elapsed_seconds": 50.28111169499971}

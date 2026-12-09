@@ -1,0 +1,14 @@
+{
+  "claim_id": "OWN_14_34_TERMINAL_BORROW",
+  "mathematics": {
+    "assertion_tested": "Four temporary products implement the signed inclusive-tie terminal phase exactly. The complete generated successor agrees bit for bit in output phase with the reviewed 14/34 circuit's zero-outcome trace, preserves x, clears scratch, and saves four Toffoli-equivalent gates.",
+    "coefficient_domain": "Boolean wires and integer phases modulo 2^64",
+    "conventions": "Little-endian wires. Phase when (magnitude > threshold) == sign. The register magnitude here is raw XOR (15 times sign). Angles in KMX are half turns. Resource cost is the existing local inverse-square-root estimate.",
+    "inputs": ["All terminal wire assignments crossed with all four measurement outcomes' bit patterns", "Every valid inverse-square-root input; reviewed circuit in zero mode, candidate in zero, one and seeded random modes"],
+    "bounds": {"raw": [0,15], "threshold": [0,7], "sign": [0,1], "measurement_patterns": 16, "x": [1,3133452]},
+    "non_claims": ["Official two-salt verification or submission", "Portfolio improvement", "An optimal comparator", "Exhaustive measurement histories for the surrounding divider"]
+  },
+  "execution_artifacts": ["vqcc/__init__.py", "vqcc/invsqrt_v1.py", "vqcc/invsqrt_comparator.py", "vqcc/invsqrt_carry.py", "vqcc/build.py", "vqcc/bitsim.py", "vqcc/kmx.py", "tools/check_terminal_borrow.py"],
+  "software": [{"name":"CPython","version":"3.12.14"},{"name":"NumPy","version":"2.3.5"}],
+  "randomness": {"used":true,"generator":"NumPy default_rng PCG64; full-circuit chunk seed is seed + first x","seed":1975}
+}

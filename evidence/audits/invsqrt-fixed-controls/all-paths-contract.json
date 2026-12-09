@@ -1,0 +1,44 @@
+{
+  "claim_id": "OWN_14_34_FIXED_CONTROLS_ALL_PATHS",
+  "mathematics": {
+    "assertion_tested": "Every HMR wire value, conditional CZ predicate and Z_POW predicate matches the emitted parent on all 22-bit basis inputs. Both programs finish with the same basis values on every wire. The same ordered condition stack makes corresponding phase corrections equal for every shared outcome history.",
+    "coefficient_domain": "Exact Boolean truth tables packed into arbitrary-precision integers",
+    "conventions": "Little-endian inputs tabulated in increasing x. No measurement-conditioned basis update is supported. The full encoded range is tested for equivalence only.",
+    "inputs": [
+      "Parent and candidate emitted KMX instructions. All 22-bit inputs with initially zero scratch."
+    ],
+    "bounds": {
+      "x": [
+        0,
+        4194303
+      ],
+      "qubits": 115,
+      "chunk_inputs": 65536
+    },
+    "non_claims": [
+      "Phase accuracy outside the competition domain",
+      "Official verification, score, or submission for candidate"
+    ]
+  },
+  "execution_artifacts": [
+    "vqcc/__init__.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_comparator.py",
+    "vqcc/invsqrt_carry.py",
+    "vqcc/invsqrt_fixed_controls.py",
+    "vqcc/build.py",
+    "vqcc/kmx.py",
+    "tools/check_invsqrt_phase_paths.py"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.12.14"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

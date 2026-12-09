@@ -347,7 +347,7 @@ submission takes about 45 minutes; single tasks with fewer shots, minutes.
 
 - **The founder:** decisions, the relay to the other AIs, people (team
   invitations and mergers), and the choice of the two final submissions.
-- **Claude:** building, checking, integration, the plan, the records, and
+- **Acting technical lead (Codex):** building, checking, integration, the plan, the records, and
   the project's Kaggle account: notebooks, datasets and submissions,
   under the founder's standing go-ahead of 2026-11-23 and the gate in
   `docs/RULES.md` ("Our submissions").

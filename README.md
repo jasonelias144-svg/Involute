@@ -38,8 +38,8 @@ others publish is in `docs/watch/`.
 
 One person and a small team of AIs, on $150 a month in AI apps (about
 $335 from 2026-11-25, `docs/LEDGER.md`) and free compute: the founder
-decides what the project is for; Claude (technical lead) decides the code;
-ChatGPT, DeepSeek and Gemini contribute through the founder. Every
+decides what the project is for; Codex (acting technical lead) decides the code;
+ChatGPT, DeepSeek and Gemini contribute. The founder also relays material from their conversations. Every
 contribution is credited in `docs/LEDGER.md`.
 
 This repository follows the handbook at

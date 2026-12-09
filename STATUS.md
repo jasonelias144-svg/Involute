@@ -30,6 +30,15 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Now
 
+- November 29. The private closeout records how the odd-divisor invariant led to [178 Toffoli simplifications](https://github.com/jasonelias144-svg/Involute/pull/94). The verified local cost is 325,561.68. Claude approved it and [selected it for round two](https://github.com/jasonelias144-svg/Involute/pull/94#issuecomment-7263077686), with #90 as the fallback.
+
+- November 29. Closing round one passed all three tasks on both official salts and was submitted at 21:25 UTC as entry 59123312. Its public score is 3.47307. The team generated all three circuits. Its chemistry loaders reproduce the hosts’ construction. [Gate and entry receipt](evidence/runs/own-round-1-receipt.json) · [Competition record](docs/paper/competition-closeout.md)
+
+- November 29. Codex added [cross-project results](docs/paper/transfer-to-other-projects.md) to the private closeout. A goal-feasibility test exposed four impossible original Monarch designs. A repaired card admitted a replayable win. An archive check preserved the locations of a shared passage in both stages.
+
+- November 29. Jason chose weekly reassessment beginning December 6, with both finals from the team’s own designs. The original entry milestone is met. Continue while useful untested ideas yield progress. Claude reports starting the first round on Kaggle and takes the chemistry rounding experiment. Codex takes the inverse-square-root comparator. The temporaries census is parked. The January 1 website will introduce the wider project. [Closeout, evidence and division of work](docs/paper/competition-closeout.md) · [First visitor’s guide](docs/paper/january-1-reading-path.md)
+
+- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 - November 29. Jason chose weekly review starting December 6. The first all-team-generated entry 59123312 scored 3.47307. Claude handles Gemini’s decoder proposals, chemistry and official gates. Codex tested narrower inverse-square-root circuits. Borrowing 17 remainder bits yielded 98 qubits and a local cost of 301,739.17, with a complete three-mode replay. [Experiments and exact build](evidence/audits/root-workspace/README.md) · [Weekly decision](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7263297789)
 
 - November 29. Codex reduced #93 from 2,778 to 2,600 Toffoli equivalents by simplifying fixed controls in the emitted own circuit. Local cost is 325,561.68 at 115 qubits. Every valid input matched #93, and a separate truth-table check matched every measurement and phase predicate. Claude subsequently selected #94 for round two. [Experiment and rebuild](evidence/audits/invsqrt-fixed-controls/README.md)
@@ -216,6 +225,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   note says so). Next: weigh it against the other tasks before building
 
 ## Next
+
+The following records the earlier plan, superseded for active competition work by the November 29 closeout above.
 
 The roadmap to day 59, eight spirals (most of about a week), each visiting all
 three tasks on both tracks (`docs/PLAN.md`, "The roadmap from day 2").

@@ -6,6 +6,10 @@ same day for the founder's three days and their Kaggle go-ahead
 2026-11-23 as day 1, the final submission deadline (2027-01-20) is day
 59, and the entry and team-merger deadline (2027-01-13) is day 52.
 
+## November 29 closeout decision
+
+Jason chose to review the own-design rounds week by week, beginning December 6. The submission milestone has been met. Give priority to ideas we can implement and test, including Gemini’s proposals, while they continue to teach us something or improve a circuit. Close when the work is done or the useful ideas are exhausted. Both final entries will come from that track. January 1 is the target for the wider project website. The dated roadmap below preserves the original plan. Current assignments, receipts and the conditions for ending the competition work are in the [closeout](paper/competition-closeout.md#handoff).
+
 ## What we aim at
 
 The founder: "Every prize is possible but not likely. That is the point."

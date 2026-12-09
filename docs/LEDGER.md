@@ -259,3 +259,71 @@ dropped, or closed (with why).
 | 2026-11-29 | Compute only the terminal borrow in the own 14/34 inverse square root | Gemini highlighted cleanup on live controls. Codex applied it to the comparator in Claude’s divider using the project Builder. | `invsqrt` | All component inputs and measurement outcomes, then every divider input in three local outcome modes | Tested locally | [Local replay](../evidence/audits/terminal-borrow/README.md). At 115 qubits the change saves four Toffoli equivalents against #90 (346,031.68 versus 346,491.68). Submitted v1.1 cost 351,531.65. |
 | 2026-11-29 | Fold Toffoli controls whose values or relationships are fixed in our 14/34 inverse square root | Codex used the own #93 generator, Claude’s divider and the project simulator | `invsqrt` | Three all-valid-input replays and a separate exhaustive truth-table check on 22-bit inputs | Tested locally | 178 fewer Toffoli equivalents. Local task cost 325,561.68, against 346,031.68 for #93 and 351,531.65 for submitted v1.1. [Evidence and attribution](../evidence/audits/invsqrt-fixed-controls/README.md) |
 | 2026-11-29 | Clear the low signed square-root remainder during division and restore it from the root | Codex, on Claude’s divider; lookup adaptation of Gemini’s Möbius design and a modular-square alternative | `invsqrt` | Compiled 41 width/method configurations, both family winners checked on every valid input in three local outcome modes | Tested locally | Best tested: 98 qubits, 2,848 Toffoli equivalents, estimated cost 301,739.17 against 325,561.68 for #94. The 26-bit arithmetic loan exceeds the parent’s cost. [Circuits, receipts and tradeoff](../evidence/audits/root-workspace/README.md) |
+| 2026-11-26 | `dqi`: combining up and dividing down. The decoder's Toffolis in 106 classes (five carry 61%); the pair query's h = 0 queries already at the most any order allows, since two in a row can never both have h = 0 (`docs/analysis/dqi-census.md`) | The founder (the method: indexing and divide-and-conquer, 2026-11-26); Claude (the census and the bound) | `dqi` | `tools/dqi_census.py` on the stage-4 trace, checked by `tests/test_dqi_census.py`; the bound proved in the note | Tested | No saving from the order of the queries; the census ranks the scan's cell (3,769 × 11) and the converter's core (29%, one undivided call each way) next |
+| 2026-11-26 | `dqi`: temporaries cleared by Toffolis that a measurement could clear instead, at the gate level (`docs/analysis/dqi-census.md`, section 5) | Claude | `dqi` | Measured on samples: `tools/dqi_temporaries.py` on Kaggle ("Involute dqi census 2", versions 12 to 17, the whole emit; `evidence/runs/census2-v12.json` to `census2-v17.json`), exact terms per work qubit, each CSWAP one gate counted in both its qubits' lifetimes, a swap a read only where it moves its operand's content, 256 to 16,384 shots drawn by `vqcc/dqi_model.py`, every one kept, all 353,337 CCX of the published circuit accounted for, each run's own totals checked; probes with exact true counts in `tests/test_dqi_reads.py` | Open | Not shown, and no figure is a proven bound. Versions 13 to 17 count a read only where it sees the lifetime's own content, and from version 16 lanes come back with the content: on 16,384 shots the figure is 4,385 Toffolis a shot (version 17), over the bar, and 783 with that rule off, which is not a bound. Probe F1, found after version 17, shows that a Toffoli on content a swap moved in is charged to the qubit's home lifetime and can drop out (10 against a true 11), so versions 13 to 17 are not bounds either. Version 12: The tight figure, 1,742 Toffolis a shot (80 after a last use, 1,660 in no lifetime, 2 hidden), leaves out 3,362 kept at swaps that do not read their qubit and 343 at swaps that move a value, each because a later gate used the qubit. The fourth re-review (Involute #77) showed that such a use need not read the value (R4-1, R4-2), and that a qubit holding two values after a swap can hide Toffolis from every figure (R4-3). The figures that need neither rule, 5,104 and 5,447 with no swap a read, are over the bar. Withdraws version 7's 1,742 as first argued (a swap counted as a read of both operands; version 8 put the bound at 5,104), version 6's 1,692 (blind to undos of values never used, and dependent on how a CSWAP is lowered), version 5's 1,689 (blind to undos whose terms do not cancel, and to the CSWAPs) and versions 1 and 2's 17, each found unsound by independent review. Version 11 counted some kept Toffolis twice and is kept, marked |
+| 2026-11-26 | `dqi`: fewer qubits by renaming, the founder's indexing applied to qubits (`docs/analysis/dqi-census.md`, section 7) | The founder (the method); Claude | `dqi` | `tools/dqi_temporaries.py` on Kaggle ("Involute dqi census 2", versions 3 and 5; `evidence/runs/census2-occupancy.json`, `census2-v5.json`) | Tested | Closed: on drawn shots all 50 work qubits, and all 890 qubits, are nonzero at once, so renaming frees none. Version 3's "at most one" was on uniform inputs |
+| 2026-11-26 | `dqi`: idle work qubits that could hold a value instead of computing it again (`docs/analysis/dqi-census.md`, sections 7 and 7a; `docs/analysis/dqi-finish.md`) | Claude | `dqi` | Measured on samples: `tools/dqi_temporaries.py` on Kaggle ("Involute dqi census 2", versions 4 and 5; `evidence/runs/census2-occupancy-profile.json`, `census2-v5-profile.json`) and the stage-4 trace, with the generator's source read as text ("Involute dqi finish read", versions 1 and 2, `tools/kaggle/finish_read.py`). Why the divisions cannot be shared or avoided is argued in the note, not proved | Closed (with why) | The one stretch with at least 17 work qubits free lies where no Toffolis are counted (394 of its 410 samples: the scan's tail and the undo's opening map), and each of the finish's 16 divisions runs at 49 or 50 work qubits. The finish's undo costs 5,725 against 1,752 because it divides back in place, at 338 each, what the forward multiplied in place at 99; the 16 sources are one polynomial at points related only by a translation, so no inverse can be shared, and keeping the old values would take 384 qubits. The division itself was closed by packet 045. Version 4's first "closed" was withdrawn after the independent review; this closes it on new grounds |
+
+### DQI selected-inverse cleanup, 2026-11-27
+
+**Made by ChatGPT (AI), with separate ChatGPT audit and accounting agents; original generator by Claude.** Jason authorized moving the reviewed cleanup mathematics into a circuit implementation. In `reverse_round`, the open tower's retained input copy and inverse norm allow the final inverse-selection CSWAPs to be replaced by HMR and Clifford corrections. Complete own-track A1.1 generation reproduces the baseline 866,634 Toffoli-class gates and emits 865,794 for the candidate (840 fewer), both on 1,829 qubits. At fixed R this is 0.0969267% lower Q²T; the portfolio track is unaffected.
+
+Five new native-gate tests pass, with all 4,096 field values and both selectors in four outcome patterns per circuit (65,536 round-trip lane checks). A separate exact gate interpreter proves the local wire and phase identities in 19 retained variables and all 24 measurement variables, with 1,792 additional branch checks and three rejected semantic mutations. All 70 forward/reverse rounds and 4,095 scan positions were counted; every stage before reverse has an identical instruction hash. Added costs are 2,520 CX and 840 each of CZ, Z and HMR, plus 840 classical bits. No extra quantum allocation and no paid compute.
+
+The full repository regression passed locally: 264 tests and 8 subtests, zero failures/errors/skips, in 457.91 pytest seconds under Python 3.13.5. Three existing locator-cost expectations changed from 323,418 to 322,578; all state, phase, workspace and width assertions remain unchanged. The initial shorter run timed out after exposing the old A0 count, and a targeted trace confirmed that its state/phase assertions had passed and its count was exactly 840 lower. GitHub's initial test job failed before any steps ran, so this is a local full-suite result. The full regression receipt records versions, source hashes and that diagnostic history.
+
+**Stage:** implemented and locally verified candidate; official multiple-salt verification and technical-lead review pending. No score or submission claim. [Details, source provenance, counts and reproduction](analysis/dqi-selected-inverse-cleanup.md). The construction develops Gemini's sequential cleanup and ChatGPT's exact closure work. Related published method: Craig Gidney, *Halving the cost of quantum addition*, Quantum 2, 74 (2018), https://doi.org/10.22331/q-2018-06-18-74.
+
+
+## Own DQI: shorter retain-flag lifetime (2026-11-28)
+
+ChatGPT, with separately assigned resource and phase audits. Starting at
+main `003d8fd0d9460526079781dcb3f1a01d9fc15482`, move the forward retain-flag
+AND to its first use and move its reverse deferred-Z plus measurement
+erasure to immediately after its last algorithmic use. The complete own
+A1.1 tower generator drops from **1,829 to 1,828 qubits** while preserving
+every opcode total: **866,634 Toffolis**, 47,210,135 body instructions and
+503,022 classical bits. A separate composition with PR #87 at `e7216f7`
+uses **865,794 Toffolis and 1,828 qubits**. Both new complete counts cover
+all 70 rounds in each direction and all 4,095 scan positions. The modified
+Itoh locator separately drops from 1,850 to 1,849 qubits with 353,238
+Toffolis unchanged.
+
+The proof treats each measurement branch as a linear operator, including
+entangled inputs. It moves the stored phase correction together with flag
+erasure and crosses the replacement flag's complete sign-flip block.
+An independently authored exact check also passes its 512 reverse, 128
+valid-graph phase and 32 forward comparisons and detects two deliberately
+incorrect phase variants. The actual pinned source diffs were audited.
+
+The complete main-based suite passed **259 tests, with no skips**, in
+455.22 seconds on Python 3.13.5 (pytest 9.2.0, NumPy 2.5.5, SciPy 1.18.1,
+JAX 0.12.1 and Optax 0.2.9). The separately composed-source tower
+round-trip test also passed in 50.23 seconds: five syndromes times three
+measurement-outcome policies, including retain round 19. All 15 traces
+restore the syndromes, clear ancillas and leave zero residual phase.
+Complete receipts and failed attempts remain in the linked
+[evidence index](../evidence/runs/dqi-ret-flag-lifetime/README.md).
+The first concurrent full-regression/composition attempts were SIGKILLed
+and are preserved as incomplete. Two full Itoh count attempts also hit
+their declared CPU cap; the subsequent measured Itoh claim is locator-only.
+None of these incomplete attempts is counted as a pass.
+
+At fixed repetition factor, the width-only Q-squared cost reduction is
+0.109319478%; with PR #87, the combined Q-squared-times-Toffoli reduction
+against main is 0.206140249%. Neither figure is an observed official score.
+The new circuits still need exact-head technical-lead approval and official
+multiple-salt verification. No merge, paid run or competition submission
+was performed. [Implementation and proof](analysis/dqi-ret-flag-lifetime.md).
+
+The source-level follow-up of *VQCC Own-Circuit Portfolio*, version 17
+(Apache 2.0; public dataset cited in the portfolio rebuild entries), inspects
+`inverse_deferred_keep_nu0`, `scalar_seed.emit_closing` and `closing_d69h`.
+No direct instance of PR #87's selected-pair prerequisites is present at
+those boundaries. Their census figures attribute lifetimes to ending calls;
+they are not local removable gate counts. The current one-coordinate norm
+handoff maximizes omitted reconstruction terms for its fixed 42-term kernel.
+The next bounded portfolio
+probe is actual per-call resident width and lender availability before a
+two-coordinate handoff, with a separate phase proof and net cost comparison.
+[Source pins and scoped findings](analysis/dqi-portfolio-cleanup-boundaries.md).

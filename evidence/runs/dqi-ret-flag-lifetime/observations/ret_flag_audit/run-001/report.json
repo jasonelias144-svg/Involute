@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "arithmetic": "exact bits and phase signs; equal HMR normalization factors",
+  "reverse_branch_basis_comparisons": 512,
+  "valid_graph_phase_cancellation_checks": 128,
+  "forward_branch_basis_comparisons": 32,
+  "deliberate_mutation_mismatches": {
+    "omit_deferred_z": 128,
+    "wrong_sign_correction": 128
+  },
+  "first_mutation_witnesses": {
+    "omit_deferred_z": {
+      "registers_nsptx": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "m_h_k_v": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "wrong_sign_correction": {
+      "registers_nsptx": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "m_h_k_v": [
+        0,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "Five-register flag fragment and declared payload only; no decoder, emitted production tape, resource, or official verifier claim."
+}

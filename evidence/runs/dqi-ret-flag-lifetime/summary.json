@@ -1,0 +1,85 @@
+{
+  "status": "LOCAL_VALIDATION_COMPLETE_OFFICIAL_GATE_PENDING",
+  "base_commit": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+  "pr87_commit": "e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+  "candidate_source_sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+  "combined_source_sha256": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+  "complete_tower": [
+    {
+      "source": "main",
+      "qubits": 1829,
+      "toffoli": 866634,
+      "body_instructions": 47210135,
+      "classical_bits": 503022
+    },
+    {
+      "source": "main plus retain lifetime",
+      "qubits": 1828,
+      "toffoli": 866634,
+      "body_instructions": 47210135,
+      "classical_bits": 503022
+    },
+    {
+      "source": "PR87",
+      "qubits": 1829,
+      "toffoli": 865794,
+      "body_instructions": 47214335,
+      "classical_bits": 503862
+    },
+    {
+      "source": "PR87 plus retain lifetime",
+      "qubits": 1828,
+      "toffoli": 865794,
+      "body_instructions": 47214335,
+      "classical_bits": 503862
+    }
+  ],
+  "count_scope": "Complete tower emission, all 70 forward and 70 reverse rounds, and 4,095 scan positions. Per-opcode, conditioned/unconditioned totals, named interface and coverage unchanged for each lifetime comparison.",
+  "itoh_scope": {
+    "scope": "Complete locator, not complete scan",
+    "qubits_before": 1850,
+    "qubits_after": 1849,
+    "toffoli_unchanged": 353238
+  },
+  "full_regression": {
+    "passed": 259,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 455.22,
+    "python": "3.13.5"
+  },
+  "composed_integration": {
+    "existing_tests_passed": 1,
+    "completed_traces": 15,
+    "syndromes": 5,
+    "outcome_policies": [
+      "random",
+      "zero",
+      "one"
+    ],
+    "includes_retain_round": 19,
+    "locator_toffoli": 322578,
+    "qubits": 1828,
+    "all_ancillas_zero": true,
+    "all_phase_mod_2_zero": true,
+    "all_syndromes_restored": true,
+    "pytest_seconds": 50.23
+  },
+  "phase_review": "Separately assigned source audit and branchwise Kraus-operator proof; independent exact fragment check: 512 reverse, 128 graph-phase, 32 forward comparisons; both deliberate mutations detected.",
+  "cost_model": {
+    "fixed_repetition_factor": true,
+    "width_only_reduction_percent": 0.1093194780286383,
+    "combined_reduction_percent": 0.20614024854820703,
+    "observed_official_score_change": null
+  },
+  "incomplete_attempts_retained": [
+    "Two full Itoh counts reached their 150 CPU-second cap.",
+    "first concurrent full suite and composition tests were SIGKILLed; mechanism unconfirmed; serialized retries passed"
+  ],
+  "remaining": [
+    "technical-lead review at final branch head",
+    "official verifier under multiple salts with recorded cost"
+  ],
+  "no_merge_or_submission": true,
+  "portfolio_result": "No direct selected-pair transfer at the three inspected boundaries; next discriminator is per-call width/lender availability, then at most 861 support-vector pairs for a potential two-coordinate norm handoff. No new portfolio saving claimed."
+}

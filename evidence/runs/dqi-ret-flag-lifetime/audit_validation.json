@@ -1,0 +1,96 @@
+{
+  "scope": "All retained count, allocation, comparison, phase, full-suite and composition manifests, including failed attempts. Each uses its original root.",
+  "records": [
+    {
+      "path": "own_width_audit/counts_itoh_width/manifest.json",
+      "validation_root": ".",
+      "run_status": "resource-limit",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: resource-limit); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_baseline/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/counts_combined/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_width/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/comparison_run/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/run-001/manifest.json",
+      "validation_root": "own_width_audit",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_baseline/manifest.json",
+      "validation_root": ".",
+      "run_status": "resource-limit",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: resource-limit); mathematical interpretation requires review"
+    },
+    {
+      "path": "own_width_audit/counts_main_width/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "ret_flag_audit/run-001/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "ret_flag_audit/composition/run-001/manifest.json",
+      "validation_root": ".",
+      "run_status": "resource-limit",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: resource-limit); mathematical interpretation requires review"
+    },
+    {
+      "path": "ret_flag_audit/composition/run-002/manifest.json",
+      "validation_root": ".",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "worktree/evidence/runs/dqi-ret-flag-lifetime/full-tests-002/manifest.json",
+      "validation_root": "worktree",
+      "run_status": "completed",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "path": "worktree/evidence/runs/dqi-ret-flag-lifetime/full-tests/manifest.json",
+      "validation_root": "worktree",
+      "run_status": "resource-limit",
+      "validator_exit": 0,
+      "validator_message": "valid evidence record (run status: resource-limit); mathematical interpretation requires review"
+    }
+  ]
+}

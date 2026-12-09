@@ -1,0 +1,883 @@
+{
+  "schema_version": 2,
+  "claim_id": "DQI_RET_FLAG_FULL_REGRESSION",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/workspace/scratch/39d59d4c6bfd/next_circuit/test_environment/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-v",
+    "-x",
+    "--tb=short",
+    "--junitxml=evidence/runs/dqi-ret-flag-lifetime/full-tests-002/junit.xml"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "computation Python",
+        "version": "3.13.5"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "jax",
+        "version": "0.12.1"
+      },
+      {
+        "name": "optax",
+        "version": "0.2.9"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "All existing repository tests pass on the main-based retain-flag lifetime change with the two measured/expected one-qubit width snapshots; no test filtering and no changed semantic or Toffoli assertions.",
+    "coefficient_domain": "Exact integer/bit finite-field and phase tests; floating-point numeric tests as already specified by the unchanged repository suite.",
+    "conventions": "Complete pytest discovery under pytest.ini. Existing per-test seeds and tolerances preserved. Width snapshots expect tower 1828 and Itoh-Tsujii 1849. This is finite regression evidence, not an official circuit verifier.",
+    "inputs": [
+      "All repository tests at main 003d8fd0d9460526079781dcb3f1a01d9fc15482; one production source change and three width snapshot updates"
+    ],
+    "bounds": {
+      "wall_seconds": 600,
+      "cpu_seconds": 540,
+      "memory_bytes": 8589934592,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No official multi-salt verifier result",
+      "No competition score or repetition-factor observation",
+      "No universal proof from finite tests",
+      "Does not test PR87-composed source; that source has separate counts and local proof"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "Existing Python random.Random, NumPy default_rng and package test PRNGs, as pinned in the listed test/source files",
+    "seed": "Per-test fixed seeds are unchanged; no global seed is substituted."
+  },
+  "run": {
+    "started_at": "2026-11-28T09:56:06.015657+00:00",
+    "runtime_seconds": 456.22428,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 600.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 8589934592,
+      "cpu_seconds": 540,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "evidence/runs/f4-n5-11-terms.json",
+    "pytest.ini",
+    "tests/test_build.py",
+    "tests/test_check_f4_algorithm.py",
+    "tests/test_check_gemini_towers42.py",
+    "tests/test_check_packet050.py",
+    "tests/test_circuit_workshop.py",
+    "tests/test_confluent_knots.py",
+    "tests/test_dfthcsos_costs.py",
+    "tests/test_dfthcsos_qat.py",
+    "tests/test_dfthcsos_v1.py",
+    "tests/test_dfthcsos_words.py",
+    "tests/test_dqi_a0.py",
+    "tests/test_dqi_bm.py",
+    "tests/test_dqi_bm_circuit.py",
+    "tests/test_dqi_costs.py",
+    "tests/test_dqi_model.py",
+    "tests/test_dqi_profile.py",
+    "tests/test_dqi_scan.py",
+    "tests/test_dqi_stages.py",
+    "tests/test_flip_tensor_f4.py",
+    "tests/test_gf2_delta.py",
+    "tests/test_gf_circuits.py",
+    "tests/test_gf_tower.py",
+    "tests/test_invsqrt_v1.py",
+    "tests/test_invsqrt_v2_model.py",
+    "tests/test_kaggle_embed.py",
+    "tests/test_loader_anf.py",
+    "tests/test_loader_selector.py",
+    "tests/test_loader_transition.py",
+    "tests/test_pairq_tools.py",
+    "tests/test_stage4_parts.py",
+    "tests/test_stage4_wrapper.py",
+    "tests/test_stage6_bits.py",
+    "tests/test_thiele_knots.py",
+    "tests/test_vqcc.py",
+    "tools/check_f4_algorithm.py",
+    "tools/check_gemini_gf16.py",
+    "tools/check_gemini_mu12.py",
+    "tools/check_gemini_q1.py",
+    "tools/check_gemini_r62.py",
+    "tools/check_gemini_shared.py",
+    "tools/check_gemini_towers.py",
+    "tools/check_gemini_towers42.py",
+    "tools/check_gemini_trace.py",
+    "tools/check_packet040.py",
+    "tools/check_packet041.py",
+    "tools/check_packet041_product.py",
+    "tools/check_packet042.py",
+    "tools/check_packet043.py",
+    "tools/check_packet044.py",
+    "tools/check_packet045.py",
+    "tools/check_packet048.py",
+    "tools/check_packet049.py",
+    "tools/check_packet050.py",
+    "tools/check_packets046_047.py",
+    "tools/confluent_knots.py",
+    "tools/dqi_bm_stats.py",
+    "tools/dqi_profile.py",
+    "tools/flip_shared_factor.py",
+    "tools/flip_tensor.py",
+    "tools/flip_tensor_f4.py",
+    "tools/gfield.py",
+    "tools/inverse_trace_derivatives.py",
+    "tools/kaggle/dfthcsos_fit.py",
+    "tools/kaggle/dfthcsos_fit1b.py",
+    "tools/kaggle/dfthcsos_fit1b_worker.py",
+    "tools/kaggle/dfthcsos_fit1c.py",
+    "tools/kaggle/dfthcsos_fit2.py",
+    "tools/kaggle/dfthcsos_fit3a.py",
+    "tools/kaggle/dfthcsos_fit3a_worker.py",
+    "tools/kaggle/dfthcsos_onebody.py",
+    "tools/kaggle/dfthcsos_scan.py",
+    "tools/kaggle/dqi_compare.py",
+    "tools/kaggle/dqi_gadget_check.py",
+    "tools/kaggle/dqi_probe.py",
+    "tools/kaggle/embed.py",
+    "tools/kaggle/gate.py",
+    "tools/kaggle/loader4.py",
+    "tools/kaggle/loader4_selector.py",
+    "tools/kaggle/pairq_read.py",
+    "tools/kaggle/portfolio_rebuild.py",
+    "tools/kaggle/qwen_probe.py",
+    "tools/kaggle/qwen_search.py",
+    "tools/kaggle/stage3_trace.py",
+    "tools/kaggle/stage4_trace.py",
+    "tools/kaggle/stage5_read.py",
+    "tools/kaggle/stage6_price.py",
+    "tools/kaggle/stage6_table.py",
+    "tools/pairq_tensor.py",
+    "tools/stage4_parts.py",
+    "tools/stage6_bits.py",
+    "tools/thiele_knots.py",
+    "tools/workshop/circuits.py",
+    "tools/workshop/collect.py",
+    "tools/workshop/field.py",
+    "tools/workshop/package.py",
+    "tools/workshop/search.py",
+    "unit/__init__.py",
+    "unit/gf2_delta.py",
+    "vqcc/__init__.py",
+    "vqcc/bitsim.py",
+    "vqcc/build.py",
+    "vqcc/dfthcsos_costs.py",
+    "vqcc/dfthcsos_qat.py",
+    "vqcc/dfthcsos_v1.py",
+    "vqcc/dfthcsos_words.py",
+    "vqcc/dqi_a0.py",
+    "vqcc/dqi_a1.py",
+    "vqcc/dqi_bm.py",
+    "vqcc/dqi_bm_circuit.py",
+    "vqcc/dqi_costs.py",
+    "vqcc/dqi_model.py",
+    "vqcc/dqi_scan.py",
+    "vqcc/dqi_stages.py",
+    "vqcc/gf_bilinear.py",
+    "vqcc/gf_circuits.py",
+    "vqcc/gf_tower.py",
+    "vqcc/invsqrt_v1.py",
+    "vqcc/invsqrt_v2_model.py",
+    "vqcc/kmx.py",
+    "vqcc/loader_anf.py",
+    "vqcc/loader_selector.py",
+    "vqcc/loader_transition.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "evidence/runs/f4-n5-11-terms.json",
+      "sha256": "4bc2fcce36f7408e793603b8df096a610e8b6dd1b6bb232d2405a7a161d047a8",
+      "sha256_after": "4bc2fcce36f7408e793603b8df096a610e8b6dd1b6bb232d2405a7a161d047a8"
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+      "sha256_after": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003"
+    },
+    {
+      "path": "tests/test_build.py",
+      "sha256": "813d34586a7787d617eba5a9219e1ecca7b93f99a9a104d12311c36114e340b9",
+      "sha256_after": "813d34586a7787d617eba5a9219e1ecca7b93f99a9a104d12311c36114e340b9"
+    },
+    {
+      "path": "tests/test_check_f4_algorithm.py",
+      "sha256": "1313011463848c616a4507fb28466573e78d97381f27fcb8d99f19ee40db0805",
+      "sha256_after": "1313011463848c616a4507fb28466573e78d97381f27fcb8d99f19ee40db0805"
+    },
+    {
+      "path": "tests/test_check_gemini_towers42.py",
+      "sha256": "73b74ebec74459c5b80f82a4063f4650d43c014c0603d3c8db1f156d9c85c938",
+      "sha256_after": "73b74ebec74459c5b80f82a4063f4650d43c014c0603d3c8db1f156d9c85c938"
+    },
+    {
+      "path": "tests/test_check_packet050.py",
+      "sha256": "74c4f7bdcb8b7f6fcb44b784db2957d4f57c06a6c25d01457fb46b007f60f596",
+      "sha256_after": "74c4f7bdcb8b7f6fcb44b784db2957d4f57c06a6c25d01457fb46b007f60f596"
+    },
+    {
+      "path": "tests/test_circuit_workshop.py",
+      "sha256": "cbca54f525fe985c2948c51b39a540ce003b514fa5df463c135d0ab5c3c19938",
+      "sha256_after": "cbca54f525fe985c2948c51b39a540ce003b514fa5df463c135d0ab5c3c19938"
+    },
+    {
+      "path": "tests/test_confluent_knots.py",
+      "sha256": "36bf4b46a9a5ddc2231917056ea08e14293c62e6e529b50e19a30c3ce938fe9f",
+      "sha256_after": "36bf4b46a9a5ddc2231917056ea08e14293c62e6e529b50e19a30c3ce938fe9f"
+    },
+    {
+      "path": "tests/test_dfthcsos_costs.py",
+      "sha256": "e6126e705054ca6ae3d61f7d9e5a08726588efdae4871cb953d2fbdcb60dc9ae",
+      "sha256_after": "e6126e705054ca6ae3d61f7d9e5a08726588efdae4871cb953d2fbdcb60dc9ae"
+    },
+    {
+      "path": "tests/test_dfthcsos_qat.py",
+      "sha256": "919e8c4ecd91a65e2baabe2f804e7cbe0dc93a7d10aed54e18fa0b4660b75943",
+      "sha256_after": "919e8c4ecd91a65e2baabe2f804e7cbe0dc93a7d10aed54e18fa0b4660b75943"
+    },
+    {
+      "path": "tests/test_dfthcsos_v1.py",
+      "sha256": "09b6eb1b64f8ef9c2f21ac9c86996d1a8cc13ceea21c59a6398115fde6ace102",
+      "sha256_after": "09b6eb1b64f8ef9c2f21ac9c86996d1a8cc13ceea21c59a6398115fde6ace102"
+    },
+    {
+      "path": "tests/test_dfthcsos_words.py",
+      "sha256": "9d9a6fc03cb5dc98f2f575dc2acc60f712aa2471adc80ba1e6dd63d773f51679",
+      "sha256_after": "9d9a6fc03cb5dc98f2f575dc2acc60f712aa2471adc80ba1e6dd63d773f51679"
+    },
+    {
+      "path": "tests/test_dqi_a0.py",
+      "sha256": "cf63216345ca02682e3714ad647905246dfb1faaf0f12ada8e58d2a29b4b7c12",
+      "sha256_after": "cf63216345ca02682e3714ad647905246dfb1faaf0f12ada8e58d2a29b4b7c12"
+    },
+    {
+      "path": "tests/test_dqi_bm.py",
+      "sha256": "2403f769a28d04856d08939b47a4d5cc3f8f425bcd91445ea44eeef276afb319",
+      "sha256_after": "2403f769a28d04856d08939b47a4d5cc3f8f425bcd91445ea44eeef276afb319"
+    },
+    {
+      "path": "tests/test_dqi_bm_circuit.py",
+      "sha256": "310f148c9f483da70c51231094f3a06ec5b1ca64a994f7cabc046cda93292f04",
+      "sha256_after": "310f148c9f483da70c51231094f3a06ec5b1ca64a994f7cabc046cda93292f04"
+    },
+    {
+      "path": "tests/test_dqi_costs.py",
+      "sha256": "ebb899b696cca78f034d46ec325a4d0271eeea2f772e7f2491a467a97548d568",
+      "sha256_after": "ebb899b696cca78f034d46ec325a4d0271eeea2f772e7f2491a467a97548d568"
+    },
+    {
+      "path": "tests/test_dqi_model.py",
+      "sha256": "04bbbbbda74cad4a17f671213318206da106bf9689d05becae7a8fba8074df6a",
+      "sha256_after": "04bbbbbda74cad4a17f671213318206da106bf9689d05becae7a8fba8074df6a"
+    },
+    {
+      "path": "tests/test_dqi_profile.py",
+      "sha256": "7aebc17c96b2c6edf8ad4dd36c6313853f8365e0b29f3324d74f163d016b89bd",
+      "sha256_after": "7aebc17c96b2c6edf8ad4dd36c6313853f8365e0b29f3324d74f163d016b89bd"
+    },
+    {
+      "path": "tests/test_dqi_scan.py",
+      "sha256": "f68964140f14a1af57034c1c4c457a34bcea9dfd564267f92846a9f7bf130a92",
+      "sha256_after": "f68964140f14a1af57034c1c4c457a34bcea9dfd564267f92846a9f7bf130a92"
+    },
+    {
+      "path": "tests/test_dqi_stages.py",
+      "sha256": "01270b7dc22c7070ae656f02ea7fc2a18e0ddf92adf38889a673ec3ab317c6b6",
+      "sha256_after": "01270b7dc22c7070ae656f02ea7fc2a18e0ddf92adf38889a673ec3ab317c6b6"
+    },
+    {
+      "path": "tests/test_flip_tensor_f4.py",
+      "sha256": "ecdb9ce2098f0fe9acf55dc503e51ff210d478580eb0ef05f4ab1550113c718d",
+      "sha256_after": "ecdb9ce2098f0fe9acf55dc503e51ff210d478580eb0ef05f4ab1550113c718d"
+    },
+    {
+      "path": "tests/test_gf2_delta.py",
+      "sha256": "3670f9d1796afa7e9cdf52d57ba06fa187337399a4c4860771316a7214789c4a",
+      "sha256_after": "3670f9d1796afa7e9cdf52d57ba06fa187337399a4c4860771316a7214789c4a"
+    },
+    {
+      "path": "tests/test_gf_circuits.py",
+      "sha256": "e491bf0bc78cc6efcce23631accc205f5c7b6bb1c8ac43ffc3af5586f3d55388",
+      "sha256_after": "e491bf0bc78cc6efcce23631accc205f5c7b6bb1c8ac43ffc3af5586f3d55388"
+    },
+    {
+      "path": "tests/test_gf_tower.py",
+      "sha256": "fe7e8b49a7d24583d22978af45b8e3d256fc78cfb6ca1068710e02b78054b7a4",
+      "sha256_after": "fe7e8b49a7d24583d22978af45b8e3d256fc78cfb6ca1068710e02b78054b7a4"
+    },
+    {
+      "path": "tests/test_invsqrt_v1.py",
+      "sha256": "053b8b446810dd834b1696aa2ca05af1dc25081d1f134e6c6b374b854d5455f3",
+      "sha256_after": "053b8b446810dd834b1696aa2ca05af1dc25081d1f134e6c6b374b854d5455f3"
+    },
+    {
+      "path": "tests/test_invsqrt_v2_model.py",
+      "sha256": "b0dbd8e5d7336f40504bfa8843ba5a43fa82f88c60af32b33b73dfd5c34bf891",
+      "sha256_after": "b0dbd8e5d7336f40504bfa8843ba5a43fa82f88c60af32b33b73dfd5c34bf891"
+    },
+    {
+      "path": "tests/test_kaggle_embed.py",
+      "sha256": "c075871b48221a8822ffff50deb7f2b06c897ee22f6de0b57dfeccfd3cbebdb4",
+      "sha256_after": "c075871b48221a8822ffff50deb7f2b06c897ee22f6de0b57dfeccfd3cbebdb4"
+    },
+    {
+      "path": "tests/test_loader_anf.py",
+      "sha256": "5dcb0892acb6676ec0b5e24e8d2c19d9a9efef138c39625fc4e790a575cec9f6",
+      "sha256_after": "5dcb0892acb6676ec0b5e24e8d2c19d9a9efef138c39625fc4e790a575cec9f6"
+    },
+    {
+      "path": "tests/test_loader_selector.py",
+      "sha256": "88739257ea1e653ed92391b7381317382b1d48621069677bd10d992aa509229b",
+      "sha256_after": "88739257ea1e653ed92391b7381317382b1d48621069677bd10d992aa509229b"
+    },
+    {
+      "path": "tests/test_loader_transition.py",
+      "sha256": "58afdbe7b8ff076dd99270d3f97e05df8d272b33c456f0f5a83ca21b7e188b8c",
+      "sha256_after": "58afdbe7b8ff076dd99270d3f97e05df8d272b33c456f0f5a83ca21b7e188b8c"
+    },
+    {
+      "path": "tests/test_pairq_tools.py",
+      "sha256": "76a162bc94b023015a794b5eac792eb18128f18b161ffc1c174fa5a515b73447",
+      "sha256_after": "76a162bc94b023015a794b5eac792eb18128f18b161ffc1c174fa5a515b73447"
+    },
+    {
+      "path": "tests/test_stage4_parts.py",
+      "sha256": "1ae7c31f38d3f83fa3d17d531956842670711d3a150b385ecb38538c8c511cc7",
+      "sha256_after": "1ae7c31f38d3f83fa3d17d531956842670711d3a150b385ecb38538c8c511cc7"
+    },
+    {
+      "path": "tests/test_stage4_wrapper.py",
+      "sha256": "dd12699c79fc718c6ad84d2f40a0555dad4543549d331820e5ceceddb19d2aab",
+      "sha256_after": "dd12699c79fc718c6ad84d2f40a0555dad4543549d331820e5ceceddb19d2aab"
+    },
+    {
+      "path": "tests/test_stage6_bits.py",
+      "sha256": "6e920f82e0f6a68124bc3149f6e1a4f812929ceae0f7497d803309e9485fd7f9",
+      "sha256_after": "6e920f82e0f6a68124bc3149f6e1a4f812929ceae0f7497d803309e9485fd7f9"
+    },
+    {
+      "path": "tests/test_thiele_knots.py",
+      "sha256": "916377d6291817251f1b2a27e7f9b4184738af1775e9f90bfe83a724406fdf3a",
+      "sha256_after": "916377d6291817251f1b2a27e7f9b4184738af1775e9f90bfe83a724406fdf3a"
+    },
+    {
+      "path": "tests/test_vqcc.py",
+      "sha256": "9b9c55ab1bf7255e8a9c88cbde52674b86816fc774553e5db23163a837ddd83a",
+      "sha256_after": "9b9c55ab1bf7255e8a9c88cbde52674b86816fc774553e5db23163a837ddd83a"
+    },
+    {
+      "path": "tools/check_f4_algorithm.py",
+      "sha256": "450888c095e5e74994ff0d5150bd12c75eea47702541c83404d50f6fd7937db2",
+      "sha256_after": "450888c095e5e74994ff0d5150bd12c75eea47702541c83404d50f6fd7937db2"
+    },
+    {
+      "path": "tools/check_gemini_gf16.py",
+      "sha256": "d24cb2293173ba174f25ad923120c03cc0b1d57db6f444790f3f09a2f9538681",
+      "sha256_after": "d24cb2293173ba174f25ad923120c03cc0b1d57db6f444790f3f09a2f9538681"
+    },
+    {
+      "path": "tools/check_gemini_mu12.py",
+      "sha256": "1d75449606e5fc4cd55428778487b45e8bdb72a81759b5e5d885a3295f96e2b4",
+      "sha256_after": "1d75449606e5fc4cd55428778487b45e8bdb72a81759b5e5d885a3295f96e2b4"
+    },
+    {
+      "path": "tools/check_gemini_q1.py",
+      "sha256": "3498863e9472bb2eae32b328ea710b690771e96f8d26ec44224540060eda997a",
+      "sha256_after": "3498863e9472bb2eae32b328ea710b690771e96f8d26ec44224540060eda997a"
+    },
+    {
+      "path": "tools/check_gemini_r62.py",
+      "sha256": "77b47c2578da95149d7f625ae0e8ab05d90ee393c2e90ce368f568a44e6a4489",
+      "sha256_after": "77b47c2578da95149d7f625ae0e8ab05d90ee393c2e90ce368f568a44e6a4489"
+    },
+    {
+      "path": "tools/check_gemini_shared.py",
+      "sha256": "eca05d3efe3f3b92660c4cadebc0eae255c3177752dd800686086b0e032e23ee",
+      "sha256_after": "eca05d3efe3f3b92660c4cadebc0eae255c3177752dd800686086b0e032e23ee"
+    },
+    {
+      "path": "tools/check_gemini_towers.py",
+      "sha256": "2e6693baf2a7965682af3f7c49ab11d051f650607196c0d1558fad8116f80df6",
+      "sha256_after": "2e6693baf2a7965682af3f7c49ab11d051f650607196c0d1558fad8116f80df6"
+    },
+    {
+      "path": "tools/check_gemini_towers42.py",
+      "sha256": "bf2e4dc63a893024615ccfd18c8c0bc3b9a1c156db4bfce31f24d565c757e656",
+      "sha256_after": "bf2e4dc63a893024615ccfd18c8c0bc3b9a1c156db4bfce31f24d565c757e656"
+    },
+    {
+      "path": "tools/check_gemini_trace.py",
+      "sha256": "f45e8c24d2b1c9dc9d48bc6bbba72a722a9b34ff08e4de046721f435f4bf73a6",
+      "sha256_after": "f45e8c24d2b1c9dc9d48bc6bbba72a722a9b34ff08e4de046721f435f4bf73a6"
+    },
+    {
+      "path": "tools/check_packet040.py",
+      "sha256": "b0584491ce7764f3956308de84c826051ed65e9cd41ba0bc1db02651bb18eaca",
+      "sha256_after": "b0584491ce7764f3956308de84c826051ed65e9cd41ba0bc1db02651bb18eaca"
+    },
+    {
+      "path": "tools/check_packet041.py",
+      "sha256": "7821ba3d8ab25064442350448eb5ae104823ea18461e5594c2fc1c4b187f0b33",
+      "sha256_after": "7821ba3d8ab25064442350448eb5ae104823ea18461e5594c2fc1c4b187f0b33"
+    },
+    {
+      "path": "tools/check_packet041_product.py",
+      "sha256": "e463f0090056271923efbbd90dec5dec5773eedfd008489c7d4f73b285a21574",
+      "sha256_after": "e463f0090056271923efbbd90dec5dec5773eedfd008489c7d4f73b285a21574"
+    },
+    {
+      "path": "tools/check_packet042.py",
+      "sha256": "2d3eb7f2ad918c0574638c7d08f8dbb80f215e9a5f2a3d4af5761802122406c7",
+      "sha256_after": "2d3eb7f2ad918c0574638c7d08f8dbb80f215e9a5f2a3d4af5761802122406c7"
+    },
+    {
+      "path": "tools/check_packet043.py",
+      "sha256": "41f2ff7dfb80975c5d353d0cbb784d930bef0c0ceef3e836c3b84b0f1be885bc",
+      "sha256_after": "41f2ff7dfb80975c5d353d0cbb784d930bef0c0ceef3e836c3b84b0f1be885bc"
+    },
+    {
+      "path": "tools/check_packet044.py",
+      "sha256": "112398275f13dce31291bed492a7de300e2456f72d4aa334c8838171ae7fb5d6",
+      "sha256_after": "112398275f13dce31291bed492a7de300e2456f72d4aa334c8838171ae7fb5d6"
+    },
+    {
+      "path": "tools/check_packet045.py",
+      "sha256": "d8b4290dd747db786a74496746522f2098ebd42650737cfe58639bce859be37b",
+      "sha256_after": "d8b4290dd747db786a74496746522f2098ebd42650737cfe58639bce859be37b"
+    },
+    {
+      "path": "tools/check_packet048.py",
+      "sha256": "0eb056a5917c08088dea75b1346df144a776e940f41cedff5b9fa36b34efe8f1",
+      "sha256_after": "0eb056a5917c08088dea75b1346df144a776e940f41cedff5b9fa36b34efe8f1"
+    },
+    {
+      "path": "tools/check_packet049.py",
+      "sha256": "de587c1880018e20b1db00b90eb83ed9da9fb46d0f18cc21546103fa1d9cc004",
+      "sha256_after": "de587c1880018e20b1db00b90eb83ed9da9fb46d0f18cc21546103fa1d9cc004"
+    },
+    {
+      "path": "tools/check_packet050.py",
+      "sha256": "40ac3c48facb9c4459103f0b47bfa78f077fb4557d2195ea01bae1d83900a2c7",
+      "sha256_after": "40ac3c48facb9c4459103f0b47bfa78f077fb4557d2195ea01bae1d83900a2c7"
+    },
+    {
+      "path": "tools/check_packets046_047.py",
+      "sha256": "f77a4cc2942030336d6ce90a21250ed77adfc2d4a415ac9d8415aad340a5c6b8",
+      "sha256_after": "f77a4cc2942030336d6ce90a21250ed77adfc2d4a415ac9d8415aad340a5c6b8"
+    },
+    {
+      "path": "tools/confluent_knots.py",
+      "sha256": "9bac69216262ea84958af28946fbff5a453bd63131784396f3e29e3f4e93b0ae",
+      "sha256_after": "9bac69216262ea84958af28946fbff5a453bd63131784396f3e29e3f4e93b0ae"
+    },
+    {
+      "path": "tools/dqi_bm_stats.py",
+      "sha256": "9f70e19b718c5df68e9a43688fb676e975aaae6d5a2cccba18c225792c99e32f",
+      "sha256_after": "9f70e19b718c5df68e9a43688fb676e975aaae6d5a2cccba18c225792c99e32f"
+    },
+    {
+      "path": "tools/dqi_profile.py",
+      "sha256": "0f1db6ea2a00e37528c05a75efb90b52b77d5cd0f011c011b5885416e2fbd2ad",
+      "sha256_after": "0f1db6ea2a00e37528c05a75efb90b52b77d5cd0f011c011b5885416e2fbd2ad"
+    },
+    {
+      "path": "tools/flip_shared_factor.py",
+      "sha256": "dd8514513cc1240996fb35c3f952e76890801d0cc8953418acb2c271ef4c7710",
+      "sha256_after": "dd8514513cc1240996fb35c3f952e76890801d0cc8953418acb2c271ef4c7710"
+    },
+    {
+      "path": "tools/flip_tensor.py",
+      "sha256": "9e557cbdec198f58634f08de5e0aab847f9a6b290d9d43283f426881880f650c",
+      "sha256_after": "9e557cbdec198f58634f08de5e0aab847f9a6b290d9d43283f426881880f650c"
+    },
+    {
+      "path": "tools/flip_tensor_f4.py",
+      "sha256": "3659fb7c7d21be0209974a5a66f3dae300c7317ac94115a56f763c4738c2186e",
+      "sha256_after": "3659fb7c7d21be0209974a5a66f3dae300c7317ac94115a56f763c4738c2186e"
+    },
+    {
+      "path": "tools/gfield.py",
+      "sha256": "a2563e5472312a4a4d80e6d29768ee889a9f1d11dacf3261560a4ca25fa1fa4e",
+      "sha256_after": "a2563e5472312a4a4d80e6d29768ee889a9f1d11dacf3261560a4ca25fa1fa4e"
+    },
+    {
+      "path": "tools/inverse_trace_derivatives.py",
+      "sha256": "cd7f3e908b481ece01567a6000aead9d91f679ea5ef94b4343149ef456007adb",
+      "sha256_after": "cd7f3e908b481ece01567a6000aead9d91f679ea5ef94b4343149ef456007adb"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit.py",
+      "sha256": "7fb87bbbc6517fd7c810527557f389f0285338ee9fa41583830c591395898a59",
+      "sha256_after": "7fb87bbbc6517fd7c810527557f389f0285338ee9fa41583830c591395898a59"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit1b.py",
+      "sha256": "2298ebd01301cac532dc0c456086a1dac59a7d957d13a99b188853b78d371864",
+      "sha256_after": "2298ebd01301cac532dc0c456086a1dac59a7d957d13a99b188853b78d371864"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit1b_worker.py",
+      "sha256": "7d11b154c16555a83405fc0916164b18458d751f7c81859c2a491e7d79c6b546",
+      "sha256_after": "7d11b154c16555a83405fc0916164b18458d751f7c81859c2a491e7d79c6b546"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit1c.py",
+      "sha256": "388491ae17ad655756714fba52926183fc8e08d47adcce0c0498e52d872936fc",
+      "sha256_after": "388491ae17ad655756714fba52926183fc8e08d47adcce0c0498e52d872936fc"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit2.py",
+      "sha256": "5c6e83c47b78577d67dd85054cc846c6c42ffe1479a95f5686759eb108e329b9",
+      "sha256_after": "5c6e83c47b78577d67dd85054cc846c6c42ffe1479a95f5686759eb108e329b9"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit3a.py",
+      "sha256": "3d7dda9389bc9de14741af00fc2f0c3322e22462c431afda7eafeed01eac46ba",
+      "sha256_after": "3d7dda9389bc9de14741af00fc2f0c3322e22462c431afda7eafeed01eac46ba"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_fit3a_worker.py",
+      "sha256": "1b1e89ae16fd7eb1113e8807cc038409fe5b9f15ee09f287d3500d05ee60ca2b",
+      "sha256_after": "1b1e89ae16fd7eb1113e8807cc038409fe5b9f15ee09f287d3500d05ee60ca2b"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_onebody.py",
+      "sha256": "7a311ccd49e6c4a6a419d0d7861a57568faff2ac85fc79f59b3e88a0fe26e503",
+      "sha256_after": "7a311ccd49e6c4a6a419d0d7861a57568faff2ac85fc79f59b3e88a0fe26e503"
+    },
+    {
+      "path": "tools/kaggle/dfthcsos_scan.py",
+      "sha256": "7f2876909b43033a42999b7c0a002756a2d23bed72d52e797a4b3fadf81735f2",
+      "sha256_after": "7f2876909b43033a42999b7c0a002756a2d23bed72d52e797a4b3fadf81735f2"
+    },
+    {
+      "path": "tools/kaggle/dqi_compare.py",
+      "sha256": "18f4a5c9cd02621f640a5390e3daac402af74550a92636fb1b86d392f52dcd81",
+      "sha256_after": "18f4a5c9cd02621f640a5390e3daac402af74550a92636fb1b86d392f52dcd81"
+    },
+    {
+      "path": "tools/kaggle/dqi_gadget_check.py",
+      "sha256": "76b3f2af19dd3c3a3f87af5af9d5a34a4d6d873b50207ce08e4e502ff48b04a1",
+      "sha256_after": "76b3f2af19dd3c3a3f87af5af9d5a34a4d6d873b50207ce08e4e502ff48b04a1"
+    },
+    {
+      "path": "tools/kaggle/dqi_probe.py",
+      "sha256": "db25ba4c80ba8dd8b37498837ff5209794e9288b7ad3b81eee6e1fa15519a150",
+      "sha256_after": "db25ba4c80ba8dd8b37498837ff5209794e9288b7ad3b81eee6e1fa15519a150"
+    },
+    {
+      "path": "tools/kaggle/embed.py",
+      "sha256": "b8a63317545349ab7078dd6e5ca48fd80ec8273eaac958261f71440baf33b52e",
+      "sha256_after": "b8a63317545349ab7078dd6e5ca48fd80ec8273eaac958261f71440baf33b52e"
+    },
+    {
+      "path": "tools/kaggle/gate.py",
+      "sha256": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591",
+      "sha256_after": "bdf427a4227b5e9db35271e1c76b4d6918cbf6677204c62bf61f52fc2d711591"
+    },
+    {
+      "path": "tools/kaggle/loader4.py",
+      "sha256": "d79415ad0e683a29b850cf1b028de40544ee90193011d002e35dc9d88cc75f81",
+      "sha256_after": "d79415ad0e683a29b850cf1b028de40544ee90193011d002e35dc9d88cc75f81"
+    },
+    {
+      "path": "tools/kaggle/loader4_selector.py",
+      "sha256": "57c2c4d710d65d23419246a466ab26675a77d332c6b689552a99cf3b8b0a8c55",
+      "sha256_after": "57c2c4d710d65d23419246a466ab26675a77d332c6b689552a99cf3b8b0a8c55"
+    },
+    {
+      "path": "tools/kaggle/pairq_read.py",
+      "sha256": "3ff975a7625657da88a685e4a572194480b794a52a37010dd6c071b8c3c60d20",
+      "sha256_after": "3ff975a7625657da88a685e4a572194480b794a52a37010dd6c071b8c3c60d20"
+    },
+    {
+      "path": "tools/kaggle/portfolio_rebuild.py",
+      "sha256": "5b2df88addf306a40c716d60385a7133a1e377144e9d51666a951a649aac9864",
+      "sha256_after": "5b2df88addf306a40c716d60385a7133a1e377144e9d51666a951a649aac9864"
+    },
+    {
+      "path": "tools/kaggle/qwen_probe.py",
+      "sha256": "0f1cbbb34b9b57f1df12cb2f1b994eae95face6532fa2b24e8971a1758be8bca",
+      "sha256_after": "0f1cbbb34b9b57f1df12cb2f1b994eae95face6532fa2b24e8971a1758be8bca"
+    },
+    {
+      "path": "tools/kaggle/qwen_search.py",
+      "sha256": "4263d69a8d8d4be55817e80f9adb7f8c59653a693014bfc0461450504c185713",
+      "sha256_after": "4263d69a8d8d4be55817e80f9adb7f8c59653a693014bfc0461450504c185713"
+    },
+    {
+      "path": "tools/kaggle/stage3_trace.py",
+      "sha256": "e48b7fed887193a233a078bedd0916f2d98e5a8b2de64a1da777d9ebf287c8df",
+      "sha256_after": "e48b7fed887193a233a078bedd0916f2d98e5a8b2de64a1da777d9ebf287c8df"
+    },
+    {
+      "path": "tools/kaggle/stage4_trace.py",
+      "sha256": "f0e4590510a85946995075f45b3321efe0f585f7a8f86bddff91a3fe382483ca",
+      "sha256_after": "f0e4590510a85946995075f45b3321efe0f585f7a8f86bddff91a3fe382483ca"
+    },
+    {
+      "path": "tools/kaggle/stage5_read.py",
+      "sha256": "33d6457dfe7fd6cc82f0615ee385b5833f00cf43a74b7e13251cbcecc79053ee",
+      "sha256_after": "33d6457dfe7fd6cc82f0615ee385b5833f00cf43a74b7e13251cbcecc79053ee"
+    },
+    {
+      "path": "tools/kaggle/stage6_price.py",
+      "sha256": "ed272bf7e9d905f3b609e2df755620bdb9b42cc191e5080ac517dacd68e756f7",
+      "sha256_after": "ed272bf7e9d905f3b609e2df755620bdb9b42cc191e5080ac517dacd68e756f7"
+    },
+    {
+      "path": "tools/kaggle/stage6_table.py",
+      "sha256": "3a9a9c1d3f509bf80561f9ab9940f5d2402578c8e506dee145e272f0f10f3c36",
+      "sha256_after": "3a9a9c1d3f509bf80561f9ab9940f5d2402578c8e506dee145e272f0f10f3c36"
+    },
+    {
+      "path": "tools/pairq_tensor.py",
+      "sha256": "6098ca17cceb51967fdacd14b04d3fd9966efd4cc7a5efdc9785c48f51c66604",
+      "sha256_after": "6098ca17cceb51967fdacd14b04d3fd9966efd4cc7a5efdc9785c48f51c66604"
+    },
+    {
+      "path": "tools/stage4_parts.py",
+      "sha256": "e425da4d8f9571b2da53ea16922c5c878ef772a4b7d05168942bcf8df939ec9b",
+      "sha256_after": "e425da4d8f9571b2da53ea16922c5c878ef772a4b7d05168942bcf8df939ec9b"
+    },
+    {
+      "path": "tools/stage6_bits.py",
+      "sha256": "95129f73ea7c9dd2865e3bfc268274cda963e7d800cdc0ed011938aecd1bb5ce",
+      "sha256_after": "95129f73ea7c9dd2865e3bfc268274cda963e7d800cdc0ed011938aecd1bb5ce"
+    },
+    {
+      "path": "tools/thiele_knots.py",
+      "sha256": "f105032dc377e2a9fe0f914cb008459842ccf18c64f816a8d024fefbfc27ded3",
+      "sha256_after": "f105032dc377e2a9fe0f914cb008459842ccf18c64f816a8d024fefbfc27ded3"
+    },
+    {
+      "path": "tools/workshop/circuits.py",
+      "sha256": "3b0da86416df5bd29344e873863d906c261bbe79e61dd77cb88fd2465e2f619f",
+      "sha256_after": "3b0da86416df5bd29344e873863d906c261bbe79e61dd77cb88fd2465e2f619f"
+    },
+    {
+      "path": "tools/workshop/collect.py",
+      "sha256": "7c374ff11d08731c076de9eaa121504fe7da58675b2d14b1006fd3045b1e8d58",
+      "sha256_after": "7c374ff11d08731c076de9eaa121504fe7da58675b2d14b1006fd3045b1e8d58"
+    },
+    {
+      "path": "tools/workshop/field.py",
+      "sha256": "eb7ba571ab6433febb1047cf14447b30ec524562a65fa52079d430f9eaf598ec",
+      "sha256_after": "eb7ba571ab6433febb1047cf14447b30ec524562a65fa52079d430f9eaf598ec"
+    },
+    {
+      "path": "tools/workshop/package.py",
+      "sha256": "5a15daaebd7c3c555271e4edeb05c7b437393ed4cb32d71a91055edaa24b8ca6",
+      "sha256_after": "5a15daaebd7c3c555271e4edeb05c7b437393ed4cb32d71a91055edaa24b8ca6"
+    },
+    {
+      "path": "tools/workshop/search.py",
+      "sha256": "ac35688be4ab52ef37480eb96728fda67cf12aad7fe9f931315b36b93d966e63",
+      "sha256_after": "ac35688be4ab52ef37480eb96728fda67cf12aad7fe9f931315b36b93d966e63"
+    },
+    {
+      "path": "unit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "unit/gf2_delta.py",
+      "sha256": "da6f7cf73312d8df44a89a64715dc63309c5673dc4b95f7f4b66221cb3369f55",
+      "sha256_after": "da6f7cf73312d8df44a89a64715dc63309c5673dc4b95f7f4b66221cb3369f55"
+    },
+    {
+      "path": "vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "vqcc/bitsim.py",
+      "sha256": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a",
+      "sha256_after": "873f1f9412dd2fcb2bbe98cd89fce510dcf6c4f4e35ceebd08c56f8ca0897d9a"
+    },
+    {
+      "path": "vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "vqcc/dfthcsos_costs.py",
+      "sha256": "e0cad8f07f8cc7780613503abd4e1aa77074f9926f27978ca0743d0bbae2ef51",
+      "sha256_after": "e0cad8f07f8cc7780613503abd4e1aa77074f9926f27978ca0743d0bbae2ef51"
+    },
+    {
+      "path": "vqcc/dfthcsos_qat.py",
+      "sha256": "7c346d4595574fc8172cbacde05a1e964f7914bcb980e6c4091b055772a57800",
+      "sha256_after": "7c346d4595574fc8172cbacde05a1e964f7914bcb980e6c4091b055772a57800"
+    },
+    {
+      "path": "vqcc/dfthcsos_v1.py",
+      "sha256": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74",
+      "sha256_after": "30a959357bb19910d7b39ddeb8980b52d3c5327cf15c9f049d28388e96bc7d74"
+    },
+    {
+      "path": "vqcc/dfthcsos_words.py",
+      "sha256": "d79f7c7c87dcb68e37d46a107d33fa05e667cb34502f33df147ffd39e0408c8b",
+      "sha256_after": "d79f7c7c87dcb68e37d46a107d33fa05e667cb34502f33df147ffd39e0408c8b"
+    },
+    {
+      "path": "vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "vqcc/dqi_bm.py",
+      "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+      "sha256_after": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725"
+    },
+    {
+      "path": "vqcc/dqi_bm_circuit.py",
+      "sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+      "sha256_after": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214"
+    },
+    {
+      "path": "vqcc/dqi_costs.py",
+      "sha256": "07f2af76ed2f9660b8472cecc2de3ad2424ee5bc866572e91797ff75e2263e1b",
+      "sha256_after": "07f2af76ed2f9660b8472cecc2de3ad2424ee5bc866572e91797ff75e2263e1b"
+    },
+    {
+      "path": "vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "vqcc/gf_tower.py",
+      "sha256": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+      "sha256_after": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+    },
+    {
+      "path": "vqcc/invsqrt_v1.py",
+      "sha256": "d1eafac57bc2902e5e33885819ad802039346103d3b1f2f78db1a9a5449e9495",
+      "sha256_after": "d1eafac57bc2902e5e33885819ad802039346103d3b1f2f78db1a9a5449e9495"
+    },
+    {
+      "path": "vqcc/invsqrt_v2_model.py",
+      "sha256": "3ecc7c9752038ab8c66de2aff7b52781164050746b9a0df0bce9a6c17deb72f5",
+      "sha256_after": "3ecc7c9752038ab8c66de2aff7b52781164050746b9a0df0bce9a6c17deb72f5"
+    },
+    {
+      "path": "vqcc/kmx.py",
+      "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+      "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+    },
+    {
+      "path": "vqcc/loader_anf.py",
+      "sha256": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908",
+      "sha256_after": "fe25acb0f833b06f28019bbc3e6cd48ab439d6e4e30655226cfe156208d0a908"
+    },
+    {
+      "path": "vqcc/loader_selector.py",
+      "sha256": "10754ab3ac5ea68df9618a7c2247861298e65cc86550e50a89a09d3b950292ea",
+      "sha256_after": "10754ab3ac5ea68df9618a7c2247861298e65cc86550e50a89a09d3b950292ea"
+    },
+    {
+      "path": "vqcc/loader_transition.py",
+      "sha256": "1449f3471a2f8f06e3611298c4747ccc4e782da74cb9b009ac8a7b0421db6311",
+      "sha256_after": "1449f3471a2f8f06e3611298c4747ccc4e782da74cb9b009ac8a7b0421db6311"
+    }
+  ],
+  "output_directory": "evidence/runs/dqi-ret-flag-lifetime/full-tests-002",
+  "declared_results": [
+    "evidence/runs/dqi-ret-flag-lifetime/full-tests-002/junit.xml"
+  ],
+  "outputs": [
+    {
+      "path": "evidence/runs/dqi-ret-flag-lifetime/full-tests-002/stdout.txt",
+      "sha256": "28ef3a55977ba1c8c36603528f3d077b7d0e1fbef427ad54022e54c15ec78a37",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/runs/dqi-ret-flag-lifetime/full-tests-002/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/runs/dqi-ret-flag-lifetime/full-tests-002/junit.xml",
+      "sha256": "698b94b027347df0db9b19ff91aa3ebde1685b0eb63c2ab68b079d3b6f64b0a1",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

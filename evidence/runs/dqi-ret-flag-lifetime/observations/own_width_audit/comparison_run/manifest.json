@@ -1,0 +1,399 @@
+{
+  "schema_version": 2,
+  "claim_id": "DQI_RETAIN_RESOURCE_COMPARISON",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "own_width_audit/compare_counts.py",
+    "--output",
+    "own_width_audit/comparison_run/comparison.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "computation Python",
+        "version": "3.12.14"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Exact before/after opcode, width, interface and coverage comparison of two complete tower candidates and one locator-only Itoh pair, preserving failed full Itoh attempts.",
+    "coefficient_domain": "Exact JSON integer counts and rational Q-squared-T ratios",
+    "conventions": "Only completed counts establish comparisons. Failed full Itoh runs remain resource-inconclusive. Fixed repetition factor is an explicit cost-ratio assumption.",
+    "inputs": [
+      "Four completed candidate/baseline runs and two published complete tower baseline receipts",
+      "Two failed full Itoh manifests"
+    ],
+    "bounds": {
+      "comparisons": 3,
+      "wall_seconds": 30,
+      "cpu_seconds": 20,
+      "memory_bytes": 268435456,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No full Itoh candidate count",
+      "No official verifier/state-equivalence check",
+      "No observed score or portfolio improvement"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-11-28T09:54:00.701649+00:00",
+    "runtime_seconds": 0.070007,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 30.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 268435456,
+      "cpu_seconds": 20,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "combined_candidate/vqcc/__init__.py",
+    "combined_candidate/vqcc/build.py",
+    "combined_candidate/vqcc/dqi_a0.py",
+    "combined_candidate/vqcc/dqi_a1.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/dqi_model.py",
+    "combined_candidate/vqcc/dqi_scan.py",
+    "combined_candidate/vqcc/dqi_stages.py",
+    "combined_candidate/vqcc/gf_bilinear.py",
+    "combined_candidate/vqcc/gf_circuits.py",
+    "combined_candidate/vqcc/gf_tower.py",
+    "own_width_audit/baseline/evidence/runs/dqi-selected-cleanup/baseline_counts.json",
+    "own_width_audit/compare_counts.py",
+    "own_width_audit/count_full_backends.py",
+    "own_width_audit/counts_combined/counts.json",
+    "own_width_audit/counts_combined/manifest.json",
+    "own_width_audit/counts_itoh_baseline/manifest.json",
+    "own_width_audit/counts_itoh_locator_baseline/counts.json",
+    "own_width_audit/counts_itoh_locator_baseline/manifest.json",
+    "own_width_audit/counts_itoh_locator_width/counts.json",
+    "own_width_audit/counts_itoh_locator_width/manifest.json",
+    "own_width_audit/counts_itoh_width/manifest.json",
+    "own_width_audit/counts_main_width/counts.json",
+    "own_width_audit/counts_main_width/manifest.json",
+    "own_width_audit/main_source/vqcc/__init__.py",
+    "own_width_audit/main_source/vqcc/build.py",
+    "own_width_audit/main_source/vqcc/dqi_a0.py",
+    "own_width_audit/main_source/vqcc/dqi_a1.py",
+    "own_width_audit/main_source/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/main_source/vqcc/dqi_model.py",
+    "own_width_audit/main_source/vqcc/dqi_scan.py",
+    "own_width_audit/main_source/vqcc/dqi_stages.py",
+    "own_width_audit/main_source/vqcc/gf_bilinear.py",
+    "own_width_audit/main_source/vqcc/gf_circuits.py",
+    "own_width_audit/main_source/vqcc/gf_tower.py",
+    "own_width_audit/source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+    "worktree/vqcc/__init__.py",
+    "worktree/vqcc/build.py",
+    "worktree/vqcc/dqi_a0.py",
+    "worktree/vqcc/dqi_a1.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "worktree/vqcc/dqi_model.py",
+    "worktree/vqcc/dqi_scan.py",
+    "worktree/vqcc/dqi_stages.py",
+    "worktree/vqcc/gf_bilinear.py",
+    "worktree/vqcc/gf_circuits.py",
+    "worktree/vqcc/gf_tower.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "combined_candidate/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "combined_candidate/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_bm_circuit.py",
+      "sha256": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f",
+      "sha256_after": "bb2b305151347998c8b09e1345376817c4826465adaf2756a341283d1dbe153f"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "combined_candidate/vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "combined_candidate/vqcc/gf_tower.py",
+      "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+      "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+    },
+    {
+      "path": "own_width_audit/baseline/evidence/runs/dqi-selected-cleanup/baseline_counts.json",
+      "sha256": "bd54625f5845b17cc40ee59b164ea5f91b39d7d226dc2b66e51bc6d6d5e1daf2",
+      "sha256_after": "bd54625f5845b17cc40ee59b164ea5f91b39d7d226dc2b66e51bc6d6d5e1daf2"
+    },
+    {
+      "path": "own_width_audit/compare_counts.py",
+      "sha256": "b94857dc9e02b28330d82c9d33ad93630252011cceb19330b90c55d7350d9a9f",
+      "sha256_after": "b94857dc9e02b28330d82c9d33ad93630252011cceb19330b90c55d7350d9a9f"
+    },
+    {
+      "path": "own_width_audit/count_full_backends.py",
+      "sha256": "bf2467ec73f0e813ff6293a9f7f8c1d23a1441f37f426255154c7bdf184e8b04",
+      "sha256_after": "bf2467ec73f0e813ff6293a9f7f8c1d23a1441f37f426255154c7bdf184e8b04"
+    },
+    {
+      "path": "own_width_audit/counts_combined/counts.json",
+      "sha256": "c1345d5e921da2fdbf0acde77eb2d9efe683e2f67163c9a6805c250b71eb10ba",
+      "sha256_after": "c1345d5e921da2fdbf0acde77eb2d9efe683e2f67163c9a6805c250b71eb10ba"
+    },
+    {
+      "path": "own_width_audit/counts_combined/manifest.json",
+      "sha256": "89f66855a8fd8a67fcc66be9ba3d775b99913aebc6da033c5d5b349f683ba2d2",
+      "sha256_after": "89f66855a8fd8a67fcc66be9ba3d775b99913aebc6da033c5d5b349f683ba2d2"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_baseline/manifest.json",
+      "sha256": "f19ad0a1b75d65c56e65348c7a886f64eee9bbe600654ccb8d96665bd515c55b",
+      "sha256_after": "f19ad0a1b75d65c56e65348c7a886f64eee9bbe600654ccb8d96665bd515c55b"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_baseline/counts.json",
+      "sha256": "5d2c6e3e1897104dedccba252588c1241b29189308a4320e5409fab75f48489f",
+      "sha256_after": "5d2c6e3e1897104dedccba252588c1241b29189308a4320e5409fab75f48489f"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_baseline/manifest.json",
+      "sha256": "4e92a1364728d75ee298265984a7dc6f3ac03ae848d969b9c40e6dbd04dc88a6",
+      "sha256_after": "4e92a1364728d75ee298265984a7dc6f3ac03ae848d969b9c40e6dbd04dc88a6"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_width/counts.json",
+      "sha256": "e8bd29379a93e94236b7847a1a33ac7e95a0be700f726ed00bf7e064477d3276",
+      "sha256_after": "e8bd29379a93e94236b7847a1a33ac7e95a0be700f726ed00bf7e064477d3276"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_locator_width/manifest.json",
+      "sha256": "55b546adeb6c0cf5fc0a7c2eb0ba308373a6e96240edd5b3a26db52f5ed6abad",
+      "sha256_after": "55b546adeb6c0cf5fc0a7c2eb0ba308373a6e96240edd5b3a26db52f5ed6abad"
+    },
+    {
+      "path": "own_width_audit/counts_itoh_width/manifest.json",
+      "sha256": "71d1a148177db629b4dea9915f979d8bf978cbc0c1c1eb88e40189c66f7f74c8",
+      "sha256_after": "71d1a148177db629b4dea9915f979d8bf978cbc0c1c1eb88e40189c66f7f74c8"
+    },
+    {
+      "path": "own_width_audit/counts_main_width/counts.json",
+      "sha256": "1cb6fcf705b8e660a87aeccaceb997d561d528cf926d0479f028b63c90416e20",
+      "sha256_after": "1cb6fcf705b8e660a87aeccaceb997d561d528cf926d0479f028b63c90416e20"
+    },
+    {
+      "path": "own_width_audit/counts_main_width/manifest.json",
+      "sha256": "281d021a94ff6dc6544a8a3cb2fb3f71de47fca1e622b8aa7dc319b0cd41b31a",
+      "sha256_after": "281d021a94ff6dc6544a8a3cb2fb3f71de47fca1e622b8aa7dc319b0cd41b31a"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_bm_circuit.py",
+      "sha256": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1",
+      "sha256_after": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "own_width_audit/main_source/vqcc/gf_tower.py",
+      "sha256": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+      "sha256_after": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+    },
+    {
+      "path": "own_width_audit/source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+      "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587",
+      "sha256_after": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587"
+    },
+    {
+      "path": "worktree/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "worktree/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "worktree/vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "worktree/vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "worktree/vqcc/dqi_bm_circuit.py",
+      "sha256": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214",
+      "sha256_after": "8263a9eaaf80789f395787f7893a4118a9b4dd3a85715803b5f07f3b60890214"
+    },
+    {
+      "path": "worktree/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "worktree/vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "worktree/vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "worktree/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "worktree/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "worktree/vqcc/gf_tower.py",
+      "sha256": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+      "sha256_after": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+    }
+  ],
+  "output_directory": "own_width_audit/comparison_run",
+  "declared_results": [
+    "own_width_audit/comparison_run/comparison.json"
+  ],
+  "outputs": [
+    {
+      "path": "own_width_audit/comparison_run/stdout.txt",
+      "sha256": "6ce0247caa496e2e3b8216bbe7763e4d9d86700888ac02974d6a15b3dac489d0",
+      "kind": "log"
+    },
+    {
+      "path": "own_width_audit/comparison_run/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "own_width_audit/comparison_run/comparison.json",
+      "sha256": "354b1573a106ffa6ff95d3f6a9e4a57f39fc7ae70338835031c81c12af27b9ab",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

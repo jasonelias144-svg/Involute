@@ -1,0 +1,6546 @@
+{
+ "run": "Involute dqi census 2, version 13 (Kaggle)",
+ "started": "2026-11-27T22:56:52Z",
+ "finished": "2026-11-27T23:46:22Z",
+ "tool": "tools/dqi_temporaries.py and vqcc/dqi_model.py as embedded in tools/kaggle/dqi_census_run.py at 671aaec",
+ "published_sha256": "a31716fa3d8966fa3f44a852cabd7b4cc112cd7991ed5b6c4e9ff1df8b5f9fe2",
+ "shots": {
+  "count": 256,
+  "seed": 20261126,
+  "weights": [
+   24,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   26,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   32,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   33,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   34,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35
+  ]
+ },
+ "configurations": {
+  "whole emit, uniform": {
+   "slices": [
+    0
+   ],
+   "seconds": 869.1,
+   "result": {
+    "after_last_use_any": 40055,
+    "bound": 84779,
+    "bound_if_swaps_never_read": 86579,
+    "bound_tight": 81874,
+    "bound_tight_unfired_only": 82113,
+    "bound_tight_with_moved_values": 83386,
+    "by_kind": {
+     "savable": {
+      "lifetimes": 18079,
+      "toffoli": 40,
+      "toffoli_after_last_use": 24
+     },
+     "measured": {
+      "lifetimes": 27729,
+      "toffoli": 313142,
+      "toffoli_after_last_use": 39826
+     },
+     "control changed": {
+      "lifetimes": 126,
+      "toffoli": 302,
+      "toffoli_after_last_use": 1
+     },
+     "measured, savable before": {
+      "lifetimes": 156,
+      "toffoli": 156,
+      "toffoli_after_last_use": 156
+     },
+     "imported": {
+      "lifetimes": 22241,
+      "toffoli": 21506,
+      "toffoli_after_last_use": 48
+     }
+    },
+    "good_lanes": 256,
+    "highest_qubit": 889,
+    "inputs": "uniform syndromes, masks zero",
+    "instructions": 105681907,
+    "lanes": 256,
+    "moved_open_at_end": 0,
+    "open_at_end": 840,
+    "open_by_region": {
+     "syndromes": {
+      "lifetimes": 840,
+      "toffoli": 4978
+     },
+     "work": {
+      "lifetimes": 0,
+      "toffoli": 0
+     }
+    },
+    "open_toffoli": 4978,
+    "open_work_after_last_use": 0,
+    "peak": {
+     "value": {
+      "qubits": 49,
+      "at": 60189926,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       250115,
+       250162
+      ]
+     },
+     "touched": {
+      "qubits": 50,
+      "at": 64175332,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       252324,
+       252325,
+       252326,
+       252327
+      ]
+     },
+     "reset_only": {
+      "qubits": 50,
+      "at": 64175332,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       252324,
+       252325,
+       252326,
+       252327
+      ]
+     },
+     "value_all": {
+      "qubits": 889,
+      "at": 60189926,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       250115,
+       250162
+      ]
+     }
+    },
+    "places": [
+     {
+      "call": 284081,
+      "lifetimes": 10,
+      "savable": 10,
+      "qubits": [
+       868,
+       869,
+       871,
+       872,
+       875,
+       881,
+       883,
+       885,
+       886,
+       889
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419698,
+      "lifetimes": 10,
+      "savable": 10,
+      "qubits": [
+       865,
+       868,
+       871,
+       875,
+       876,
+       878,
+       879,
+       880,
+       881,
+       882
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 284102,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       875,
+       876,
+       881,
+       882,
+       885
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 284123,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       864,
+       870,
+       874,
+       887
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419642,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       871,
+       875,
+       877,
+       880
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419670,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       865,
+       869,
+       879,
+       882,
+       886
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 252326,
+      "lifetimes": 4,
+      "savable": 4,
+      "qubits": [
+       873,
+       882,
+       883
+      ],
+      "name": "prefix",
+      "file": "two_endpoint_local_fused_aligned18.py"
+     },
+     {
+      "call": 283526,
+      "lifetimes": 3,
+      "savable": 3,
+      "qubits": [
+       864,
+       882,
+       883
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 420295,
+      "lifetimes": 3,
+      "savable": 3,
+      "qubits": [
+       865,
+       883,
+       887
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 423919,
+      "lifetimes": 3,
+      "savable": 3,
+      "qubits": [
+       884,
+       888,
+       889
+      ],
+      "name": "closing",
+      "file": "two_endpoint_local_fused_aligned18.py"
+     },
+     {
+      "call": 283454,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       866,
+       881
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 283486,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       877,
+       889
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 420328,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       876,
+       883
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 420353,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       873,
+       874
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 250840,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 250989,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       873
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251152,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       881
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251329,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       879
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251520,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       881
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251725,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       874
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251944,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       881
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 252177,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       876
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 252187,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       881
+      ],
+      "name": "toggle_zero",
+      "file": "coherent_border.py"
+     },
+     {
+      "call": 252188,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       884
+      ],
+      "name": "toggle_zero",
+      "file": "coherent_border.py"
+     },
+     {
+      "call": 252332,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       886
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252339,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       878
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252346,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252353,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       885
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252360,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       886
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252367,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       878
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252374,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       886
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252381,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       869
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 283442,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       877
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283445,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       865
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283449,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       873
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283464,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283466,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       865
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283474,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       884
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283477,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       864
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283481,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       878
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     }
+    ],
+    "savable": 180,
+    "second_pass_good_lanes": 256,
+    "self_check": {
+     "kept_each_kind_settled_once_or_open": true,
+     "kept_total": true,
+     "unfired": true,
+     "visible": true,
+     "moved_settled_once_or_open": true
+    },
+    "unseen": {
+     "toffoli": 23533,
+     "calls": [
+      [
+       420318,
+       27,
+       "Step.local"
+      ],
+      [
+       420341,
+       27,
+       "Step.local"
+      ],
+      [
+       419950,
+       26,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       419955,
+       26,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       419977,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420041,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420108,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420157,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420206,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420255,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420295,
+       26,
+       "Step.local"
+      ],
+      [
+       420296,
+       26,
+       "Step.local"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420319,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       420343,
+       26,
+       "Step.local"
+      ],
+      [
+       420344,
+       26,
+       "Step.local"
+      ],
+      [
+       423922,
+       26,
+       "closing"
+      ],
+      [
+       423919,
+       18,
+       "closing"
+      ],
+      [
+       426152,
+       18,
+       "erase"
+      ],
+      [
+       426446,
+       17,
+       "erase"
+      ],
+      [
+       425126,
+       16,
+       "erase"
+      ],
+      [
+       424319,
+       15,
+       "make_d66b_slot31_handlers.<locals>.late_closing_66b"
+      ],
+      [
+       424736,
+       15,
+       "erase"
+      ],
+      [
+       426716,
+       15,
+       "erase"
+      ],
+      [
+       420634,
+       13,
+       "_joint_init"
+      ],
+      [
+       425492,
+       13,
+       "erase"
+      ],
+      [
+       304793,
+       10,
+       "point_cell"
+      ],
+      [
+       304810,
+       10,
+       "point_cell"
+      ],
+      [
+       304837,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       305054,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       306041,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       306596,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       311948,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       314662,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       316070,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       317072,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       317561,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       320271,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       322978,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       325676,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       327055,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       327691,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       327851,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       327931,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       328012,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       328346,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       328973,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       329732,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       331106,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       333801,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       336519,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       337898,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       338530,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       338584,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       338605,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       338819,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       339104,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       339636,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       340296,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       341474,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       343814,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       346148,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       347315,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       347336,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       347863,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       347905,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       348125,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       348411,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       348942,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       349605,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       350752,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       351640,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       352529,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       352978,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353143,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353163,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353173,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353238,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353451,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353616,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       353902,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       354351,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       355240,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356129,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356576,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356741,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356786,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356811,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       356836,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       357048,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       357213,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       357500,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       357946,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       358834,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       359723,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360170,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360335,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360355,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360365,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360430,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360643,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       360808,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       361095,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       361542,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       362430,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       363319,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       363767,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       363932,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       363952,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       363962,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       364027,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       364240,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       364405,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       364691,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       365137,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       366026,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       366915,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367362,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367527,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367547,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367557,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367622,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       367835,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       368000,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       368286,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       368732,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       369620,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       370508,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       370954,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371119,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371164,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371189,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371214,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371426,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371591,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       371878,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       372324,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       373213,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374100,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374547,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374712,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374732,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374742,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       374807,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       375019,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       375184,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       375470,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       375917,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       376804,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       377692,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378138,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378148,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378308,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378328,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378398,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378610,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       378775,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       379062,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       379509,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       380396,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381285,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381731,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381898,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381918,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381928,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       381993,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       382206,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       382371,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       382657,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       383103,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       383992,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       384879,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385325,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385490,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385535,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385560,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385585,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385797,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       385962,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       386249,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       386696,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       387587,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       388475,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       388921,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389086,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389106,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389116,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389181,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389393,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389560,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       389847,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       390295,
+       10,
+       "ending_mask_cell"
+      ],
+      [
+       425834,
+       10,
+       "erase"
+      ],
+      [
+       310523,
+       9,
+       "ending_mask_cell"
+      ],
+      [
+       313828,
+       9,
+       "ending_mask_cell"
+      ],
+      [
+       315526,
+       9,
+       "ending_mask_cell"
+      ],
+      [
+       316454,
+       9,
+       "ending_mask_cell"
+      ],
+      [
+       316715,
+       9,
+       "ending_mask_cell"
+      ],
+      [
+       316933,
+       9,
+       "ending_mask_cell"
+      ]
+     ],
+     "hidden": 2,
+     "hidden_calls": [
+      [
+       252187,
+       1,
+       "toggle_zero"
+      ],
+      [
+       252188,
+       1,
+       "toggle_zero"
+      ]
+     ],
+     "hidden_kinds": {
+      "CCX": 2
+     },
+     "held_then_finished": 0,
+     "cswap_in_two": 10320,
+     "swap_kept": 21189,
+     "swap_kept_calls": [
+      [
+       423920,
+       4104,
+       "closing"
+      ],
+      [
+       419631,
+       1135,
+       "Step.source"
+      ],
+      [
+       419649,
+       860,
+       "swap_low"
+      ],
+      [
+       419634,
+       835,
+       "Step.source"
+      ],
+      [
+       419659,
+       818,
+       "Step.source"
+      ],
+      [
+       419662,
+       765,
+       "Step.source"
+      ],
+      [
+       419677,
+       662,
+       "swap_low"
+      ],
+      [
+       419687,
+       622,
+       "Step.source"
+      ],
+      [
+       420362,
+       614,
+       "Step.undo_source"
+      ],
+      [
+       420360,
+       553,
+       "Step.undo_source"
+      ],
+      [
+       420347,
+       538,
+       "swap_low"
+      ],
+      [
+       419705,
+       494,
+       "swap_low"
+      ],
+      [
+       420337,
+       487,
+       "Step.undo_source"
+      ],
+      [
+       420335,
+       484,
+       "Step.undo_source"
+      ],
+      [
+       420314,
+       418,
+       "Step.undo_source"
+      ],
+      [
+       420322,
+       409,
+       "swap_low"
+      ],
+      [
+       419770,
+       376,
+       "swap_low"
+      ],
+      [
+       420299,
+       340,
+       "swap_low"
+      ],
+      [
+       419690,
+       295,
+       "Step.source"
+      ],
+      [
+       419803,
+       293,
+       "swap_low"
+      ],
+      [
+       420218,
+       274,
+       "swap_low"
+      ],
+      [
+       419836,
+       225,
+       "swap_low"
+      ],
+      [
+       420169,
+       211,
+       "swap_low"
+      ],
+      [
+       420120,
+       209,
+       "swap_low"
+      ],
+      [
+       419737,
+       205,
+       "swap_low"
+      ],
+      [
+       284102,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284123,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419886,
+       182,
+       "swap_low"
+      ],
+      [
+       420312,
+       173,
+       "Step.undo_source"
+      ],
+      [
+       419642,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419670,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420328,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419989,
+       167,
+       "swap_low"
+      ],
+      [
+       423919,
+       142,
+       "closing"
+      ],
+      [
+       420267,
+       137,
+       "swap_low"
+      ],
+      [
+       420053,
+       134,
+       "swap_low"
+      ],
+      [
+       284081,
+       131,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420353,
+       126,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419933,
+       122,
+       "swap_low"
+      ],
+      [
+       419698,
+       106,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419847,
+       71,
+       "rotate"
+      ],
+      [
+       419885,
+       68,
+       "rotate"
+      ],
+      [
+       420305,
+       68,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283706,
+       64,
+       "rotate"
+      ],
+      [
+       283905,
+       60,
+       "rotate"
+      ],
+      [
+       420055,
+       60,
+       "rotate"
+      ],
+      [
+       252326,
+       55,
+       "prefix"
+      ],
+      [
+       283953,
+       48,
+       "swap_low"
+      ],
+      [
+       419897,
+       47,
+       "rotate"
+      ],
+      [
+       420094,
+       47,
+       "rotate"
+      ],
+      [
+       419932,
+       45,
+       "rotate"
+      ],
+      [
+       283903,
+       43,
+       "swap_low"
+      ],
+      [
+       419991,
+       43,
+       "rotate"
+      ],
+      [
+       419957,
+       42,
+       "_cond_scale_phase_a"
+      ],
+      [
+       283766,
+       40,
+       "rotate"
+      ],
+      [
+       419630,
+       37,
+       "Step.header"
+      ],
+      [
+       283744,
+       36,
+       "swap_low"
+      ],
+      [
+       283858,
+       36,
+       "rotate"
+      ],
+      [
+       284091,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284110,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284112,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284131,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284133,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       419950,
+       35,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       420027,
+       35,
+       "rotate"
+      ],
+      [
+       419935,
+       34,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283815,
+       32,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283801,
+       31,
+       "swap_low"
+      ],
+      [
+       283454,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283486,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       420036,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420103,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420152,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420250,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       283743,
+       24,
+       "rotate"
+      ],
+      [
+       283856,
+       24,
+       "swap_low"
+      ],
+      [
+       283944,
+       24,
+       "rotate"
+      ],
+      [
+       283985,
+       24,
+       "swap_low"
+      ],
+      [
+       284017,
+       24,
+       "swap_low"
+      ],
+      [
+       284075,
+       24,
+       "swap_low"
+      ],
+      [
+       284096,
+       24,
+       "swap_low"
+      ],
+      [
+       284117,
+       24,
+       "swap_low"
+      ],
+      [
+       419658,
+       24,
+       "Step.header"
+      ],
+      [
+       419693,
+       24,
+       "Step.header"
+      ],
+      [
+       419633,
+       23,
+       "Step.header"
+      ],
+      [
+       419637,
+       23,
+       "Step.header"
+      ],
+      [
+       419661,
+       23,
+       "Step.header"
+      ],
+      [
+       419665,
+       23,
+       "Step.header"
+      ],
+      [
+       419686,
+       23,
+       "Step.header"
+      ],
+      [
+       419747,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419780,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419813,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419641,
+       22,
+       "Step.route"
+      ],
+      [
+       419669,
+       22,
+       "Step.route"
+      ],
+      [
+       419697,
+       22,
+       "Step.route"
+      ],
+      [
+       419769,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419802,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419835,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284089,
+       20,
+       "Step.undo_source"
+      ],
+      [
+       283449,
+       18,
+       "Step.header"
+      ],
+      [
+       283504,
+       18,
+       "Step.header"
+      ],
+      [
+       283576,
+       18,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419689,
+       18,
+       "Step.header"
+      ],
+      [
+       419714,
+       18,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283619,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419736,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283445,
+       16,
+       "Step.header"
+      ],
+      [
+       283474,
+       16,
+       "Step.header"
+      ],
+      [
+       283477,
+       16,
+       "Step.header"
+      ],
+      [
+       283662,
+       16,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420296,
+       16,
+       "Step.local"
+      ],
+      [
+       420319,
+       16,
+       "Step.local"
+      ],
+      [
+       420343,
+       16,
+       "Step.local"
+      ],
+      [
+       283481,
+       15,
+       "Step.header"
+      ],
+      [
+       283511,
+       15,
+       "Step.header"
+      ],
+      [
+       284049,
+       14,
+       "swap_low"
+      ],
+      [
+       420201,
+       14,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283443,
+       12,
+       "Step.source"
+      ],
+      [
+       283446,
+       12,
+       "Step.source"
+      ],
+      [
+       283475,
+       12,
+       "Step.source"
+      ],
+      [
+       283478,
+       12,
+       "Step.source"
+      ],
+      [
+       283505,
+       12,
+       "Step.source"
+      ],
+      [
+       283598,
+       12,
+       "swap_low"
+      ],
+      [
+       283641,
+       12,
+       "swap_low"
+      ],
+      [
+       283684,
+       12,
+       "swap_low"
+      ],
+      [
+       283800,
+       12,
+       "rotate"
+      ],
+      [
+       283894,
+       12,
+       "rotate"
+      ],
+      [
+       283954,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283986,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284018,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420121,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420170,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420219,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283516,
+       11,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419955,
+       8,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       283507,
+       7,
+       "Step.header"
+      ],
+      [
+       283508,
+       7,
+       "Step.source"
+      ],
+      [
+       283533,
+       7,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283555,
+       7,
+       "swap_low"
+      ],
+      [
+       284050,
+       7,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420268,
+       7,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283466,
+       2,
+       "Step.local"
+      ],
+      [
+       283494,
+       2,
+       "Step.local"
+      ],
+      [
+       283495,
+       2,
+       "Step.local"
+      ],
+      [
+       283496,
+       2,
+       "Step.local"
+      ],
+      [
+       283524,
+       2,
+       "Step.local"
+      ],
+      [
+       283525,
+       2,
+       "Step.local"
+      ],
+      [
+       283566,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283652,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283695,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283755,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283812,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283832,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       283840,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._exchange_n1"
+      ],
+      [
+       419954,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       419972,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420318,
+       2,
+       "Step.local"
+      ],
+      [
+       420341,
+       2,
+       "Step.local"
+      ],
+      [
+       420295,
+       1,
+       "Step.local"
+      ]
+     ],
+     "swap_reads_discarded": 1800,
+     "swap_kept_then_used": 2905,
+     "swap_kept_then_ended": 18284,
+     "swap_kept_unfired": 20047,
+     "swap_kept_unfired_calls": [
+      [
+       423920,
+       4104,
+       "closing"
+      ],
+      [
+       419631,
+       1135,
+       "Step.source"
+      ],
+      [
+       419649,
+       860,
+       "swap_low"
+      ],
+      [
+       419634,
+       835,
+       "Step.source"
+      ],
+      [
+       419659,
+       818,
+       "Step.source"
+      ],
+      [
+       419662,
+       765,
+       "Step.source"
+      ],
+      [
+       419677,
+       662,
+       "swap_low"
+      ],
+      [
+       419687,
+       622,
+       "Step.source"
+      ],
+      [
+       420362,
+       614,
+       "Step.undo_source"
+      ],
+      [
+       420360,
+       553,
+       "Step.undo_source"
+      ],
+      [
+       420347,
+       538,
+       "swap_low"
+      ],
+      [
+       419705,
+       494,
+       "swap_low"
+      ],
+      [
+       420337,
+       487,
+       "Step.undo_source"
+      ],
+      [
+       420335,
+       484,
+       "Step.undo_source"
+      ],
+      [
+       420314,
+       418,
+       "Step.undo_source"
+      ],
+      [
+       420322,
+       409,
+       "swap_low"
+      ],
+      [
+       419770,
+       376,
+       "swap_low"
+      ],
+      [
+       420299,
+       340,
+       "swap_low"
+      ],
+      [
+       419803,
+       293,
+       "swap_low"
+      ],
+      [
+       420218,
+       274,
+       "swap_low"
+      ],
+      [
+       419836,
+       225,
+       "swap_low"
+      ],
+      [
+       420169,
+       211,
+       "swap_low"
+      ],
+      [
+       420120,
+       209,
+       "swap_low"
+      ],
+      [
+       284102,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284123,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419886,
+       182,
+       "swap_low"
+      ],
+      [
+       419642,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419670,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420328,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419989,
+       167,
+       "swap_low"
+      ],
+      [
+       423919,
+       142,
+       "closing"
+      ],
+      [
+       420053,
+       134,
+       "swap_low"
+      ],
+      [
+       420353,
+       126,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419933,
+       122,
+       "swap_low"
+      ],
+      [
+       284081,
+       76,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419847,
+       71,
+       "rotate"
+      ],
+      [
+       419885,
+       68,
+       "rotate"
+      ],
+      [
+       283706,
+       64,
+       "rotate"
+      ],
+      [
+       283905,
+       60,
+       "rotate"
+      ],
+      [
+       420055,
+       60,
+       "rotate"
+      ],
+      [
+       252326,
+       55,
+       "prefix"
+      ],
+      [
+       419698,
+       52,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       283953,
+       48,
+       "swap_low"
+      ],
+      [
+       419897,
+       47,
+       "rotate"
+      ],
+      [
+       420094,
+       47,
+       "rotate"
+      ],
+      [
+       419932,
+       45,
+       "rotate"
+      ],
+      [
+       283903,
+       43,
+       "swap_low"
+      ],
+      [
+       419991,
+       43,
+       "rotate"
+      ],
+      [
+       419957,
+       42,
+       "_cond_scale_phase_a"
+      ],
+      [
+       283766,
+       40,
+       "rotate"
+      ],
+      [
+       419630,
+       37,
+       "Step.header"
+      ],
+      [
+       283744,
+       36,
+       "swap_low"
+      ],
+      [
+       283858,
+       36,
+       "rotate"
+      ],
+      [
+       284091,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284110,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284112,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284131,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284133,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       419950,
+       35,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       420027,
+       35,
+       "rotate"
+      ],
+      [
+       419935,
+       34,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283815,
+       32,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283801,
+       31,
+       "swap_low"
+      ],
+      [
+       283454,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283486,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       420036,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420103,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420152,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420250,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       283743,
+       24,
+       "rotate"
+      ],
+      [
+       283856,
+       24,
+       "swap_low"
+      ],
+      [
+       283944,
+       24,
+       "rotate"
+      ],
+      [
+       283985,
+       24,
+       "swap_low"
+      ],
+      [
+       284017,
+       24,
+       "swap_low"
+      ],
+      [
+       284075,
+       24,
+       "swap_low"
+      ],
+      [
+       284096,
+       24,
+       "swap_low"
+      ],
+      [
+       284117,
+       24,
+       "swap_low"
+      ],
+      [
+       419658,
+       24,
+       "Step.header"
+      ],
+      [
+       419693,
+       24,
+       "Step.header"
+      ],
+      [
+       419633,
+       23,
+       "Step.header"
+      ],
+      [
+       419637,
+       23,
+       "Step.header"
+      ],
+      [
+       419661,
+       23,
+       "Step.header"
+      ],
+      [
+       419665,
+       23,
+       "Step.header"
+      ],
+      [
+       419686,
+       23,
+       "Step.header"
+      ],
+      [
+       419747,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419780,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419813,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419641,
+       22,
+       "Step.route"
+      ],
+      [
+       419669,
+       22,
+       "Step.route"
+      ],
+      [
+       419697,
+       22,
+       "Step.route"
+      ],
+      [
+       419769,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419802,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419835,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283449,
+       18,
+       "Step.header"
+      ],
+      [
+       283504,
+       18,
+       "Step.header"
+      ],
+      [
+       283576,
+       18,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283619,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283445,
+       16,
+       "Step.header"
+      ],
+      [
+       283474,
+       16,
+       "Step.header"
+      ],
+      [
+       283477,
+       16,
+       "Step.header"
+      ],
+      [
+       283662,
+       16,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420296,
+       16,
+       "Step.local"
+      ],
+      [
+       420319,
+       16,
+       "Step.local"
+      ],
+      [
+       420343,
+       16,
+       "Step.local"
+      ],
+      [
+       283481,
+       15,
+       "Step.header"
+      ],
+      [
+       283511,
+       15,
+       "Step.header"
+      ],
+      [
+       283443,
+       12,
+       "Step.source"
+      ],
+      [
+       283446,
+       12,
+       "Step.source"
+      ],
+      [
+       283475,
+       12,
+       "Step.source"
+      ],
+      [
+       283478,
+       12,
+       "Step.source"
+      ],
+      [
+       283505,
+       12,
+       "Step.source"
+      ],
+      [
+       283598,
+       12,
+       "swap_low"
+      ],
+      [
+       283641,
+       12,
+       "swap_low"
+      ],
+      [
+       283684,
+       12,
+       "swap_low"
+      ],
+      [
+       283800,
+       12,
+       "rotate"
+      ],
+      [
+       283894,
+       12,
+       "rotate"
+      ],
+      [
+       283954,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283986,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284018,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420121,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420170,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420219,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419955,
+       8,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       283466,
+       2,
+       "Step.local"
+      ],
+      [
+       283494,
+       2,
+       "Step.local"
+      ],
+      [
+       283495,
+       2,
+       "Step.local"
+      ],
+      [
+       283496,
+       2,
+       "Step.local"
+      ],
+      [
+       283524,
+       2,
+       "Step.local"
+      ],
+      [
+       283525,
+       2,
+       "Step.local"
+      ],
+      [
+       283566,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283652,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283695,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283755,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283812,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283832,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       283840,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._exchange_n1"
+      ],
+      [
+       419954,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       419972,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420318,
+       2,
+       "Step.local"
+      ],
+      [
+       420341,
+       2,
+       "Step.local"
+      ]
+     ],
+     "swap_kept_unfired_then_used": 2666,
+     "swap_kept_visible": 21189,
+     "swap_kept_visible_then_used": 2905,
+     "swap_kept_by_kind": [
+      20047,
+      0,
+      1142,
+      0
+     ],
+     "swap_kept_used_by_kind": [
+      2666,
+      0,
+      239,
+      0
+     ],
+     "swap_kept_ended_by_kind": [
+      17381,
+      0,
+      903,
+      0
+     ],
+     "moved_then_used": 288,
+     "moved_then_ended": 1512,
+     "calls_listed": 2334,
+     "hidden_calls_listed": 2,
+     "swap_kept_calls_listed": 21189,
+     "swap_kept_unfired_calls_listed": 20047
+    },
+    "work_qubits_touched": 50,
+    "work_qubits_unknown_at_end": [
+     864,
+     867,
+     871,
+     874,
+     880,
+     882
+    ]
+   }
+  },
+  "whole emit, shots": {
+   "slices": [
+    0
+   ],
+   "seconds": 921.2,
+   "result": {
+    "after_last_use_any": 44359,
+    "bound": 64022,
+    "bound_if_swaps_never_read": 68931,
+    "bound_tight": 61094,
+    "bound_tight_unfired_only": 61344,
+    "bound_tight_with_moved_values": 65731,
+    "by_kind": {
+     "savable": {
+      "lifetimes": 17432,
+      "toffoli": 32,
+      "toffoli_after_last_use": 20
+     },
+     "measured": {
+      "lifetimes": 27770,
+      "toffoli": 311060,
+      "toffoli_after_last_use": 40623
+     },
+     "control changed": {
+      "lifetimes": 269,
+      "toffoli": 429,
+      "toffoli_after_last_use": 10
+     },
+     "measured, savable before": {
+      "lifetimes": 133,
+      "toffoli": 133,
+      "toffoli_after_last_use": 133
+     },
+     "imported": {
+      "lifetimes": 44301,
+      "toffoli": 45365,
+      "toffoli_after_last_use": 3573
+     }
+    },
+    "good_lanes": 256,
+    "highest_qubit": 889,
+    "inputs": "shots",
+    "instructions": 105681907,
+    "lanes": 256,
+    "moved_open_at_end": 0,
+    "open_at_end": 840,
+    "open_by_region": {
+     "syndromes": {
+      "lifetimes": 840,
+      "toffoli": 4978
+     },
+     "work": {
+      "lifetimes": 0,
+      "toffoli": 0
+     }
+    },
+    "open_toffoli": 4978,
+    "open_work_after_last_use": 0,
+    "peak": {
+     "value": {
+      "qubits": 50,
+      "at": 92528396,
+      "stack": [
+       0,
+       420765,
+       420767,
+       420773,
+       424313,
+       424318,
+       424319,
+       424320
+      ]
+     },
+     "touched": {
+      "qubits": 50,
+      "at": 64175332,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       252324,
+       252325,
+       252326,
+       252327
+      ]
+     },
+     "reset_only": {
+      "qubits": 50,
+      "at": 64175332,
+      "stack": [
+       0,
+       250062,
+       250068,
+       250073,
+       250075,
+       252324,
+       252325,
+       252326,
+       252327
+      ]
+     },
+     "value_all": {
+      "qubits": 890,
+      "at": 92528396,
+      "stack": [
+       0,
+       420765,
+       420767,
+       420773,
+       424313,
+       424318,
+       424319,
+       424320
+      ]
+     }
+    },
+    "places": [
+     {
+      "call": 423921,
+      "lifetimes": 11,
+      "savable": 11,
+      "qubits": [
+       871,
+       876,
+       879,
+       886,
+       887,
+       889
+      ],
+      "name": "closing",
+      "file": "last_seed_closing.py"
+     },
+     {
+      "call": 284102,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       873,
+       876,
+       882,
+       888
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 284123,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       864,
+       874,
+       882,
+       883
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419642,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       873,
+       877,
+       880,
+       883
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419670,
+      "lifetimes": 5,
+      "savable": 5,
+      "qubits": [
+       878,
+       879,
+       886,
+       887
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 284081,
+      "lifetimes": 3,
+      "savable": 3,
+      "qubits": [
+       882,
+       884,
+       887
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 419698,
+      "lifetimes": 3,
+      "savable": 3,
+      "qubits": [
+       864,
+       874,
+       877
+      ],
+      "name": "make_wth_70b6.<locals>.emit_wth_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 283454,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       875,
+       881
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 283486,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       866,
+       874
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 283525,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       888,
+       889
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283807,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       869,
+       882
+      ],
+      "name": "make_d67a_local.<locals>.local_d67a.<locals>.cross",
+      "file": "design67_converter_phase63_unscaled_a2_upgrade.py"
+     },
+     {
+      "call": 419979,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       864,
+       873
+      ],
+      "name": "make_d67a_local.<locals>.local_d67a.<locals>.cross",
+      "file": "design67_converter_phase63_unscaled_a2_upgrade.py"
+     },
+     {
+      "call": 420296,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       878,
+       879
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 420328,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       865,
+       872
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 420353,
+      "lifetimes": 2,
+      "savable": 2,
+      "qubits": [
+       873,
+       877
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 425805,
+      "lifetimes": 1,
+      "savable": 2,
+      "qubits": [
+       885
+      ],
+      "name": "inverse_closed",
+      "file": "quotient_phase84_mask_guard.py"
+     },
+     {
+      "call": 250840,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 250989,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       873
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251152,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       885
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 251329,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       871
+      ],
+      "name": "install.<locals>.prefix.<locals>.prefix_site",
+      "file": "designp4ae_endpoint_flag_refit.py"
+     },
+     {
+      "call": 252187,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       882
+      ],
+      "name": "toggle_zero",
+      "file": "coherent_border.py"
+     },
+     {
+      "call": 252188,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "toggle_zero",
+      "file": "coherent_border.py"
+     },
+     {
+      "call": 252367,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       872
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252374,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       884
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 252381,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       866
+      ],
+      "name": "prefix",
+      "file": "reopen_late_pair_padding.py"
+     },
+     {
+      "call": 283442,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       886
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283445,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       865
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283449,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       864
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283464,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       883
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283466,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       868
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283474,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       870
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283477,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       870
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283481,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       881
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283494,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       866
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283495,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       885
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283496,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       870
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283507,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       879
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283511,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       887
+      ],
+      "name": "Step.header",
+      "file": "transpose14_window.py"
+     },
+     {
+      "call": 283516,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       870
+      ],
+      "name": "make_wfr_70b6.<locals>.emit_wfr_70b6",
+      "file": "d70_laneB_upgrades.py"
+     },
+     {
+      "call": 283524,
+      "lifetimes": 1,
+      "savable": 1,
+      "qubits": [
+       884
+      ],
+      "name": "Step.local",
+      "file": "transpose14_window.py"
+     }
+    ],
+    "savable": 153,
+    "second_pass_good_lanes": 256,
+    "self_check": {
+     "kept_each_kind_settled_once_or_open": true,
+     "kept_total": true,
+     "unfired": true,
+     "visible": true,
+     "moved_settled_once_or_open": true
+    },
+    "unseen": {
+     "toffoli": 1660,
+     "calls": [
+      [
+       420295,
+       27,
+       "Step.local"
+      ],
+      [
+       420318,
+       27,
+       "Step.local"
+      ],
+      [
+       420341,
+       27,
+       "Step.local"
+      ],
+      [
+       419950,
+       26,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       419955,
+       26,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       419977,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420041,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420108,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420157,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420206,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420255,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.apply_factor"
+      ],
+      [
+       420296,
+       26,
+       "Step.local"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420319,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       420343,
+       26,
+       "Step.local"
+      ],
+      [
+       420344,
+       26,
+       "Step.local"
+      ],
+      [
+       423922,
+       26,
+       "closing"
+      ],
+      [
+       425834,
+       17,
+       "erase"
+      ],
+      [
+       426446,
+       17,
+       "erase"
+      ],
+      [
+       426152,
+       16,
+       "erase"
+      ],
+      [
+       426716,
+       15,
+       "erase"
+      ],
+      [
+       420634,
+       13,
+       "_joint_init"
+      ],
+      [
+       316725,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       327883,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       327963,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       338654,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       338726,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       338845,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       347975,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       348065,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       348151,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       353210,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       353225,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       353250,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356773,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356798,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356823,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356848,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360387,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360417,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       363999,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       364014,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       367594,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       367634,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371151,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371176,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       374779,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       374794,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       374819,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378360,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378385,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378410,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       381980,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385522,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385547,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385572,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389153,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389168,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389193,
+       10,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       327779,
+       9,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       328044,
+       9,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360442,
+       9,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371201,
+       9,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       381965,
+       9,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       420638,
+       9,
+       "accumulate_product"
+      ],
+      [
+       338776,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       347622,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       353195,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       364039,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       364557,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       367579,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371106,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371226,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378280,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378295,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       382005,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389138,
+       8,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       317104,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360402,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360960,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       375171,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385597,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389712,
+       7,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       338322,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       347746,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360322,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       363984,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       364392,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       367609,
+       6,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       420243,
+       6,
+       "phase_zero"
+      ],
+      [
+       420361,
+       6,
+       "Step.finish"
+      ],
+      [
+       304793,
+       5,
+       "point_cell"
+      ],
+      [
+       357365,
+       5,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       363919,
+       5,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       374764,
+       5,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       381950,
+       5,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       420029,
+       5,
+       "phase_zero"
+      ],
+      [
+       420334,
+       5,
+       "Step.finish"
+      ],
+      [
+       420363,
+       5,
+       "Step.finish"
+      ],
+      [
+       424311,
+       5,
+       "zero_phase"
+      ],
+      [
+       319462,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       339446,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       348754,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356728,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       357812,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360795,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371743,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       372190,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       374699,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378927,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       382358,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       390161,
+       4,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       420292,
+       4,
+       "phase_zero"
+      ],
+      [
+       420313,
+       4,
+       "Step.finish"
+      ],
+      [
+       420336,
+       4,
+       "Step.finish"
+      ],
+      [
+       420639,
+       4,
+       "_leaf_phase12"
+      ],
+      [
+       317236,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       327479,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       330604,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       337391,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       349276,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       352843,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       353768,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       356441,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       357200,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       367987,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       371578,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       375336,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       375782,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378004,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       379374,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       382523,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       382969,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385191,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385477,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       386114,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       386561,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       389547,
+       3,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       419966,
+       3,
+       "erase"
+      ],
+      [
+       420311,
+       3,
+       "Step.finish"
+      ],
+      [
+       420359,
+       3,
+       "Step.finish"
+      ],
+      [
+       424310,
+       3,
+       "zero_phase"
+      ],
+      [
+       252328,
+       2,
+       "prefix"
+      ],
+      [
+       315536,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       316464,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       316943,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       326548,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       328779,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       329397,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       335691,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       340982,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       350291,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       352394,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       360035,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       361407,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       362296,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       363184,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       366780,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       368152,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       368598,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       369485,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       370820,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       373078,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       373966,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       376670,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       378762,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       381150,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       381885,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       385949,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       387453,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       388340,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       388787,
+       2,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       306257,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       306392,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       306596,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       308429,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       309335,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       309592,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       309781,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       310321,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       310533,
+       1,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       312083,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       312218,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       313123,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       313838,
+       1,
+       "p4o_owner_trace.<locals>.observe_full"
+      ],
+      [
+       315177,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       315204,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       315393,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       315474,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       316259,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       317168,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       317196,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       317388,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       318111,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       318138,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       318219,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       318828,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       320325,
+       1,
+       "ending_mask_cell"
+      ],
+      [
+       320568,
+       1,
+       "ending_mask_cell"
+      ]
+     ],
+     "hidden": 2,
+     "hidden_calls": [
+      [
+       252187,
+       1,
+       "toggle_zero"
+      ],
+      [
+       252188,
+       1,
+       "toggle_zero"
+      ]
+     ],
+     "hidden_kinds": {
+      "CCX": 2
+     },
+     "held_then_finished": 0,
+     "cswap_in_two": 10320,
+     "swap_kept": 18001,
+     "swap_kept_calls": [
+      [
+       419631,
+       1135,
+       "Step.source"
+      ],
+      [
+       419649,
+       860,
+       "swap_low"
+      ],
+      [
+       419634,
+       835,
+       "Step.source"
+      ],
+      [
+       419659,
+       818,
+       "Step.source"
+      ],
+      [
+       419662,
+       765,
+       "Step.source"
+      ],
+      [
+       423920,
+       740,
+       "closing"
+      ],
+      [
+       419677,
+       662,
+       "swap_low"
+      ],
+      [
+       420362,
+       616,
+       "Step.undo_source"
+      ],
+      [
+       419690,
+       572,
+       "Step.source"
+      ],
+      [
+       420360,
+       553,
+       "Step.undo_source"
+      ],
+      [
+       420347,
+       538,
+       "swap_low"
+      ],
+      [
+       419705,
+       494,
+       "swap_low"
+      ],
+      [
+       420337,
+       487,
+       "Step.undo_source"
+      ],
+      [
+       420335,
+       484,
+       "Step.undo_source"
+      ],
+      [
+       419737,
+       422,
+       "swap_low"
+      ],
+      [
+       420322,
+       409,
+       "swap_low"
+      ],
+      [
+       419770,
+       376,
+       "swap_low"
+      ],
+      [
+       420312,
+       355,
+       "Step.undo_source"
+      ],
+      [
+       420299,
+       340,
+       "swap_low"
+      ],
+      [
+       419687,
+       325,
+       "Step.source"
+      ],
+      [
+       419803,
+       293,
+       "swap_low"
+      ],
+      [
+       420267,
+       277,
+       "swap_low"
+      ],
+      [
+       420218,
+       274,
+       "swap_low"
+      ],
+      [
+       419836,
+       225,
+       "swap_low"
+      ],
+      [
+       420169,
+       211,
+       "swap_low"
+      ],
+      [
+       420120,
+       209,
+       "swap_low"
+      ],
+      [
+       284081,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284102,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284123,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420314,
+       189,
+       "Step.undo_source"
+      ],
+      [
+       419642,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419670,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419698,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420305,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       420328,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419989,
+       167,
+       "swap_low"
+      ],
+      [
+       420353,
+       126,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419886,
+       125,
+       "swap_low"
+      ],
+      [
+       419933,
+       122,
+       "swap_low"
+      ],
+      [
+       420053,
+       85,
+       "swap_low"
+      ],
+      [
+       423919,
+       64,
+       "closing"
+      ],
+      [
+       419847,
+       50,
+       "rotate"
+      ],
+      [
+       283953,
+       48,
+       "swap_low"
+      ],
+      [
+       419885,
+       48,
+       "rotate"
+      ],
+      [
+       419897,
+       47,
+       "rotate"
+      ],
+      [
+       419932,
+       45,
+       "rotate"
+      ],
+      [
+       419991,
+       43,
+       "rotate"
+      ],
+      [
+       419957,
+       42,
+       "_cond_scale_phase_a"
+      ],
+      [
+       283766,
+       40,
+       "rotate"
+      ],
+      [
+       420094,
+       40,
+       "rotate"
+      ],
+      [
+       283706,
+       39,
+       "rotate"
+      ],
+      [
+       283905,
+       39,
+       "rotate"
+      ],
+      [
+       420055,
+       39,
+       "rotate"
+      ],
+      [
+       419630,
+       37,
+       "Step.header"
+      ],
+      [
+       283858,
+       36,
+       "rotate"
+      ],
+      [
+       284089,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284110,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284112,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284131,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284133,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       419950,
+       35,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       420027,
+       35,
+       "rotate"
+      ],
+      [
+       419935,
+       34,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283801,
+       31,
+       "swap_low"
+      ],
+      [
+       283454,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283486,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283516,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283815,
+       30,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       420036,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420103,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420152,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420201,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420250,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       283743,
+       25,
+       "rotate"
+      ],
+      [
+       283944,
+       25,
+       "rotate"
+      ],
+      [
+       284075,
+       25,
+       "swap_low"
+      ],
+      [
+       283856,
+       24,
+       "swap_low"
+      ],
+      [
+       283985,
+       24,
+       "swap_low"
+      ],
+      [
+       284017,
+       24,
+       "swap_low"
+      ],
+      [
+       284049,
+       24,
+       "swap_low"
+      ],
+      [
+       284096,
+       24,
+       "swap_low"
+      ],
+      [
+       284117,
+       24,
+       "swap_low"
+      ],
+      [
+       419658,
+       24,
+       "Step.header"
+      ],
+      [
+       419693,
+       24,
+       "Step.header"
+      ],
+      [
+       419714,
+       24,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419633,
+       23,
+       "Step.header"
+      ],
+      [
+       419637,
+       23,
+       "Step.header"
+      ],
+      [
+       419661,
+       23,
+       "Step.header"
+      ],
+      [
+       419665,
+       23,
+       "Step.header"
+      ],
+      [
+       419689,
+       23,
+       "Step.header"
+      ],
+      [
+       419747,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419780,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419813,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419641,
+       22,
+       "Step.route"
+      ],
+      [
+       419669,
+       22,
+       "Step.route"
+      ],
+      [
+       419697,
+       22,
+       "Step.route"
+      ],
+      [
+       419736,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419769,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419802,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419835,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283903,
+       20,
+       "swap_low"
+      ],
+      [
+       283477,
+       17,
+       "Step.header"
+      ],
+      [
+       283481,
+       17,
+       "Step.header"
+      ],
+      [
+       283533,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283576,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283445,
+       16,
+       "Step.header"
+      ],
+      [
+       283449,
+       16,
+       "Step.header"
+      ],
+      [
+       284091,
+       16,
+       "Step.undo_source"
+      ],
+      [
+       419686,
+       16,
+       "Step.header"
+      ],
+      [
+       420319,
+       16,
+       "Step.local"
+      ],
+      [
+       420343,
+       16,
+       "Step.local"
+      ],
+      [
+       283744,
+       15,
+       "swap_low"
+      ],
+      [
+       283507,
+       14,
+       "Step.header"
+      ],
+      [
+       283619,
+       14,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283474,
+       13,
+       "Step.header"
+      ],
+      [
+       283508,
+       13,
+       "Step.source"
+      ],
+      [
+       283511,
+       13,
+       "Step.header"
+      ],
+      [
+       283662,
+       13,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283443,
+       12,
+       "Step.source"
+      ],
+      [
+       283446,
+       12,
+       "Step.source"
+      ],
+      [
+       283475,
+       12,
+       "Step.source"
+      ],
+      [
+       283478,
+       12,
+       "Step.source"
+      ],
+      [
+       283555,
+       12,
+       "swap_low"
+      ],
+      [
+       283598,
+       12,
+       "swap_low"
+      ],
+      [
+       283641,
+       12,
+       "swap_low"
+      ],
+      [
+       283684,
+       12,
+       "swap_low"
+      ],
+      [
+       283800,
+       12,
+       "rotate"
+      ],
+      [
+       283894,
+       12,
+       "rotate"
+      ],
+      [
+       283954,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283986,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284018,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284050,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420121,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420170,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420219,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420268,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419955,
+       8,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       252326,
+       5,
+       "prefix"
+      ],
+      [
+       283504,
+       5,
+       "Step.header"
+      ],
+      [
+       283505,
+       5,
+       "Step.source"
+      ],
+      [
+       420296,
+       5,
+       "Step.local"
+      ],
+      [
+       283466,
+       2,
+       "Step.local"
+      ],
+      [
+       283494,
+       2,
+       "Step.local"
+      ],
+      [
+       283495,
+       2,
+       "Step.local"
+      ],
+      [
+       283496,
+       2,
+       "Step.local"
+      ],
+      [
+       283524,
+       2,
+       "Step.local"
+      ],
+      [
+       283526,
+       2,
+       "Step.local"
+      ],
+      [
+       283566,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283609,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283652,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283695,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283755,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283832,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       283840,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._exchange_n1"
+      ],
+      [
+       419954,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       420295,
+       2,
+       "Step.local"
+      ],
+      [
+       420318,
+       2,
+       "Step.local"
+      ],
+      [
+       420341,
+       2,
+       "Step.local"
+      ]
+     ],
+     "swap_reads_discarded": 4909,
+     "swap_kept_then_used": 2928,
+     "swap_kept_then_ended": 15073,
+     "swap_kept_unfired": 16081,
+     "swap_kept_unfired_calls": [
+      [
+       419631,
+       1135,
+       "Step.source"
+      ],
+      [
+       419649,
+       860,
+       "swap_low"
+      ],
+      [
+       419634,
+       835,
+       "Step.source"
+      ],
+      [
+       419659,
+       818,
+       "Step.source"
+      ],
+      [
+       419662,
+       765,
+       "Step.source"
+      ],
+      [
+       419677,
+       662,
+       "swap_low"
+      ],
+      [
+       420362,
+       616,
+       "Step.undo_source"
+      ],
+      [
+       419690,
+       572,
+       "Step.source"
+      ],
+      [
+       420360,
+       553,
+       "Step.undo_source"
+      ],
+      [
+       420347,
+       538,
+       "swap_low"
+      ],
+      [
+       419705,
+       494,
+       "swap_low"
+      ],
+      [
+       420337,
+       487,
+       "Step.undo_source"
+      ],
+      [
+       420335,
+       484,
+       "Step.undo_source"
+      ],
+      [
+       419737,
+       422,
+       "swap_low"
+      ],
+      [
+       420322,
+       409,
+       "swap_low"
+      ],
+      [
+       419770,
+       376,
+       "swap_low"
+      ],
+      [
+       420312,
+       355,
+       "Step.undo_source"
+      ],
+      [
+       420299,
+       340,
+       "swap_low"
+      ],
+      [
+       419803,
+       293,
+       "swap_low"
+      ],
+      [
+       420267,
+       277,
+       "swap_low"
+      ],
+      [
+       420218,
+       274,
+       "swap_low"
+      ],
+      [
+       419836,
+       225,
+       "swap_low"
+      ],
+      [
+       420169,
+       211,
+       "swap_low"
+      ],
+      [
+       420120,
+       209,
+       "swap_low"
+      ],
+      [
+       284081,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284102,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       284123,
+       200,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419642,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419670,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       419698,
+       172,
+       "make_wth_70b6.<locals>.emit_wth_70b6"
+      ],
+      [
+       420305,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       420328,
+       168,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419989,
+       167,
+       "swap_low"
+      ],
+      [
+       420353,
+       126,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       419933,
+       122,
+       "swap_low"
+      ],
+      [
+       283953,
+       48,
+       "swap_low"
+      ],
+      [
+       419897,
+       47,
+       "rotate"
+      ],
+      [
+       419932,
+       45,
+       "rotate"
+      ],
+      [
+       419991,
+       43,
+       "rotate"
+      ],
+      [
+       419957,
+       42,
+       "_cond_scale_phase_a"
+      ],
+      [
+       283766,
+       40,
+       "rotate"
+      ],
+      [
+       419630,
+       37,
+       "Step.header"
+      ],
+      [
+       283858,
+       36,
+       "rotate"
+      ],
+      [
+       284089,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284110,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284112,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284131,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       284133,
+       36,
+       "Step.undo_source"
+      ],
+      [
+       419950,
+       35,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       420027,
+       35,
+       "rotate"
+      ],
+      [
+       419935,
+       34,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       283801,
+       31,
+       "swap_low"
+      ],
+      [
+       283454,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283486,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283516,
+       30,
+       "make_wfr_70b6.<locals>.emit_wfr_70b6"
+      ],
+      [
+       283815,
+       30,
+       "make_d67b_frame.<locals>.frame_d67b"
+      ],
+      [
+       420036,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420103,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420152,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420201,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420250,
+       26,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       420297,
+       26,
+       "Step.local"
+      ],
+      [
+       420320,
+       26,
+       "Step.local"
+      ],
+      [
+       284075,
+       25,
+       "swap_low"
+      ],
+      [
+       283856,
+       24,
+       "swap_low"
+      ],
+      [
+       283985,
+       24,
+       "swap_low"
+      ],
+      [
+       284017,
+       24,
+       "swap_low"
+      ],
+      [
+       284049,
+       24,
+       "swap_low"
+      ],
+      [
+       284096,
+       24,
+       "swap_low"
+      ],
+      [
+       284117,
+       24,
+       "swap_low"
+      ],
+      [
+       419658,
+       24,
+       "Step.header"
+      ],
+      [
+       419693,
+       24,
+       "Step.header"
+      ],
+      [
+       419714,
+       24,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419633,
+       23,
+       "Step.header"
+      ],
+      [
+       419637,
+       23,
+       "Step.header"
+      ],
+      [
+       419661,
+       23,
+       "Step.header"
+      ],
+      [
+       419665,
+       23,
+       "Step.header"
+      ],
+      [
+       419689,
+       23,
+       "Step.header"
+      ],
+      [
+       419747,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419780,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419813,
+       23,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419641,
+       22,
+       "Step.route"
+      ],
+      [
+       419669,
+       22,
+       "Step.route"
+      ],
+      [
+       419697,
+       22,
+       "Step.route"
+      ],
+      [
+       419736,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419769,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419802,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419835,
+       22,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283477,
+       17,
+       "Step.header"
+      ],
+      [
+       283481,
+       17,
+       "Step.header"
+      ],
+      [
+       283533,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283576,
+       17,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283445,
+       16,
+       "Step.header"
+      ],
+      [
+       283449,
+       16,
+       "Step.header"
+      ],
+      [
+       420319,
+       16,
+       "Step.local"
+      ],
+      [
+       420343,
+       16,
+       "Step.local"
+      ],
+      [
+       283507,
+       14,
+       "Step.header"
+      ],
+      [
+       283619,
+       14,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283474,
+       13,
+       "Step.header"
+      ],
+      [
+       283508,
+       13,
+       "Step.source"
+      ],
+      [
+       283511,
+       13,
+       "Step.header"
+      ],
+      [
+       283662,
+       13,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283443,
+       12,
+       "Step.source"
+      ],
+      [
+       283446,
+       12,
+       "Step.source"
+      ],
+      [
+       283475,
+       12,
+       "Step.source"
+      ],
+      [
+       283478,
+       12,
+       "Step.source"
+      ],
+      [
+       283555,
+       12,
+       "swap_low"
+      ],
+      [
+       283598,
+       12,
+       "swap_low"
+      ],
+      [
+       283641,
+       12,
+       "swap_low"
+      ],
+      [
+       283684,
+       12,
+       "swap_low"
+      ],
+      [
+       283800,
+       12,
+       "rotate"
+      ],
+      [
+       283894,
+       12,
+       "rotate"
+      ],
+      [
+       283954,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       283986,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284018,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       284050,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420121,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420170,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420219,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       420268,
+       12,
+       "make_d56ef_transpose14_core.<locals>.frame_d56e.<locals>.route"
+      ],
+      [
+       419955,
+       8,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._apply_div"
+      ],
+      [
+       283466,
+       2,
+       "Step.local"
+      ],
+      [
+       283494,
+       2,
+       "Step.local"
+      ],
+      [
+       283495,
+       2,
+       "Step.local"
+      ],
+      [
+       283496,
+       2,
+       "Step.local"
+      ],
+      [
+       283524,
+       2,
+       "Step.local"
+      ],
+      [
+       283526,
+       2,
+       "Step.local"
+      ],
+      [
+       283566,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283609,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283652,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283695,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283755,
+       2,
+       "make_d67a_local.<locals>.local_d67a.<locals>.exchange"
+      ],
+      [
+       283832,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       283840,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._exchange_n1"
+      ],
+      [
+       419954,
+       2,
+       "make_d67b_frame.<locals>.frame_d67b.<locals>._local2_exchange"
+      ],
+      [
+       420295,
+       2,
+       "Step.local"
+      ],
+      [
+       420318,
+       2,
+       "Step.local"
+      ],
+      [
+       420341,
+       2,
+       "Step.local"
+      ]
+     ],
+     "swap_kept_unfired_then_used": 2678,
+     "swap_kept_visible": 18001,
+     "swap_kept_visible_then_used": 2928,
+     "swap_kept_by_kind": [
+      16081,
+      0,
+      1920,
+      0
+     ],
+     "swap_kept_used_by_kind": [
+      2678,
+      0,
+      250,
+      0
+     ],
+     "swap_kept_ended_by_kind": [
+      13403,
+      0,
+      1670,
+      0
+     ],
+     "moved_then_used": 272,
+     "moved_then_ended": 4637,
+     "calls_listed": 1433,
+     "hidden_calls_listed": 2,
+     "swap_kept_calls_listed": 18001,
+     "swap_kept_unfired_calls_listed": 16081
+    },
+    "work_qubits_touched": 50,
+    "work_qubits_unknown_at_end": [
+     864,
+     867,
+     871,
+     874,
+     880,
+     882
+    ]
+   }
+  }
+ },
+ "note": "Version 13: the fourth re-review's lane rule. Its self-checks hold, and bound_tight_with_moved_values (65,731) is at least the true count on every probe, but it is loose: a swap that fires takes lanes from a lifetime for good, and a read counts only where it sees a nonzero value, so far more Toffolis count as after a last use (44,359, from 80). Version 14 measures which rule adds what."
+}

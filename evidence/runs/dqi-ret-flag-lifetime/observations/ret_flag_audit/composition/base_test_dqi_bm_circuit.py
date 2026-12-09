@@ -1,0 +1,120 @@
+"""The Berlekamp-Massey circuit, traced on shots from the classical model and
+compared with the rescaled algorithm round for round."""
+import random
+
+import numpy as np
+import pytest
+
+from vqcc.build import Builder
+from vqcc.dqi_bm import batch_syndromes
+from vqcc.dqi_bm_circuit import Layout, forward
+from vqcc.dqi_model import GF
+from vqcc.kmx import parse_lines, run
+
+
+def reference(gf, s, rounds=70):
+    """sigma, tau (72 coefficients), d and the stack after `rounds` rounds."""
+    sigma, tau = [1] + [0] * 71, [1] + [0] * 71
+    d, stack = 0, []
+    for r in range(1, rounds + 1):
+        tau = [0] + tau[:-1]
+        dsig = max(i for i, c in enumerate(sigma) if c)
+        disc = 0
+        for i in range(min(dsig, r - 1) + 1):
+            disc ^= gf.mul(sigma[i], int(s[r - 1 - i]))
+        if disc == 0:
+            d += 1
+            continue
+        alpha = gf.mul(disc, sigma[0])
+        if d >= 0:
+            ia = gf.inv(alpha)
+            sigma, tau, d = [t ^ gf.mul(ia, x) for t, x in zip(tau, sigma)], sigma, -d
+        else:
+            sigma = [x ^ gf.mul(alpha, t) for x, t in zip(sigma, tau)]
+            stack.append((disc, r))
+            d += 1
+    return sigma, tau, d, stack
+
+
+COSTS = {"itoh-tsujii": (163_844, 353_238, 1_850), "tower": (153_904, 322_578, 1_829)}
+
+
+@pytest.fixture(scope="module", params=sorted(COSTS))
+def circuit(request):
+    b = Builder()
+    S = [b.alloc(12) for _ in range(70)]
+    L = Layout.alloc(b, S, inverse=request.param)
+    forward(b, L)
+    return b, L, parse_lines(b.to_kmx().splitlines()), request.param
+
+
+def _word(q, reg):
+    return sum(q[x] << i for i, x in enumerate(reg))
+
+
+def _shots(gf):
+    rng = np.random.default_rng(11)
+    shots = [batch_syndromes(gf, rng, w, 1)[0] for w in (0, 5, 30, 35)]
+    # one with a retain round (about 1% of shots)
+    for _ in range(2000):
+        s = batch_syndromes(gf, rng, 25, 1)[0]
+        if reference(gf, s)[3]:
+            shots.append(s)
+            break
+    return shots
+
+
+def test_forward_matches_the_rescaled_algorithm(circuit):
+    gf = GF()
+    b, L, ops, inverse = circuit
+    shots = _shots(gf)
+    assert len(shots) == 5
+    for s in shots:
+        x = 0
+        for j, reg in enumerate(L.S):
+            for i, qb in enumerate(reg):
+                x |= ((int(s[j]) >> i) & 1) << qb
+        q, phase, tof = run(ops, b.num_qubits, x, width=b.num_qubits, outcomes="random",
+                            rng=random.Random(int(s[0])))
+        sigma, tau, d, stack = reference(gf, s)
+        assert [_word(q, reg) for reg in L.sigma] == sigma[:36]
+        assert all(c == 0 for c in sigma[36:])
+        folded = [0] * 36
+        for j, c in enumerate(tau):
+            folded[j % 36] ^= c
+        assert [_word(q, reg) for reg in L.tau] == folded
+        assert _word(q, L.d) == d % 256
+        got_stack = [(_word(q, dd), _word(q, rr)) for dd, rr in L.stack]
+        assert got_stack == (stack + [(0, 0), (0, 0)])[:2]
+        # every temporary was measured out
+        live = set(q_ for reg in L.S + L.sigma + L.tau for q_ in reg) | set(L.d)
+        live |= {q_ for dd, rr in L.stack for q_ in dd + rr}
+        assert not any(q[k] for k in range(b.num_qubits) if k not in live)
+    assert tof == COSTS[inverse][0]        # the forward pass, every shot
+
+
+@pytest.mark.parametrize("inverse", sorted(COSTS))
+def test_forward_then_reverse_restores_everything(inverse):
+    from vqcc.dqi_bm_circuit import reverse
+    gf = GF()
+    b = Builder()
+    S = [b.alloc(12) for _ in range(70)]
+    L = Layout.alloc(b, S, inverse=inverse)
+    deferred = forward(b, L)
+    t_forward = None
+    reverse(b, L, deferred)
+    b.x(L.sigma[0][0])
+    b.x(L.tau[0][0])
+    ops = parse_lines(b.to_kmx().splitlines())
+    for s in _shots(gf):
+        x = 0
+        for j, reg in enumerate(S):
+            for i, qb in enumerate(reg):
+                x |= ((int(s[j]) >> i) & 1) << qb
+        for outcomes in ("random", "zero", "one"):
+            q, phase, tof = run(ops, b.num_qubits, x, width=b.num_qubits, outcomes=outcomes,
+                                rng=random.Random(int(s[1]) + 7))
+            assert [_word(q, reg) for reg in S] == [int(v) for v in s]
+            assert not any(q[840:]), "an ancilla is left set"
+            assert phase % 2 == 0
+    assert tof == COSTS[inverse][1] and b.num_qubits == COSTS[inverse][2]

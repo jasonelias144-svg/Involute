@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "claim_id": "OWN_DQI_LIVE_PEAK_ATTRIBUTION",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "observe_peaks.py",
+    "--output-dir",
+    "run-001"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "computation Python",
+        "version": "3.12.14"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Every allocation event in the complete unmodified PR87 A1.1 generator is observed; all 1829-live peaks are attributed, preserving the exact emitted KMX hash.",
+    "coefficient_domain": "Exact integer register indices/counts; source GF(4096) arithmetic unchanged",
+    "conventions": "Peak means allocated live quantum wires, not empirical nonzero occupancy. Observation uses exact Builder.live membership.",
+    "inputs": [
+      "Pinned PR87 source e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+      "All70forward and70reverse rounds; all4095scan positions"
+    ],
+    "bounds": {
+      "rounds_each_direction": 70,
+      "scan_positions": 4095,
+      "wall_seconds": 120,
+      "cpu_seconds": 100,
+      "memory_bytes": 2147483648,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No production rewrite run",
+      "No candidate cost verified",
+      "No state or official-verifier check",
+      "No portfolio improvement"
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random in existing product_formula pruning; unchanged source",
+    "seed": "all300deterministic seeds0..299"
+  },
+  "run": {
+    "started_at": "2026-11-28T09:42:29.967734+00:00",
+    "runtime_seconds": 53.657334,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 120.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 100,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "observe_peaks.py",
+    "source/tools/count_dqi_selected_cleanup.py",
+    "source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+    "source/vqcc/__init__.py",
+    "source/vqcc/build.py",
+    "source/vqcc/dqi_a0.py",
+    "source/vqcc/dqi_a1.py",
+    "source/vqcc/dqi_bm_circuit.py",
+    "source/vqcc/dqi_model.py",
+    "source/vqcc/dqi_scan.py",
+    "source/vqcc/dqi_stages.py",
+    "source/vqcc/gf_bilinear.py",
+    "source/vqcc/gf_circuits.py",
+    "source/vqcc/gf_tower.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "observe_peaks.py",
+      "sha256": "51809422a856c5aa8a26d186985aedadf8c1970200e3b4457d220de4c07491f3",
+      "sha256_after": "51809422a856c5aa8a26d186985aedadf8c1970200e3b4457d220de4c07491f3"
+    },
+    {
+      "path": "source/tools/count_dqi_selected_cleanup.py",
+      "sha256": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148",
+      "sha256_after": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148"
+    },
+    {
+      "path": "source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+      "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587",
+      "sha256_after": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587"
+    },
+    {
+      "path": "source/vqcc/__init__.py",
+      "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+      "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+    },
+    {
+      "path": "source/vqcc/build.py",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+      "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "source/vqcc/dqi_a0.py",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+      "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "source/vqcc/dqi_a1.py",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+      "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "source/vqcc/dqi_bm_circuit.py",
+      "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+      "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+    },
+    {
+      "path": "source/vqcc/dqi_model.py",
+      "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+      "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+    },
+    {
+      "path": "source/vqcc/dqi_scan.py",
+      "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+      "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+    },
+    {
+      "path": "source/vqcc/dqi_stages.py",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+      "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "source/vqcc/gf_bilinear.py",
+      "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+      "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+    },
+    {
+      "path": "source/vqcc/gf_circuits.py",
+      "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+      "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+    },
+    {
+      "path": "source/vqcc/gf_tower.py",
+      "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+      "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+    }
+  ],
+  "output_directory": "run-001",
+  "declared_results": [
+    "run-001/counts.json",
+    "run-001/peak_report.json"
+  ],
+  "outputs": [
+    {
+      "path": "run-001/stdout.txt",
+      "sha256": "db132eb70509d3a80943bb6cd279d719180d20cfa6d0e4b4afd5c74752ce16c5",
+      "kind": "log"
+    },
+    {
+      "path": "run-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "run-001/counts.json",
+      "sha256": "653852b07d0390715ec957009a66373f5482874615fe64d7b58061ef10bc2f8a",
+      "kind": "result"
+    },
+    {
+      "path": "run-001/peak_report.json",
+      "sha256": "bbf2edee8fc45425f38e210afc07004722216ee1b01b6f34c5c9dcf43b9ff2f1",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

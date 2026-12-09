@@ -1,0 +1,21 @@
+{
+  "claim_id": "RET_FLAG_LOCAL_SCHEDULING_SANITY_001",
+  "mathematics": {
+    "assertion_tested": "Exact branchwise equality of old and early-ret schedules on every basis column of a five-register fragment, and forward AND retiming across the declared payload.",
+    "coefficient_domain": "Exact computational bits and sign exponents in F_2; normalization represented by an exact integer power of 1/sqrt(2).",
+    "conventions": "Registers n=nz, s=restored sign, p=rep, t=ret, x=payload; HMR maps |v> to (-1)^(h*v)|0>/sqrt(2); CZ(a,b) contributes (-1)^(a*b); m is the earlier ret measurement outcome.",
+    "inputs": ["All 32 assignments to n,s,p,t,x", "All 16 assignments to m,h,k,v", "Payload CX(p,x), then CZ(n,x) conditioned on v", "All 32 assignments to n,s,p,x,v for forward retiming with t initially zero"],
+    "bounds": {"qubits": 5, "reverse_comparisons": 512, "valid_graph_subset_checks": 128, "forward_comparisons": 32, "deliberate_mutations": 2},
+    "non_claims": ["The finite check does not prove commutation with every possible middle channel; the separate mathematical proof does.", "Does not execute or verify the production decoder tape.", "Does not establish global width, full decoder correctness, failure or stack-overflow behavior, contest score, or official acceptance.", "Production files are pinned audit inputs but are not imported by the independent checker."]
+  },
+  "execution_artifacts": [
+    "ret_flag_audit/check_flag_schedule.py",
+    "own_width_audit/baseline/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/source/vqcc/dqi_bm_circuit.py",
+    "own_width_audit/source/vqcc/build.py",
+    "worktree/vqcc/dqi_bm_circuit.py",
+    "combined_candidate/vqcc/dqi_bm_circuit.py"
+  ],
+  "software": [{"name": "CPython", "version": "3.12.14"}],
+  "randomness": {"used": false, "generator": "", "seed": null}
+}

@@ -158,7 +158,6 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.x(sign)
     rep = b.and_(nz, sign)                   # nz and d >= 0
     b.x(sign)
-    ret = b.and_(nz, sign)                   # nz and d < 0
     alpha = b.alloc(W)
     mul_acc(b, delta, L.sigma[0], alpha)
     inv = b.alloc(W)
@@ -170,6 +169,8 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
             b.cswap(rep, L.sigma[i][j], L.tau[i][j])
     for i in range(k + 1):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
+    # nz and sign are unchanged; keep ret out of the inverse's width peak.
+    ret = b.and_(nz, sign)                   # nz and d < 0
     _push(b, L, ret, delta, r)
     for q in L.d:
         b.cx(rep, q)
@@ -307,18 +308,22 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     # only d, the stack and their own temporaries, and read rep, ret, Delta
     # and r, only as controls. Between here and the old place come the open
     # inverse (reads alpha, writes inv), cswap(rep, alpha, inv) and the phase
-    # fixes, Z gates on inv, alpha, Delta, rep, ret and nz: none touches d
+    # fixes, Z gates on inv, alpha, Delta, rep and nz: none touches d
     # or the stack, and Z on a control commutes, so the order does not matter.
     _decrement(b, L.d)
     for q_ in L.d:
         b.cx(rep, q_)
     _pop(b, L, ret, delta, r)
+    # The original sign is restored and ret has no further uses. Repay its
+    # deferred phase before erasing it, so it need not survive the inverse.
+    _fix(b, [ret], m["ret"])
+    b.unand(ret, nz, sign)                   # ret = nz and d < 0
     inv = b.alloc(W)
     oi2 = L.open_inverse(b, alpha, inv)
     for i in range(W):
         b.cswap(rep, alpha[i], inv[i])       # as after the forward select
     for reg, name in ((inv, "inv"), (alpha, "alpha"), (delta, "delta"),
-                      ([rep], "rep"), ([ret], "ret"), ([nz], "nz")):
+                      ([rep], "rep"), ([nz], "nz")):
         _fix(b, reg, m[name])
     # undo the round
     for i in range(k + 1):
@@ -327,15 +332,20 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
         for j in range(W):
             b.cswap(rep, L.sigma[i][j], L.tau[i][j])
     # erase the temporaries
-    for i in range(W):
-        b.cswap(rep, alpha[i], inv[i])
-    oi2.close()
+    if L.inverse == "tower":
+        # The open tower retains a copy of alpha and its inverse norm.
+        # Correct the selected words' measurement phases from those live
+        # values instead of paying 12 CSWAPs to undo the selection.
+        oi2.close_selected(rep)
+    else:
+        for i in range(W):
+            b.cswap(rep, alpha[i], inv[i])
+        oi2.close()
     b.release(inv)
     unmul(b, delta, L.sigma[0], alpha)
     b.x(sign)
     b.unand(rep, nz, sign)                   # rep = nz and d >= 0
     b.x(sign)
-    b.unand(ret, nz, sign)                   # ret = nz and d < 0
     b.x(nz)
     b.zero_flag(delta, nz)
     b.release([nz])

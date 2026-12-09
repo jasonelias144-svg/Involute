@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "backend": "tower",
+  "field": {
+    "modulus": 4179,
+    "irreducible": true,
+    "lambda": 937,
+    "zeta": 70,
+    "K_basis": [
+      1,
+      937,
+      1198,
+      70,
+      196,
+      1441
+    ]
+  },
+  "data_variables": 19,
+  "measurement_variables": 24,
+  "symbolic_domain": "all retained Fcopy[12], W[6], c and all HMR outcomes",
+  "final_phase_polynomial": [],
+  "all_output_identities_exact": true,
+  "maximum_intermediate_phase_terms": 44,
+  "gate_counts": {
+    "CX": 36,
+    "CZ": 406,
+    "HMR": 24,
+    "POP_CONDITION": 12,
+    "PUSH_CONDITION": 12,
+    "Z": 12
+  },
+  "toffoli_class_gates": 0,
+  "concrete_retained_inputs": 64,
+  "concrete_outcome_patterns": 28,
+  "concrete_branch_checks": 1792,
+  "semantic_mutations": [
+    {
+      "mutation": "remove_first_CZ",
+      "rejected": true,
+      "reason": "wrong wires=[]; nonzero phase terms=38"
+    },
+    {
+      "mutation": "remove_first_Z",
+      "rejected": true,
+      "reason": "wrong wires=[]; nonzero phase terms=1"
+    },
+    {
+      "mutation": "remove_last_CX",
+      "rejected": true,
+      "reason": "wrong wires=[30]; nonzero phase terms=0"
+    }
+  ],
+  "non_claims": [
+    "No official Kickmix verifier or Kaggle score was run.",
+    "Only the frozen cleanup boundary is audited; the full decoder is not reverified here.",
+    "An exact local identity does not certify the original decoder's promised input domain."
+  ],
+  "input_hashes": {
+    "fixture_run_001/interface.json": "c89ed489945bbced4738fd6aad54db49b6d28ab18552a851238a2fb56a7a5e75",
+    "fixture_run_001/selected_cleanup.kmx": "5ec4173c9050351e56219615582c3af17f20d7f03dc2d18202b3fe8c5522bb0c"
+  }
+}

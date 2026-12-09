@@ -1,0 +1,1031 @@
+{
+  "schema": "selected-cleanup-provenance-v1",
+  "baseline_commit": "003d8fd0d9460526079781dcb3f1a01d9fc15482",
+  "note": "Observed records from the implementation workspace; original input paths retained for provenance. Portable reproduction tools are under tools/.",
+  "runs": [
+    {
+      "name": "fixture",
+      "original_manifest_path": "fixture_run_001/manifest.json",
+      "manifest_sha256": "27f49dffe0735bc65a8cfaadd61604b031a157abe28f287de71540c30bdff067",
+      "manifest": {
+        "schema_version": 2,
+        "claim_id": "C_SELECTED_INVERSE_FIXTURE",
+        "repository": {
+          "commit": "unavailable",
+          "dirty": true
+        },
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "circuit_cleanup_impl/emit_selected_fixture.py",
+          "--out",
+          "circuit_cleanup_impl/fixture_run_001"
+        ],
+        "environment": {
+          "software": [
+            {
+              "name": "runner-python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "Python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "NumPy",
+              "version": "2.3.5"
+            }
+          ],
+          "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+        },
+        "mathematics": {
+          "coefficient_domain": "F2, exact square-free Boolean polynomials or integer Boolean lanes",
+          "conventions": "LSB first; modulus4179; HMR resets and adds outcome times prior value to the sign exponent",
+          "non_claims": [
+            "No official competition verifier or score; local exact semantics and emitted resource counts only"
+          ],
+          "assertion_tested": "Produce actual TowerInverse.close_selected prefix and12exact per-output cleanup certificates",
+          "inputs": [
+            "Pinned Involute main003d8fd andcandidate local rewrite"
+          ],
+          "bounds": {
+            "retained_boolean_variables": 19,
+            "output_bits": 12,
+            "temporary_bits_per_certificate": 2
+          }
+        },
+        "randomness": {
+          "used": false,
+          "generator": "",
+          "seed": null
+        },
+        "run": {
+          "started_at": "2026-11-28T03:31:04.775373+00:00",
+          "runtime_seconds": 0.520065,
+          "exit_status": 0,
+          "status": "completed",
+          "timeout_seconds": 60.0,
+          "max_output_bytes": 1048576,
+          "resource_limits": {
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 50,
+            "max_cores": 1,
+            "max_threads": 1
+          },
+          "missing_results": [],
+          "invalid_results": []
+        },
+        "execution_artifacts": [
+          "circuit_cleanup_impl/emit_selected_fixture.py",
+          "circuit_cleanup_impl/optimize_mapping.py",
+          "gemini_bridge_review/quantum_checks/exact_cleanup.py",
+          "gemini_bridge_review/quantum_checks/validate_cleanup.py",
+          "circuit_cleanup_impl/worktree/vqcc/__init__.py",
+          "circuit_cleanup_impl/worktree/vqcc/build.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_a0.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_a1.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_bm.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_bm_circuit.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_model.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_scan.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_stages.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_bilinear.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_circuits.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_tower.py",
+          "circuit_cleanup_impl/worktree/vqcc/kmx.py"
+        ],
+        "input_artifacts": [
+          {
+            "path": "circuit_cleanup_impl/emit_selected_fixture.py",
+            "sha256": "ea9eb43af4fddc1ef5c4eba3433b1730e8d5591346690cfb6919ff514fc9d54a",
+            "sha256_after": "ea9eb43af4fddc1ef5c4eba3433b1730e8d5591346690cfb6919ff514fc9d54a"
+          },
+          {
+            "path": "circuit_cleanup_impl/optimize_mapping.py",
+            "sha256": "4e6a5a184fceb937fc5f5d8660556e15ec0e1eeee13bf7c3b8ec392e6942e913",
+            "sha256_after": "4e6a5a184fceb937fc5f5d8660556e15ec0e1eeee13bf7c3b8ec392e6942e913"
+          },
+          {
+            "path": "gemini_bridge_review/quantum_checks/exact_cleanup.py",
+            "sha256": "054a9d9e502a6a8b972f8f87f477217bd627384541c0a4053c126ba430516791",
+            "sha256_after": "054a9d9e502a6a8b972f8f87f477217bd627384541c0a4053c126ba430516791"
+          },
+          {
+            "path": "gemini_bridge_review/quantum_checks/validate_cleanup.py",
+            "sha256": "0ffa4ffa3ef9f6b6b548130aeb7f251fb1e511eceb6e6fd6e11e33b87e76868e",
+            "sha256_after": "0ffa4ffa3ef9f6b6b548130aeb7f251fb1e511eceb6e6fd6e11e33b87e76868e"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/__init__.py",
+            "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+            "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/build.py",
+            "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+            "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_a0.py",
+            "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+            "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_a1.py",
+            "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+            "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_bm.py",
+            "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+            "sha256_after": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_bm_circuit.py",
+            "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+            "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_model.py",
+            "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+            "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_scan.py",
+            "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+            "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_stages.py",
+            "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+            "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_bilinear.py",
+            "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+            "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_circuits.py",
+            "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+            "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_tower.py",
+            "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+            "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/kmx.py",
+            "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+            "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+          }
+        ],
+        "output_directory": "circuit_cleanup_impl/fixture_run_001",
+        "declared_results": [
+          "circuit_cleanup_impl/fixture_run_001/interface.json",
+          "circuit_cleanup_impl/fixture_run_001/selected_cleanup.kmx",
+          "circuit_cleanup_impl/fixture_run_001/certificates.json",
+          "circuit_cleanup_impl/fixture_run_001/certificate_validation.json"
+        ],
+        "outputs": [
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/stdout.txt",
+            "sha256": "ac398873c7d410e4641b970fb3633cc08ea40b2c4472663678a058378438a166",
+            "kind": "log"
+          },
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "kind": "log"
+          },
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/interface.json",
+            "sha256": "c89ed489945bbced4738fd6aad54db49b6d28ab18552a851238a2fb56a7a5e75",
+            "kind": "result"
+          },
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/selected_cleanup.kmx",
+            "sha256": "5ec4173c9050351e56219615582c3af17f20d7f03dc2d18202b3fe8c5522bb0c",
+            "kind": "result"
+          },
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/certificates.json",
+            "sha256": "ef69349661aa55d7f4f8e76a159640b2a127f9ca8bbc30f37aa380994514de7e",
+            "kind": "result"
+          },
+          {
+            "path": "circuit_cleanup_impl/fixture_run_001/certificate_validation.json",
+            "sha256": "140676189e422565579d3450a43dd76521e539a90ca7f1e1f788d688fb0024b6",
+            "kind": "result"
+          }
+        ],
+        "checks": [
+          {
+            "check": "input hashes unchanged",
+            "passed": true
+          },
+          {
+            "check": "process exited successfully within enforced limits",
+            "passed": true
+          },
+          {
+            "check": "declared result files are present and regular",
+            "passed": true
+          }
+        ],
+        "result": "Run completed; mathematical assertion requires interpretation and review.",
+        "residual_risks": [
+          "Command success does not establish the mathematical interpretation.",
+          "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+          "The thread cap uses conventional environment variables; a child program may ignore them.",
+          "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+        ]
+      }
+    },
+    {
+      "name": "native",
+      "original_manifest_path": "native_run_001/manifest.json",
+      "manifest_sha256": "ff870540c5e022f492a31c3fa5bc6bba587569285b04d97c9aa0d04346078d92",
+      "manifest": {
+        "schema_version": 2,
+        "claim_id": "C_SELECTED_INVERSE_NATIVE",
+        "repository": {
+          "commit": "unavailable",
+          "dirty": true
+        },
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "circuit_cleanup_impl/run_unit_tests.py",
+          "--result",
+          "circuit_cleanup_impl/native_run_001/results.json"
+        ],
+        "environment": {
+          "software": [
+            {
+              "name": "runner-python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "Python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "NumPy",
+              "version": "2.3.5"
+            }
+          ],
+          "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+        },
+        "mathematics": {
+          "coefficient_domain": "F2, exact square-free Boolean polynomials or integer Boolean lanes",
+          "conventions": "LSB first; modulus4179; HMR resets and adds outcome times prior value to the sign exponent",
+          "non_claims": [
+            "No official competition verifier or score; local exact semantics and emitted resource counts only"
+          ],
+          "assertion_tested": "Native gate roundtrip over4096field values and2selectors in4measurement patterns forbaselineandcandidate;12CSWAPsaving; unchangedallocation; missingcorrectiondetected",
+          "inputs": [
+            "Pinned Involute main003d8fd andcandidate local rewrite"
+          ],
+          "bounds": {
+            "field_values": 4096,
+            "selectors": 2,
+            "measurement_patterns": 4,
+            "circuits": 2
+          }
+        },
+        "randomness": {
+          "used": true,
+          "generator": "Python random.Random MT19937",
+          "seed": "1917 and 9473"
+        },
+        "run": {
+          "started_at": "2026-11-28T03:31:24.130737+00:00",
+          "runtime_seconds": 0.670258,
+          "exit_status": 0,
+          "status": "completed",
+          "timeout_seconds": 60.0,
+          "max_output_bytes": 1048576,
+          "resource_limits": {
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 50,
+            "max_cores": 1,
+            "max_threads": 1
+          },
+          "missing_results": [],
+          "invalid_results": []
+        },
+        "execution_artifacts": [
+          "circuit_cleanup_impl/run_unit_tests.py",
+          "circuit_cleanup_impl/worktree/tests/test_selected_inverse_cleanup.py",
+          "circuit_cleanup_impl/worktree/vqcc/__init__.py",
+          "circuit_cleanup_impl/worktree/vqcc/build.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_a0.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_a1.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_bm.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_bm_circuit.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_model.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_scan.py",
+          "circuit_cleanup_impl/worktree/vqcc/dqi_stages.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_bilinear.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_circuits.py",
+          "circuit_cleanup_impl/worktree/vqcc/gf_tower.py",
+          "circuit_cleanup_impl/worktree/vqcc/kmx.py"
+        ],
+        "input_artifacts": [
+          {
+            "path": "circuit_cleanup_impl/run_unit_tests.py",
+            "sha256": "899f7c200f825108dc3cdfe2de27b964135b7c885447e32dd24f3e70a41ae1f0",
+            "sha256_after": "899f7c200f825108dc3cdfe2de27b964135b7c885447e32dd24f3e70a41ae1f0"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/tests/test_selected_inverse_cleanup.py",
+            "sha256": "899d1bbc7b4f095882556c5f98d818d83123493729416ed63138493cd4d1b3fd",
+            "sha256_after": "899d1bbc7b4f095882556c5f98d818d83123493729416ed63138493cd4d1b3fd"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/__init__.py",
+            "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+            "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/build.py",
+            "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+            "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_a0.py",
+            "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+            "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_a1.py",
+            "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+            "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_bm.py",
+            "sha256": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725",
+            "sha256_after": "3269f29bcff2e00e5340a597f3efbab11b4da1d28e2d626be90a14d45fc7a725"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_bm_circuit.py",
+            "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+            "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_model.py",
+            "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+            "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_scan.py",
+            "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+            "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/dqi_stages.py",
+            "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+            "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_bilinear.py",
+            "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+            "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_circuits.py",
+            "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+            "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/gf_tower.py",
+            "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+            "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+          },
+          {
+            "path": "circuit_cleanup_impl/worktree/vqcc/kmx.py",
+            "sha256": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f",
+            "sha256_after": "8e4658cc03267cb1bb0db933cfaf7db47da3459ec9022407043215c60e9e498f"
+          }
+        ],
+        "output_directory": "circuit_cleanup_impl/native_run_001",
+        "declared_results": [
+          "circuit_cleanup_impl/native_run_001/results.json"
+        ],
+        "outputs": [
+          {
+            "path": "circuit_cleanup_impl/native_run_001/stdout.txt",
+            "sha256": "6978d98616e6e7a8d7a622b198903c988a2d782f12cd5572ba0ec930b322b34a",
+            "kind": "log"
+          },
+          {
+            "path": "circuit_cleanup_impl/native_run_001/stderr.txt",
+            "sha256": "271feafdc67e0144ad746eb338e97443313fe0e30c46ca0123992117bdb8d431",
+            "kind": "log"
+          },
+          {
+            "path": "circuit_cleanup_impl/native_run_001/results.json",
+            "sha256": "76999eb48ec15771a5efaad7b0ae157aa2a3d79476a8dc247ee8272187dc6c3d",
+            "kind": "result"
+          }
+        ],
+        "checks": [
+          {
+            "check": "input hashes unchanged",
+            "passed": true
+          },
+          {
+            "check": "process exited successfully within enforced limits",
+            "passed": true
+          },
+          {
+            "check": "declared result files are present and regular",
+            "passed": true
+          }
+        ],
+        "result": "Run completed; mathematical assertion requires interpretation and review.",
+        "residual_risks": [
+          "Command success does not establish the mathematical interpretation.",
+          "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+          "The thread cap uses conventional environment variables; a child program may ignore them.",
+          "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+        ]
+      }
+    },
+    {
+      "name": "symbolic",
+      "original_manifest_path": "independent/run_001/manifest.json",
+      "manifest_sha256": "6fac5e215a02781c2fce8937c2d642cef40b7bcd6eba80060a3deef9cff9f701",
+      "manifest": {
+        "schema_version": 2,
+        "claim_id": "DQI_TOWER_SELECTED_CLEANUP_EXACT",
+        "repository": {
+          "commit": "unavailable",
+          "dirty": true
+        },
+        "command": [
+          "python",
+          "independent/check_selected_cleanup.py",
+          "--metadata",
+          "fixture_run_001/interface.json",
+          "--tape",
+          "fixture_run_001/selected_cleanup.kmx",
+          "--out",
+          "independent/run_001/report.json"
+        ],
+        "environment": {
+          "software": [
+            {
+              "name": "runner-python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "computation Python",
+              "version": "3.12.14"
+            }
+          ],
+          "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+        },
+        "mathematics": {
+          "assertion_tested": "The frozen native cleanup tape restores A=F, clears B, preserves Fcopy/W/control and cancels the exact phase polynomial for all 19 retained Boolean labels and all 24 measurement outcomes; selected concrete branch traces agree and semantic mutations are rejected.",
+          "coefficient_domain": "Exact GF(2) multilinear Boolean polynomials and GF(2^12) with modulus 4179",
+          "conventions": "F bits0..11; Wr bits12..17 in independently reconstructed K tower basis; coherent control bit18. A/B initially the controlled swap of F and G=F^64 embed_K(W). HMR outcome variables start at19 and increase at each unconditional measurement.",
+          "inputs": [
+            "Frozen 502-instruction native prefix, exact interface JSON, current source implementing that prefix"
+          ],
+          "bounds": {
+            "retained_variables": 19,
+            "expected_measurements": 24,
+            "concrete_F_values": [
+              0,
+              1,
+              2,
+              3,
+              17,
+              1365,
+              2730,
+              4095
+            ],
+            "concrete_W_values": [
+              0,
+              1,
+              2,
+              63
+            ],
+            "control_values": [
+              0,
+              1
+            ],
+            "outcome_patterns": "zero, all-one, 24 one-hot, two alternating"
+          },
+          "non_claims": [
+            "No official Kickmix verifier, score or whole-decoder semantic verification.",
+            "All-input interpretation depends on the retained-register graph-state precondition and standard HMR semantics; the symbolic coefficient check verifies the full cube under that precondition.",
+            "Independent checker does not audit unspecified malformed-input APIs."
+          ]
+        },
+        "randomness": {
+          "used": false,
+          "generator": "",
+          "seed": null
+        },
+        "run": {
+          "started_at": "2026-11-28T03:31:45.774051+00:00",
+          "runtime_seconds": 0.571955,
+          "exit_status": 0,
+          "status": "completed",
+          "timeout_seconds": 45.0,
+          "max_output_bytes": 1048576,
+          "resource_limits": {
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 40,
+            "max_cores": 1,
+            "max_threads": 1
+          },
+          "missing_results": [],
+          "invalid_results": []
+        },
+        "execution_artifacts": [
+          "independent/check_selected_cleanup.py",
+          "fixture_run_001/selected_cleanup.kmx",
+          "fixture_run_001/interface.json",
+          "worktree/vqcc/gf_tower.py",
+          "worktree/vqcc/dqi_bm_circuit.py"
+        ],
+        "input_artifacts": [
+          {
+            "path": "independent/check_selected_cleanup.py",
+            "sha256": "1fcb3022ee93147b38a0458017167a04d3afdc239eb7a234fd842eb4f59333a5",
+            "sha256_after": "1fcb3022ee93147b38a0458017167a04d3afdc239eb7a234fd842eb4f59333a5"
+          },
+          {
+            "path": "fixture_run_001/selected_cleanup.kmx",
+            "sha256": "5ec4173c9050351e56219615582c3af17f20d7f03dc2d18202b3fe8c5522bb0c",
+            "sha256_after": "5ec4173c9050351e56219615582c3af17f20d7f03dc2d18202b3fe8c5522bb0c"
+          },
+          {
+            "path": "fixture_run_001/interface.json",
+            "sha256": "c89ed489945bbced4738fd6aad54db49b6d28ab18552a851238a2fb56a7a5e75",
+            "sha256_after": "c89ed489945bbced4738fd6aad54db49b6d28ab18552a851238a2fb56a7a5e75"
+          },
+          {
+            "path": "worktree/vqcc/gf_tower.py",
+            "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+            "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+          },
+          {
+            "path": "worktree/vqcc/dqi_bm_circuit.py",
+            "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+            "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+          }
+        ],
+        "output_directory": "independent/run_001",
+        "declared_results": [
+          "independent/run_001/report.json"
+        ],
+        "outputs": [
+          {
+            "path": "independent/run_001/stdout.txt",
+            "sha256": "bad0cb1b5a618a6ac3ab59952bcd9231501fd20ad86a513a1cf64a9ef8d5aa60",
+            "kind": "log"
+          },
+          {
+            "path": "independent/run_001/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "kind": "log"
+          },
+          {
+            "path": "independent/run_001/report.json",
+            "sha256": "b4655ba9452e7279d5079fd0529d8b7efb00d830de11338bc0da3bbebfb0d34a",
+            "kind": "result"
+          }
+        ],
+        "checks": [
+          {
+            "check": "input hashes unchanged",
+            "passed": true
+          },
+          {
+            "check": "process exited successfully within enforced limits",
+            "passed": true
+          },
+          {
+            "check": "declared result files are present and regular",
+            "passed": true
+          }
+        ],
+        "result": "Run completed; mathematical assertion requires interpretation and review.",
+        "residual_risks": [
+          "Command success does not establish the mathematical interpretation.",
+          "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+          "The thread cap uses conventional environment variables; a child program may ignore them.",
+          "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+        ]
+      }
+    },
+    {
+      "name": "baseline",
+      "original_manifest_path": "resource_checks/baseline-full-001/manifest.json",
+      "manifest_sha256": "a632202285f01a4cd9dc023994290c1a3a20ad5f5af0b33424efcf1c92522064",
+      "manifest": {
+        "schema_version": 2,
+        "claim_id": "A1_FULL_RESOURCE_BASELINE",
+        "repository": {
+          "commit": "unavailable",
+          "dirty": true
+        },
+        "command": [
+          "/usr/bin/python3.13",
+          "-B",
+          "resource_checks/count_a1_stream.py",
+          "--source-root",
+          "involute_base",
+          "--output",
+          "resource_checks/baseline-full-001/counts.json"
+        ],
+        "environment": {
+          "software": [
+            {
+              "name": "runner-python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "computation Python",
+              "version": "3.13.5"
+            },
+            {
+              "name": "numpy",
+              "version": "2.2.4"
+            }
+          ],
+          "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+        },
+        "mathematics": {
+          "assertion_tested": "Count the complete actual A1.1 generator emission, its allocation high water mark and all conditional/unconditional opcodes, at every one of 70 forward and reverse rounds and all 4095 scan positions.",
+          "coefficient_domain": "exact integer counts, SHA256 streamed UTF-8 instruction bytes; GF(2^12) construction as in pinned source",
+          "conventions": "Each CCX, CCZ, CSWAP counts one static Toffoli-like gate; conditional gate count is not an executed mean. Full .kmx SHA256 includes stable named-register header and newline-terminated body.",
+          "inputs": [
+            "involute_base generator at frozen source hashes",
+            "all 4095 positions, all 70 forward and 70 reverse rounds"
+          ],
+          "bounds": {
+            "positions": 4095,
+            "rounds": 70,
+            "wall_seconds": 120,
+            "cpu_seconds": 90,
+            "memory_bytes": 1073741824,
+            "cores": 1,
+            "threads": 1
+          },
+          "non_claims": [
+            "No quantum state equivalence check",
+            "No official verifier execution or mean Toffoli receipt",
+            "No portfolio-track improvement",
+            "No circuit file retained; full stream hashed and counted"
+          ]
+        },
+        "randomness": {
+          "used": true,
+          "generator": "Python random.Random inside exact source product_formula pruning; each of 300 deterministic seeds is tried",
+          "seed": "0..299"
+        },
+        "run": {
+          "started_at": "2026-11-28T03:30:50.291292+00:00",
+          "runtime_seconds": 56.251207,
+          "exit_status": 0,
+          "status": "completed",
+          "timeout_seconds": 120.0,
+          "max_output_bytes": 1048576,
+          "resource_limits": {
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 90,
+            "max_cores": 1,
+            "max_threads": 1
+          },
+          "missing_results": [],
+          "invalid_results": []
+        },
+        "execution_artifacts": [
+          "resource_checks/count_a1_stream.py",
+          "involute_base/vqcc/__init__.py",
+          "involute_base/vqcc/build.py",
+          "involute_base/vqcc/dqi_a0.py",
+          "involute_base/vqcc/dqi_a1.py",
+          "involute_base/vqcc/dqi_bm_circuit.py",
+          "involute_base/vqcc/dqi_model.py",
+          "involute_base/vqcc/dqi_scan.py",
+          "involute_base/vqcc/dqi_stages.py",
+          "involute_base/vqcc/gf_bilinear.py",
+          "involute_base/vqcc/gf_circuits.py",
+          "involute_base/vqcc/gf_tower.py"
+        ],
+        "input_artifacts": [
+          {
+            "path": "resource_checks/count_a1_stream.py",
+            "sha256": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148",
+            "sha256_after": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148"
+          },
+          {
+            "path": "involute_base/vqcc/__init__.py",
+            "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+            "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+          },
+          {
+            "path": "involute_base/vqcc/build.py",
+            "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+            "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_a0.py",
+            "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+            "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_a1.py",
+            "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+            "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_bm_circuit.py",
+            "sha256": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1",
+            "sha256_after": "711a4db8419549756da7c5fb00f824c8893c56718f5df86c1e9ac8f2d2fa01a1"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_model.py",
+            "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+            "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_scan.py",
+            "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+            "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+          },
+          {
+            "path": "involute_base/vqcc/dqi_stages.py",
+            "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+            "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+          },
+          {
+            "path": "involute_base/vqcc/gf_bilinear.py",
+            "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+            "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+          },
+          {
+            "path": "involute_base/vqcc/gf_circuits.py",
+            "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+            "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+          },
+          {
+            "path": "involute_base/vqcc/gf_tower.py",
+            "sha256": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d",
+            "sha256_after": "7c05dba9435c72259d7db2bc703c4f4238dc42a5feb56caf31952b094331e15d"
+          }
+        ],
+        "output_directory": "resource_checks/baseline-full-001",
+        "declared_results": [
+          "resource_checks/baseline-full-001/counts.json"
+        ],
+        "outputs": [
+          {
+            "path": "resource_checks/baseline-full-001/stdout.txt",
+            "sha256": "d3bc258ad6acc2aa43b9af721e1938428ccbc47d14479104a6261215983fa7e6",
+            "kind": "log"
+          },
+          {
+            "path": "resource_checks/baseline-full-001/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "kind": "log"
+          },
+          {
+            "path": "resource_checks/baseline-full-001/counts.json",
+            "sha256": "bd54625f5845b17cc40ee59b164ea5f91b39d7d226dc2b66e51bc6d6d5e1daf2",
+            "kind": "result"
+          }
+        ],
+        "checks": [
+          {
+            "check": "input hashes unchanged",
+            "passed": true
+          },
+          {
+            "check": "process exited successfully within enforced limits",
+            "passed": true
+          },
+          {
+            "check": "declared result files are present and regular",
+            "passed": true
+          }
+        ],
+        "result": "Run completed; mathematical assertion requires interpretation and review.",
+        "residual_risks": [
+          "Command success does not establish the mathematical interpretation.",
+          "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+          "The thread cap uses conventional environment variables; a child program may ignore them.",
+          "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+        ]
+      }
+    },
+    {
+      "name": "candidate",
+      "original_manifest_path": "resource_checks/candidate-full-001/manifest.json",
+      "manifest_sha256": "0e163079e60dcba6ca09688405e2dbe3dcd4008606f275d38ff23018c0869b77",
+      "manifest": {
+        "schema_version": 2,
+        "claim_id": "A1_FULL_RESOURCE_CANDIDATE",
+        "repository": {
+          "commit": "unavailable",
+          "dirty": true
+        },
+        "command": [
+          "/usr/bin/python3.13",
+          "-B",
+          "resource_checks/count_a1_stream.py",
+          "--source-root",
+          "worktree",
+          "--output",
+          "resource_checks/candidate-full-001/counts.json"
+        ],
+        "environment": {
+          "software": [
+            {
+              "name": "runner-python",
+              "version": "3.12.14"
+            },
+            {
+              "name": "computation Python",
+              "version": "3.13.5"
+            },
+            {
+              "name": "numpy",
+              "version": "2.2.4"
+            }
+          ],
+          "hardware": "Linux-6.18.57-x86_64-with-glibc2.41"
+        },
+        "mathematics": {
+          "assertion_tested": "Count the complete actual A1.1 generator emission, its allocation high water mark and all conditional/unconditional opcodes, at every one of 70 forward and reverse rounds and all 4095 scan positions.",
+          "coefficient_domain": "exact integer counts, SHA256 streamed UTF-8 instruction bytes; GF(2^12) construction as in pinned source",
+          "conventions": "Each CCX, CCZ, CSWAP counts one static Toffoli-like gate; conditional gate count is not an executed mean. Full .kmx SHA256 includes stable named-register header and newline-terminated body.",
+          "inputs": [
+            "worktree generator at frozen source hashes",
+            "all 4095 positions, all 70 forward and 70 reverse rounds"
+          ],
+          "bounds": {
+            "positions": 4095,
+            "rounds": 70,
+            "wall_seconds": 120,
+            "cpu_seconds": 90,
+            "memory_bytes": 1073741824,
+            "cores": 1,
+            "threads": 1
+          },
+          "non_claims": [
+            "No quantum state equivalence check",
+            "No official verifier execution or mean Toffoli receipt",
+            "No portfolio-track improvement",
+            "No circuit file retained; full stream hashed and counted"
+          ]
+        },
+        "randomness": {
+          "used": true,
+          "generator": "Python random.Random inside exact source product_formula pruning; each of 300 deterministic seeds is tried",
+          "seed": "0..299"
+        },
+        "run": {
+          "started_at": "2026-11-28T03:32:01.713913+00:00",
+          "runtime_seconds": 55.924064,
+          "exit_status": 0,
+          "status": "completed",
+          "timeout_seconds": 120.0,
+          "max_output_bytes": 1048576,
+          "resource_limits": {
+            "memory_bytes": 1073741824,
+            "cpu_seconds": 90,
+            "max_cores": 1,
+            "max_threads": 1
+          },
+          "missing_results": [],
+          "invalid_results": []
+        },
+        "execution_artifacts": [
+          "resource_checks/count_a1_stream.py",
+          "worktree/vqcc/__init__.py",
+          "worktree/vqcc/build.py",
+          "worktree/vqcc/dqi_a0.py",
+          "worktree/vqcc/dqi_a1.py",
+          "worktree/vqcc/dqi_bm_circuit.py",
+          "worktree/vqcc/dqi_model.py",
+          "worktree/vqcc/dqi_scan.py",
+          "worktree/vqcc/dqi_stages.py",
+          "worktree/vqcc/gf_bilinear.py",
+          "worktree/vqcc/gf_circuits.py",
+          "worktree/vqcc/gf_tower.py"
+        ],
+        "input_artifacts": [
+          {
+            "path": "resource_checks/count_a1_stream.py",
+            "sha256": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148",
+            "sha256_after": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148"
+          },
+          {
+            "path": "worktree/vqcc/__init__.py",
+            "sha256": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5",
+            "sha256_after": "8cf9266f2bfc63141b83636ae30086d167571ab8f11ead33390207fedea501d5"
+          },
+          {
+            "path": "worktree/vqcc/build.py",
+            "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2",
+            "sha256_after": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+          },
+          {
+            "path": "worktree/vqcc/dqi_a0.py",
+            "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39",
+            "sha256_after": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+          },
+          {
+            "path": "worktree/vqcc/dqi_a1.py",
+            "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d",
+            "sha256_after": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+          },
+          {
+            "path": "worktree/vqcc/dqi_bm_circuit.py",
+            "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069",
+            "sha256_after": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+          },
+          {
+            "path": "worktree/vqcc/dqi_model.py",
+            "sha256": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd",
+            "sha256_after": "9b28a23c9a7d51a4d9d69b9a7800e8ddd1e0eff829d3a66230a6368999f8f0bd"
+          },
+          {
+            "path": "worktree/vqcc/dqi_scan.py",
+            "sha256": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0",
+            "sha256_after": "64ef4a69c5a44233e5c69e6e31b100c711d6ae6067e2fac9ca0bcd1b15b946b0"
+          },
+          {
+            "path": "worktree/vqcc/dqi_stages.py",
+            "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797",
+            "sha256_after": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+          },
+          {
+            "path": "worktree/vqcc/gf_bilinear.py",
+            "sha256": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732",
+            "sha256_after": "dd3f764b244f50079664e764207068fefba0c9f5930b0c679a47318bb4798732"
+          },
+          {
+            "path": "worktree/vqcc/gf_circuits.py",
+            "sha256": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b",
+            "sha256_after": "2fd4a18983c58ab80b1f8c674f8975bff7de1cc46dba5dbbc3d7a66af1e41d7b"
+          },
+          {
+            "path": "worktree/vqcc/gf_tower.py",
+            "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a",
+            "sha256_after": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+          }
+        ],
+        "output_directory": "resource_checks/candidate-full-001",
+        "declared_results": [
+          "resource_checks/candidate-full-001/counts.json"
+        ],
+        "outputs": [
+          {
+            "path": "resource_checks/candidate-full-001/stdout.txt",
+            "sha256": "2db6ee3ccf2c394e6942d6be03f26ce4d5487090accaa988740cb079218a02a6",
+            "kind": "log"
+          },
+          {
+            "path": "resource_checks/candidate-full-001/stderr.txt",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "kind": "log"
+          },
+          {
+            "path": "resource_checks/candidate-full-001/counts.json",
+            "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587",
+            "kind": "result"
+          }
+        ],
+        "checks": [
+          {
+            "check": "input hashes unchanged",
+            "passed": true
+          },
+          {
+            "check": "process exited successfully within enforced limits",
+            "passed": true
+          },
+          {
+            "check": "declared result files are present and regular",
+            "passed": true
+          }
+        ],
+        "result": "Run completed; mathematical assertion requires interpretation and review.",
+        "residual_risks": [
+          "Command success does not establish the mathematical interpretation.",
+          "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+          "The thread cap uses conventional environment variables; a child program may ignore them.",
+          "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+        ]
+      }
+    }
+  ]
+}

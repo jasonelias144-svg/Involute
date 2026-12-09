@@ -332,9 +332,15 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
         for j in range(W):
             b.cswap(rep, L.sigma[i][j], L.tau[i][j])
     # erase the temporaries
-    for i in range(W):
-        b.cswap(rep, alpha[i], inv[i])
-    oi2.close()
+    if L.inverse == "tower":
+        # The open tower retains a copy of alpha and its inverse norm.
+        # Correct the selected words' measurement phases from those live
+        # values instead of paying 12 CSWAPs to undo the selection.
+        oi2.close_selected(rep)
+    else:
+        for i in range(W):
+            b.cswap(rep, alpha[i], inv[i])
+        oi2.close()
     b.release(inv)
     unmul(b, delta, L.sigma[0], alpha)
     b.x(sign)

@@ -454,6 +454,31 @@ class TowerInverse:
         norm_f().erase(b, self.a, self.ac, self.N)
         _uncopy(b, self.a, self.ac)
 
+    def close_selected(self, control: int) -> None:
+        """Undo a selection between a and out, clear out, and close.
+
+        The caller has applied CSWAP(control, a, out) since opening and
+        finished every use of the selected words. The control, ac and Wr
+        must still be unchanged. Their live values let us replace the
+        inverse CSWAPs with measurements and Clifford corrections.
+        Like close(), this restores a and leaves out allocated at zero.
+        """
+        if self.out is None:
+            raise ValueError("close_selected requires an inverse output")
+        b = self.b
+        # F=ac, G=conj_f_mul(ac, Wr). After selection, a=F+c(F+G),
+        # out=G+c(F+G). Keep S=F+G live to correct measuring a.
+        for a, out, f in zip(self.a, self.out, self.ac):
+            b.cx(a, out)                       # out = S
+            m = b.hmr(a)                       # phase m(F+cS)
+            b.z(f, cond=m)
+            b.cz(control, out, cond=m)
+            b.cx(f, out)                       # out = G
+        conj_f_mul().erase(b, self.ac, self.Wr, self.out, release=False)
+        for f, a in zip(self.ac, self.a):
+            b.cx(f, a)                         # restore original a=F
+        self.close(keep_out=True)              # out already cleared
+
 
 def tower_inverse_acc(b: Builder, a: list[int], out: list[int]) -> None:
     """out ^= a^-1 (out starting at 0), intermediates erased: 78 Toffolis,

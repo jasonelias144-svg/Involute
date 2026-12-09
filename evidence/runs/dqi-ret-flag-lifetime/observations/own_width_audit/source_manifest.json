@@ -1,0 +1,46 @@
+{
+  "repository": "jasonelias144-svg/Involute",
+  "ref": "e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+  "files": [
+    {
+      "path": "vqcc/dqi_bm_circuit.py",
+      "git_blob_sha": "05dc626ec94db261076cfd00bbcfacd4c6c989ae",
+      "sha256": "9e3faf2cb60bca83e9435bb16ec53078bdd12fa5874145eda99f1ec9697e9069"
+    },
+    {
+      "path": "vqcc/gf_tower.py",
+      "git_blob_sha": "20dbef0c9b92e043afe32b0c77cac5da530fc203",
+      "sha256": "7f7d9c329abbf84eb4cb336c1b4cddf7870af46f3fb025dcabb971f723f4f97a"
+    },
+    {
+      "path": "vqcc/build.py",
+      "git_blob_sha": "a243d0584eae8ce154e28786debfd238b83fd7c5",
+      "sha256": "49011f2dc33e5478ff3245d4d0e411174ade9dab6f22c4199fae52ea686cddf2"
+    },
+    {
+      "path": "vqcc/dqi_stages.py",
+      "git_blob_sha": "abc94b4bb14f4578de536b268d5f20d32b8776b7",
+      "sha256": "115eaa762798f98ccb75980787b4bab22322d683b5e6fe7f404d289e9ffba797"
+    },
+    {
+      "path": "vqcc/dqi_a1.py",
+      "git_blob_sha": "8484a461eb76087fe4657227a11cad4c87e14cba",
+      "sha256": "3c0a75c81715c0fecafcd35ce668fbdf7d79f79531b56d9b81e8e86dd782481d"
+    },
+    {
+      "path": "vqcc/dqi_a0.py",
+      "git_blob_sha": "f52668d36360df64a1726ef180fe9827cc6aa62c",
+      "sha256": "e6781f8037c8930f057c4a1931269cace8621eb5e19e54b2be9816326d66aa39"
+    },
+    {
+      "path": "tools/count_dqi_selected_cleanup.py",
+      "git_blob_sha": "5e8c14f6fd6b659e8174896fa77357c63cfe8525",
+      "sha256": "9e8b27b822102615fd3bcec4fe4a89d62f10a2bdc347a3481dca7a6c54236148"
+    },
+    {
+      "path": "evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+      "git_blob_sha": "8602d6b5897c29d783805c2510b0ae4f39f3eb48",
+      "sha256": "1374ad69f707bdbafb4e9ba56af924565292c7f5ffe5a763c2b8c97a3cc11587"
+    }
+  ]
+}

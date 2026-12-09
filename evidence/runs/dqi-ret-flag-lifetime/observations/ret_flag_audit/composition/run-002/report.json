@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "test": "tests/test_dqi_bm_circuit.py::test_forward_then_reverse_restores_everything[tower]",
+  "affinity": [
+    2
+  ],
+  "fixtures": [
+    {
+      "syndrome_sha256": "e20f3e34c587e8583ff99c6938d2f6b9b12f94e4065610d56764a522c86fed11",
+      "syndrome_count": 70,
+      "retain_rounds": []
+    },
+    {
+      "syndrome_sha256": "c0e3cdcabf0b6b25dcd32ff23b3f24a7d13f2b1d9816dbe08addda2c2dda97e0",
+      "syndrome_count": 70,
+      "retain_rounds": []
+    },
+    {
+      "syndrome_sha256": "e203dcf869168b9a1112cecde92910e9b8e69e3440251e90c730640809f7a35d",
+      "syndrome_count": 70,
+      "retain_rounds": []
+    },
+    {
+      "syndrome_sha256": "34b2bf19c7d7b5d0779363d6317413237dc470ecc45558986911a6a8bc88f844",
+      "syndrome_count": 70,
+      "retain_rounds": []
+    },
+    {
+      "syndrome_sha256": "5f608b44b2c7fed38025a7b726e33f398315532a5ebf8fe93ad1ed2650734a1d",
+      "syndrome_count": 70,
+      "retain_rounds": [
+        19
+      ]
+    }
+  ],
+  "completed_traces": [
+    {
+      "outcomes": "random",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "zero",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "one",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "random",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "zero",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "one",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "random",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "zero",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "one",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "random",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "zero",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "one",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "random",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "zero",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    },
+    {
+      "outcomes": "one",
+      "width": 1828,
+      "phase_mod_2": "0",
+      "toffoli_class_count": 322578,
+      "nonzero_ancillas": 0
+    }
+  ],
+  "pytest_exit_code": 0,
+  "elapsed_seconds": 50.28111169499971,
+  "imported_project_modules": {
+    "vqcc": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/__init__.py",
+    "vqcc.build": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/build.py",
+    "vqcc.dqi_bm": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/dqi_bm.py",
+    "vqcc.dqi_bm_circuit": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/dqi_bm_circuit.py",
+    "vqcc.dqi_model": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/dqi_model.py",
+    "vqcc.gf_bilinear": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/gf_bilinear.py",
+    "vqcc.gf_circuits": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/gf_circuits.py",
+    "vqcc.gf_tower": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/gf_tower.py",
+    "vqcc.kmx": "/workspace/scratch/39d59d4c6bfd/next_circuit/combined_candidate/vqcc/kmx.py"
+  },
+  "coverage_complete": true
+}

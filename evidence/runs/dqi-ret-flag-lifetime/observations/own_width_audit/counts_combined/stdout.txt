@@ -1,0 +1,31 @@
+{"stream_self_check": "passed", "kmx_lines": 13}
+{"progress": "forward_rounds", "round": 10, "body_instructions": 167702, "elapsed": 2.095109534000585}
+{"progress": "forward_rounds", "round": 20, "body_instructions": 476242, "elapsed": 2.3903795129999708}
+{"progress": "forward_rounds", "round": 30, "body_instructions": 920230, "elapsed": 2.8182701410005393}
+{"progress": "forward_rounds", "round": 40, "body_instructions": 1499582, "elapsed": 3.372471026999847}
+{"progress": "forward_rounds", "round": 50, "body_instructions": 2214376, "elapsed": 4.052389577999747}
+{"progress": "forward_rounds", "round": 60, "body_instructions": 3064606, "elapsed": 4.859651499999927}
+{"progress": "forward_rounds", "round": 70, "body_instructions": 4044772, "elapsed": 5.842203791000429}
+{"stage_completed": "forward", "instructions": 4044770, "seconds": 5.746165371999268, "allocated_width_after": 1828}
+{"stage_completed": "normalise", "instructions": 96787, "seconds": 0.09095710200017493, "allocated_width_after": 1828}
+{"stage_completed": "omega", "instructions": 2453360, "seconds": 2.321429468000133, "allocated_width_after": 1828}
+{"progress": "scan", "position": 0, "body_instructions": 6599770, "elapsed": 8.262580536999849}
+{"progress": "scan", "position": 512, "body_instructions": 10818132, "elapsed": 12.989662527000291}
+{"progress": "scan", "position": 1024, "body_instructions": 15037026, "elapsed": 17.714694274000067}
+{"progress": "scan", "position": 1536, "body_instructions": 19256531, "elapsed": 22.28177453399985}
+{"progress": "scan", "position": 2048, "body_instructions": 23477318, "elapsed": 26.845446000000265}
+{"progress": "scan", "position": 2560, "body_instructions": 27696826, "elapsed": 31.41623846099992}
+{"progress": "scan", "position": 3072, "body_instructions": 31916551, "elapsed": 36.02050636000058}
+{"progress": "scan", "position": 3584, "body_instructions": 36135743, "elapsed": 40.63968170000044}
+{"stage_completed": "scan", "instructions": 33747321, "seconds": 37.298216979000244, "allocated_width_after": 1828}
+{"stage_completed": "unomega", "instructions": 2453360, "seconds": 2.366382459000306, "allocated_width_after": 1828}
+{"stage_completed": "unnormalise", "instructions": 96787, "seconds": 0.09359709499949531, "allocated_width_after": 1828}
+{"progress": "reverse_rounds", "round": 70, "body_instructions": 42997612, "elapsed": 48.11850696200054}
+{"progress": "reverse_rounds", "round": 60, "body_instructions": 44006588, "elapsed": 49.11433412600036}
+{"progress": "reverse_rounds", "round": 50, "body_instructions": 44882980, "elapsed": 49.95216068599984}
+{"progress": "reverse_rounds", "round": 40, "body_instructions": 45623864, "elapsed": 50.66643591800039}
+{"progress": "reverse_rounds", "round": 30, "body_instructions": 46229276, "elapsed": 51.29062808300023}
+{"progress": "reverse_rounds", "round": 20, "body_instructions": 46699324, "elapsed": 51.75168701799976}
+{"progress": "reverse_rounds", "round": 10, "body_instructions": 47033864, "elapsed": 52.0792900360002}
+{"stage_completed": "reverse", "instructions": 4321946, "seconds": 4.24978346899934, "allocated_width_after": 1828}
+{"status": "completed", "body_instructions": 47214335, "toffoli_like_static": 865794, "allocated_width": 1828, "peak_live_allocations": 1828, "classical_bits": 503862, "elapsed_seconds": 52.28114047800045}

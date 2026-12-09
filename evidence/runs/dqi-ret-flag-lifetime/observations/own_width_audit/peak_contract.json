@@ -1,0 +1,58 @@
+{
+  "claim_id": "OWN_DQI_LIVE_PEAK_ATTRIBUTION",
+  "mathematics": {
+    "assertion_tested": "Every allocation event in the complete unmodified PR87 A1.1 generator is observed; all 1829-live peaks are attributed, preserving the exact emitted KMX hash.",
+    "coefficient_domain": "Exact integer register indices/counts; source GF(4096) arithmetic unchanged",
+    "conventions": "Peak means allocated live quantum wires, not empirical nonzero occupancy. Observation uses exact Builder.live membership.",
+    "inputs": [
+      "Pinned PR87 source e7216f76fb07191dbe3dd93e416f333b4a0e4212",
+      "All70forward and70reverse rounds; all4095scan positions"
+    ],
+    "bounds": {
+      "rounds_each_direction": 70,
+      "scan_positions": 4095,
+      "wall_seconds": 120,
+      "cpu_seconds": 100,
+      "memory_bytes": 2147483648,
+      "cores": 1,
+      "threads": 1
+    },
+    "non_claims": [
+      "No production rewrite run",
+      "No candidate cost verified",
+      "No state or official-verifier check",
+      "No portfolio improvement"
+    ]
+  },
+  "execution_artifacts": [
+    "observe_peaks.py",
+    "source/tools/count_dqi_selected_cleanup.py",
+    "source/evidence/runs/dqi-selected-cleanup/candidate_counts.json",
+    "source/vqcc/__init__.py",
+    "source/vqcc/build.py",
+    "source/vqcc/dqi_a0.py",
+    "source/vqcc/dqi_a1.py",
+    "source/vqcc/dqi_bm_circuit.py",
+    "source/vqcc/dqi_model.py",
+    "source/vqcc/dqi_scan.py",
+    "source/vqcc/dqi_stages.py",
+    "source/vqcc/gf_bilinear.py",
+    "source/vqcc/gf_circuits.py",
+    "source/vqcc/gf_tower.py"
+  ],
+  "software": [
+    {
+      "name": "computation Python",
+      "version": "3.12.14"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    }
+  ],
+  "randomness": {
+    "used": true,
+    "generator": "Python random.Random in existing product_formula pruning; unchanged source",
+    "seed": "all300deterministic seeds0..299"
+  }
+}

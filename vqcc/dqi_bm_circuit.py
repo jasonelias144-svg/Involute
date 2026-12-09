@@ -40,15 +40,26 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from vqcc.build import Builder
-from vqcc.gf_circuits import OpenInverse, inverse_acc, mul_acc, unmul
+from vqcc.gf_circuits import OpenInverse, inverse_acc, mul_acc, unmul, unmul_sum
 
 W = 12
 D_BITS = 8
 R_BITS = 7
 
 
-def cutoff(r: int, extra: int = 1) -> int:
-    return min((r + 1) // 2 + extra, 35)
+def cutoff(r: int, extra: int = 1, *, early_degree: int = 0) -> int:
+    """Highest coefficient updated in both directions of round r.
+
+    Zero selects the original schedule. For an early-degree guard g, keep
+    at least degrees 0..g once reachable, until the original range catches
+    up. Neither polynomial can reach a degree above r after r shifts.
+    """
+    if not isinstance(early_degree, int) or not 0 <= early_degree <= 35:
+        raise ValueError("early_degree must be in 0..35")
+    original = min((r + 1) // 2 + extra, 35)
+    if early_degree == 0:
+        return original
+    return min(r, max(original, early_degree))
 
 
 @dataclass
@@ -56,6 +67,18 @@ class Deferred:
     """Measured temporaries whose phase fix-ups wait for the reverse pass:
     (name, outcome bits) per register, by round."""
     rounds: dict = field(default_factory=dict)
+
+
+class _OwnedOpenInverse(OpenInverse):
+    """An Itoh-Tsujii OpenInverse that releases its own output on close."""
+
+    def __init__(self, b: Builder, a: list[int], out: list[int]):
+        super().__init__(b, a, out)
+        self._b, self.out = b, out
+
+    def close(self) -> None:
+        super().close()
+        self._b.release(self.out)
 
 
 @dataclass
@@ -66,12 +89,37 @@ class Layout:
     d: list[int]
     stack: list[tuple[list[int], list[int]]]
     inverse: str = "itoh-tsujii"      # or "tower" (vqcc.gf_tower)
+    early_degree: int = 0
 
-    def open_inverse(self, b: Builder, a: list[int], out: list[int]):
+    def discrepancy_degree(self, r: int, extra: int) -> int:
+        """sigma is read before this round writes it; only tau is rotated."""
+        if self.early_degree == 0:
+            return min(r - 1, cutoff(r, extra))
+        return cutoff(r - 1, extra, early_degree=self.early_degree)
+
+    def update_products(self, r: int, k: int) -> range:
+        """Include the top swap, but omit its zero product in guarded prefix rounds.
+
+        If a replace has already happened, tau has lost a shift and cannot
+        reach degree r. Otherwise d >= 0. A zero discrepancy gives alpha=0,
+        and a replace moves the old (zero) sigma[r] into tau[r].
+        """
+        if r <= self.early_degree and k == r:
+            return range(r)
+        return range(k + 1)
+
+    def open_inverse(self, b: Builder, a: list[int], out: list[int] | None = None):
+        """out=None: the inverse allocates its output itself, as `.out`, and
+        releases it when it closes (the tower's lean form allocates it after
+        erasing the middle of its chain, and releases it before remaking it,
+        so the output never coexists with the whole chain: the reverse
+        rounds' peak). With out given, the caller keeps it, as before."""
         if self.inverse == "tower":
             from vqcc.gf_tower import TowerInverse
-            return TowerInverse(b, a, out)
-        return OpenInverse(b, a, out)
+            return TowerInverse(b, a, out, lean=True, alloc_out=out is None)
+        if out is not None:
+            return OpenInverse(b, a, out)
+        return _OwnedOpenInverse(b, a, b.alloc(W))
 
     def inverse_acc(self, b: Builder, a: list[int], out: list[int]) -> None:
         if self.inverse == "tower":
@@ -81,14 +129,15 @@ class Layout:
             inverse_acc(b, a, out)
 
     @classmethod
-    def alloc(cls, b: Builder, S: list[list[int]], inverse: str = "itoh-tsujii") -> "Layout":
+    def alloc(cls, b: Builder, S: list[list[int]], inverse: str = "itoh-tsujii",
+              *, early_degree: int = 0) -> "Layout":
         sigma = [b.alloc(W) for _ in range(36)]
         tau = [b.alloc(W) for _ in range(36)]
         b.x(sigma[0][0])            # sigma = 1
         b.x(tau[0][0])              # tau = 1
         d = b.alloc(D_BITS)
         stack = [(b.alloc(W), b.alloc(R_BITS)) for _ in range(2)]
-        return cls(S, sigma, tau, d, stack, inverse)
+        return cls(S, sigma, tau, d, stack, inverse, early_degree)
 
 
 def _measure_out(b: Builder, reg: list[int]) -> list[int]:
@@ -146,10 +195,10 @@ def _push(b: Builder, L: Layout, ret: int, delta: list[int], r: int) -> None:
 
 
 def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int = 1) -> None:
-    k = cutoff(r, extra)
+    k = cutoff(r, extra, early_degree=L.early_degree)
     L.tau = [L.tau[-1]] + L.tau[:-1]          # tau~ = z tau, by relabelling
     delta = b.alloc(W)
-    for i in range(min(k, r - 1) + 1):
+    for i in range(L.discrepancy_degree(r, extra) + 1):
         mul_acc(b, L.sigma[i], L.S[r - 1 - i], delta)
     nz = b.alloc(1)[0]
     b.zero_flag(delta, nz)
@@ -160,6 +209,14 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.x(sign)
     alpha = b.alloc(W)
     mul_acc(b, delta, L.sigma[0], alpha)
+    # Delta's last uses are alpha and the push, so push now and measure
+    # Delta out before the inverse: it never coexists with the inverse's
+    # intermediates (the peak). ret, used only by the push, goes with it.
+    # Their phases are repaid in the reverse round, where both are live.
+    ret = b.and_(nz, sign)                   # nz and d < 0
+    _push(b, L, ret, delta, r)
+    m_delta = _measure_out(b, delta)
+    m_ret = _measure_out(b, [ret])
     inv = b.alloc(W)
     L.inverse_acc(b, alpha, inv)
     for i in range(W):
@@ -167,20 +224,17 @@ def forward_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     for i in range(k + 1):
         for j in range(W):
             b.cswap(rep, L.sigma[i][j], L.tau[i][j])
-    for i in range(k + 1):
+    for i in L.update_products(r, k):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
-    # nz and sign are unchanged; keep ret out of the inverse's width peak.
-    ret = b.and_(nz, sign)                   # nz and d < 0
-    _push(b, L, ret, delta, r)
     for q in L.d:
         b.cx(rep, q)
     _increment(b, L.d)
     deferred.rounds[r] = {
         "inv": _measure_out(b, inv),
         "alpha": _measure_out(b, alpha),
-        "delta": _measure_out(b, delta),
+        "delta": m_delta,
         "rep": _measure_out(b, [rep]),
-        "ret": _measure_out(b, [ret]),
+        "ret": m_ret,
         "nz": _measure_out(b, [nz]),
     }
 
@@ -235,7 +289,7 @@ def _pop(b: Builder, L: Layout, ret: int, delta: list[int], r: int) -> None:
 
 
 def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int = 1) -> None:
-    k = cutoff(r, extra)
+    k = cutoff(r, extra, early_degree=L.early_degree)
     m = deferred.rounds.pop(r)
     sign = L.d[-1]
     (d1, r1), (d2, r2) = L.stack
@@ -283,13 +337,12 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.cx(rep, nz)
     b.cx(ret, nz)
     # Delta: 1/sigma'_0 if replace, the stack's if retain
+    oi = L.open_inverse(b, L.sigma[0])
+    q = oi.out
     delta = b.alloc(W)
-    q = b.alloc(W)
-    oi = L.open_inverse(b, L.sigma[0], q)
     for i in range(W):
         b.ccx(rep, q[i], delta[i])
-    oi.close()
-    b.release(q)
+    oi.close()                               # releases q
     for h, (dd, _) in zip(hs, L.stack):
         for i in range(W):
             b.ccx(h, dd[i], delta[i])
@@ -318,15 +371,15 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     # deferred phase before erasing it, so it need not survive the inverse.
     _fix(b, [ret], m["ret"])
     b.unand(ret, nz, sign)                   # ret = nz and d < 0
-    inv = b.alloc(W)
-    oi2 = L.open_inverse(b, alpha, inv)
+    oi2 = L.open_inverse(b, alpha)
+    inv = oi2.out
     for i in range(W):
         b.cswap(rep, alpha[i], inv[i])       # as after the forward select
     for reg, name in ((inv, "inv"), (alpha, "alpha"), (delta, "delta"),
                       ([rep], "rep"), ([nz], "nz")):
         _fix(b, reg, m[name])
     # undo the round
-    for i in range(k + 1):
+    for i in L.update_products(r, k):
         mul_acc(b, alpha, L.tau[i], L.sigma[i])
     for i in range(k + 1):
         for j in range(W):
@@ -336,12 +389,11 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
         # The open tower retains a copy of alpha and its inverse norm.
         # Correct the selected words' measurement phases from those live
         # values instead of paying 12 CSWAPs to undo the selection.
-        oi2.close_selected(rep)
+        oi2.close_selected(rep)              # releases inv
     else:
         for i in range(W):
             b.cswap(rep, alpha[i], inv[i])
-        oi2.close()
-    b.release(inv)
+        oi2.close()                          # releases inv
     unmul(b, delta, L.sigma[0], alpha)
     b.x(sign)
     b.unand(rep, nz, sign)                   # rep = nz and d >= 0
@@ -349,9 +401,8 @@ def reverse_round(b: Builder, L: Layout, r: int, deferred: Deferred, extra: int 
     b.x(nz)
     b.zero_flag(delta, nz)
     b.release([nz])
-    for i in range(min(k, r - 1) + 1):
-        mul_acc(b, L.sigma[i], L.S[r - 1 - i], delta)
-    b.release(delta)
+    pairs = [(L.sigma[i], L.S[r - 1 - i]) for i in range(L.discrepancy_degree(r, extra) + 1)]
+    unmul_sum(b, pairs, delta)
     L.tau = L.tau[1:] + [L.tau[0]]
 
 

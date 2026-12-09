@@ -39,6 +39,7 @@ intermediates.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from contextlib import contextmanager
 from functools import lru_cache
 
 from vqcc.build import Builder
@@ -294,12 +295,55 @@ def _kmul_prods(a_p, a_q, b_p, b_q):
             + _kar(lambda m: a_p(m) ^ a_q(m), lambda m: b_p(m) ^ b_q(m)))
 
 
+@lru_cache(maxsize=1)
+def k15() -> tuple:
+    """Fifteen products (masks over 6-bit K-coordinates, for a and for b)
+    whose span holds every K-coordinate of a K-product, against Karatsuba
+    over L's eighteen. Our construction: K = GF(4)(eta) with [K : GF(4)] = 3,
+    so a product of two quadratics in eta is fixed by its values at the five
+    points 0, 1, w, w^2 and infinity of P^1(GF(4)), and each GF(4) product
+    is Karatsuba's three ANDs. `make` checks the span on every basis pair."""
+    T = tower()
+    els = sorted(T.K_of)
+    w = next(c for c in els if c not in (0, 1) and pw(c, 3) == 1)
+    f4 = [0, 1, w, mul(w, w)]
+    eta = next(c for c in els if c not in f4)
+    coord = {}
+    for c0 in f4:
+        for c1 in f4:
+            for c2 in f4:
+                coord[c0 ^ mul(c1, eta) ^ mul(c2, mul(eta, eta))] = (c0, c1, c2)
+    assert len(coord) == 64
+    bits4 = {0: 0, 1: 1, w: 2, mul(w, w): 3}
+
+    def form(point, bit):
+        m = 0
+        for i in range(6):
+            c0, c1, c2 = coord[K_val(1 << i)]
+            g = c2 if point is None else c0 ^ mul(c1, point) ^ mul(c2, mul(point, point))
+            if (bits4[g] >> bit) & 1:
+                m |= 1 << i
+        return m
+
+    prods = []
+    for point in f4 + [None]:                 # None: the point at infinity
+        g0, g1 = form(point, 0), form(point, 1)
+        prods += [(g0, g0), (g1, g1), (g0 ^ g1, g0 ^ g1)]
+    return tuple(prods)
+
+
+def _kmul15_prods(a_p, a_q, b_p, b_q):
+    """The 15 products of a K-product (`k15`), pulled back to the registers
+    through the same L-coordinate maps as `_kmul_prods`."""
+    return [(a_p(u & 7) ^ a_q(u >> 3), b_p(v & 7) ^ b_q(v >> 3)) for u, v in k15()]
+
+
 def _Fc(x: int) -> int:
     return tower().F_of[x]
 
 
-@lru_cache(maxsize=1)
-def norm_f() -> Bilinear:
+@lru_cache(maxsize=2)
+def norm_f(k15_products: bool = False) -> Bilinear:
     """N(D) = u^2 + t u v + n v^2 in K-coordinates; A = D, B = a copy of D,
     both 12 bits in the polynomial basis. Products: one K-product."""
     T = tower()
@@ -316,7 +360,8 @@ def norm_f() -> Bilinear:
         for k in range(6):
             if (w >> k) & 1:
                 lin[k] |= 1 << i
-    return make(_kmul_prods(pu, qu, pv, qv), 12, 12, target, lin)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, pv, qv), 12, 12, target, lin)
 
 
 @lru_cache(maxsize=1)
@@ -347,6 +392,24 @@ def cube_l() -> Bilinear:
 
 
 @lru_cache(maxsize=1)
+def inv_l() -> Bilinear:
+    """d^-1 in L, 0 -> 0, in three products; A = a copy of d, B = d.
+
+    Gemini's explicit GF(8) inverter (the master packet, dqi Stage 1): for
+    d = a + b lam + c lam^2 with lam^3 = lam + 1 (our L's own basis),
+    d^-1 = (a + b + c + bc) + (c + ab) lam + (b + c + ac) lam^2. It replaces
+    cube_l's six products and the squaring after them. Checked here on all
+    eight elements."""
+    T = tower()
+    f = Bilinear(3, 3, 3, [(0b010, 0b100), (0b001, 0b010), (0b001, 0b100)],  # bc, ab, ac
+                 [0b001, 0b010, 0b100], [0b111, 0b100, 0b110])
+    for d in range(8):
+        v = L_val(d)
+        assert f.apply(d, d) == (0 if v == 0 else T.L_of[pw(v, 6)]), d
+    return f
+
+
+@lru_cache(maxsize=1)
 def conj_mul() -> Bilinear:
     """conj2(c) g = c^8 g in K-coordinates; A = c (6-bit K), B = g (3-bit L)."""
     T = tower()
@@ -359,8 +422,8 @@ def conj_mul() -> Bilinear:
     return make(_kar(pa, lambda m: m) + _kar(qa, lambda m: m), 6, 3, target)
 
 
-@lru_cache(maxsize=1)
-def y_map() -> Bilinear:
+@lru_cache(maxsize=2)
+def y_map(k15_products: bool = False) -> Bilinear:
     """(Omega W)^64 in the polynomial basis; A = Omega (12 bits, polynomial
     basis), B = W (6-bit K-coordinates). Products: two K-products."""
     def target(a, b):
@@ -368,7 +431,8 @@ def y_map() -> Bilinear:
     pu = _pull(lambda x: _Fc(x) & 7, 12); qu = _pull(lambda x: (_Fc(x) >> 3) & 7, 12)
     pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
     bp, bq = (lambda m: m), (lambda m: m << 3)
-    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, bp, bq) + kp(pv, qv, bp, bq), 12, 6, target)
 
 
 @lru_cache(maxsize=1)
@@ -385,8 +449,8 @@ def sq3_inv_cols() -> list[int]:
     return [T.L_of[pw(L_val(1 << i), 4)] for i in range(3)]
 
 
-@lru_cache(maxsize=1)
-def conj_f_mul() -> Bilinear:
+@lru_cache(maxsize=2)
+def conj_f_mul(k15_products: bool = False) -> Bilinear:
     """a^64 W in the polynomial basis; A = a (12 bits, polynomial basis),
     B = W (6-bit K-coordinates). Products: two K-products."""
     T = tower()
@@ -398,7 +462,8 @@ def conj_f_mul() -> Bilinear:
     pu = _pull(lambda x: cu(x) & 7, 12); qu = _pull(lambda x: cu(x) >> 3, 12)
     pv = _pull(lambda x: (_Fc(x) >> 6) & 7, 12); qv = _pull(lambda x: (_Fc(x) >> 9) & 7, 12)
     bp, bq = (lambda m: m), (lambda m: m << 3)
-    return make(_kmul_prods(pu, qu, bp, bq) + _kmul_prods(pv, qv, bp, bq), 12, 6, target)
+    kp = _kmul15_prods if k15_products else _kmul_prods
+    return make(kp(pu, qu, bp, bq) + kp(pv, qv, bp, bq), 12, 6, target)
 
 
 def _copy(b: Builder, src: list[int]) -> list[int]:
@@ -414,44 +479,97 @@ def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
     b.release(out)
 
 
+_INVERSE66 = [False]
+
+
+@contextmanager
+def inverse66():
+    """Within the block, TowerInverse takes 66 Toffolis instead of 78: its
+    K-products in fifteen products (`k15`) and the GF(8) inverse in three
+    (`inv_l`). The default is unchanged."""
+    old, _INVERSE66[0] = _INVERSE66[0], True
+    try:
+        yield
+    finally:
+        _INVERSE66[0] = old
+
+
 class TowerInverse:
     """out ^= a^-1 (0 for a = 0) through the tower, kept open, with the
-    interface of `gf_circuits.OpenInverse`: 78 Toffolis, and `close` erases
-    out and every intermediate by measurement (no Toffolis). out must start
-    at 0, and a and out must be as they were when `close` is called. Holds
-    39 ancillas while open (OpenInverse holds 60)."""
+    interface of `gf_circuits.OpenInverse`: 78 Toffolis (66 under
+    `inverse66`), and `close` erases out and every intermediate by
+    measurement (no Toffolis). out must start at 0, and a and out must be as
+    they were when `close` is called. Holds 39 ancillas while open
+    (OpenInverse holds 60).
 
-    def __init__(self, b: Builder, a: list[int], out: list[int] | None):
-        from vqcc.gf_circuits import linear_in_place
+    lean=True (2026-11-30): once W = N^-1 is made, the middle of the chain
+    (Nc, N2, N2c, C3: 15 qubits) is erased by measurement, and remade when
+    `close` needs it, for norm_k's and the GF(8) inverse's products again
+    (9 Toffolis under `inverse66`). Only a's copy, N and W stay open: 24
+    qubits. With alloc_out=True (and out=None) the output is allocated
+    after that erasure, as `self.out`, so it never coexists with the whole
+    chain; the inverse then owns it, and `close` and `close_selected`
+    release it once cleared, before the chain is remade."""
+
+    def __init__(self, b: Builder, a: list[int], out: list[int] | None,
+                 lean: bool = False, alloc_out: bool = False):
+        assert not (alloc_out and out is not None)
         self.b, self.a, self.out = b, a, out
+        self.fast = _INVERSE66[0]
+        self.lean = lean
+        self.owns_out = alloc_out
+        self.NF, self.CF = norm_f(self.fast), conj_f_mul(self.fast)
         self.ac = _copy(b, a)
         self.N = b.alloc(6)
-        norm_f().acc(b, a, self.ac, self.N)          # N = a^65
+        self.NF.acc(b, a, self.ac, self.N)           # N = a^65
+        self._chain_make()
+        self.Wr = b.alloc(6)
+        conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
+        if lean:
+            self._chain_erase()
+        if alloc_out:
+            self.out = b.alloc(12)
+        if self.out is not None:
+            self.CF.acc(b, a, self.Wr, self.out)     # out = a^64 N^-1 = a^-1
+
+    def _chain_make(self) -> None:
+        """Nc, N2 = N^9, N2c and C3 = N2^-1, from the live N."""
+        from vqcc.gf_circuits import linear_in_place
+        b = self.b
         self.Nc = _copy(b, self.N)
         self.N2 = b.alloc(3)
         norm_k().acc(b, self.N, self.Nc, self.N2)    # N2 = N^9
         self.N2c = _copy(b, self.N2)
         self.C3 = b.alloc(3)
-        cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
-        linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
-        self.Wr = b.alloc(6)
-        conj_mul().acc(b, self.N, self.C3, self.Wr)  # W = N^8 N2^-1 = N^-1
-        if out is not None:
-            conj_f_mul().acc(b, a, self.Wr, out)     # out = a^64 N^-1 = a^-1
+        if self.fast:
+            inv_l().acc(b, self.N2c, self.N2, self.C3)   # N2^-1, three products
+        else:
+            cube_l().acc(b, self.N2c, self.N2, self.C3)  # N2^3
+            linear_in_place(b, sq3_cols(), self.C3)      # N2^-1
 
-    def close(self, keep_out: bool = False) -> None:
-        """Erase the intermediates, and out too unless keep_out."""
+    def _chain_erase(self) -> None:
+        """Undo `_chain_make` by measurement (no Toffolis); N stays."""
         from vqcc.gf_circuits import linear_in_place
         b = self.b
-        if self.out is not None and not keep_out:
-            conj_f_mul().erase(b, self.a, self.Wr, self.out, release=False)
-        conj_mul().erase(b, self.N, self.C3, self.Wr)
-        linear_in_place(b, sq3_inv_cols(), self.C3)
-        cube_l().erase(b, self.N2c, self.N2, self.C3)
+        if self.fast:
+            inv_l().erase(b, self.N2c, self.N2, self.C3)
+        else:
+            linear_in_place(b, sq3_inv_cols(), self.C3)
+            cube_l().erase(b, self.N2c, self.N2, self.C3)
         _uncopy(b, self.N2, self.N2c)
         norm_k().erase(b, self.N, self.Nc, self.N2)
         _uncopy(b, self.N, self.Nc)
-        norm_f().erase(b, self.a, self.ac, self.N)
+
+    def close(self, keep_out: bool = False) -> None:
+        """Erase the intermediates, and out too unless keep_out."""
+        b = self.b
+        if self.out is not None and not keep_out:
+            self.CF.erase(b, self.a, self.Wr, self.out, release=self.owns_out)
+        if self.lean:
+            self._chain_make()                       # W's erasure needs C3
+        conj_mul().erase(b, self.N, self.C3, self.Wr)
+        self._chain_erase()
+        self.NF.erase(b, self.a, self.ac, self.N)
         _uncopy(b, self.a, self.ac)
 
     def close_selected(self, control: int) -> None:
@@ -474,7 +592,7 @@ class TowerInverse:
             b.z(f, cond=m)
             b.cz(control, out, cond=m)
             b.cx(f, out)                       # out = G
-        conj_f_mul().erase(b, self.ac, self.Wr, self.out, release=False)
+        self.CF.erase(b, self.ac, self.Wr, self.out, release=self.owns_out)
         for f, a in zip(self.ac, self.a):
             b.cx(f, a)                         # restore original a=F
         self.close(keep_out=True)              # out already cleared

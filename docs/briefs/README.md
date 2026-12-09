@@ -36,9 +36,9 @@ the founder. A brief:
 
 | Collaborator | Links | Limits | Form of their brief |
 |---|---|---|---|
-| ChatGPT | Opens them (the founder, 2026-11-24) | No limit found | The main line, one step at a time: longer files, linked sources, avenues to choose from, one reading |
-| Gemini | Opens them; not tested at length (the founder) | Long or slow answers fail and must be started again | Small mathematical explorations: a choice of two or three bounded questions (a theorem and its proof), a fixed limit on the answer, the statement before the proof so that an answer cut short keeps it, in LaTeX |
-| DeepSeek | Not relied on: papers are summarised in the text | Small files: 5.7 KB worked (`2026-11-23-3`); two or three turns a day | Once a day, an audit of the day's work: every claim of the day in one line, the few that matter most with their evidence; DeepSeek chooses what to attack |
+| ChatGPT | Opens them (the founder, 2026-11-24) | No limit found; the widest view of the whole project and the competition (the founder, 2026-11-29) | The main line, one step at a time: longer files, linked sources, avenues to choose from, one reading; second opinions on the plan and on what the competition shows |
+| Gemini | Has internet (the founder, 2026-11-29) | Files up to 300 KB; strongest at mathematics (the founder, 2026-11-29). Long or slow answers fail and must be started again | Small mathematical explorations: a choice of two or three bounded questions (a theorem and its proof), a fixed limit on the answer, the statement before the proof so that an answer cut short keeps it, in LaTeX |
+| DeepSeek | None: no internet (the founder, 2026-11-29), so papers are summarised in the text | Files up to 150 KB (the founder, 2026-11-29); two or three turns a day | Closed problems that stand alone (a specification, our code it needs, synthetic data of the same shape), or once a day an audit of the day's work: every claim of the day in one line, the few that matter most with their evidence; DeepSeek chooses what to attack |
 
 **Pace.** A ChatGPT round takes much longer than a Gemini one, so we plan
 a few Gemini rounds for each ChatGPT round (the founder, 2026-11-25):

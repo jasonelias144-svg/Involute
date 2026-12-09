@@ -204,13 +204,18 @@ def _uncopy(b: Builder, src: list[int], out: list[int]) -> None:
 
 
 def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[int]],
-                   mask: list[int], h: list[int]) -> None:
+                   mask: list[int], h: list[int], inv8: str = "cube", k15: bool = False) -> None:
     """As `position`, with D's inverse through the tower GF(8) < GF(64) <
     GF(2^12) (`vqcc.gf_tower`): 92 Toffolis instead of 243.
 
     - D^-1 = conj(D) / N(D), with conj(D) = D^64 and N(D) = D^65 in GF(64).
     - N^-1 = N^8 / N2, with N2 = N^9 in GF(8), and N2^-1 = (N2^3)^2.
     - g = f AND N2^-1 (3 bits), W = N^8 g = f N^-1, Y = Omega W.
+    - inv8="formula" (method "tower3"): N2^-1 in three products by
+      `gf_tower.inv_l`, Gemini's explicit GF(8) inverter, in place of
+      (N2^3)^2: 89 Toffolis a position.
+    - k15=True as well (method "tower15"): the K-products of N(D) and of Y'
+      in fifteen products each (`gf_tower.k15`) instead of eighteen: 80.
 
     At a root, e = Omega / s'(beta) = beta Omega D^-1 = beta Y D^64.
     Everywhere else Y = 0.
@@ -238,7 +243,7 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     for q in A[2:]:
         chain.append(b.and_(chain[-1], q))
     f = chain[-1]
-    NF, NK, CL, CM, YM = gt.norm_f(), gt.norm_k(), gt.cube_l(), gt.conj_mul(), gt.y_map()
+    NF, NK, CL, CM, YM = gt.norm_f(k15), gt.norm_k(), gt.cube_l(), gt.conj_mul(), gt.y_map(k15)
     Dc = _copy(b, D)
     Nr = b.alloc(6)
     NF.acc(b, D, Dc, Nr)                     # N = D conj(D), in GF(64)
@@ -247,8 +252,12 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     NK.acc(b, Nr, Nc, N2)                    # N2 = N^9, in GF(8)
     N2c = _copy(b, N2)
     C3 = b.alloc(3)
-    CL.acc(b, N2c, N2, C3)                   # N2^3
-    linear_in_place(b, gt.sq3_cols(), C3)    # (N2^3)^2 = N2^-1
+    if inv8 == "formula":
+        IL = gt.inv_l()
+        IL.acc(b, N2c, N2, C3)               # N2^-1, three products
+    else:
+        CL.acc(b, N2c, N2, C3)               # N2^3
+        linear_in_place(b, gt.sq3_cols(), C3)    # (N2^3)^2 = N2^-1
     g = [b.and_(f, q) for q in C3]           # f N2^-1
     Wr = b.alloc(6)
     CM.acc(b, Nr, g, Wr)                     # W = N^8 f N2^-1 = f N^-1
@@ -271,8 +280,11 @@ def position_tower(b: Builder, j: int, r: list[list[int] | None], w: list[list[i
     CM.erase(b, Nr, g, Wr)
     for t, q in zip(g, C3):
         b.unand(t, f, q)
-    linear_in_place(b, gt.sq3_inv_cols(), C3)
-    CL.erase(b, N2c, N2, C3)
+    if inv8 == "formula":
+        IL.erase(b, N2c, N2, C3)
+    else:
+        linear_in_place(b, gt.sq3_inv_cols(), C3)
+        CL.erase(b, N2c, N2, C3)
     _uncopy(b, N2, N2c)
     NK.erase(b, Nr, Nc, N2)
     _uncopy(b, Nr, Nc)
@@ -311,7 +323,11 @@ def scan(b: Builder, s: list[list[int]], omega: list[list[int]], masks: dict[int
         for k in range(len(w)):
             w[k] = advance(b, w[k], k * (j - at))
         at = j
-        (position_tower if method == "tower" else position)(b, j, r, w, masks[j], h)
+        if method in ("tower", "tower3", "tower15", "tower42"):
+            position_tower(b, j, r, w, masks[j], h, inv8="cube" if method == "tower" else "formula",
+                           k15=method in ("tower15", "tower42"))
+        else:
+            position(b, j, r, w, masks[j], h)
     for k in range(1, len(r)):
         r[k] = advance(b, r[k], k * (POSITIONS - at))
         _restore_order(b, r[k], s[k - 1])

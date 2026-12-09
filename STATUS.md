@@ -11,10 +11,26 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 ## Live
 
-- Where: seven submissions (`docs/LEDGER.md`). The seventh, 2026-11-24
+- For Claude’s return, the November 30 relay produced a reproducible decoder failure. An opt-in seven-degree guard recovers three known 35-error words and saves 540 Toffoli equivalents at 1,816 qubits. The four-degree option saves 1,638 and covers the original relay word. Both await independent review and official measurement. [Local runs, alternative and next decision](docs/analysis/2026-12-01-decoder-relay.md)
+
+- Where: fourteen submissions (`docs/LEDGER.md`). The fourteenth,
+  2026-11-30 01:41 UTC, is our own track's seventh round (round 6 with the
+  decoder's peak lowered to 1,816 qubits): public score 4.10526, our own
+  track's best. The thirteenth, 00:48 UTC, round 6 (Codex's measurement
+  cleanup of the reverse discrepancy and ω over only the 35 words the scan
+  reads: `dqi` 633,654 Toffolis), scored 4.09002. The twelfth, 00:10 UTC, round 5 (the
+  66-Toffoli tower inverse in the key equation), scored 3.79200. The eleventh, 2026-11-29 23:26 UTC, round 4 (our 42-product
+  GF(2¹²) product in the decoder), scored 3.78797. The tenth, 22:52 UTC, round 3 (`invsqrt` with #95 at 98 qubits;
+  `dqi` with our fifteen-product GF(64) product), scored 3.75835. The ninth,
+  22:40 UTC, round 2 (#94; Gemini's GF(8) inverse; the gauge), scored
+  3.61083; the eighth, 21:25 UTC, round 1, our own track's first full
+  solution, every circuit built by our code (`invsqrt` v1.1, `dqi` A1.1
+  with #87 and #88, our chemistry loaders on the hosts' table), 3.47307.
+  Each matched its prediction. The scores and the idea list are in
+  `docs/analysis/own-track-scoreboard.md`. The seventh, 2026-11-24
   11:03 UTC, is the portfolio track's first: the public portfolio rebuilt
-  from its generators, public score 28.70796, our best. Our own track's
-  best is the sixth, 2026-11-24
+  from its generators, public score 28.70796, our best. The earlier own-track
+  baseline was the sixth, 2026-11-24
   00:04 UTC, which carries our own `dqi` design A1.1 (the official verifier:
   3.454 × 10¹², 7.08 times better than the reference, 0 failures) and
   `invsqrt` v1.1 (351,531.65, 5.91 times), with the sample's `dfthcsos`;
@@ -29,6 +45,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 - Last check: 2026-11-27, the full local repository suite passed for the selected-inverse cleanup candidate: 264 tests and 8 subtests, no failures or skips (Python 3.13.5). The initial GitHub Actions job failed before any steps ran; official multiple-salt qualification remains pending.
 
 ## Now
+
+The dated research notes below preserve the decisions as they were made. The [own-track scoreboard](docs/analysis/own-track-scoreboard.md) records all seven rounds. The December 1 decoder experiments were opt-in local builds. The latest reported own-track submission remains round seven.
 
 - November 29. The private closeout records how the odd-divisor invariant led to [178 Toffoli simplifications](https://github.com/jasonelias144-svg/Involute/pull/94). The verified local cost is 325,561.68. Claude approved it and [selected it for round two](https://github.com/jasonelias144-svg/Involute/pull/94#issuecomment-7263077686), with #90 as the fallback.
 
@@ -47,7 +65,8 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
 
 - November 29. For the last own-design rounds agreed with Jason, Codex packaged the four-bit terminal comparator at `fb1ada4`. From this commit run `python -m vqcc.invsqrt_comparator /tmp/invsqrt.kmx`, or call `vqcc.invsqrt_comparator.build().to_kmx()`. The unchanged v1.1 generator still emits its submitted bytes. The new generator emits the archived comparator digest and reproduced its 346,491.68 local estimate, passing all 3,133,452 inputs in three outcome modes. Claude owns the official gate and submissions. [Exact local replay](evidence/audits/circuit-workshop-followup/comparator-own-round.json) · [Division of work](https://github.com/jasonelias144-svg/meetings/pull/7#issuecomment-7262412925)
 
-- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
+- 2026-11-27, ChatGPT: implemented measurement-based inverse-selection cleanup in our own DQI A1.1 generator. Complete emitted count: 866,634 to 865,794 Toffoli-class gates (840 fewer), still 1,829 qubits. All 264 repository tests and 8 subtests pass, as does the independent exact phase/wire audit. The three existing locator-cost snapshots were updated by the same 840-gate saving. Official multiple-salt verification and technical review remain pending; no incumbent or submission changed. [Proof, evidence and reproduction](docs/analysis/dqi-selected-inverse-cleanup.md).
+
 - 2026-11-28, ChatGPT: **own DQI retain-flag lifetime** on branch
   `try/dqi-ret-flag-lifetime`, based on main `003d8fd`: complete tower count
   **1,829 → 1,828 qubits**, with all opcode totals unchanged at 866,634
@@ -64,10 +83,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   narrows the next experiment to per-call width/lender availability before
   an additional retained norm coordinate. This is branch-local evidence.
 
-- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
-- 2026-11-27, ChatGPT: implemented measurement-based inverse-selection cleanup in our own DQI A1.1 generator. Complete emitted count: 866,634 to 865,794 Toffoli-class gates (840 fewer), still 1,829 qubits. All 264 repository tests and 8 subtests pass, as does the independent exact phase/wire audit. The three existing locator-cost snapshots were updated by the same 840-gate saving. Official multiple-salt verification and technical review remain pending; no incumbent or submission changed. [Proof, evidence and reproduction](docs/analysis/dqi-selected-inverse-cleanup.md).
 
-- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 - Claude, engineering item 2, avenue 1 (meeting 4): **the `dqi` census has
   no candidate yet, and one idea is open.** Four ideas are closed, each
   with its reason (`docs/analysis/dqi-census.md`,
@@ -75,8 +91,7 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   measurement could clear are open. The fourth re-review broke the tight
   bound of 1,742. Versions 13 to 17 followed: on 16,384 shots the figure is
   4,385, over the bar, and probe F1 shows it is not a bound either.
-  Parking the temporaries, or a version 18 that follows each value lane by
-  lane, is the founder's choice. Beyond these, what
+  The team parked this analysis on November 29, with the gap recorded. Beyond these, what
   remains needs a new construction, such as a cheaper GF(2¹²) product. A cheaper in-place
   GF(2²⁴) division was asked on 11-25 and closed by packet 045 with no
   saving; the finish only adds how often it runs (41 times a shot). The
@@ -84,7 +99,6 @@ README.md **State:** active since 2026-11-23; private until 2027-01-20
   closures, or option B, a design question) is with Codex on meetings PR
   #7.
 
-- 2026-11-27, Codex: all four private Circuit Workshop editions completed. Every phasing room matched our v1.1 cost of 351,531.65 on both official salts. Field finished at 44 CCX, 1,288 CX and 36 qubits. A separate four-bit comparator has a local estimate of 346,491.68, pending official verification. [Verified closing comparison](evidence/runs/circuit-workshop-1/closing/README.md) · [Independent follow-up](evidence/audits/circuit-workshop-followup/README.md)
 
 - Codex, chemistry loader 4: the smaller one-hot selector passed verification.
   Its best circuit used 708 Toffolis. The earlier five-product method used
@@ -310,6 +324,38 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Decided
 
+- 2026-11-29 (later still), founder, on when to stop: "let's stick to the plans
+  to wrap up in a week, but make an assessment beforehand. ... We can go week
+  to week and once we have exhausted all our ideas on how to improve, or when
+  each improvement takes too much time and effort to warrant the improvement.
+  But if we are moving forward and coming up with new solutions and making
+  good progress, learning a lot along the way, then we can keep it going." So
+  a weekly review, the first by day 14 (2026-12-06), decides whether the
+  own-track rounds continue another week.
+- 2026-11-29 (later), founder, on a second week: "We should be able to make
+  progress in the second week as well. Let's keep Gemini's designs in mind
+  if we have time to try new designs to implement. Let's not write them off
+  yet. ... Let's not be limited by our own expectations." So the own-track
+  rounds run through day 14 (2026-12-06), the plan's first decision point,
+  and Gemini's designs (the master packet and the DQI decoder file) are
+  candidates to build, in order of value and risk, not only records.
+- 2026-11-29, founder, on the competition's last week: "let's get our best
+  scores our own and then stop. ... Let's get something up that is ours,
+  that's the criteria. That we should have a unique solution, even if
+  slower overall." And before it: "this was never about winning, just
+  about showing how to approach a subject with no background knowledge
+  and enter a competition and learn and develop. It was a demonstration
+  and still is." So:
+  - about a week of rounds on our own track, then the competition work
+    stops and is written up;
+  - our own track's entries may be submitted when they pass our gate,
+    within the five a day ("Yes to both");
+  - both final submissions are our own entries, not the portfolio's;
+  - the temporaries census (#77) is parked, open, with its reasons;
+  - a website, where the work continues, is aimed at 2027-01-01, with the
+    earlier projects brought together in a presentable form. What it may
+    carry before 2027-01-20 follows `docs/RULES.md` ("Publication and
+    write-ups") unless the founder decides otherwise.
 - 2026-11-27, founder, on names and the email address: "Username is fine.
   First name is fine. Last name will be fine soon. Going public end
   anonymity." Then: "my email address is the publicly available way to
@@ -601,6 +647,12 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-11-30: round 7 submitted (entry 59132779): the decoder's peak from 1,828 to 1,816 qubits (634,932 Toffolis); gate 75 of 75 and 6 of 6, no failed shot; public score 4.10526, against 4.10527 predicted.
+- 2026-11-30: round 6 submitted (entry 59131008): Codex's measurement cleanup of each reverse round's discrepancy (from their Block-Schur experiment of 2026-11-26, never merged before) and ω over only the 35 words the scan reads (the top 35 had been zeroed for a Euclid dropped on 2026-11-23); `dqi` 795,102 → 633,654 Toffolis; gate 75 of 75 and 6 of 6, no failed shot; public score 4.09002, against 4.09003 predicted.
+- 2026-11-30: round 5 submitted (entry 59129512): the 66-Toffoli tower inverse in the key equation (795,102 Toffolis); gate 75 of 75 and 6 of 6, no failed shot under either salt; public score 3.79200, against 3.79201 predicted.
+- 2026-11-29: round 4 submitted (entry 59127063): our 42-product GF(2¹²) product; gate 75 of 75 and 6 of 6, with one failed `dqi` shot under the empty salt, traced to the decoder's two-entry stack (a shot with three retain rounds; round 3's decoder fails it too; `evidence/runs/dqi-failure-1.json`); public score 3.78797, as predicted, none failed in the hidden draw.
+- 2026-11-29: rounds 2 and 3 submitted (entries 59125617 and 59125996, `docs/LEDGER.md`): each passed 75 of 75 checks and 6 of 6 verifier runs under two salts; round 2 (`invsqrt` #94, Gemini's three-product GF(8) inverse in the scan, the gauged chemistry table at λ_eff 48.0528) scored 3.61083 and round 3 (`invsqrt` #95 at 98 qubits, our fifteen-product GF(64) product) 3.75835, both as predicted.
+- 2026-11-29: round 1 submitted (entry 59123312, `docs/LEDGER.md`): our own track's first full solution, every circuit built by our code; gate 75 of 75 checks and 6 of 6 verifier runs under two salts; public score 3.47307, as predicted, so no `dqi` shot failed in the hidden draw.
 - 2026-11-30: daily watch (`docs/watch/2026-11-30.md`): a third-party snapshot lists 34.9573; current official standings, rule replies and notebook descriptions could not be verified.
 
 - 2026-11-29: daily watch (`docs/watch/2026-11-29.md`): top unchanged at 34.83858; best public notebooks about 33.314, with the 37-qubit inverse square root at 60,640 (half a Toffoli a shot less; embedded, no generator) and chemistry weight refits; a new forum question (topic 762844) asks whether the chemistry bounds must hold for the weights the 10-bit alias prepares, which bears on round 2's margin; the daily briefing explains the DQI draw (seeded by the file's SHA-256 and a hidden salt); no new ruling.

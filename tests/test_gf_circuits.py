@@ -110,3 +110,23 @@ def test_open_inverse_closes_clean(gf):
         assert _word(q, c) == (gf.inv(va) if va else 0)
         assert _word(q, out) == 0 and _word(q, a) == va
         assert not any(q[36:]) and phase % 2 == 0 and tof == 220
+
+
+@pytest.mark.parametrize("outcomes", OUTCOMES)
+def test_erase_sum_of_products_preserves_factors_and_phase(gf, outcomes):
+    from vqcc.gf_circuits import unmul_sum
+
+    b = Builder()
+    pairs = [(b.alloc(12), b.alloc(12)) for _ in range(3)]
+    result = b.alloc(12)
+    unmul_sum(b, pairs, result)
+    ops = parse_lines(b.lines)
+    rng = random.Random(91)
+    for _ in range(48):
+        factors = [rng.randrange(4096) for _ in range(6)]
+        total = gf.mul(*factors[0:2]) ^ gf.mul(*factors[2:4]) ^ gf.mul(*factors[4:6])
+        initial = sum(a << (12 * i) for i, a in enumerate(factors))
+        q, phase, cost = run(ops, b.num_qubits, initial | (total << 72),
+                             width=84, outcomes=outcomes, rng=rng)
+        assert sum(bit << i for i, bit in enumerate(q)) == initial
+        assert phase % 2 == 0 and cost == 0

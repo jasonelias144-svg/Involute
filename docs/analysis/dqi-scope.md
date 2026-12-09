@@ -157,6 +157,14 @@ verifier draws them, and not from every input.
   failure rate the same at every weight is below 1.5 × 10⁻⁶ at 95%
   confidence, about 0.16 expected failures per verifier run. A rate
   concentrated at the likeliest weight (P = 0.18) could be up to 0.57.
+- **Seen in a verifier draw, 2026-11-29.** Round 4's file under the empty
+  salt drew one shot (weight 28) with three retain rounds of nonzero
+  discrepancy, rounds 9, 20 and 27: the two-entry stack overflows and the
+  locator's work qubits are left set. Round 3's decoder fails it too, under
+  every one of 17 simulator seeds (`evidence/runs/dqi-failure-1.json`). With
+  the earlier run's one shot in 1.8 million, about 0.03 such shots are
+  expected in 102,400, each costing about 0.46% on R; a third entry (19
+  qubits on the base) would cost about 2.1%. We keep two.
 - **A model, not a proof.** A model of the degree dynamics puts the
   cutoff failure rate near 5 × 10⁻¹⁰: going two coefficients over needs
   three accidental zero discrepancies, essentially in a row.

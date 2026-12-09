@@ -54,7 +54,7 @@ def test_times_xinv_and_advance_multiply():
             assert _word(q, out) == want and phase == 0 and tof == 0
 
 
-COSTS = {"itoh-tsujii": (243, 83), "tower": (92, 66)}   # Toffolis a position, workspace
+COSTS = {"itoh-tsujii": (243, 83), "tower": (92, 66), "tower3": (89, 66), "tower15": (80, 66)}   # Toffolis a position, workspace
 
 
 @pytest.mark.parametrize("method", sorted(COSTS))

@@ -1,0 +1,200 @@
+{
+ "run": "Kaggle \"Involute dfthcsos round 2\" (tools/kaggle/dfthcsos_round2.py at e778d76), GPU, 5-hour budget",
+ "table": "the hosts' factorization, (R, B, C) = (65, 60, 60), 3,976 rows",
+ "setup": {
+  "jax": "0.11.1",
+  "devices": [
+   "cuda:0",
+   "cuda:1"
+  ],
+  "on_gpu": true,
+  "budget_s": 18000.0,
+  "arms_11": [
+   [
+    "ste",
+    null
+   ],
+   [
+    "soft",
+    0.01
+   ]
+  ],
+  "usable_error_2": 0.0195
+ },
+ "modules": {
+  "vqcc.dfthcsos_words": "d79f7c7c87dcb68e37d46a107d33fa05e667cb34502f33df147ffd39e0408c8b",
+  "vqcc.dfthcsos_qat": "7c346d4595574fc8172cbacde05a1e964f7914bcb980e6c4091b055772a57800"
+ },
+ "arms": [
+  {
+   "label": "sample as is",
+   "brot": 12,
+   "passes": true,
+   "usable": true,
+   "T": 93237,
+   "Q": 730,
+   "ratio_estimate": 0.9999999999953697,
+   "metrics": {
+    "error_1": 0.003185195031799663,
+    "error_2": 0.01863957063097419,
+    "Lambda": 308.4559397330945,
+    "E_SOS": -22144.23882724429,
+    "E_gap": 3.965477244291833,
+    "lambda_eff": 49.301369250574396,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "sample, our one-body words",
+   "brot": 12,
+   "passes": true,
+   "usable": true,
+   "T": 93237,
+   "Q": 730,
+   "ratio_estimate": 0.9999999999953697,
+   "metrics": {
+    "error_1": 0.00047783375499086685,
+    "error_2": 0.01863957063097419,
+    "Lambda": 308.4559397330945,
+    "E_SOS": -22144.23882724429,
+    "E_gap": 3.965477244291833,
+    "lambda_eff": 49.301369250574396,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "r12 refit",
+   "brot": 12,
+   "passes": true,
+   "usable": false,
+   "T": 93237,
+   "Q": 730,
+   "ratio_estimate": 0.8388876326465985,
+   "metrics": {
+    "error_1": 0.0005149973031783178,
+    "error_2": 0.01955056366977245,
+    "Lambda": 324.6804109617636,
+    "E_SOS": -22145.636576429468,
+    "E_gap": 5.363226429468341,
+    "lambda_eff": 58.76993214789173,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "n11 nearest",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.092169646167406,
+   "metrics": {
+    "error_1": 0.0010748312382428567,
+    "error_2": 0.025035371586624205,
+    "Lambda": 308.4587413821734,
+    "E_SOS": -22144.24162889337,
+    "E_gap": 3.968278893371462,
+    "lambda_eff": 49.318894841936924,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "n11 refit",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.0721855947026584,
+   "metrics": {
+    "error_1": 0.0010039899411146958,
+    "error_2": 0.02152856961501011,
+    "Lambda": 319.4735719850684,
+    "E_SOS": -22144.24812098702,
+    "E_gap": 3.9747709870207473,
+    "lambda_eff": 50.238130595126705,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "ste at 11 bits, trained",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.092171303724307,
+   "metrics": {
+    "error_1": 0.001107188708101424,
+    "error_2": 0.02503450088405584,
+    "Lambda": 308.45872941457816,
+    "E_SOS": -22144.241616925774,
+    "E_gap": 3.9682669257745147,
+    "lambda_eff": 49.31881999207205,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "ste at 11 bits, refit",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.008713476113667,
+   "metrics": {
+    "error_1": 0.0010129231554942338,
+    "error_2": 0.021189798286613337,
+    "Lambda": 319.701015222645,
+    "E_SOS": -22144.764509387067,
+    "E_gap": 4.491159387067455,
+    "lambda_eff": 53.39930634853145,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "soft0.01 at 11 bits, trained",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.092171303724307,
+   "metrics": {
+    "error_1": 0.001107188708101424,
+    "error_2": 0.02503450088405584,
+    "Lambda": 308.45872941457816,
+    "E_SOS": -22144.241616925774,
+    "E_gap": 3.9682669257745147,
+    "lambda_eff": 49.31881999207205,
+    "gap_in_domain": true
+   }
+  },
+  {
+   "label": "soft0.01 at 11 bits, refit",
+   "brot": 11,
+   "passes": false,
+   "usable": false,
+   "T": 84989,
+   "Q": 733,
+   "ratio_estimate": 1.008713476113667,
+   "metrics": {
+    "error_1": 0.0010129231554942338,
+    "error_2": 0.021189798286613337,
+    "Lambda": 319.701015222645,
+    "E_SOS": -22144.764509387067,
+    "E_gap": 4.491159387067455,
+    "lambda_eff": 53.39930634853145,
+    "gap_in_domain": true
+   }
+  }
+ ],
+ "best_usable": {
+  "label": "sample as is",
+  "brot": 12,
+  "T": 93237,
+  "Q": 730,
+  "ratio_estimate": 0.9999999999953697
+ },
+ "note": "The tables themselves are competition-derived and stay out of the repository."
+}

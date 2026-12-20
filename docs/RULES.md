@@ -27,8 +27,10 @@ The rules page is the authority; this is our summary of what we must keep.
 
 - **No private sharing outside the team** of competition code or data.
   Sharing with all participants on the forums is allowed, and so are
-  public Kaggle notebooks. Hence this repository stays private until the
-  end.
+  public Kaggle notebooks. This repository was planned to stay private
+  until the end; it has been public since it was created, and the
+  founder confirmed on 2026-12-20 that it stays public (`STATUS.md`,
+  "Open questions", on the forum condition).
 - **Competition data** may be used for any purpose, but must not be passed
   to anyone who has not agreed to the rules. We keep it out of the
   repository (`.gitignore`) and send the AIs our own designs and public
@@ -289,8 +291,9 @@ The founder (2026-11-23): "we will keep the details of our solutions
 private until after the competition." What follows is the technical
 lead's reading of what that takes, until 2027-01-20:
 
-- this repository, our Kaggle notebooks and any Kaggle datasets of ours
-  stay private;
+- our Kaggle notebooks and any Kaggle datasets of ours stay private
+  (this repository is public, by the founder's decision of 2026-12-20,
+  "Code and data" above);
 - nothing about our methods or circuits is posted on the forums or
   anywhere public; a question to the hosts or a report of a verifier
   fault may be posted only if the founder agrees and it reveals nothing

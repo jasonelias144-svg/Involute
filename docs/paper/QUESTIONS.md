@@ -45,7 +45,8 @@ steered by it.
 - The write-up is drafted from 2026-12-22, with results as of the
   milestone on 2027-01-01, and stays private until 2027-01-20
   (`docs/PLAN.md`, "The milestone of 2027-01-01").
-- The repository stays private until 2027-01-20 (the founder).
+- The repository is public, by the founder's decision of 2026-12-20; the
+  write-up itself stays inside the team until 2027-01-20.
 - The technical lead's reading, for the founder to confirm (`STATUS.md`,
   "Open questions"): a write-up's references would cite their authors,
   as academic practice requires, a case of the founder's "no names,

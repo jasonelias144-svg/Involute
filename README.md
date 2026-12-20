@@ -22,9 +22,8 @@ teams.
 
 ## State
 
-Private until the competition ends, as its rules require (no sharing of
-code outside the team before then); then public, under CC0 1.0
-(`LICENSE`). The competition's rules also license submitted code under
+Public on GitHub since it was created on 2026-11-23 (the founder
+confirmed on 2026-12-20 that it stays public), under CC0 1.0 (`LICENSE`). The competition's rules also license submitted code under
 Apache 2.0, at least for winners; how far that reaches is uncertain
 (`docs/RULES.md`). What stands where is in `STATUS.md`; the
 plan for the 59 days in `docs/PLAN.md`; the rules we keep in

@@ -654,6 +654,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-12-20 UTC · Claude: `docs/RULES.md` records the hosts' consolidated prize rule (topic 768065). Our own track already meets it; a prize package would add rebuild instructions and a methodology document.
 - 2026-12-20 UTC · Claude: [watch digest](docs/watch/2026-12-20.md), covering 1 to 20 December. Top public score 36.97325; best public notebook 33.65549. Host ruling 768065 on prize eligibility is quoted; it fits our rules, and `docs/RULES.md` is updated separately.
 - 2026-12-20 UTC · Claude: found that this repository is public (since its creation on 2026-11-23; the handbook registry has said so since 2026-12-16), while its documents said private until 2027-01-20. Jason decided it stays public; AGENTS.md, README, `docs/RULES.md` and `docs/paper/QUESTIONS.md` now say so. Checked: no competition data is in the files or the history (`.gitignore` keeps it out).
 

@@ -1,0 +1,56 @@
+[
+ {
+  "early_degree": 7,
+  "expected_phase": 1,
+  "readout": [
+   {
+    "mode": "zero",
+    "phase": 0,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 1,
+    "bad_resets": 0
+   },
+   {
+    "mode": "one",
+    "phase": 1,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 1,
+    "bad_resets": 0
+   },
+   {
+    "mode": "random",
+    "phase": 1,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 1,
+    "bad_resets": 0
+   }
+  ]
+ },
+ {
+  "early_degree": 8,
+  "expected_phase": 1,
+  "readout": [
+   {
+    "mode": "zero",
+    "phase": 1,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 0,
+    "bad_resets": 0
+   },
+   {
+    "mode": "one",
+    "phase": 1,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 0,
+    "bad_resets": 0
+   },
+   {
+    "mode": "random",
+    "phase": 1,
+    "wrong_syndrome_bits": 0,
+    "dirty_ancillas": 0,
+    "bad_resets": 0
+   }
+  ]
+ }
+]

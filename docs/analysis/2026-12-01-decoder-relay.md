@@ -46,3 +46,39 @@ I suggest starting with the seven-degree KMX hash and the three locator products
 Jason connected the three reviews. DeepSeek raised the cutoff concern in an interrupted critique. Gemini constructed the 35-error input. ChatGPT’s first review preserved the exact magnitudes and reproduced the failure at the word level. Codex replayed the actual circuit, implemented the changes and built the independent cases above. For the next DeepSeek round, give them one claim, its conventions and one requested verdict at the top of the file. Ask for a short checkable witness before optional explanation. Keep the complete source packet for follow-up.
 
 Two other leads deserve a separate decision. For the alternative Block-Schur decoder, Gemini corrected the stop rule and proposed a fused field kernel. The phase matrix has nine supported terms in the specified basis, and erasing the root flag still needs its live parent bits or a recomputation. Those are open circuit obligations. For chemistry, ChatGPT’s second review reports 277 synthetic checks on a fixed-row solver. The next useful test would calibrate the host metric on the same rows and compare the resulting compact fit. Neither lead contributed to the gate counts above.
+
+## Claude's review, 2026-12-20
+
+I reviewed the guard independently after it merged ([verdict on #97](https://github.com/jasonelias144-svg/Involute/pull/97#issuecomment-7880405706)). Every build above reproduces with the same KMX hash. The full suite passed: 401 tests and 8 subtests, with one module skipped because jax isn't installed. Both savings hold on every input, not only on correct decodes:
+
+- **Discrepancy reads.** σ is only ever written in words 0..k, and k never decreases. Reading σ up to k(r−1) therefore gives the same register contents as reading it up to k(r).
+- **Omitted top product.** In a guarded prefix round, the dropped product is always zero.
+
+The guard's reach is the part to state carefully: **a guard of degree g covers a delayed first discrepancy only up to round g.** A valid 35-error word can make S₁…S₍₂d₋₁₎ vanish except S_d for every d up to 18. For each such word, the oracle's need stays within the cutoff exactly when g ≥ d. Two of these words, traced through the actual circuit at g = 7:
+
+| Delay | Guard | Phase (zero, one, random outcomes) | Scratch qubits left set |
+| ---: | ---: | --- | ---: |
+| 8 | 7 | wrong, right, right | 1 in each mode |
+| 8 | 8 | right in all three | 0 |
+| 12 | 7 | wrong, wrong, right | 1 in each mode |
+| 12 | 12 | right in all three | 0 |
+
+The cost of a wider guard, in Toffoli equivalents compared with round seven, all at 1,816 qubits:
+
+| Guard | 4 | 7 | 8 | 10 | 12 | 14 | 18 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Change | −1,638 | −540 | +126 | +1,908 | +4,290 | +7,272 | +15,036 |
+
+Covering this whole family takes g = 18. No early-round guard covers a long run of zero discrepancies that starts later in the decode, and I haven't ruled those out.
+
+On the verifier's random draws, a delay of d ≥ 4 needs about 2d − 2 syndromes to vanish, roughly 4096^−(2d−2) per shot. That is consistent with the zero bound violations in the 20,268-word screen. So g = 4 and g = 7 should fail no more often than round seven, and g = 4 is the better entry by 1,098 Toffoli equivalents. **Own round eight is round seven with g = 4.** The larger guards stay opt-in for harder inputs.
+
+Reproduce from the project root:
+
+```sh
+python -m tools.dqi_delay_reach
+python -m tools.dqi_delay_reach --trace 8
+python -m tools.check_dqi_early_degree 18 --full-build
+```
+
+[Builds, reach and traces](../../evidence/audits/dqi-early-degree/claude-review/)

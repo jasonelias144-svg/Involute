@@ -1,0 +1,78 @@
+{
+ "code": "03051cc (main), vqcc/ identical to 114d9e0",
+ "python": "3.11.18",
+ "builds": [
+  {
+   "early_degree": 0,
+   "qubits": 1816,
+   "bits": 323832,
+   "instructions": 41389704,
+   "kmx_sha256": "e51403a10a9cc35b8284f455bd97986ae925aa1224b5aabe806ca5c23797b5eb",
+   "toffoli_equivalents": 634932,
+   "toffoli_change_from_round_7": 0
+  },
+  {
+   "early_degree": 4,
+   "qubits": 1816,
+   "bits": 322194,
+   "instructions": 41330403,
+   "kmx_sha256": "160c6a373e96bfc95cc239b8d73203d4473bf97243e2c0d2156ce1be4eee8641",
+   "toffoli_equivalents": 633294,
+   "toffoli_change_from_round_7": -1638
+  },
+  {
+   "early_degree": 7,
+   "qubits": 1816,
+   "bits": 323076,
+   "instructions": 41359758,
+   "kmx_sha256": "6118f833d057fa1edf18e6f456b3102981cf898a333ccf7aa4316cde2635ab3d",
+   "toffoli_equivalents": 634392,
+   "toffoli_change_from_round_7": -540
+  },
+  {
+   "early_degree": 8,
+   "qubits": 1816,
+   "bits": 323622,
+   "instructions": 41377709,
+   "kmx_sha256": "36bf2af9cbaf5433e38fc745dfe6d6a6745db9ef42cb7659afc2c6326882813b",
+   "toffoli_equivalents": 635058,
+   "toffoli_change_from_round_7": 126
+  },
+  {
+   "early_degree": 10,
+   "qubits": 1816,
+   "bits": 325092,
+   "instructions": 41425860,
+   "kmx_sha256": "48ae97014144da715905863baf353157c5bd6d22f2d4106a495152ffe40c4f2e",
+   "toffoli_equivalents": 636840,
+   "toffoli_change_from_round_7": 1908
+  },
+  {
+   "early_degree": 12,
+   "qubits": 1816,
+   "bits": 327066,
+   "instructions": 41490343,
+   "kmx_sha256": "ad6e2fdc0f2fb5761a161e333a6420a29fa56d896d7767184475c33d891f96c0",
+   "toffoli_equivalents": 639222,
+   "toffoli_change_from_round_7": 4290
+  },
+  {
+   "early_degree": 14,
+   "qubits": 1816,
+   "bits": 329544,
+   "instructions": 41571158,
+   "kmx_sha256": "0816c9a778dc045a44ce7adddca9c61fce6be8c22c6f5502423437f6f2c2e9ba",
+   "toffoli_equivalents": 642204,
+   "toffoli_change_from_round_7": 7272
+  },
+  {
+   "early_degree": 18,
+   "qubits": 1816,
+   "bits": 336012,
+   "instructions": 41781784,
+   "kmx_sha256": "e39457cd3dd9580c52489bae8b6f8529daf1ba517d5a2332ab5e0bd56d93f5df",
+   "toffoli_equivalents": 649968,
+   "toffoli_change_from_round_7": 15036
+  }
+ ]
+}

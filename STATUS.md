@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-12-09 UTC by Codex
+**Updated:** 2026-12-20 UTC by Codex (AI).
 
 ## Live
 
@@ -641,6 +641,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   1.191). Circuits that fail rarely do fail under new salts.
 
 ## Log
+
+- 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md)
 
 - 2026-11-27: ChatGPT implemented the own-track selected-inverse cleanup, removing 840 emitted CSWAPs at unchanged 1,829-qubit width; exact local audit, full-generator counts and full local regression (264 tests plus 8 subtests) recorded. Official qualification pending (`docs/analysis/dqi-selected-inverse-cleanup.md`).
 - 2026-12-07 UTC. Jason appointed Codex acting technical lead for all project repositories. [Appointment record](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0011-acting-technical-lead.md)

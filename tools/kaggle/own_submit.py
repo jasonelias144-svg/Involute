@@ -32,7 +32,7 @@ stages, 633,654 Toffolis on 1,828 qubits, its kmx SHA-256 checked:
 - omega written over only the 35 words the scan reads (dqi_a0.build):
   595 products each way instead of 1,820, -102,900 Toffolis.
 
-Round 7 (this version): as round 6, with the decoder's peak lowered from
+Round 7 (commit 82aeb64): as round 6, with the decoder's peak lowered from
 1,828 to 1,816 qubits (the scan's), 634,932 Toffolis, its kmx SHA-256
 checked: in the forward rounds Delta is pushed and measured out before the
 inverse opens; in the reverse rounds the tower inverse is lean (the middle
@@ -40,6 +40,14 @@ of its chain erased once N^-1 is made, remade on closing, 9 Toffolis) and
 owns its output, allocated after that erasure and released before the
 remaking; Delta is allocated after the first inverse opens. +1,278
 Toffolis.
+
+Round 8 (this version): as round 7, with the decoder built at early_degree=4
+(Involute #97, Codex's opt-in guard: the first four locator rounds kept whole,
+the discrepancy reading only the words the previous round wrote, and the zero
+top product of the guarded rounds left out), 633,294 Toffolis on 1,816 qubits,
+its kmx SHA-256 checked. It repairs the November relay word (first nonzero
+syndrome at position 4); a guard of degree g covers such a delay only up to g
+(Claude's review on #97). -1,638 Toffolis.
 
 Round 3's parts, kept in round 4:
 - invsqrt: #94 with the low square-root remainder lent to the divider
@@ -142,10 +150,11 @@ log("invsqrt", design="14/34, borrows only, fixed controls folded, root remainde
 del b, text
 
 # 2. dqi: A1.1 with #87 and #88; in the scan, the three-product GF(8) inverse and fifteen-product K-products.
-DQI_METHOD, DQI_KMX_SHA256 = "tower66", "e51403a10a9cc35b8284f455bd97986ae925aa1224b5aabe806ca5c23797b5eb"
+DQI_METHOD, DQI_EARLY_DEGREE = "tower66", 4
+DQI_KMX_SHA256 = "160c6a373e96bfc95cc239b8d73203d4473bf97243e2c0d2156ce1be4eee8641"
 from vqcc import dqi_a1
 t = time.time()
-b = dqi_a1.build(method=DQI_METHOD)
+b = dqi_a1.build(method=DQI_METHOD, early_degree=DQI_EARLY_DEGREE)
 kmx = OUT / "dqi.kmx"
 b.write_kmx(str(kmx))
 info = dict(qubits=b.num_qubits, bits=b.num_bits, instructions=len(b.lines))
@@ -154,6 +163,7 @@ info["toffolis"] = toffolis(kmx)
 info["kmx_sha256"] = hashlib.sha256(kmx.read_bytes()).hexdigest()
 assert info["kmx_sha256"] == DQI_KMX_SHA256, f"dqi {info['kmx_sha256']} is not the tested {DQI_KMX_SHA256}"
 info["method"] = DQI_METHOD
+info["early_degree"] = DQI_EARLY_DEGREE
 info["seconds"] = round(time.time() - t, 1)
 log("dqi built", **info)
 

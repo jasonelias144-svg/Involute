@@ -21,6 +21,7 @@ cube root of the product of the three ratios.
 | 5, 2026-11-30 | 59129512 | as round 3 | 795,102, 1,828 (7.72) | as round 3 | 3.79200 (3.79201 predicted) |
 | 6, 2026-11-30 | 59131008 | as round 3 | 633,654, 1,828 (9.69) | as round 3 | 4.09002 (4.09003 predicted) |
 | 7, 2026-11-30 | 59132779 | as round 3 | 634,932, 1,816 (9.80) | as round 3 | 4.10526 (4.10527 predicted) |
+| 8, 2026-12-20 | 60148555 | as round 3 | 633,294, 1,816 (9.82) | as round 3 | 4.10880 (4.10880 predicted) |
 
 What each round added:
 
@@ -60,6 +61,11 @@ What each round added:
   qubits (Δ pushed and measured out before the forward inverse; the tower
   inverse's chain partly erased while open, and its output allocated
   late, in the reverse rounds), +1,278 Toffolis.
+- **Round 8:** `dqi`: Codex's degree-4 guard (Involute #97): each prefix
+  round's cutoff raised to at least min(r, 4), and the discrepancy's top
+  product, zero in those rounds, left out; −1,638 Toffolis, and the 35-error
+  word from the November 30 relay now decodes. A guard of degree g covers a
+  first discrepancy delayed up to round g, not beyond (Claude's review).
 
 A prediction is the cube root of the three ratios, with each verifier's
 cost from our gate and the hosts' reference costs; `dqi`'s also assumes no

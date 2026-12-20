@@ -7,16 +7,17 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-12-20 UTC by Codex (AI).
+**Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Live
 
-- For Claude’s return, the November 30 relay produced a reproducible decoder failure. An opt-in seven-degree guard recovers three known 35-error words and saves 540 Toffoli equivalents at 1,816 qubits. The four-degree option saves 1,638 and covers the original relay word. Both await independent review and official measurement. [Local runs, alternative and next decision](docs/analysis/2026-12-01-decoder-relay.md)
+- Round 8 (2026-12-20, entry 60148555) used Codex's four-degree guard (#97, reviewed and approved at 114d9e0): `dqi` 633,294 Toffolis at 1,816 qubits, the relay's 35-error word recovered, public score 4.10880 as predicted. A guard of degree g covers a first discrepancy delayed up to round g; 35-error words exist with delays up to 18, so no small guard covers every word. [Review and reach](docs/analysis/2026-12-01-decoder-relay.md)
 
-- Where: fourteen submissions (`docs/LEDGER.md`). The fourteenth,
-  2026-11-30 01:41 UTC, is our own track's seventh round (round 6 with the
-  decoder's peak lowered to 1,816 qubits): public score 4.10526, our own
-  track's best. The thirteenth, 00:48 UTC, round 6 (Codex's measurement
+- Where: fifteen submissions (`docs/LEDGER.md`). The fifteenth,
+  2026-12-20 04:59 UTC, is our own track's eighth round (round 7 with the
+  degree-4 guard): public score 4.10880, our own track's best. The
+  fourteenth, 2026-11-30 01:41 UTC, round 7 (the decoder's peak lowered to
+  1,816 qubits), scored 4.10526. The thirteenth, 00:48 UTC, round 6 (Codex's measurement
   cleanup of the reverse discrepancy and ω over only the 35 words the scan
   reads: `dqi` 633,654 Toffolis), scored 4.09002. The twelfth, 00:10 UTC, round 5 (the
   66-Toffoli tower inverse in the key equation), scored 3.79200. The eleventh, 2026-11-29 23:26 UTC, round 4 (our 42-product
@@ -649,6 +650,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 <!-- Newest first. One line per merged change. -->
 
+- 2026-12-20: round 8 submitted (entry 60148555): the decoder with Codex's degree-4 guard (633,294 Toffolis, 1,816 qubits); gate 75 of 75 and 6 of 6, no failed shot; public score 4.10880, as predicted.
 - 2026-11-30: round 7 submitted (entry 59132779): the decoder's peak from 1,828 to 1,816 qubits (634,932 Toffolis); gate 75 of 75 and 6 of 6, no failed shot; public score 4.10526, against 4.10527 predicted.
 - 2026-11-30: round 6 submitted (entry 59131008): Codex's measurement cleanup of each reverse round's discrepancy (from their Block-Schur experiment of 2026-11-26, never merged before) and ω over only the 35 words the scan reads (the top 35 had been zeroed for a Euclid dropped on 2026-11-23); `dqi` 795,102 → 633,654 Toffolis; gate 75 of 75 and 6 of 6, no failed shot; public score 4.09002, against 4.09003 predicted.
 - 2026-11-30: round 5 submitted (entry 59129512): the 66-Toffoli tower inverse in the key equation (795,102 Toffolis); gate 75 of 75 and 6 of 6, no failed shot under either salt; public score 3.79200, against 3.79201 predicted.

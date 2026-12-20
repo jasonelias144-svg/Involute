@@ -154,7 +154,35 @@ stays the authority.
   public kmx / kmb file as input and perform further optimizations on top
   of it would not be eligible." Follow-up questions (topic 761020: stored
   fit outputs, byte-for-byte reproduction, public non-circuit data, public
-  code, the single-task prize, generation time) have no answer yet.
+  code, the single-task prize, generation time) are partly answered by
+  topic 768065 below.
+- **The consolidated rule for all cash prizes** (topic 768065, a host, posted
+  2026-12-14 and updated 2026-12-15; read 2026-12-20, `docs/watch/2026-12-20.md`):
+  - "Winners must deliver an Apache-2.0 artifact (source code, rebuild
+    instructions, and methodology documentation) that programmatically
+    generates every submitted `.kmx` / `.kmb` file."
+  - Not eligible: "Taking external pre-compiled `.kmx` / `.kmb` files as
+    input, embedding raw circuit text, or unexplained gate/table dumps."
+    Intermediate files written and read within our own pipeline are fine.
+  - Allowed generators: "Our official reference generators (and starter
+    `submission.npz`), eligible public open-source generators under a
+    compatible permissive license (preserving required
+    `LICENSE`/`NOTICE`/attribution), or your own generators written from
+    scratch (including re-implementations of publicly described ideas)."
+  - Saved fit outputs (`submission.npz`, angles) "are allowed if you include
+    the optimization/search code that finds them (bit-identical reruns aren't
+    required)".
+  - Single-task prizes: "All three tasks in a winning selected final
+    submission must satisfy the generator rule (you can use the official
+    reference generators for the other two tasks if focusing on one)."
+  - Reusing open-source `.kmx` / `.kmb` files is permitted for the
+    leaderboard and medals, "just not cash prizes".
+  - **What it means for us:** our own track already meets it. It starts from
+    the starter `submission.npz`, and the fit code for the gauged table is in
+    this repository. The Apache-2.0 artifact matches the founder's decision of
+    2026-11-23 under [If we win anything](#if-we-win-anything). A prize
+    package also needs rebuild instructions and a methodology document. The
+    edge cases asked in that topic's replies have no host answer yet.
 - **Open, without a host answer yet** (read 2026-11-23): whether the
   final evaluation adds checks beyond the published verifiers (topic
   755427, posted 2026-11-03), and whether R may clear workspace that

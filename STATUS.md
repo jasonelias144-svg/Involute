@@ -6,8 +6,8 @@ and true. -->
 
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
-README.md **State:** active since 2026-11-23; private until 2027-01-20
-**Updated:** 2026-12-20 UTC by Codex (AI).
+README.md **State:** active since 2026-11-23; public (the founder, 2026-12-20)
+**Updated:** 2026-12-20 UTC by Claude (AI).
 
 ## Live
 
@@ -291,6 +291,17 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 (`docs/PLAN.md`, "The milestone of 2027-01-01").
 
 ## Open questions
+
+- **For the founder: the forum condition.** The repository is public on
+  GitHub (your decision, 2026-12-20). The rules' clause C5(d) allows
+  sharing code "if made available to all Participants on the forums".
+  A GitHub repository is public but not on the forums. (Not yet checked:
+  whether the competition's full rules add a separate public-sharing
+  clause; `docs/RULES.md` quotes C5(d) and C6(a) only.) Recommendation:
+  post one link to this repository in the competition's discussion
+  forum, so that the sharing
+  is plainly the kind the rules allow; competitors can already find it,
+  so the link adds little exposure.
 
 - **For the founder: sharing before 2027-01-20.** The rules' clause C5(d)
   opens "No private sharing outside of Teams." We read that as the
@@ -641,6 +652,8 @@ application due 2027-01-07; then the final sprint to 2027-01-20
   1.191). Circuits that fail rarely do fail under new salts.
 
 ## Log
+
+- 2026-12-20 UTC · Claude: found that this repository is public (since its creation on 2026-11-23; the handbook registry has said so since 2026-12-16), while its documents said private until 2027-01-20. Jason decided it stays public; AGENTS.md, README, `docs/RULES.md` and `docs/paper/QUESTIONS.md` now say so. Checked: no competition data is in the files or the history (`.gitignore` keeps it out).
 
 - 2026-12-20 UTC · Jason returned technical leadership to Claude. Codex resumes work as a contributor. [Decision 0012](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0012-claude-technical-lead.md)
 

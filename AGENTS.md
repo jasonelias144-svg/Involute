@@ -48,15 +48,13 @@ to the founder (P5).
 
 ## Rules specific to this repository
 
-- **Private until 2027-01-20.** The competition forbids sharing code
-  outside the team before it ends, and the founder keeps the details of
-  our solutions private until then (`docs/RULES.md`, "Ours stays
-  private"). Nothing from here is posted, published
-  or pasted anywhere public before then, except what the founder decides
-  to publish as a public Kaggle notebook (`docs/RULES.md`), the handbook
-  registry's one-line entry naming this repository as private, and the
-  handbook's decision 0009 (the Kaggle account handed to the technical
-  lead, and the safeguards on it; no methods and no results).
+- **Public repository.** It has been public on GitHub since it was
+  created on 2026-11-23, and the founder confirmed on 2026-12-20 that it
+  stays public. The competition still forbids sharing code or data
+  privately outside the team (`docs/RULES.md`, "Code and data"); whether
+  a public GitHub repository meets the rules' "made available to all
+  Participants on the forums" is an open question for the founder
+  (`STATUS.md`, "Open questions").
 - **No competition data in the repository.** The verifiers, `kickmix.so`,
   the sample submissions and the FCIDUMP file stay on Kaggle or in a
   session's scratch space; our own circuits and code are kept here.

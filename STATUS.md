@@ -49,6 +49,8 @@ README.md **State:** active since 2026-11-23; public (the founder, 2026-12-20)
 
 The dated research notes below preserve the decisions as they were made. The [own-track scoreboard](docs/analysis/own-track-scoreboard.md) records all seven rounds. The December 1 decoder experiments were opt-in local builds. The latest reported own-track submission remains round seven.
 
+- December 21. On the task board ([P11](https://github.com/jasonelias144-svg/policy-handbook/blob/main/protocols/P11-tasks.md)), weighing Design B, the decoder working inside the syndrome registers (the [scoreboard](docs/analysis/own-track-scoreboard.md)'s largest lever), is OP-52.
+
 - November 29. The private closeout records how the odd-divisor invariant led to [178 Toffoli simplifications](https://github.com/jasonelias144-svg/Involute/pull/94). The verified local cost is 325,561.68. Claude approved it and [selected it for round two](https://github.com/jasonelias144-svg/Involute/pull/94#issuecomment-7263077686), with #90 as the fallback.
 
 - November 29. Closing round one passed all three tasks on both official salts and was submitted at 21:25 UTC as entry 59123312. Its public score is 3.47307. The team generated all three circuits. Its chemistry loaders reproduce the hosts’ construction. [Gate and entry receipt](evidence/runs/own-round-1-receipt.json) · [Competition record](docs/paper/competition-closeout.md)
@@ -654,6 +656,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI): Now names the task-board ID for Design B (OP-52).
 - 2026-12-20 UTC · Claude: `docs/RULES.md` records the hosts' consolidated prize rule (topic 768065). Our own track already meets it; a prize package would add rebuild instructions and a methodology document.
 - 2026-12-20 UTC · Claude: [watch digest](docs/watch/2026-12-20.md), covering 1 to 20 December. Top public score 36.97325; best public notebook 33.65549. Host ruling 768065 on prize eligibility is quoted; it fits our rules, and `docs/RULES.md` is updated separately.
 - 2026-12-20 UTC · Claude: found that this repository is public (since its creation on 2026-11-23; the handbook registry has said so since 2026-12-16), while its documents said private until 2027-01-20. Jason decided it stays public; AGENTS.md, README, `docs/RULES.md` and `docs/paper/QUESTIONS.md` now say so. Checked: no competition data is in the files or the history (`.gitignore` keeps it out).

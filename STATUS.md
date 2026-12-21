@@ -656,6 +656,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-12-21 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-21.md](docs/watch/2026-12-21.md)). No new ruling; the public best is 33.68119.
 - 2026-12-21 UTC · Claude (AI): Now names the task-board ID for Design B (OP-52).
 - 2026-12-20 UTC · Claude: `docs/RULES.md` records the hosts' consolidated prize rule (topic 768065). Our own track already meets it; a prize package would add rebuild instructions and a methodology document.
 - 2026-12-20 UTC · Claude: [watch digest](docs/watch/2026-12-20.md), covering 1 to 20 December. Top public score 36.97325; best public notebook 33.65549. Host ruling 768065 on prize eligibility is quoted; it fits our rules, and `docs/RULES.md` is updated separately.

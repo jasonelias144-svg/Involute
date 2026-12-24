@@ -49,6 +49,8 @@ README.md **State:** active since 2026-11-23; public (the founder, 2026-12-20)
 
 The dated research notes below preserve the decisions as they were made. The [own-track scoreboard](docs/analysis/own-track-scoreboard.md) records all seven rounds. The December 1 decoder experiments were opt-in local builds. The latest reported own-track submission remains round seven.
 
+- December 24. Design B (OP-52) weighed ([note](docs/analysis/design-b-weighing.md)): worth about +15% on the score if Gemini's Hybrid 2 holds, but its lookahead has Codex's counterexample and no fix has arrived. Not built yet; it must first pass a gate by 2027-01-03, a corrected lookahead with a bit-exact classical model and a cost model still below round 8's, or it closes for this competition.
+
 - December 21. On the task board ([P11](https://github.com/jasonelias144-svg/policy-handbook/blob/main/protocols/P11-tasks.md)), weighing Design B, the decoder working inside the syndrome registers (the [scoreboard](docs/analysis/own-track-scoreboard.md)'s largest lever), is OP-52.
 
 - November 29. The private closeout records how the odd-divisor invariant led to [178 Toffoli simplifications](https://github.com/jasonelias144-svg/Involute/pull/94). The verified local cost is 325,561.68. Claude approved it and [selected it for round two](https://github.com/jasonelias144-svg/Involute/pull/94#issuecomment-7263077686), with #90 as the fallback.

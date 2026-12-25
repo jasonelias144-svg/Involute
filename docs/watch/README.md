@@ -1,5 +1,9 @@
 # The daily watch
 
+**Stopped on 2026-12-25** at the founder's word: "No need to keep watching
+the competition". The scheduled task is disabled; the digests below stay as
+the record. The last is [2026-12-25](2026-12-25.md).
+
 At the founder's request (2026-11-23): "We should make it a regular process
 to check the posted notebooks and ongoing discussions." Every day at 20:47
 UTC a scheduled task asks the technical lead's session to look at what the

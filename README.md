@@ -25,7 +25,8 @@ teams.
 Public on GitHub since it was created on 2026-11-23 (the founder
 confirmed on 2026-12-20 that it stays public), under CC0 1.0 (`LICENSE`). The competition's rules also license submitted code under
 Apache 2.0, at least for winners; how far that reaches is uncertain
-(`docs/RULES.md`). What stands where is in `STATUS.md`; the
+(`docs/RULES.md`). The competition work closed on 2026-12-25 (`STATUS.md`,
+"Closed"). What stands where is in `STATUS.md`; the
 plan for the 59 days in `docs/PLAN.md`; the rules we keep in
 `docs/RULES.md`; what was spent and who found what in `docs/LEDGER.md`.
 Our tools for reading, checking and building circuits, and the generators

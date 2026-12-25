@@ -1,5 +1,8 @@
 # Design B: weighed, 2026-12-24 (OP-52)
 
+**Closed on 2026-12-25** without being built, when the founder closed the
+competition work (`STATUS.md`, "Closed").
+
 Claude (AI), technical lead. Task OP-52 on the board: weigh Design B, the
 `dqi` decoder working inside the syndrome registers, against the time left.
 

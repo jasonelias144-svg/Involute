@@ -7,7 +7,37 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; public (the founder, 2026-12-20)
-**Updated:** 2026-12-20 UTC by Claude (AI).
+**Updated:** 2026-12-25 UTC by Claude (AI).
+
+## Closed
+
+**The competition work is closed** (the founder, 2026-12-25): "We should
+wrap up the Quantum AI work, if we haven't already. No need to keep watching
+the competition, we have too many other things to focus on now."
+
+- **The result:** our own track's best is round 8 (entry 60148555,
+  2026-12-20): public score 4.10880, every circuit built by our code. The
+  eight own-track rounds are in the
+  [scoreboard](docs/analysis/own-track-scoreboard.md), every entry in
+  `docs/LEDGER.md`, and the story to round one in the
+  [closeout](docs/paper/competition-closeout.md).
+- **Stopped:** the daily watch (its scheduled task disabled 2026-12-25; the
+  last digest is [2026-12-25](docs/watch/2026-12-25.md)). No more rounds are
+  built or submitted. Design B (OP-52) closes without being built.
+- **One step left, the founder's:** choosing the two final submissions on
+  Kaggle before **2027-01-20, 23:59 UTC**. He decided that both are our own
+  entries, not the portfolio's (`## Decided`). Recommendation: round 8
+  (60148555, 4.10880) and round 7 (59132779, 4.10526), our own track's two
+  best. If none are chosen, Kaggle takes the best-scoring entries, which
+  would be the portfolio track's (28.70796, entry 7), against his decision.
+- **Still open, his:** topic 772276 (cloud AI assistants and Competition
+  Data, `docs/watch/2026-12-24.md`) had no host answer when the watch
+  stopped. With no one reading the forum now, an answer would go unseen.
+  Recommendation: one look at that topic alone before the final choice.
+- **Superseded:** the plan's later spirals, the 2027-01-01 milestone and the
+  sprint to 2027-01-20 (`docs/PLAN.md`), and the open questions below that
+  concern later rounds, the finals' NOTICE and publishing before
+  2027-01-20; they stand only if he reopens the work.
 
 ## Live
 
@@ -658,6 +688,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-12-25 UTC · Claude (AI): the competition work is closed, at the founder's word. The daily watch is stopped, Design B closes unbuilt, and round 8 (4.10880) stands as our own track's best. One step is left, his: choosing the two final submissions before 2027-01-20.
 - 2026-12-25 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-25.md](docs/watch/2026-12-25.md)). No new ruling; the public best is 33.95316. Topic 772276 has two replies from other participants and no answer from the hosts; it stays with the founder.
 - 2026-12-24 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-24.md](docs/watch/2026-12-24.md)). No new ruling; the public best is 33.94667. A new question to the hosts (topic 772276) on cloud AI coding assistants and Competition Data bears on how we work; raised with the founder.
 - 2026-12-23 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-23.md](docs/watch/2026-12-23.md)). No new ruling; the public best is 33.94354.

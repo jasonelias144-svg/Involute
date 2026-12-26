@@ -7,7 +7,7 @@ and true. -->
 **What this is:** a neural unit with two back ends, and its first proving
 ground, the Verifiable Quantum Circuit Compilation competition; details in
 README.md **State:** active since 2026-11-23; public (the founder, 2026-12-20)
-**Updated:** 2026-12-25 UTC by Claude (AI).
+**Updated:** 2026-12-26 UTC by Claude (AI).
 
 ## Closed
 
@@ -38,6 +38,32 @@ the competition, we have too many other things to focus on now."
   sprint to 2027-01-20 (`docs/PLAN.md`), and the open questions below that
   concern later rounds, the finals' NOTICE and publishing before
   2027-01-20; they stand only if he reopens the work.
+
+**The quantum circuits work is set aside, not aborted** (the founder,
+2026-12-26, [decision 0033](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0033-set-aside-not-abandoned.md)):
+"We may revisit quantum AI circuits and find we have already [covered]
+substantial ground that would become the new starting point for further
+development." The competition work above stays closed. For whoever takes the
+circuits up again:
+
+- **What exists, and where:** the circuit generators in `vqcc/` and the unit
+  in `unit/`, with their tests in `tests/`; every entry in `docs/LEDGER.md`,
+  with the files behind its numbers in `evidence/` (large outputs, such as
+  circuit files, stay on Kaggle, as `evidence/README.md` says); the
+  [scoreboard](docs/analysis/own-track-scoreboard.md) of ideas and their
+  measured gains; the [closeout](docs/paper/competition-closeout.md).
+- **Where it stopped:** round 8 (2026-12-20), public score 4.10880, every
+  circuit built by our code. Design B, the `dqi` decoder working inside the
+  syndrome registers, was weighed and never built
+  ([weighing](docs/analysis/design-b-weighing.md)).
+- **What the next step would have been:** Design B's gate: a corrected
+  lookahead for Gemini's Hybrid 2 (Codex found a weight-7 counterexample to
+  the one it rests on), with a bit-exact classical model and a cost model
+  still below round 8's.
+- **What was left out:** nothing from this repository, which is public as it
+  stands. The collaborators' conversation records for this work are in the
+  private `involute-records`; their public edition is to be built under
+  decision 0032 (OP-50).
 
 ## Live
 
@@ -688,6 +714,7 @@ application due 2027-01-07; then the final sprint to 2027-01-20
 
 ## Log
 
+- 2026-12-26 UTC · Claude (AI): the quantum circuits work is set aside, not aborted, at the founder's word (decision 0033); a note under "Closed" says what exists, where it stopped and the next step. The competition work stays closed.
 - 2026-12-25 UTC · Claude (AI): the competition work is closed, at the founder's word. The daily watch is stopped, Design B closes unbuilt, and round 8 (4.10880) stands as our own track's best. One step is left, his: choosing the two final submissions before 2027-01-20.
 - 2026-12-25 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-25.md](docs/watch/2026-12-25.md)). No new ruling; the public best is 33.95316. Topic 772276 has two replies from other participants and no answer from the hosts; it stays with the founder.
 - 2026-12-24 UTC · Claude (AI): the daily watch ([docs/watch/2026-12-24.md](docs/watch/2026-12-24.md)). No new ruling; the public best is 33.94667. A new question to the hosts (topic 772276) on cloud AI coding assistants and Competition Data bears on how we work; raised with the founder.

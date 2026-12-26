@@ -43,27 +43,34 @@ the competition, we have too many other things to focus on now."
 2026-12-26, [decision 0033](https://github.com/jasonelias144-svg/policy-handbook/blob/main/decisions/0033-set-aside-not-abandoned.md)):
 "We may revisit quantum AI circuits and find we have already [covered]
 substantial ground that would become the new starting point for further
-development." The competition work above stays closed. For whoever takes the
+development." The word in brackets is his own correction, in his next
+message. The competition work above stays closed. For whoever takes the
 circuits up again:
 
 - **What exists, and where:** the circuit generators in `vqcc/` and the unit
   in `unit/`, with their tests in `tests/`; every entry in `docs/LEDGER.md`,
   with the files behind its numbers in `evidence/` (large outputs, such as
   circuit files, stay on Kaggle, as `evidence/README.md` says); the
-  [scoreboard](docs/analysis/own-track-scoreboard.md) of ideas and their
-  measured gains; the [closeout](docs/paper/competition-closeout.md).
+  [scoreboard](docs/analysis/own-track-scoreboard.md) of rounds and their
+  measured scores, with the idea list's estimated gains; the
+  [closeout](docs/paper/competition-closeout.md). Codex's counterexample and
+  its script are with the collaborators' records in the private
+  `involute-records`; the brief asking Gemini for the fix is on the branch
+  `claude/briefs-2026-11-30` (not merged; kept under decision 0033).
 - **Where it stopped:** round 8 (2026-12-20), public score 4.10880, every
   circuit built by our code. Design B, the `dqi` decoder working inside the
   syndrome registers, was weighed and never built
   ([weighing](docs/analysis/design-b-weighing.md)).
 - **What the next step would have been:** Design B's gate: a corrected
   lookahead for Gemini's Hybrid 2 (Codex found a weight-7 counterexample to
-  the one it rests on), with a bit-exact classical model and a cost model
-  still below round 8's.
+  the one it rests on), with a bit-exact classical model and a cost model of
+  the corrected schedule that puts Q²T below round 8's 2.09 × 10¹².
 - **What was left out:** nothing from this repository, which is public as it
-  stands. The collaborators' conversation records for this work are in the
-  private `involute-records`; their public edition is to be built under
-  decision 0032 (OP-50).
+  stands. In three evidence files, Kaggle account handles and one embedded
+  notice were replaced by placeholders, as `evidence/README.md` records. The
+  collaborators' conversation records for this work are in the private
+  `involute-records`; their public edition is to be built under decision 0032
+  (OP-50).
 
 ## Live
 
